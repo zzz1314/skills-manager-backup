@@ -9,11 +9,13 @@ from pathlib import Path
 from audit_chart_geometry import audit as audit_geometry
 from audit_editability import audit as audit_editability
 from audit_page_content import audit as audit_content
+from audit_page_content import read_observations
 from audit_speaker_notes import audit as audit_notes
-from json_io import read_json
+from json_io import checked_output_path, read_json, write_json
 from render_deck import reference_files, sha256
+from scene import scene_asset_names
 from update_data_bindings import inspect as inspect_bindings
-from validate_page_spec import load_page_spec
+from validate_page_spec import load_page_spec, page_asset_names
 
 
 def data_checks(element):
@@ -55,21 +57,32 @@ def review_template(spec: dict, render: dict) -> dict:
     ]}
 
 
-def verified_visual_review(review_path: Path, spec: dict, render: dict) -> dict:
+def verified_visual_review(review_path: Path, spec: dict, render: dict, *, reopen_blank_notes: bool = False) -> dict:
     review = read_json(review_path)
+    if not isinstance(review, dict):
+        raise TypeError("Visual review must contain a JSON object")
     if (review.get("version") != "1.2" or review.get("deck_sha256") != render["deck_sha256"]
             or review.get("page_spec_sha256") != render["page_spec_sha256"]
             or review.get("render_backend") != render["backend"]):
         raise ValueError("Visual review is stale or has an invalid version; create a new --init-review template")
-    items = review.get("slides", [])
+    items = review.get("slides")
+    if not isinstance(items, list):
+        raise TypeError("Visual review slides must be a JSON array")
     if len(items) != len(spec["slides"]):
         raise ValueError("Visual review slide count differs from Page Spec")
     for slide, page, item in zip(spec["slides"], render["slides"], items):
+        if not isinstance(item, dict):
+            raise TypeError(f"Visual review entry at {slide['id']} must be a JSON object")
         if (item.get("id") != slide["id"] or item.get("rendered_sha256") != page["rendered_sha256"]
                 or item.get("reference_sha256") != page["reference_sha256"]):
             raise ValueError(f"Visual review is stale or out of order at {slide['id']}")
-        if item.get("status") not in ("pass", "fail", "pending") or not isinstance(item.get("notes"), str):
+        status, notes = item.get("status"), item.get("notes")
+        if status not in ("pass", "fail", "pending") or not isinstance(notes, str):
             raise ValueError(f"Invalid visual review status at {slide['id']}")
+        if status in ("pass", "fail") and not notes.strip():
+            if not reopen_blank_notes:
+                raise ValueError(f"Visual review requires notes for pass or fail at {slide['id']}")
+            item["status"] = "pending"
         expected_ids = {element["id"] for element in slide["elements"] if element["kind"] in ("chart", "table")}
         expected_elements = {element["id"]: element for element in slide["elements"] if element["id"] in expected_ids}
         inventory = item.get("data_visual_inventory", {"status": "pending", "notes": "", "observed_element_ids": []})
@@ -120,19 +133,27 @@ def verified_visual_review(review_path: Path, spec: dict, render: dict) -> dict:
     return review
 
 
+def report_inputs(spec_path, spec, render, scene_path, inputs):
+    paths = [*inputs, render["deck"], render.get("review_sheet")]
+    paths.extend(page[field] for page in render["slides"] for field in ("rendered", "reference"))
+    paths.extend(spec_path.resolve().parent / name for name in page_asset_names(spec))
+    if scene_path:
+        scene = read_json(scene_path)
+        paths.extend(scene_path.resolve().parent / name
+                     for slide in scene["slides"] for name in scene_asset_names(slide))
+    return [path for path in paths if isinstance(path, (str, Path)) and path]
+
+
 def evaluate(spec_path: Path, render_path: Path, review_path: Path,
              observation_paths: list[Path], scene_path: Path | None = None,
              chart_observation_path: Path | None = None,
-             data_bindings_path: Path | None = None) -> dict:
+             data_bindings_path: Path | None = None, *, output_path: Path | None = None) -> dict:
     spec, _ = load_page_spec(spec_path)
     render, deck = verified_render(render_path, spec_path, len(spec["slides"]))
     review = verified_visual_review(review_path, spec, render)
     observations = {"version": "1.0", "slides": []}
     for path in observation_paths:
-        item = read_json(path)
-        if item.get("version") != "1.0" or not isinstance(item.get("slides"), list):
-            raise ValueError(f"Invalid observation file: {path}")
-        observations["slides"].extend(item["slides"])
+        observations["slides"].extend(read_observations(path))
     content = audit_content(spec_path, spec["slides"], observations)
     visual_failed = [item["id"] for item in review["slides"] if item["status"] == "fail"]
     visual_pending = [item["id"] for item in review["slides"] if item["status"] == "pending"]
@@ -153,7 +174,7 @@ def evaluate(spec_path: Path, render_path: Path, review_path: Path,
         status = "incomplete"
     else:
         status = "pass"
-    return {
+    result = {
         "status": status,
         "deck": str(deck), "deck_sha256": render["deck_sha256"],
         "page_spec_sha256": sha256(spec_path),
@@ -188,6 +209,12 @@ def evaluate(spec_path: Path, render_path: Path, review_path: Path,
                         "text_layout": editability["text_layout"] if editability else []},
         "note": "A pass reflects recorded checks for this artifact version; pixel difference is diagnostic, not a quality threshold.",
     }
+    if output_path is not None:
+        inputs = [spec_path, render_path, review_path, *observation_paths,
+                  scene_path, chart_observation_path, data_bindings_path]
+        output = checked_output_path(output_path, report_inputs(spec_path, spec, render, scene_path, inputs))
+        write_json(output, result)
+    return result
 
 
 def main() -> None:
@@ -214,14 +241,15 @@ def main() -> None:
         review_path.write_text(json.dumps(review_template(spec, render), ensure_ascii=False, indent=2), encoding="utf-8")
         print(review_path)
         return
-    result = evaluate(spec_path, render_path, review_path,
-                      [path.resolve() for path in args.observations],
-                      args.scene.resolve() if args.scene else None,
-                      args.chart_observations.resolve() if args.chart_observations else None,
-                      args.data_bindings.resolve() if args.data_bindings else None)
-    if args.output:
-        args.output.parent.mkdir(parents=True, exist_ok=True)
-        args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    try:
+        result = evaluate(spec_path, render_path, review_path,
+                          [path.resolve() for path in args.observations],
+                          args.scene.resolve() if args.scene else None,
+                          args.chart_observations.resolve() if args.chart_observations else None,
+                          args.data_bindings.resolve() if args.data_bindings else None,
+                          output_path=args.output)
+    except (ValueError, OSError, KeyError, TypeError) as error:
+        parser.exit(2, f"evaluate_delivery: {error}\n")
     print(json.dumps({"status": result["status"], "slides": result["slides"],
                       "content_issues": result["content"]["issues"],
                       "visual_pending": len(result["visual"]["pending"]),

@@ -20,7 +20,8 @@ python slidemuse.py doctor
 | `check task/job.json task-output` | `scripts/run_deck.py --check` | 只读预检 |
 | `run task/job.json task-output` | `scripts/run_deck.py` | 编译、渲染、评分或接续任务 |
 | `render deck.pptx previews` | `scripts/render_deck.py` | 生成真实渲染预览 |
-| `style-overview --compare 01.png 02.png 03.png 04.png comparison.png --html` | `scripts/build_style_overview.py` | 按原编号合成四张标注图，附离线 HTML 预览 |
+| `style-overview --compare 01.png 02.png 03.png 04.png comparison.png --html` | `scripts/build_style_overview.py` | 按编号合成四张已标注的六宫格总览，附离线 HTML 预览 |
+| `workbuddy setup project` / `workbuddy review project` / `workbuddy publish project` | `scripts/workbuddy_delivery.py` | 配置项目检查、生成审阅画面并发布已验收的 PPTX |
 | `validate page-spec.json --strict` | `scripts/validate_page_spec.py` | 验证规格 |
 | `style-reference page-spec.json --box x y w h --output styles/reference.png` | `scripts/style_reference.py` | 从所选图登记风格参考与来源绑定 |
 | `produce prepare page-spec.json` | `scripts/page_production.py` | [图片制作与恢复](../references/page-production.md)：宿主原图归档、精确证据合成、逐页审阅和坐标修改 |
@@ -30,6 +31,10 @@ python slidemuse.py doctor
 | `generate <命令>` | `scripts/generate_backend.py` | [完整图片生成后端](../references/generate-backend.md)：逐页任务与提示、分派/结果/阻塞登记、状态汇总、图片版组装和去底；扩展依赖使用 `install.py --with-generate` |
 
 为表内命令添加 `python slidemuse.py` 前缀。各命令的参数原样交给对应脚本，`<命令> --help` 展示其原有帮助。其他高级工具仍可直接运行 `scripts/*.py`；安装版直接调用脚本时，使用 `.skill-python` 所记录的解释器或当前安装目录下的 `.venv` Python。
+
+渲染使用 `--overwrite` 时，输出文件必须与演示文稿、Page Spec 和参考图分开。渲染和对照图生成成功后才替换上一次结果。可编辑任务的 Scene 和 Page Spec 必须使用相同画幅。WorkBuddy 发布前会复核当前渲染设置和逐页审阅记录。
+
+图片版与可编辑版的逐页视觉复核都需要为通过或失败填写说明。默认复核文件格式错误时，流水线保存原文件到审阅历史并生成待审模板。指定外部复核文件时，流水线保留原文件并报告错误。评分卡输出必须使用与输入和渲染证据不同的路径。可编辑性审查也会核对实际图型和条形方向。
 
 流水线原有退出码保持不变：0 表示本次命令成功（也可能只是保存了请求阶段），1 表示检查失败或输入阻塞，3 表示等待审阅。参数错误通常返回 2。`check` 只读，不会创建工作目录或批准素材；`run` 的 `--stop-after`、`--status` 等选项仍由原脚本解释。内容确认、风格选择和逐页视觉检查仍按 Skill 契约执行。
 
@@ -72,6 +77,6 @@ LibreOffice 后端需要 `soffice`、`pdftoppm` 和 `pdfinfo`。整套与指定�
 
 ### 保持所选风格（2.30.0）
 
-选定独立风格卡后，用 `style-reference <page-spec> --style-sample --output <参考PNG>` 登记；多画面用 `--box <x> <y> <width> <height>` 实测一处连续区域，比例不限。相对输出路径按 Page Spec 目录解析；`--single-page` 用于明确锁定的独立单页。该图只用于视觉参考，不是正式成品，详见[风格选型](../references/style-options.md)。
+从选中的六宫格实测裁出一张缩略页，用 `style-reference <page-spec> --box <x> <y> <width> <height> --output <参考PNG>` 登记，同一参考随正式页请求实际附上。已有独立卡片可用 `--style-sample`，明确锁定的独立页面可用 `--single-page`。相对输出路径按 Page Spec 目录解析。详见[风格选型](../references/style-options.md)。
 
 `produce request` 的 `request_reference` 和 `generate prepare --page-spec` 的逐页图片输入均绑定同一选型。调用图像模型时必须真正附图；带图片要求的结构化请求不能用纯文本 `generate image generate`，支持参考图的 API 使用 `generate image edit --image <实际参考>`。正式页审阅包含 `style_consistency`，必须实际对照正确参考，修改、缺失或错用参考会阻止新审阅及交付。

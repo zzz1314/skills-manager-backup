@@ -4,7 +4,7 @@
 
 ## 当前流程契约
 
-提供材料即可开始。Agent 可以先阅读正文，再推荐篇幅。未指定参考风格按无参考处理，页数根据材料推荐，默认 16:9 图片版并沿用材料语言；只询问影响结果且无法判断的信息，不要求先填满需求表。状态码、日志与评分卡由 Agent 管理。
+提供材料即可开始。Agent 可以先阅读正文，再推荐篇幅。未指定参考风格按无参考处理，页数根据材料推荐，默认 16:9 图片版、沿用材料语言，并在封面后加一页目录页（总页数少于 5 页时省略）；只询问影响结果且无法判断的信息，不要求先填满需求表。状态码、日志与评分卡由 Agent 管理。
 
 - **唯一主流程**：新材料必须先形成内容方案和图片版，再按明确授权进入可编辑还原；不另起“编辑优先”捷径。
 - **内容质量自检**：先把大纲展开成逐页内容稿，审阅结论、支撑、证据、解释和页面实际展示内容；未通过先修正，不进入风格阶段。
@@ -121,7 +121,7 @@ Step 3  Page Spec + 页面图片 → scene.json → 原生可编辑 PPTX → 结
 
 ### 大纲要展开到什么程度
 
-先说明受众的核心问题、材料支持的整套回答和页间推进。每页注明页面类型（`cover`、`agenda`、`section-divider`、`concept`、`process`、`comparison`、`timeline`、`data-evidence`、`architecture`、`case-study`、`summary`、`qa` 之一）。普通内容页默认 3–5 条有区别的支撑要点，并包含结论、解释及适用边界；来源作为内容记录保留在内容稿和讲稿，不占页面版面。图表主导、简洁聚焦和密集查阅页按[密度规则](../references/content-density.md)声明例外及理由。列明实际展示的文案和图表，避免重复标题或为条目数量堆孤立数字；图表承载的论点可通过 `display.coverage` 映射，仍须实际核对语义和必现值。可选讲稿单列，不能藏起关键证据。封面和过渡按作用处理，不设统一字数或文字占比。S5 的原图、证据合成和逐页恢复使用 [`produce`](../references/page-production.md)。
+先说明受众的核心问题、材料支持的整套回答和页间推进。新材料默认在封面后保留一页 `agenda` 目录页，章节标题与页序取自正文实际结构，不承载论证，计入用户页数；总页数少于 5 页或用户明确不要时省略。每页注明页面类型（`cover`、`agenda`、`section-divider`、`concept`、`process`、`comparison`、`timeline`、`data-evidence`、`architecture`、`case-study`、`summary`、`qa` 之一）。普通内容页默认 3–5 条有区别的支撑要点，并包含结论、解释及适用边界；来源作为内容记录保留在内容稿和讲稿，不占页面版面。图表主导、简洁聚焦和密集查阅页按[密度规则](../references/content-density.md)声明例外及理由。列明实际展示的文案和图表，避免重复标题或为条目数量堆孤立数字；图表承载的论点可通过 `display.coverage` 映射，仍须实际核对语义和必现值。可选讲稿单列，不能藏起关键证据。封面和过渡按作用处理，不设统一字数或文字占比。S5 的原图、证据合成和逐页恢复使用 [`produce`](../references/page-production.md)。
 
 内容自检检查目标覆盖、页间推进、要点密度与页面类型、论证深度、事实口径、可见内容完整及篇幅。记录判断依据、问题页和修正结果，阻塞项未解决时留在 S1。来源薄弱时缩小结论，不能编造机制或因果。语义自检不能由 Page Spec 校验或交付评分代替，详见[内容深度与自检](../references/content-outline.md)和[内容稿模板](../references/deck-spec-template.md)。
 
@@ -129,10 +129,11 @@ Step 3  Page Spec + 页面图片 → scene.json → 原生可编辑 PPTX → 结
 
 ### 风格与图片制作
 
-四套风格预览默认每套一张独立风格卡，只比较配色、字体、材质和图形语言。不要求固定比例、网格或完整文案。
-每套一次生图，用 `style-overview` 标出固定编号和名称，再排成一张 2×2 对比图。WorkBuddy 可同时生成 HTML 并打开预览面板。用户用图指定时以该图为准，所选独立图随编号和名称记入 Page Spec。见[风格预览](../references/style-options.md)。
+用同一组代表页比较四套风格。每套调用一次生图，生成一张 16:9 的 3 列 × 2 行总览。达到 6 页时选 6 张代表页，少于 6 页时按页序用全稿，空余格留白。
 
-选定后用 `style-reference` 登记所选独立风格卡或从多画面中实测裁出一个风格区域作为视觉输入；正式每页实际附图，并对照选中方案完成 `style_consistency` 审阅。完整六宫格不传给单页生成，单页参考也不能放大当作成品。不能只留下风格名称或纯文字描述再重新设计。
+用 `style-overview` 标出 01–04 和名称。提供各套可单独放大的总览，同时生成 2×2 对比图。WorkBuddy 可打开配套 HTML。将用户选中的独立总览及编号、名称记入 Page Spec。见[风格预览](../references/style-options.md)。
+
+用 `style-reference --box` 从选中总览实测裁出一张缩略页作为视觉基准。正式页单独生图，逐页实际附上参考，并在 `style_consistency` 记录对照结果。
 
 文字连续两次不准确时，生成保留全部人物、产品和图形的无字页面，再叠加准确文字；主体拆分留到 Step 3。
 如果输入本身就是页面图片或扫描版 PDF，且目标是还原可编辑 PPTX，可以直接从 Step 3 开始。已有可编辑 PPTX 的普通修改不使用本技能重做。
@@ -144,7 +145,7 @@ Step 3  Page Spec + 页面图片 → scene.json → 原生可编辑 PPTX → 结
 | 脚本 | 作用 |
 |---|---|
 | scripts/validate_page_spec.py | 验证内容确认、连续页序、稳定 ID、位置提示、图片路径唯一性及交付状态/画幅 |
-| scripts/build_style_overview.py | 标注风格预览、合成四套对比图及 HTML，也可重排旧版 3×2 总览 |
+| scripts/build_style_overview.py | 排 3×2 六宫格、标注风格总览、合成四套对比图及 HTML |
 | scripts/build_editable_ppt.py | 从 scene.json 构建原生对象并原子替换输出 |
 | scripts/audit_editability.py | 复查导出的 PPTX，可选与 scene 比较，导出报告 |
 | scripts/extract_assets.py | 根据已知 bbox 和可选灰度遮罩裁剪素材 |

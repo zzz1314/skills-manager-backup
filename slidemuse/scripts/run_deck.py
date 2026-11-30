@@ -10,12 +10,13 @@ import os
 import shutil
 import tempfile
 import time
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from pathlib import Path
 
 from audit_chart_geometry import charts as geometry_charts
 from audit_chart_geometry import template as geometry_template
 from audit_editability import audit as audit_objects
+from audit_page_content import observation_entries, read_observations
 from audit_page_content import template as content_template
 from build_editable_ppt import build_deck as build_editable
 from build_image_ppt import DEFAULT_EXTENSIONS
@@ -27,13 +28,15 @@ from deck_diagnostics import (
     preflight,
     print_result,
 )
+from deck_draft import MANAGED, PACKAGE, office_draft
 from evaluate_delivery import evaluate, review_template, verified_visual_review
 from json_io import read_json
+from json_io import write_json as write
 from pptx import Presentation
 from render_deck import build_review, reference_files, render_selected, sha256
 from render_environment import environment_key, fingerprint, font_preflight
 from render_process import rendering_options, validate_options
-from scene import load_scene, walk
+from scene import check_scene_canvas, load_scene, scene_asset_names
 from speaker_notes import check_scene_notes
 from update_data_bindings import inspect as inspect_bindings
 from update_data_bindings import page_dependencies
@@ -42,6 +45,12 @@ from validate_page_spec import _relative_path, load_page_spec
 ROOT = Path(__file__).resolve().parents[1]
 FIELDS = {"version", "page_spec", "mode", "scene", "backend", "width", "visual_review",
           "observations", "chart_observations", "data_bindings", "render_timeout", "render_retries", "measure_text", "work_log"}
+WORKSPACE_FILES = (
+    ".run.lock", ".review-import.json", MANAGED, PACKAGE, "owner.json", "state.json", "object-audit.json",
+    "render-report.json", "review.png", "review-panel.html", "visual-review.json", "content-observations.json",
+    "chart-observations.json", "scorecard.json", "summary.json", "summary.md",
+)
+WORKSPACE_DIRECTORIES = ("cache", "review-history", "final")
 
 
 def digest(value):
@@ -51,17 +60,6 @@ def digest(value):
 
 def read(path):
     return read_json(path)
-
-
-def write(path, value):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    fd, temporary = tempfile.mkstemp(prefix=".pipeline-", dir=path.parent)
-    os.close(fd)
-    try:
-        Path(temporary).write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
-        os.replace(temporary, path)
-    finally:
-        Path(temporary).unlink(missing_ok=True)
 
 
 def runtime_key():
@@ -98,6 +96,8 @@ def load_inputs(config_path, work):
     spec, _ = load_page_spec(spec_path, strict=True, require_images=config["mode"] == "image")
     references = reference_files(spec_path, len(spec["slides"]))
     scene = load_scene(scene_path)[0] if scene_path else None
+    if scene:
+        check_scene_canvas(spec, scene)
     if scene and (errors := check_scene_notes(spec, scene)):
         raise ValueError("; ".join(errors))
     assets = set(references)
@@ -105,10 +105,7 @@ def load_inputs(config_path, work):
                   for resolve_path in [_relative_path(spec_path.parent, name)])
     per_slide_assets = {}
     for slide in scene["slides"] if scene else []:
-        names = [e["path"] for e in walk(slide["elements"]) if e["type"] == "image"]
-        if slide.get("source_image"):
-            names.append(slide["source_image"])
-        paths = [_relative_path(scene_path.parent, name) for name in names]
+        paths = [_relative_path(scene_path.parent, name) for name in scene_asset_names(slide)]
         assets.update(paths)
         per_slide_assets[slide["id"]] = {str(p): sha256(p) for p in paths}
     inputs = {config_path, spec_path, *assets, *([scene_path] if scene_path else [])}
@@ -116,6 +113,12 @@ def load_inputs(config_path, work):
         raise ValueError("Pipeline workspace must not contain job inputs or source assets")
     optional = {name: resolve(config[name]) for name in ("visual_review", "chart_observations", "data_bindings") if config.get(name)}
     observations = [resolve(name) for name in config.get("observations", [])]
+    if optional or observations:
+        reserved_files = {(work / name).resolve() for name in WORKSPACE_FILES}
+        reserved_directories = [(work / name).resolve() for name in WORKSPACE_DIRECTORIES]
+        for path in (*optional.values(), *observations):
+            if path in reserved_files or any(path.is_relative_to(directory) for directory in reserved_directories):
+                raise ValueError(f"Explicit evidence must not use a reserved workspace output: {path}")
     work_log = resolve(config["work_log"]) if config.get("work_log") else None
     if work_log:
         if work_log.is_relative_to(work):
@@ -159,6 +162,27 @@ def valid_artifact(record, key, work):
     return path.is_relative_to(work) and path.is_file() and record.get("sha256") == sha256(path)
 
 
+def verify_current_render(inputs, state, work):
+    from evaluate_delivery import verified_render
+
+    backend = state.get("backend")
+    if backend not in ("powerpoint", "libreoffice"):
+        raise ValueError("Rendered pages are stale; rerun the review pipeline")
+    wanted = keys(inputs, backend)
+    pages = state.get("pages", {})
+    measured = backend == "powerpoint" and inputs["config"].get("measure_text")
+    if (state.get("spec") != inputs["spec"] or state.get("review_keys") != wanted
+            or any(not valid_artifact(pages.get(sid), key, work)
+                   or measured and not valid_artifact(pages[sid].get("layout"), key, work)
+                   for sid, key in wanted.items())):
+        raise ValueError("Rendered pages are stale; rerun the review pipeline")
+    render, deck = verified_render(work / "render-report.json", inputs["spec_path"], len(wanted))
+    if (render != state.get("render") or str(deck) != state["build"]["path"]
+            or any(page["rendered"] != pages[sid]["path"] for sid, page in zip(wanted, render["slides"]))):
+        raise ValueError("Render report differs from the owned pipeline state")
+    return render, deck
+
+
 def artifact(path, key):
     return {"key": key, "path": str(path), "sha256": sha256(path)}
 
@@ -183,7 +207,7 @@ def save_state(work, state):
 
 
 @contextmanager
-def locked_workspace(config_path, work):
+def locked_workspace(config_path, work, *, managed=False, initialize=False):
     owner = work / "owner.json"
     if work.exists() and any(work.iterdir()) and not owner.is_file():
         raise ValueError("Use a new or previously owned pipeline workspace")
@@ -206,10 +230,18 @@ def locked_workspace(config_path, work):
                     raise ValueError("Workspace belongs to a different job")
             else:
                 write(owner, {"version": "1.0", "config": str(config_path)})
-            if (work / ".review-import.json").exists():
-                from review_panel import recover_import
-                recover_import(config_path, work)
-            yield
+            marker = work / MANAGED
+            if initialize and managed and not marker.is_file():
+                if (work / "state.json").exists():
+                    raise ValueError("Use a new review workspace to enable managed WorkBuddy delivery")
+                write(marker, {"version": "1.0"})
+            if marker.is_file() != managed:
+                raise ValueError("Use the configured workbuddy review or publish command for this workspace")
+            with office_draft(work) if managed else nullcontext():
+                if (work / ".review-import.json").exists():
+                    from review_panel import recover_import
+                    recover_import(config_path, work)
+                yield
         finally:
             lock.seek(0)
             if os.name == "nt":
@@ -253,11 +285,13 @@ def update_templates(inputs, work, report, page_keys, previous):
         try:
             # Keep current, genuinely recorded judgments. No automatic pending->pass.
             verified_visual_review(review_path, spec, report)
+            if previous.get("review_keys") != page_keys:
+                raise ValueError("Review inputs changed")
         except (ValueError, KeyError, TypeError):
             old = None
             if previous.get("spec") and previous.get("render"):
                 try:
-                    old = verified_visual_review(review_path, previous["spec"], previous["render"])
+                    old = verified_visual_review(review_path, previous["spec"], previous["render"], reopen_blank_notes=True)
                 except (ValueError, KeyError, TypeError):
                     pass
             if old:
@@ -275,11 +309,11 @@ def update_templates(inputs, work, report, page_keys, previous):
     observation_path = work / "content-observations.json"
     observation = content_template(inputs["spec_path"], spec["slides"])
     if observation_path.exists():
-        old = read(observation_path)
-        entries = old.get("slides", []) if isinstance(old, dict) and old.get("version") == "1.0" else []
-        by_id = {s.get("id"): s for s in entries if isinstance(s, dict)}
-        if len(by_id) != len(entries):
-            by_id = {}  # Duplicate/malformed transcriptions cannot be silently accepted.
+        try:
+            old = read(observation_path)
+            by_id = {s["id"]: s for s in observation_entries(old)}
+        except ValueError:
+            old, by_id = None, {}
         for item in observation["slides"]:
             before = by_id.get(item["id"])
             if (before and previous.get("review_keys", {}).get(item["id"]) == page_keys[item["id"]]
@@ -328,7 +362,7 @@ def summary(work, result):
     lines = ["# SlideMuse 交付待办", "", "当前状态：" + result["status_label"], "", "| 阶段 | 结果 | 用时（秒） |", "|---|---|---:|"]
     lines += [f"| {labels.get(name, name)} | {values.get(value, value)} | {result.get('timings_seconds', {}).get(name, '')} |" for name, value in result.get("stages", {}).items()]
     for key, label in (("deck", "当前 PPTX"), ("review_sheet", "画面核对总览"), ("review_panel", "本地逐页审阅面板")):
-        if result.get(key):
+        if result.get(key) and (key != "deck" or not (work / MANAGED).is_file()):
             lines += ["", f"{label}：[{Path(result[key]).name}](<{result[key]}>)"]
     lines += ["", "## 接下来处理", ""]
     if result.get("panel_note"):
@@ -352,11 +386,11 @@ def summary(work, result):
     return result
 
 
-def run(config_path, work, stop_after=None, refresh_render=False):
+def run(config_path, work, stop_after=None, refresh_render=False, *, managed=False):
     began = time.perf_counter()
     config_path, work = config_path.resolve(), work.resolve()
     inputs = load_inputs(config_path, work)
-    with locked_workspace(config_path, work), rendering_options(
+    with locked_workspace(config_path, work, managed=managed), rendering_options(
             timeout=inputs["config"].get("render_timeout", 120), retries=inputs["config"].get("render_retries", 1),
             measure_text=inputs["config"].get("measure_text", False)):
         state = cached_state(work)
@@ -504,7 +538,6 @@ def run(config_path, work, stop_after=None, refresh_render=False):
                 chart_path = default_chart_observations(inputs["spec_path"], inputs["spec"], work)
             scorecard = evaluate(inputs["spec_path"], work / "render-report.json", review_path, observations,
                                  inputs["scene_path"], chart_path, inputs["optional"].get("data_bindings"))
-            write(work / "scorecard.json", scorecard)
             # Existing current-hash visual review is the gate for layout. Keep
             # estimates in the report, but do not ask again after genuine review.
             pending_layout = set(scorecard['visual']['pending'] + scorecard['visual']['failed'])
@@ -522,13 +555,13 @@ def run(config_path, work, stop_after=None, refresh_render=False):
             for sid in scorecard["data_visual_inventory"]["pending"] + scorecard["data_visual_inventory"]["failed"]:
                 result["actions"].append(review_action("visual_inventory", sid, "记录实际图表和表格清单；无数据图的页面也要确认没有多余数据视觉。", review_path))
             if scorecard["content"]["issues"] or scorecard["content"]["incomplete"]:
-                observed_pages = [page for path in observations for page in read(path)["slides"]]
-                for page in observed_pages:
-                    if page["status"] != "complete" or page["id"] in scorecard["content"]["findings"]:
-                        owner = next(path for path in observations if any(s["id"] == page["id"] for s in read(path)["slides"]))
-                        item = review_action("content_observations", page["id"], "查看源图片并核对实际可见文字，补齐或修正此页文字观测。", owner)
-                        item["files"] = [str(p) for p in observations]
-                        result["actions"].append(item)
+                files = [str(path) for path in observations]
+                for path in observations:
+                    for page in read_observations(path):
+                        if page["status"] != "complete" or page["id"] in scorecard["content"]["findings"]:
+                            item = review_action("content_observations", page["id"], "查看源图片并核对实际可见文字，补齐或修正此页文字观测。", path)
+                            item["files"] = files
+                            result["actions"].append(item)
                 for sid in scorecard["content"]["missing_observations"]:
                     result["actions"].append(review_action("content_observations", sid, "缺少此页文字观测。实际查看源图片后补充记录。", observations[0]))
             if scorecard["chart_geometry"].get("status") in ("fail", "incomplete"):
@@ -538,6 +571,7 @@ def run(config_path, work, stop_after=None, refresh_render=False):
             if result["status"] != "complete" and not result["actions"]:
                 result["actions"].append(action("delivery_checks", "查看当前评分卡，解决失败项后再交付。", file=work / "scorecard.json"))
             result["deck"] = str(deck)
+            write(work / "scorecard.json", scorecard)
             return summary(work, result)
         except (ValueError, OSError, RuntimeError, KeyError, TypeError) as error:
             result.update(status="failed", failed_stage=current_stage)

@@ -4,7 +4,7 @@
 
 ## Current workflow contract
 
-Provide the source to begin. The agent can read it before recommending a length. Defaults are no style reference, a recommended page count, a 16:9 image deck, and the source language. Ask only about ambiguities that materially affect the result; users do not fill in a requirements form. State codes, logs and scorecards are managed by the agent.
+Provide the source to begin. The agent can read it before recommending a length. Defaults are no style reference, a recommended page count, a 16:9 image deck, the source language, and an agenda slide after the cover (omitted below 5 slides). Ask only about ambiguities that materially affect the result; users do not fill in a requirements form. State codes, logs and scorecards are managed by the agent.
 
 - One main path: new source material must become an image deck before editable reconstruction. Do not replace the workflow with editable-first authoring.
 - Content quality review: expand the outline into a slide-by-slide draft with claims, support, evidence, interpretation, and actual visible content. Fix content issues before style selection.
@@ -116,7 +116,7 @@ Unspecified details use the defaults above without an extra approval round. Hono
 
 ### How detailed should the outline be?
 
-State the audience's central question, the answer supported by the material, and how the slides build that answer. Declare one layout role per slide (`cover`, `agenda`, `section-divider`, `concept`, `process`, `comparison`, `timeline`, `data-evidence`, `architecture`, `case-study`, `summary`, `qa`). Ordinary content pages default to 3-5 distinct supporting points with a claim, interpretation and necessary qualifications; record sources in the draft and notes instead of placing source labels on the slide. Evidence-led, focused and dense reference pages declare a justified exception under the [density rules](../references/content-density.md). Specify the actual visible copy and chart content; do not repeat titles or add isolated numbers to satisfy a quota. Use `display.coverage` when charts carry semantic claims, and actually review the mapping and mandatory visible values. Notes cannot hide essential evidence. Covers and transitions follow their purpose; there is no fixed word count or text ratio. In S5, use [`produce`](../references/page-production.md) to archive originals, compose evidence and resume page reviews.
+State the audience's central question, the answer supported by the material, and how the slides build that answer. New decks keep one `agenda` slide after the cover, listing chapter titles and order drawn from the actual structure; it carries no argument and counts toward the requested length. Skip it below five slides or when the user asks for no agenda. Declare one layout role per slide (`cover`, `agenda`, `section-divider`, `concept`, `process`, `comparison`, `timeline`, `data-evidence`, `architecture`, `case-study`, `summary`, `qa`). Ordinary content pages default to 3-5 distinct supporting points with a claim, interpretation and necessary qualifications; record sources in the draft and notes instead of placing source labels on the slide. Evidence-led, focused and dense reference pages declare a justified exception under the [density rules](../references/content-density.md). Specify the actual visible copy and chart content; do not repeat titles or add isolated numbers to satisfy a quota. Use `display.coverage` when charts carry semantic claims, and actually review the mapping and mandatory visible values. Notes cannot hide essential evidence. Covers and transitions follow their purpose; there is no fixed word count or text ratio. In S5, use [`produce`](../references/page-production.md) to archive originals, compose evidence and resume page reviews.
 
 Review goal coverage, narrative progression, point density and layout roles, reasoning depth, factual scope, visible-content completeness, and fit within the requested length. Record the reviewed version, reasons, issue pages, and repairs. Stay in S1 while blocking issues remain; narrow unsupported claims rather than inventing mechanisms. Page Spec validation and delivery scoring do not establish narrative depth. See the [content-depth reference](../references/content-outline.md) and [draft template](../references/deck-spec-template.md) (Chinese).
 
@@ -124,10 +124,11 @@ Send the actual slide-by-slide copy, diagrams, and key numbers in the conversati
 
 ### Style and image production
 
-Show four distinct style samples, normally one image per option. The preview compares palette, typography, materials, and graphic language; it need not follow a grid or slide aspect ratio or reproduce the final text.
-Generate each option once. Use `style-overview` to label each card and arrange the four in one 2×2 comparison. WorkBuddy can open the accompanying HTML preview. When the user points to an attachment, match it to its option and save the individual card with its number and name in the Page Spec. See [style previews](../references/style-options.md) (Chinese).
+Generate one 16:9 overview per style, with a 3×2 grid of full-slide thumbnails. Use the same six representative slides in the same order for all four styles. For shorter decks, show every slide in order and leave the remaining cells blank.
 
-Register the chosen standalone visual sample or one measured contiguous region from a larger overview with `style-reference`. Attach the actual reference to every final-page image call, and complete `style_consistency` by comparing against the selected visual baseline. Do not attach the full overview or enlarge a preview crop into a delivered slide. Keeping only a style name or written description is not enough to preserve the chosen design.
+Use `style-overview` to label the four overviews 01–04. Present the four full-size overviews for close inspection and a 2×2 comparison for quick selection. WorkBuddy can open the accompanying HTML preview. Save the selected overview, its number, and its name in the Page Spec. See [style previews](../references/style-options.md).
+
+Use `style-reference --box` to register a measured crop of one representative thumbnail from the selected overview. Attach this image to each final-page generation call, then compare the result with the selected reference and record `style_consistency`.
 
 For content policy 1.1, literal slide checks cover the title, explicit text elements, and required visible values. Keep provenance in the Page Spec and review how the visuals convey the recorded reasoning separately.
 If text is still incorrect after two attempts, generate a text-free page retaining all subjects and graphics, then overlay accurate text. Subject removal belongs to Step 3.
@@ -140,7 +141,7 @@ Follow-up edits to this skill's existing Scene continue in S6. Save the baseline
 ## Commands and contract
 
 - validate_page_spec.py: validate content approval, ordered pages, stable IDs, geometry hints, unresolved items, unique image paths, and approved image delivery/aspect ratios.
-- build_style_overview.py: label style cards, combine four options into a PNG and optional HTML, or arrange a legacy 3×2 overview.
+- build_style_overview.py: arrange a 3×2 preview, label each overview, and combine four options into a PNG and optional HTML.
 - build_editable_ppt.py: validate a scene and compile native objects.
 - audit_editability.py: inspect PPTX and optionally compare it with a scene; --strict fails on warnings.
 - extract_assets.py: crop known regions, apply supplied masks, record coordinates and hashes.
