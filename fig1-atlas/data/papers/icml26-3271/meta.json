@@ -1,0 +1,51 @@
+{
+ "id": "icml26-3271",
+ "title": "FAST-AR: Fast Autoregressive Video Diffusion and World Models with Temporal Cache Compression and Sparse Attention",
+ "authors": [
+  "Dvir Samuel",
+  "Issar Tzachor",
+  "Matan Levy",
+  "Michael Green",
+  "Gal Chechik",
+  "Rami Ben-Ari"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Applications->Computer Vision",
+ "role": "teaser-result",
+ "role2": "before-after",
+ "claim": "Our method matches the dense baseline's quality at a fraction of the time, while faster baselines degrade badly over long rollouts.",
+ "layout": "2 panels split by dashed line, 3 method rows each, frames with ellipsis",
+ "tags": [
+  "efficiency",
+  "long-horizon",
+  "sparse-attention",
+  "speedup",
+  "training-free"
+ ],
+ "style": [
+  "photo/real data",
+  "colorful"
+ ],
+ "description": "The figure has two side-by-side panels separated by a dashed vertical line. The left panel is titled 'Autoregressive Video Generation' and the right 'Autoregressive World Model'. Each panel has three rows of frame strips: the dense baseline (FA3) on top, 'Ours' in the middle, and a competing baseline (FlowCache + RadialAttention) on the bottom. The left panel shows a hummingbird at a flower. The right panel shows a stormy coastline with a lighthouse and a boat. Each strip shows a first frame, a second frame, an ellipsis and a final frame. Stopwatch icons with times and PSNR values sit beside the strips. Green marks good values and red marks bad ones. Ours takes 2 min against 11 min on the left, and 10 min against 1 hour on the right. The bottom baseline's final frames are blurry and washed out. Captions under each panel give frame counts and duration. The eye goes first to the images, then to the colored numbers.",
+ "caption": "Our method substantially accelerates pre-trained autoregressive video diffusion models and autoregressive world models while maintaining high visual quality, by introducing a new KV-cache compression with selfand cross-attention sparsification. On a single H100 GPU, it achieves 5×–10× speedups for multi-minute video generation, without further training/optimization, and keeps peak GPU memory nearly constant over long rollouts.",
+ "caption_source": "pdf",
+ "abstract": "Autoregressive video diffusion models enable streaming generation, opening the door to long-form synthesis, video world models, and interactive neural game engines. However, their core attention layers become a major bottleneck at inference time: as generation progresses, the KV cache grows, causing both increasing latency and escalating GPU memory, which in turn restricts usable temporal context and harms long-range consistency. In this work, we study redundancy in autoregressive video diffusion and identify three persistent sources: near-duplicate cached keys across frames, slowly evolving (largely semantic) queries/keys that make many attention computations redundant, and cross-attention over long prompts where only a small subset of tokens matters per frame. Building on these observations, we propose a unified, training-free attention framework (FAST-AR) for FAST-AutoRegressive diffusion, consisting of three components: TempCache compresses the KV cache via temporal correspondence to bound cache growth; AnnCA accelerates cross-attention by selecting frame-relevant prompt tokens using fast approximate nearest neighbor (ANN) matching; and AnnSA sparsifies self-attention by restricting each query to semantically matched keys, also using a lightweight ANN. Together, these modules reduce attention, compute, and memory and are compatible with existing autoregressive diffusion backbones and world models. Experiments demonstrate up to x5 - x10 end-to-end speedups while preserving near-identical visual quality and, crucially, maintaining stable throughput and nearly constant peak GPU memory usage over long rollouts, where prior methods progressively slow down and suffer from increasing memory usage.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=UxgMJP0JKY",
+  "arxiv": "https://arxiv.org/abs/2602.01801",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/samuel26a/samuel26a.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/samuel26a.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/63654",
+  "code": "https://dvirsamuel.github.io/fast-auto-regressive-video/"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/icml26-3271.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/icml26-3271.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.8
+}

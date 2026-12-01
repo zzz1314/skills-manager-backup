@@ -1,0 +1,50 @@
+{
+ "id": "neurips26-5005",
+ "title": "Mean-Field Parallel Decoding for Discrete Diffusion Language Models",
+ "authors": [
+  "Tamim Zoabi",
+  "Ameen Ali",
+  "Liran Ringel",
+  "Lior Wolf"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Algorithms",
+ "role": "pipeline",
+ "role2": "prior-vs-ours",
+ "claim": "Standard parallel decoding commits individually confident but mutually conflicting tokens; coordinating commits via pairwise mean-field interactions yields consistent parallel updates.",
+ "layout": "3 panels, left-to-right; failure, method, fixed result, with token grids",
+ "tags": [
+  "parallel-decoding",
+  "discrete-diffusion",
+  "mean-field",
+  "training-free",
+  "consistency"
+ ],
+ "style": [
+  "colorful",
+  "math-heavy",
+  "icon-heavy"
+ ],
+ "description": "Three side-by-side panels. The left panel, titled Joint Inconsistency, shows a grid of word tokens with colored [MASK] slots. Grey bar charts sit below it, and arrows labeled 'Commit by Marginal Confidence' lead to a result grid. In that grid, the committed tokens '1' and '400' are red, which flags a conflict. The center panel, Mean-Field Commit, is boxed in pastel colors. At the top are five masked positions S1 to S5. Below them are three small boxes for unary potentials (a top-2 token bar chart and a log margin), pairwise potentials (two overlapping distributions), and a JSD-based similarity matrix D_ij. The bottom shows the iterative update equation next to a five-node graph q1 to q5 whose edges are labeled D_ij. An outcome list reads Safer Parallelism, Global Consistency, and Training Free & Lightweight. The right panel mirrors the left but uses green bars. Its arrows are labeled 'Commit by Refined Score', and the committed tokens '3', '400' and '1200' are green and consistent.",
+ "caption": "Mean-Field Parallel Decoding Framework. (Left) Joint Inconsistency: Standard parallel decoding commits tokens based on position-wise confidence (Top-3 confidence shown). This ignores inter-token dependencies, leading to an incompatible sequence (e.g., repeating the token “3”). (Center) Mean-Field Commit: Our framework frames joint token commitment as a variational mean-field optimization. It computes local margins (ci) and pairwise similarities (Dij using Jensen-Shannon Divergence), then iterates (R=2) to update commit intensities qi. (Right) Consistent Parallel Decoding & Commit: The refined, global-aware selection enables consistent parallel updates. This induces inhibitory signals that unmask only non-conflicting high-confidence positions, yielding a more reliable parallel update while increasing parallelism.",
+ "caption_source": "pdf",
+ "abstract": "Discrete diffusion language models enable parallel token generation, offering a pathway to low-latency decoding. However, selecting tokens independently by marginal confidence limits effective parallelism: tokens that appear reliable in isolation can form incompatible configurations when several positions are updated at once. We introduce a training-free decoding framework that coordinates these parallel updates. At each forward pass, the method assigns a commit score to each masked position and refines these scores using pairwise interactions derived from the model's predictive distributions. A variational relaxation yields a simple fixed-point update that suppresses conflicting simultaneous commitments within a single forward pass. This mechanism allows the decoder to commit more tokens in parallel while maintaining competitive generation quality. The method is lightweight, requires no auxiliary model or retraining, and drops into existing diffusion decoding pipelines without modification. Experiments on reasoning and code-generation benchmarks show consistent improvements in the quality-latency trade-off.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=YewDrMrsZb",
+  "arxiv": "https://arxiv.org/abs/2606.15805",
+  "pdf": "https://arxiv.org/pdf/2606.15805",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/151707",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-5005.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-5005.webp",
+ "figure_page": 2,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.6
+}

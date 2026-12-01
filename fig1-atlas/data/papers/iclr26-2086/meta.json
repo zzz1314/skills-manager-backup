@@ -1,0 +1,53 @@
+{
+ "id": "iclr26-2086",
+ "title": "BLADE: Block-Sparse Attention Meets Step Distillation for Efficient Video Generation",
+ "authors": [
+  "Youping Gu",
+  "Xiaolong Li",
+  "Yuhao Hu",
+  "Chen Minqi",
+  "Bohan Zhuang"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Computer Vision->Image and Video Generation",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "A student generator is trained by re-noising its output and matching the scores of a frozen teacher and a trainable auxiliary model, aligning distributions.",
+ "layout": "Single diagram, left-to-right sampling path on top with a feedback loop below. Real and Fake Score networks are stacked vertically, with a red subtraction node and a legend at the bottom right.",
+ "tags": [
+  "distribution-matching",
+  "step-distillation",
+  "diffusion",
+  "sparse-attention",
+  "teacher-student",
+  "score-matching",
+  "efficiency"
+ ],
+ "style": [
+  "icon-heavy",
+  "colorful",
+  "photo/real data"
+ ],
+ "description": "A flow diagram of one training interval. On top, a noisy image x_{t_i} goes through a blue hourglass block labeled Sparse Generator (hatched, with a flame icon for trainable) and becomes a clean frog-plush image x_{t_{i-1}}. A black forward arrow from that output meets Gaussian noise and yields a re-noised frog image x_{t_j}. This image feeds two stacked networks. The gray Real Score block has a snowflake icon for frozen. The green Fake Score block has a flame icon. Red arrows from both converge on a minus-circle node, then loop up as Distribution Matching Loss (∇θ D_KL) into the generator. A Diffusion Loss box hangs off Fake Score. A legend at bottom right distinguishes backward sampling from forward diffusion. The red loop and the frog photos draw the eye first.",
+ "caption": "The training mechanism of Video-BLADE within a single distillation interval [ti−1, ti). The Sparse Generator (Gθ) denoises the input xti to produce the sample xti−1. Crucially, this output is then re-corrupted with Gaussian noise to create an intermediate sample xtj. A dedicated Fake Score model evaluates this re-noised sample. Its output is contrasted with the score from the Real Score model (which is the pre-trained teacher model) to compute the Distribution Matching Loss (∇θDKL). This loss directly updates the student generator, forcing it to align its generation trajectory with the teacher’s at a distributional level.",
+ "caption_source": "pdf",
+ "abstract": "Diffusion Transformers currently lead the field in high-quality video generation, but their slow iterative denoising process and prohibitive quadratic attention costs for long sequences create significant inference bottlenecks. While both step distillation and sparse attention mechanisms have shown promise as independent acceleration strategies, effectively combining these approaches presents critical challenges -- training-free integration yields suboptimal results, while separately training sparse attention after step distillation requires prohibitively expensive high-quality video data. To overcome these limitations, we propose BLADE, an innovative data-free joint training framework that introduces: (1) an Adaptive Block-Sparse Attention (ASA) mechanism for dynamically generating content-aware sparsity masks to focus computation on salient spatiotemporal features, and (2) a sparsity-aware step distillation paradigm, built upon Trajectory Distribution Matching (TDM), directly incorporates sparsity into the distillation process rather than treating it as a separate compression step and features fast convergence. We validate BLADE on text-to-video models like CogVideoX-5B and Wan2.1-1.3B, and our framework demonstrates remarkable efficiency gains across different scales. On Wan2.1-1.3B, BLADE achieves a 14.10x end-to-end inference acceleration over a 50-step baseline. Moreover, on models such as CogVideoX-5B with short video sequence lengths, our framework delivers a robust 8.89x speedup. Crucially, the acceleration is accompanied by a consistent quality improvement. On the VBench-2.0 benchmark, BLADE boosts the score of CogVideoX-5B to 0.569 (from 0.534) and Wan2.1-1.3B to 0.570 (from 0.563), results that are further corroborated by superior ratings in human evaluations. Project is available at http://ziplab.co/BLADE-Homepage/.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=O9J20MsmRl",
+  "arxiv": "https://arxiv.org/abs/2508.10774",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/5bcb807ae43ad0851a6ba6162a866404-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/5bcb807ae43ad0851a6ba6162a866404-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10009809",
+  "code": "https://github.com/ziplab/BLADE"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/iclr26-2086.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/iclr26-2086.webp",
+ "figure_page": 3,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.93
+}

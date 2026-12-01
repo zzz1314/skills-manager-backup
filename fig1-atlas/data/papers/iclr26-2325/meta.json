@@ -1,0 +1,50 @@
+{
+ "id": "iclr26-2325",
+ "title": "Retrospective Sparse Attention for Efficient Long-Context Generation",
+ "authors": [
+  "Seonghwan Choi",
+  "Beomseok Kang",
+  "Dongwon Jo",
+  "jae-joon kim"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Generative Models and Autoencoders",
+ "role": "prior-vs-ours",
+ "role2": "analysis-finding",
+ "claim": "Prior sparse methods use retrieved context only for the current step and accumulate error; ours reuses it to revise past outputs.",
+ "layout": "2 panels: left grid contrast (others vs ours), right two plots; arrow marks backward reuse",
+ "tags": [
+  "sparse-attention",
+  "kv-cache",
+  "error-accumulation",
+  "long-generation",
+  "efficiency"
+ ],
+ "style": [
+  "colorful",
+  "plot",
+  "minimal"
+ ],
+ "description": "Panel (a) compares two triangular attention grids over decoding steps t0 to t3. The left grid, labeled 'Others: Sparse Attention', shows attended tokens in light pink and generated tokens in dark red along the diagonal. Tokens loaded at t3 are outlined in red and used only for that step. The right grid, labeled 'Ours: Retrospective Sparse Attention', has the same layout, but hatched cells with blue outlines mark where the t3 tokens are reused for earlier steps t0 to t2. A curved black arrow points back up the grid. Panel (b) has two plots against generation length from 1k to 8k. The left is a line plot of perplexity for Quest, Ours and Full cache. The right is a bar chart of relative perplexity, where Quest's error grows with length and Ours stays low. Red and blue are used throughout.",
+ "caption": "High-level idea of RetroAttention. (a) illustrates the key distinction between conventional sparse attention (e.g., Quest) and the proposed Retrospective Sparse Attention. In our approach, KV entries that are currently retrieved (t3) but were unseen in previous decoding steps (t0-t2) are reused to augment past attention computations. (b) demonstrates the average Perplexity depending on the range of generation lengths and relative Perplexity between full and compressed KV cache models (right), indicating significant quality degradation as generation continues.",
+ "caption_source": "pdf",
+ "abstract": "Large Language Models (LLMs) are increasingly deployed in long-context tasks such as reasoning, code generation, and multi-turn dialogue. However, inference over extended contexts is bottlenecked by the Key-Value (KV) cache, whose memory footprint grows linearly with sequence length and dominates latency at each decoding step. While recent KV cache compression methods identify and load important few tokens, they focus predominantly on input contexts and fail to address the cumulative attention errors that arise during long decoding. In this paper, we introduce RetroAttention, a novel KV cache update technique that retrospectively revises past attention outputs using newly arrived KV entries from subsequent decoding steps. By maintaining a lightweight output cache, RetroAttention enables past queries to be efficiently supplemented with more contexts, while incurring minimal latency overhead. This breaks the fixed-attention-output paradigm and allows continual correction of prior approximations. Extensive experiments on long-generation benchmarks show that RetroAttention consistently outperforms state-of-the-art (SOTA) KV compression methods, increasing effective KV exposure by up to 1.6$\\times$ and accuracy by up to 21.9\\%.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=Ql0G1Zsobn",
+  "arxiv": "https://arxiv.org/abs/2508.09001",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/f4daa773a5bb2d562a9204a7e2225a67-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/f4daa773a5bb2d562a9204a7e2225a67-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10009559",
+  "code": null
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.7
+}

@@ -1,0 +1,61 @@
+{
+ "id": "neurips26-3577",
+ "title": "BigCell: Generating Gigapixel Whole-Slide Images",
+ "authors": [
+  "Srikar Yellapragada",
+  "Alexandros Graikos",
+  "Zilinghan Li",
+  "Kostas Triaridis",
+  "Tarak N Nandi",
+  "Ji Dong K. Bai",
+  "Beatrice Knudsen",
+  "Tahsin Kurc",
+  "Prateek Prasanna",
+  "Rajarsi R Gupta",
+  "Ravi K Madduri",
+  "Joel Saltz",
+  "Dimitris Samaras"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Computer Vision->Image and Video Generation",
+ "role": "pipeline",
+ "role2": "teaser-result",
+ "claim": "A conditioned flow-matching generator, applied in a sliding window over a latent grid, produces coherent gigapixel outputs from slides or text.",
+ "layout": "Single panel, left-to-right inputs to model, then down to output slide, dashed zoom link",
+ "tags": [
+  "sliding-window",
+  "flow-matching",
+  "conditional-generation",
+  "high-resolution",
+  "scalability"
+ ],
+ "style": [
+  "icon-heavy",
+  "colorful",
+  "photo/real data"
+ ],
+ "description": "A single schematic diagram. At far left, a Real WSI thumbnail feeds a trapezoid labeled Foundation Model. Below it, a Pathologist report note feeds a teal trapezoid labeled CGM. The two are joined by the word \"or\" and lead into a dashed box labeled Latent Grid. That box holds a pink 3D grid cube with a green sliding-window patch, and the patch is extracted as an 8x8 latent conditioning slab. An arrow leads to a dashed grey box labeled BigCell. It contains a row of purple transformer blocks (Block 1 to Block 28) labeled Flow-matching Transformer. A predicted-velocity 2048x2048 histology tile comes out on the right. A dashed line connects the tile to a large skewed Synthetic WSI at the bottom, where a sliding-window crop is marked. The slide is a pink H&E image captioned with an efficiency note of up to 32,000x32,000. Labels (a), (b) and (c) mark the controllability, model and sliding-window steps. The eye goes first to the large H&E slide at the bottom.",
+ "caption": "Overview of the BigCell pipeline. (a) We obtain a dense grid of conditioning embeddings either from a reference WSI or sampled using a model conditioned on text (CGM). This serves as the controllable blueprint that defines the large-scale structures of the whole-slide image. (b) The tile generator uses the local conditioning to predict how to transform the slide locally. (c) Using the tile generator on overlapping windows, we aggregate the per-window velocities into a global velocity field and iteratively denoise the noisy slide into a gigapixel image, allowing us to efficiently synthesize WSIs without explicitly training on their scale.",
+ "caption_source": "pdf",
+ "abstract": "Whole-slide images (WSIs) are gigapixel-scale digital scans of histopathology tissue and serve as the primary basis for cancer diagnosis. Existing histopathology generative models operate at the patch scale, producing fixed-size tiles of at most 1024$\\times$1024 pixels which encompass only a small fraction of the WSI. In contrast, text reports for clinical diagnoses and slide-level diagnostic labels -- the supervision that exists at scale -- operate at the whole-slide level. We present BigCell, the first approach to generate coherent whole-slide histopathology images at native gigapixel resolution. BigCell trains a flow-matching transformer at 2048$\\times$2048 pixels on over 120,000 publicly available WSIs spanning multiple organ types. Conditioning on embeddings from pathology foundation models and using an inference-time sliding-window pipeline, BigCell generates coherent images of up to 32,768$\\times$32,768 pixels, outperforming prior tile generators on both tile-level and slide-level fidelity metrics. To make gigapixel synthesis practical, we introduce an adaptive scheduling strategy that prioritizes important slide regions, speeding up image generation by over 3\\ttimes with minimal quality degradation. Furthermore, we propose the first text-to-image synthesis at 8k resolution by training a separate model that produces dense conditioning grids directly from pathology text reports. We demonstrate that augmenting with synthetic samples improves slide-level few-shot classification performance by up to $18 \\%$ over baselines trained on real data.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=OyI7kjl92B",
+  "arxiv": "https://arxiv.org/abs/2610.14261",
+  "pdf": "https://arxiv.org/pdf/2610.14261",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/152972",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by-nc-nd/4.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 3,
+ "qc_flags": [
+  "bad-crop"
+ ],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.6
+}

@@ -1,0 +1,49 @@
+{
+ "id": "neurips26-3716",
+ "title": "Crowded in B-Space: Calibrating Shared Directions for LoRA Merging",
+ "authors": [
+  "Yixuan Tang",
+  "Yi Yang"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "General Machine Learning->Transfer, Multitask and Meta-learning",
+ "role": "pipeline",
+ "role2": "analysis-finding",
+ "claim": "Interference concentrates in one shared factor, so calibrating that factor before merging fixes it, while the other factor stays task-specific.",
+ "layout": "2 stacked panels: top empirical finding with bars, bottom 4-stage left-to-right pipeline",
+ "tags": [
+  "model-merging",
+  "lora",
+  "interference-calibration",
+  "asymmetry",
+  "data-free"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy",
+  "plot",
+  "math-heavy"
+ ],
+ "description": "The figure has two horizontal panels. Panel (a), in a blue-bordered box, is titled 'Empirical Finding'. It compares Matrix A and Matrix B side by side. Each side has 3D translucent planes in blue (Task T1) and orange (Task T2) next to a bar chart of task-pair overlap. For A, the planes are separate and the bars are uniformly low. For B, the planes are aligned along a dark arrow and the bars are tall and uneven. Panel (b), in a dotted box, shows the Pico pipeline left to right. It starts with task-specific updates ΔW_i = B_i A_i. Then come four stages: shared direction identification (a star of arrows), calibration (bars shrinking in B space), merging (colored hourglass icons added together) and post-merge rescaling (ΔW_Pico = γΔW_calib). Grey arrows link the stages. A small LoRA diagram at the right shows the A/B asymmetry.",
+ "caption": "Overview of Pico. (a) Merging interference in LoRA is asymmetric: task-specific A matrices remain relatively separated, while B matrices align along shared dominant directions across tasks. (b) Pico identifies and downscales these shared directions in B before merging, then rescales the merged update to preserve its magnitude.",
+ "caption_source": "pdf",
+ "abstract": "Merging separately trained LoRA adapters is a practical alternative to joint multi-task training, but it often hurts performance. Existing methods usually treat the LoRA update $ÎW = BA$ as a single object and do not distinguish the two LoRA matrices. We show that the main source of LoRA merge interference comes from the output-side matrix $B$. Across tasks, $B$ repeatedly uses a small set of shared directions, while $A$ remains much more task-specific. As a result, the merged adapter overemphasizes these shared directions, and task-specific information is lost. We propose Pico (Pre-merge interference calibration in output-space), a data-free method that calibrates $B$ before merge by downscaling over-shared directions and then rescaling the merged update. Pico plugs directly into existing merging methods such as Task Arithmetic, TIES, and TSV-M. Across eight different benchmarks from math, coding, finance, and medical domains, Pico improves average accuracy by 3.4-8.3 points over the corresponding base method and achieves the best overall average performance. Pico also enables merged adapters to outperform the LoRA trained with all task data. These results show that LoRA merging works better when the two LoRA matrices are treated separately.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=PtEkosDXWk",
+  "arxiv": "https://arxiv.org/abs/2604.16826",
+  "pdf": "https://arxiv.org/pdf/2604.16826",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/152853",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by-nc-nd/4.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.6
+}

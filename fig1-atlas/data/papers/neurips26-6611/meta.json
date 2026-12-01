@@ -1,0 +1,49 @@
+{
+ "id": "neurips26-6611",
+ "title": "Attention-Discounted Adaptive Sampler for Masked Diffusion Language Models",
+ "authors": [
+  "Yusuf Sahin",
+  "Ahmed R Saikia",
+  "Volkan Cevher",
+  "Paolo Favaro"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Generative Models and Autoencoders",
+ "role": "teaser-result",
+ "role2": "analysis-finding",
+ "claim": "Adding our discounting rule to existing samplers keeps accuracy high as parallelism grows, where the originals degrade sharply.",
+ "layout": "4x4 grid of line plots, rows by sampler, columns by benchmark; dashed vs solid",
+ "tags": [
+  "parallel-decoding",
+  "diffusion-language-models",
+  "training-free",
+  "accuracy-efficiency-tradeoff",
+  "plug-in"
+ ],
+ "style": [
+  "plot",
+  "colorful"
+ ],
+ "description": "A 4×4 grid of line charts under the title 'Dream 7B: Decoding Accuracy by Stopping Rule'. A shared legend at the top pairs dashed baselines (EB, Fast-DLLM, Top-k, KLASS, DAPD) with solid '+ AD' variants in matching colors: red, green, blue, black and purple. Columns are the benchmarks GSM8K, HumanEval, MATH500 and MBPP. The first three rows each show one base sampler: entropy budget, Fast-dLLM or fixed Top-k. Each plot has a dashed baseline curve and a solid AD curve. The x-axis is the number of parallel tokens and the y-axis is accuracy (%). The dashed curves fall steeply as parallelism rises, while the solid curves stay well above them. The bottom row overlays all methods, including KLASS and DAPD, which fall off fastest. The eye goes first to the gap between dashed and solid lines at high parallelism.",
+ "caption": "Effect of attention-discounted selection on Dream-7B-Base. Rows correspond to entropybounded decoding, Fast-dLLM, fixed Top-k, and comparison against KLASS and DAPD; columns correspond to GSM8K, HumanEval, MATH500, and MBPP. The same pattern observed for LLaDA- 8B-Base persists: attention-discounted selection is most beneficial when many tokens are revealed in parallel, where the original samplers degrade sharply.",
+ "caption_source": "pdf",
+ "abstract": "Masked diffusion language models can reduce inference steps by revealing multiple tokens per denoising iteration, but this parallelism is fragile: positions that are individually confident may be unsafe to commit together when their predictions are coupled. Existing training-free samplers such as Top-$k$, Fast-dLLM, and EB-Sampler mainly control how many tokens to reveal, while often ranking candidates by token-wise scores that ignore interactions within the selected set. We propose ADAS, a training-free reranking rule that leaves the base sampler's stopping rule unchanged and greedily discounts each token-wise confidence score according to its attention to already selected positions, weighted by their prediction uncertainty. Across LLaDA-8B-Base and Dream-7B-Base on the reasoning benchmarks GSM8K and MATH500 and the code benchmarks HumanEval and MBPP, plugging ADAS into all three samplers improves low-NFE performance at matched denoiser evaluations by $9.11$ and $10.46$ percentage points on average, respectively, with $3.1\\%$ per-forward runtime overhead. Code is available at https://github.com/yusufsahin99/ADAS.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=jRWyysR7NV",
+  "arxiv": "https://arxiv.org/abs/2606.10829",
+  "pdf": "https://arxiv.org/pdf/2606.10829",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/150267",
+  "code": "https://yusufsahin99.github.io/ADAS/"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-6611.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-6611.webp",
+ "figure_page": 6,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.7
+}

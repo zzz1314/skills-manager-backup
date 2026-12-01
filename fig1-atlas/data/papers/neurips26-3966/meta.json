@@ -1,0 +1,54 @@
+{
+ "id": "neurips26-3966",
+ "title": "HyperTransport: Amortized Conditioning of T2I Generative Models",
+ "authors": [
+  "Valentino Maiorca",
+  "Eleonora Gualdoni",
+  "Xavier Suau",
+  "Marco Cuturi",
+  "Luca Zappella",
+  "Pau Rodriguez"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "General Machine Learning->Transfer, Multitask and Meta-learning",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "A hypernetwork conditioned on an encoded concept predicts interventions in one forward pass, trained with an OT loss and reused at test time.",
+ "layout": "2 stacked panels (training top, inference bottom), left-to-right flow, frozen/trainable icons",
+ "tags": [
+  "hypernetwork",
+  "amortization",
+  "activation-steering",
+  "optimal-transport",
+  "train-vs-inference"
+ ],
+ "style": [
+  "icon-heavy",
+  "math-heavy",
+  "colorful"
+ ],
+ "description": "The figure has two horizontal bands separated by a gray line. The top band, labeled TRAINING, shows dotted magenta bubbles for target concepts c1..c6 and a gray dotted blob for a generic source. Arrows from these carry samples x_c, x'_c and x into two stacked generator boxes G, each drawn as gray layer bars with snowflake (frozen) icons. The lower box has blue bars for interventions. An encoder E (snowflake) feeds a hypernetwork H_psi (flame icon, trainable) in blue. H_psi predicts the interventions. On the right, a sum of Wasserstein terms W(a, â) is labeled OT loss. The bottom band, INFERENCE, shows a text prompt and a user-defined condition 'underwater'. It runs through an unmodified G and through G steered by E and H_psi. The two outputs are example images, a plain green shelter and an underwater version. Blue marks the learned components.",
+ "caption": "Training and inference of HyperTransport. During training (top), we sample {xc} sentences corresponding to a concept c, along with {x} unrelated sentences. The hypernetwork Hψ predicts an intervention on G from a target encoding given by an encoder E. Hψ is updated using an Optimal Transport loss W until convergence. During inference (bottom) Hψ ◦E dynamically predicts high quality interventions for test concepts in negligible time.",
+ "caption_source": "pdf",
+ "abstract": "As foundation models grow in capability, the ability to efficiently and reliably control their behavior becomes critical. Fine-tuning these models can be costly, and while prompting can be practical for controllability, it remains fragile due to models' high sensitivity to exact prompt wording and structure. This brittleness has driven interest in activation steering techniques that offer more stable and predictable control over model behavior. However, existing activation steering methods require per-concept optimization, which makes them ill-suited to deployment scenarios where the concept set is large, evolving, or only specified at request time: each new concept incurs at least minutes of optimization on the target model. We propose HyperTransport, a hypernetwork framework that amortizes this cost by mapping embeddings from a pretrained encoder (CLIP in our instantiation) directly to intervention parameters, trained end-to-end using an optimal transport loss. Once trained, HyperTransport produces each new intervention in a single hypernetwork forward pass, 3600-7000x faster than per-concept fitting. On concepts unseen during training, it matches the strongest per-concept baselines at inducing the target concept. By decoupling concept representation from intervention prediction, HyperTransport combines three capabilities that no existing approach offers as a set: amortized steering for open-ended concept sets, continuous interpretable strength control, and cross-modal conditioning where reference images can directly steer text-based generation. We validate HyperTransport on DMD2 and Nitro-1-PixArt across 167 held-out test concepts via CLIP-based metrics, a VLM-as-a-judge evaluation, and a user study. In pairwise comparisons, both human and VLM judges prefer HyperTransport over prompting ~2x as often.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=Rhug0gm51O",
+  "arxiv": "https://arxiv.org/abs/2605.08254",
+  "pdf": "https://arxiv.org/pdf/2605.08254",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/152624",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-3966.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-3966.webp",
+ "figure_page": 1,
+ "qc_flags": [
+  "bad-crop"
+ ],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.9
+}

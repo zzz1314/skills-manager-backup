@@ -1,0 +1,54 @@
+{
+ "id": "neurips26-1820",
+ "title": "What Cohort INRs Encode, and Where to Freeze Them",
+ "authors": [
+  "Vasiliki Sideri-Lampretsa",
+  "Sophie Starck",
+  "Robbie Holland",
+  "Julian McGinnis",
+  "Daniel Rueckert"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "General Machine Learning->Representation Learning",
+ "role": "analysis-finding",
+ "role2": "concept",
+ "claim": "The best layer to reuse is the one with peak weight rank, and different architectures learn local versus global dictionaries.",
+ "layout": "2 halves, left-to-right; left shows freeze pipeline and rank plot, right shows SAE atom grid",
+ "tags": [
+  "transfer-learning",
+  "interpretability",
+  "sparse-autoencoder",
+  "freeze-depth",
+  "architecture-comparison"
+ ],
+ "style": [
+  "plot",
+  "colorful",
+  "photo/real data",
+  "icon-heavy"
+ ],
+ "description": "The left half shows a shared encoder f_θ as a row of purple layer bars (ℓ1, ℓ2, …, ℓ_{L-1}). Beside it is a line plot of weight stable rank per layer, with a star marking the peak at layer 1. Below, a signal-fitting row shows the same bars: the early layers are frozen (snowflake icon) and the later yellow decoder g_φ layers are fine-tuned (flame icon). An arrow leads from these to an astronaut photo. The right half shows a top-k sparse autoencoder, with an encoder E, a decoder D and a column of coloured latent dots. Under it is a 2×3 grid of yellow-and-purple atom activation maps. The FFMLP row is labelled Global and the SIREN row is labelled Local. Columns are layers ℓ1, ℓ2 and ℓL.",
+ "caption": "Which layers transfer, and what do they encode? Left: the optimal freeze depth τ ⋆in cohort-trained INRs coincides with the layer of peak weight stable rank in the shared encoder (τ ⋆= 1 for cohort SIREN, shown). Right: sparse autoencoders recover qualitatively different dictionaries: SIREN atoms are localized, tiling the coordinate plane. FFMLP atoms are image-shaped and fire diffusely, tracing memorized cohort content.",
+ "caption_source": "pdf",
+ "abstract": "Reusing the early layers of cohort-trained INRs as initialization for new signals has been shown to accelerate and improve signal fitting, yet it remains unclear which layers of the shared encoder learn transferable representations and what those representations encode. We address both questions for two standard backbones, SIREN and Fourier-feature MLPs (FFMLP). First, sweeping the freeze depth across the shared encoder at test time, we find that the optimum coincides with the layer of highest weight stable rank. Moreover, freezing at this depth matches or improves on the standard fine-tuning recipe across all our experiments. Second, identifying which layer transfers does not characterize what that layer encodes. To address this we adopt sparse autoencoders (SAEs), the dominant tool in mechanistic interpretability, and present the first SAE decomposition of INR activations into sparse dictionary atoms. Interestingly, SIREN and FFMLP achieve comparable cohort-fitting quality, but learn qualitatively different dictionaries. Cohort SIREN's atoms are localized, tiling the coordinate plane such that each atom fires in a confined region independent of cohort content. Cohort FFMLP's atoms are image-spanning, tracing the contours of memorized cohort signals. Single-atom ablations confirm causal use of these dictionaries: a single FFMLP atom out of 4096 can drop PSNR by up to 10.6 dB across the image, while SIREN ablations remain confined to where the atom fires. Together, these results give the first mechanistic account of what transfers in cohort-trained INRs and turn their activations into inspectable dictionary atoms. These tools open a path towards characterizing what INRs encode and towards architectures designed for generalization rather than memorization.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=Cwk1nNVMQY",
+  "arxiv": "https://arxiv.org/abs/2605.08298",
+  "pdf": "https://arxiv.org/pdf/2605.08298",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/154524",
+  "code": "https://inr-xp.github.io/"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-1820.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-1820.webp",
+ "figure_page": 1,
+ "qc_flags": [
+  "bad-crop"
+ ],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.5
+}

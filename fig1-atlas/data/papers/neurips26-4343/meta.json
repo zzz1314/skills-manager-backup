@@ -1,0 +1,50 @@
+{
+ "id": "neurips26-4343",
+ "title": "WaveGen: Truly End-to-End Waveform Generation via Internal Spectral Trajectory Learning",
+ "authors": [
+  "Sang-Hoon Lee",
+  "Ha-Yeong Choi"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Generative Models and Autoencoders",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "A single model jointly predicts an internal intermediate representation and the target output, with losses at several scales, so no external modules are needed.",
+ "layout": "1 panel, left-to-right, input stack to shared trunk to two heads and losses",
+ "tags": [
+  "end-to-end",
+  "diffusion",
+  "text-to-speech",
+  "multi-task-heads",
+  "spectral-loss"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy",
+  "math-heavy"
+ ],
+ "description": "A left-to-right architecture diagram. On the left, four rounded input boxes are stacked: a reshaped waveform with green tokens, a spectrogram labeled Spectral Forcing with pink tokens, text with average pooling and blue tokens, and a masked prompt with dark mask tokens. They are concatenated at a circled C node and passed into a tall purple Shared DiT Blocks box, with a Time input entering from above. The output splits into a green Waveform DiT Head and a pink Spectral DiT Head. Each head feeds a Linear layer, and the waveform branch also feeds a Reshape layer. Both branches sit in a dashed yellow x-predictions region that shows the predicted waveform and the predicted spectrogram. On the right, v-loss branches for waveform and spectrogram use token strips and double arrows. A multi-scale spectral loss box lists Scales 1 to 6. Red math notation marks the loss terms. A legend at the bottom right explains the token colors.",
+ "caption": "E2E text-to-waveform diffusion training details. We reshape high-resolution waveform signals (24,000 Hz) into a low-resolution space (100 Hz) for efficient E2E waveform diffusion. Then, we introduce Spectral Forcing for internal spectral guidance and simply concatenate averageupsampled text embeddings. We use shared DiT blocks for text-speech alignment and disentangled DiT heads for representation refinement. We adopt x-prediction as the prediction space, and v-loss as the target loss space, and introduce a new multi-scale v-space spectral loss",
+ "caption_source": "pdf",
+ "abstract": "This work proposes WaveGen, a fully end-to-end diffusion-based text-to-waveform framework based on Spectral Forcing, which jointly learns an internal spectral trajectory and the target waveform trajectory within a single model, enabling direct end-to-end text-to-waveform generation. Unlike recent TTS pipelines, WaveGen does not rely on separately trained or externally decoded intermediate representations, such as neural audio codecs, Mel-spectrogram vocoders, or VAE-based latent models. In addition, WaveGen performs internal text-speech alignment within a single model, eliminating the need for external alignment modules such as duration predictors. To preserve a truly end-to-end formulation, our framework further avoids dependence on self-supervised representations, such as BERT-based text embeddings and Wav2Vec 2.0-based semantic representations, as well as semantic distillation methods for training optimization. To achieve this, we carefully design Spectral Forcing, a model architecture with disentangled diffusion heads, and a training objective based on a multi-scale spectral $v$-loss. We further validate the scalability of end-to-end TTS models by scaling the model size from 0.1B to 0.6B parameters. Using a single architecture, open-source data, and one-stage training, without external modules such as duration predictor or REPA, WaveGen demonstrates fully end-to-end waveform generation achieving state-of-the-art performance on the Emilia training dataset. In particular, WaveGen achieves a WER of 1.47 and a SIM of 0.75 on the Seed-en benchmark. Source code and checkpoints are available at https://github.com/sh-lee-prml/WaveGen",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=U9I8LBgt7t",
+  "arxiv": "https://arxiv.org/abs/2611.12527",
+  "pdf": "https://arxiv.org/pdf/2611.12527",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/152293",
+  "code": "https://github.com/sh-lee-prml/WaveGen"
+ },
+ "license": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+ "img": "cc-by-nc-sa",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-4343.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-4343.webp",
+ "figure_page": 3,
+ "qc_flags": [
+  "low-role-confidence"
+ ],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": null
+}

@@ -1,0 +1,52 @@
+{
+ "id": "iclr26-1730",
+ "title": "Language Confusion Gate: Language-Aware Decoding Through Model Self-Distillation",
+ "authors": [
+  "Collin Zhang",
+  "Fei Huang",
+  "Chenhan Yuan",
+  "Junyang Lin"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": null,
+ "role": "pipeline",
+ "role2": "problem-setup",
+ "claim": "A lightweight gate predicts permissible output categories from the hidden state and masks disallowed logits only when needed, correcting observed failures without modifying the base model.",
+ "layout": "2 regions: left stack of 3 blue example boxes showing failures; right rounded panel with left-to-right flow and dashed 'With Intervention' branch below",
+ "tags": [
+  "plug-in-module",
+  "decoding-time",
+  "logit-masking",
+  "language-confusion",
+  "multilingual",
+  "self-distillation",
+  "failure-cases"
+ ],
+ "style": [
+  "colorful",
+  "text-heavy",
+  "icon-heavy"
+ ],
+ "description": "The left column has three light-blue boxes. Each holds a translation prompt, the name of a model (GPT-5, Qwen3, Claude-4-Sonnet), and its output. Wrongly mixed-in characters in the outputs are shown in red. The right side is a large rounded panel with a pipeline. An LLM box feeds an orange vertical 'hidden state' bar, which feeds an LM Head. The LM Head produces a yellow Next Token Pred table (tokens and probabilities) that leads to a 'Wrong Result' bubble with a red character. A branch goes down from the hidden state into a Language Confusion Gate box. That box outputs an Allowed Languages table (Chinese No, Latin No, Symbol No, LowRes Yes). A multiply node combines this with the logits. The result is a second table with the wrong tokens set to 0 and highlighted in red. It leads to a 'Correct Result' bubble. A dashed box labeled 'With Intervention' encloses the lower branch.",
+ "caption": "Left: examples of language confusion in three LLMs on the left. Right: LCG takes the LLM's hidden state, predicts permissible language families (CJ, Latin, Symbols, LowRes), and dynamically masks logits for disallowed tokens only when necessary to correct the confusion on the left without altering the base model.",
+ "caption_source": "latex",
+ "abstract": "Large language models (LLMs) often experience language confusion, which is the unintended mixing of languages during text generation. Current solutions to this problem either necessitate model retraining or cannot differentiate between harmful confusion and acceptable code-switching. This paper introduces the Language Confusion Gate (LCG), a lightweight, plug-in solution that filters tokens during decoding without altering the base LLM. The LCG is trained using norm-adjusted self-distillation to predict appropriate language families and apply masking only when needed. Our method is based on the findings that language confusion is infrequent, correct-language tokens are usually among the top predictions, and output token embedding norms are larger for high-resource languages, which biases sampling. When evaluated across various models, including Qwen3, GPT-OSS, Gemma3, Llama3.1, LCG decreases language confusion significantly, often by an order of magnitude, without negatively impacting task performance. Code is available at https://github.com/collinzrj/language_confusion_gate.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=JjJzbMDGsx",
+  "arxiv": "https://arxiv.org/abs/2510.17555",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/7afa43ddf76300bd086de27dc591555f-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/7afa43ddf76300bd086de27dc591555f-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10010179",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/iclr26-1730.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/iclr26-1730.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.6
+}

@@ -1,0 +1,49 @@
+{
+ "id": "neurips26-6484",
+ "title": "SpecHop: Continuous Speculation for Accelerating Multi-Hop Retrieval Agents",
+ "authors": [
+  "Mehrdad Saberi",
+  "Keivan Rezaei",
+  "Soheil Feizi"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Algorithms",
+ "role": "pipeline",
+ "role2": "prior-vs-ours",
+ "claim": "Keeping several speculative threads running and verifying them asynchronously, with rollback on failure, hides tool latency that sequential execution pays in full.",
+ "layout": "3 panels: sequential timeline on top, speculative timeline lower left, example query lower right",
+ "tags": [
+  "speculative-execution",
+  "tool-use",
+  "latency",
+  "verification-rollback",
+  "multi-hop-agents"
+ ],
+ "style": [
+  "icon-heavy",
+  "colorful",
+  "text-heavy"
+ ],
+ "description": "The figure has three regions. A pink banner across the top, \"Standard Sequential\", shows one timeline of alternating LLM decoding (red segments, GPT logo) and target tool calls (dark blue segments, globe icon). It runs from the query q to the final answer f over four hops, labelled a1,o1 to a4,o4. A legend at the top right defines the target tool, the speculator tool (light blue, robot icon) and LLM decoding. Below it, a light blue \"SpecHop\" panel shows several staggered, parallel threads T1 to T6. Check marks, X marks and trash cans show verified, failed and discarded threads. Dashed red and orange boxes mark the discarded speculative branches. Vertical dashed lines mark when o1, o2 and o3 are ready, and verifier boxes V(o,ô) at the bottom are red for a failure and green for a success. A pale pink panel on the right gives the example multi-hop question with its actions, true observations and speculated observations.",
+ "caption": "Overview of SPECHOP with continuous speculative execution, maintaining k = 3 active threads on a query requiring 4 external calls. Initially, T1 calls the target tool for (a1, o1). In parallel, T2 speculates the first observation as ˆo1 and continues to the next hop, where it calls the target tool for (a2, o2); T3 is created similarly. When o1 returns, the verifier V compares it with ˆo1. Since verification fails, T2 and its downstream speculative thread T3 are discarded, and the method resumes from the last verified thread. The system then creates new speculative threads T4 and T5 while T1 waits for the target output of (a2, o2). When o2 returns, verification against ˆo2 from T4 succeeds, so the system commits to T4 and continues speculation with T6. Subsequent verifications also succeed: the system commits to T5 after o3 returns, and once o4 returns, T5 produces the final answer f. By keeping the pipeline active instead of waiting sequentially at each hop, SPECHOP reduces wall-clock latency while preserving the original verified trajectory.",
+ "caption_source": "pdf",
+ "abstract": "Large language models increasingly use external tools such as web search and document retrieval to solve information-intensive tasks. However, multi-hop tool use in complex tasks introduces substantial latency, since the model must repeatedly wait for tool observations before continuing. We study how to accelerate such trajectories without changing the final trajectory the model would have taken without acceleration, assuming access to faster but less reliable speculator tools. We develop a theoretical framework for lossless speculation in multi-hop tool-use settings, characterizing the optimal achievable latency gain. We propose SpecHop, a continuous speculation framework that maintains multiple speculative threads, verifies predicted observations asynchronously as target tool outputs arrive, commits correct branches, and rolls back incorrect ones. This preserves accuracy while reducing wall-clock latency. We show that SpecHop can approach oracle latency gains with enough active threads. Empirically, on retrieval-augmented multi-hop tasks, SpecHop closely matches theoretical predictions and reduces latency by up to 40\\% in some settings. Code: https://github.com/mehrdadsaberi/spechop",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=iS6Bu6eqWc",
+  "arxiv": "https://arxiv.org/abs/2605.21965",
+  "pdf": "https://arxiv.org/pdf/2605.21965",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/150381",
+  "code": "https://github.com/mehrdadsaberi/spechop"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-6484.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-6484.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.8
+}

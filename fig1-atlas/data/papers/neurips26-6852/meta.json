@@ -1,0 +1,58 @@
+{
+ "id": "neurips26-6852",
+ "title": "SpecBlock: Block-Iterative Speculative Decoding with Dynamic Tree Drafting",
+ "authors": [
+  "Weijie Shi",
+  "Qiang Xu",
+  "fan deng",
+  "Yaguang Wu",
+  "Jiarun Liu",
+  "Yehong Xu",
+  "Hao Chen",
+  "Jia Zhu",
+  "Jiajie Xu",
+  "Xiangjun Huang",
+  "jian yang",
+  "Xiaofang Zhou"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Optimization->Everything Else",
+ "role": "prior-vs-ours",
+ "role2": "pipeline",
+ "claim": "Prior drafters either call the model once per depth or predict positions independently; ours emits several dependent positions per call, growing the tree iteratively.",
+ "layout": "3 panels: two stacked on left, large one on right; left-to-right trees",
+ "tags": [
+  "speculative-decoding",
+  "tree-drafting",
+  "efficiency",
+  "autoregressive-vs-parallel",
+  "block-wise"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy",
+  "text-heavy"
+ ],
+ "description": "The figure compares three ways of drafting token trees for speculative decoding. The top-left panel, Autoregressive Drafter, shows an input token I feeding a teal box of candidate words (like, want, am), then branching to pink boxes and then purple boxes. Each box is one drafter call, so the tree grows by one depth per call. The bottom-left panel, Parallel Drafter, shows a single teal box per depth with dense crossing arrows between all candidates, which marks the independent predictions. The large right panel, SpecBlock Drafter, shows a teal first box that fans out through many curved arrows into several pink boxes, and each pink box then extends to its own words. Blue bars beside the words show probability. A legend at the bottom labels Draft Forward 1 (teal), 2 (pink) and 3 (purple).",
+ "caption": "Three drafting paradigms. Autoregressive drafters (left) add one depth per drafter call. Parallel drafters (bottom-left) predict all depths independently in one call. SpecBlock (right) produces K dependent positions per call and batches blocks from multiple starting positions into each subsequent call, growing the tree iteratively.",
+ "caption_source": "pdf",
+ "abstract": "Speculative decoding accelerates LLM inference by drafting a tree of candidate continuations and verifying it in one target forward. Existing drafters fall into two camps with opposite weaknesses. Autoregressive drafters such as EAGLE-3 preserve dependence along each draft path but call the drafter once per tree depth, making drafting a non-trivial share of per-iteration latency. Parallel drafters cut drafter calls by predicting multiple future positions in one forward, but each position is predicted without seeing the others, producing paths the verifier rejects. In this paper, we propose SpecBlock, a block-iterative drafter that combines path dependence with cheap drafting. Each drafter forward produces K dependent positions and we call this a block. The draft tree grows through repeated block expansions. Two mechanisms explicitly carry path dependence to keep later draft positions accurate. Within each block, a layer-wise shift carries the previous position's hidden state into every decoder layer. Across blocks, each new block can start from any position of the previous block, inheriting its hidden state to extend the path. To spend verifier budget where acceptance is likely, a co-trained rank head replaces the fixed top-k tree by allocating per-position branching during drafting. To avoid training the drafter on prefixes it never produces at inference, a valid-prefix mask drops the loss at later positions once an earlier one is wrong. Beyond static drafting, a cost-aware bandit at deployment uses free verifier feedback to update the drafter selectively, only when the expected throughput gain exceeds the update cost. Experiments show that SpecBlock improves mean speedup by 8-13% over EAGLE-3 at 44-52% of its drafting cost, and cost-aware adaptation extends this lead to 11-19%.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=l6JgXCnnMq",
+  "arxiv": "https://arxiv.org/abs/2605.07243",
+  "pdf": "https://arxiv.org/pdf/2605.07243",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/150056",
+  "code": "https://github.com/shiweijiezero/SpecBlock"
+ },
+ "license": "http://creativecommons.org/licenses/by-sa/4.0/",
+ "img": "cc-by-sa",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-6852.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-6852.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.85
+}

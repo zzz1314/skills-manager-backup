@@ -1,0 +1,51 @@
+{
+ "id": "icml26-3389",
+ "title": "Large Language Models Explore by Latent Distilling",
+ "authors": [
+  "Yuanhao Zeng",
+  "Ao Lu",
+  "Lufei Li",
+  "Zheng Zhang",
+  "Yexin Li",
+  "Kan Ren"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Large Language Models",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "Our method adds a lightweight distiller beside the model's forward pass and mixes its logits into sampling at each decoding step.",
+ "layout": "2 panels, bottom-to-top, repeated decoding steps with feedback loop",
+ "tags": [
+  "decoding",
+  "distillation",
+  "test-time",
+  "diversity",
+  "autoregressive"
+ ],
+ "style": [
+  "minimal",
+  "colorful"
+ ],
+ "description": "The figure shows two consecutive autoregressive decoding steps as side-by-side vertical stacks. Each stack reads bottom to top. The input token (\"How\", then \"are\") goes into Embedding, then Transformer layer 1, then the shallow hidden state h¹. The hidden state feeds two branches. One branch goes through the remaining Transformer layers to the deep state h^L. The other goes through a hatched orange \"Dis\" (Distiller) box to the predicted state ĥ^L. Both states go through a shared LM Head. Their logits meet in a hatched orange \"Mix\" box and then pass to a gray Sampling box. The sampled token (\"are\", then \"you\") loops back as the next input through a long black arrow. A dashed outline groups the model components. KV Cache icons appear beside the transformer layers, with one more cache entry in the second step. Colors are muted blue-gray, with orange hatching for the novel components.",
+ "caption": "The overall framework of our method. ESamp intervenes solely during the decode phase. When the first transformer layer outputs hidden states, the Latent Distiller takes them as input to predict the output of the transformer stack’s final layer. The predicted hidden states are projected into the vocabulary space via the shared Language Modeling Head to obtain distilled logits. Finally, these logits are mixed with the original LLM logits to serve as the source for sampling. The transformer layer gather information from context, where LD get the context-aware representation.",
+ "caption_source": "pdf",
+ "abstract": "Generating diverse responses is crucial for test-time scaling of large language models (LLMs), yet standard stochastic sampling mostly yields surface-level lexical variation, limiting semantic exploration. In this paper, we propose Exploratory Sampling (ESamp), a decoding approach that explicitly encourages semantic diversity during generation. ESamp is motivated by the well-known observation that neural networks tend to make lower-error predictions on inputs similar to those encountered before, and incur higher prediction error on novel ones. Building on this property, we train a lightweight Distiller at test time to predict deep-layer hidden representations of the LLM from its shallow-layer representations to model the LLM's depth-wise representation transitions. During decoding, the Distiller continuously adapts to the mappings induced by the current generation context. ESamp uses the prediction error as a novelty signal to reweight candidate token extensions conditioned on the current prefix, thereby biasing decoding toward less-explored semantic patterns. ESamp is implemented with an asynchronous training--inference pipeline, with less than 5% worst case overhead (1.2% in the optimized release). Empirical results show that ESamp significantly boosts the Pass@k efficiency of reasoning models, showing superior or comparable performance to strong stochastic and heuristic baselines. Notably, ESamp achieves robust generalization across mathematics, science, and code generation benchmarks and breaks the trade-off between diversity and coherence in creative writing. Our code has released at: https://github.com/LinesHogan/tLLM.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=WCgtvP46NT",
+  "arxiv": "https://arxiv.org/abs/2604.24927",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/zeng26m/zeng26m.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/zeng26m.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/63542",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by-sa/4.0/",
+ "img": "cc-by-sa",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/icml26-3389.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/icml26-3389.webp",
+ "figure_page": 2,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.93
+}

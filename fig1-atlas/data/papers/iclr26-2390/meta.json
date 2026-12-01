@@ -1,0 +1,52 @@
+{
+ "id": "iclr26-2390",
+ "title": "RACE Attention: A Strictly Linear-Time Attention for Long-Sequence Training",
+ "authors": [
+  "Sahil Joshi",
+  "Agniva Chowdhury",
+  "Amar Kanakamedala",
+  "Ekam Singh",
+  "Evan Tu",
+  "Anshumali Shrivastava"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Attention Mechanisms",
+ "role": "prior-vs-ours",
+ "role2": "pipeline",
+ "claim": "Exact attention needs a full pairwise score matrix; ours estimates the same output from hashed bucket statistics without ever forming it.",
+ "layout": "2 panels, left-to-right, dense matrix versus hash-table diagram with formulas below",
+ "tags": [
+  "linear-attention",
+  "locality-sensitive-hashing",
+  "efficiency",
+  "kernel-approximation",
+  "long-context"
+ ],
+ "style": [
+  "colorful",
+  "math-heavy",
+  "minimal"
+ ],
+ "description": "Two side-by-side panels. The left panel, titled Softmax Attention, shows a 10x10 grid of blue-shaded cells with queries q1–q10 along the top and keys k1–k10 down the side. The fifth column is outlined in red, and each cell in it is labeled α1–α10. Below it is the formula o5 = Σ αi vi, with α as a softmax. The right panel, titled RACE Attention, shows keys k1–k10 being hashed into L=3 rows of R=4 buckets. Colored squares for k3 (magenta), k7 (blue) and k9 (green) fall into different buckets. Arrows from the hashed query q5 point to rows of probabilities φ(l,r) in blue shading. A long color-coded formula below combines these values into o5. The eye goes first to the dense blue matrix with its red column, then to the sparse hash tables.",
+ "caption": "This figure demonstrates the difference between the linear complexity of RACE Attention and the quadratic complexity of Softmax Attention. Specifically, we highlight how the final representation o5 is computed under Softmax versus RACE. In Softmax, the entire fifth column of the attention score matrix is required. In contrast, RACE does not require the full matrix; instead, it aggregates statistics within LSH-mapped buckets, utilizing the appropriate collision probability α to compute o5.",
+ "caption_source": "pdf",
+ "abstract": "Softmax Attention has a quadratic time complexity in sequence length, which becomes prohibitive to run at long contexts, even with highly optimized GPU kernels. For example, FlashAttention-2/3 (exact, GPU-optimized implementations of Softmax Attention) cannot complete a single forward–backward pass of a single attention layer once the context exceeds $\\sim 4$ million tokens on an NVIDIA GH200 (96 GB). We introduce **R**epeated **A**rrays-of-**C**ount **E**stimators (RACE) Attention, a kernel-inspired alternative to Softmax Attention that is strictly linear in sequence length and embedding size. RACE Attention replaces the exponential kernel with a sharpened angular similarity, and approximates attention outputs via Gaussian random projections and \\emph{soft} Locality-Sensitive Hashing (LSH), avoiding construction of the full attention matrix. Across language modeling, masked language modeling, and text/image classification, RACE Attention matches or outperforms strong baselines up to $64$K seqeuence length while reducing wall-clock time and memory usage. In addition, we conduct a controlled scaling study on a single attention layer and demonstrate processing of up to 12 million tokens on an NVIDIA GH200 GPU and 75 million tokens on an Intel Xeon® Gold 5220R CPU in a single forward–backward pass, which is well beyond the capabilities of current state-of-the-art attention implementations. RACE Attention thus offers a practical and theoretically grounded mechanism for long-context training on today’s hardware.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=RR8Lh8RHgA",
+  "arxiv": "https://arxiv.org/abs/2510.04008",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/25c33e5a972c885a50d777df18a7cdfc-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/25c33e5a972c885a50d777df18a7cdfc-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10009492",
+  "code": "https://github.com/sahiljoshi515/RACE_Attention"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/iclr26-2390.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/iclr26-2390.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.6
+}

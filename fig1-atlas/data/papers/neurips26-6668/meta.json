@@ -1,0 +1,48 @@
+{
+ "id": "neurips26-6668",
+ "title": "SliceWorld: A Predictive and Controllable World-State Model for CT Report Generation",
+ "authors": [
+  "Yuanhe Tian",
+  "Yan Song"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Computer Vision->Vision Models & Multimodal",
+ "role": "pipeline",
+ "role2": "prior-vs-ours",
+ "claim": "Sequential prefix states are decomposed into factors and projected to tokens, and editing one factor yields a counterfactual output.",
+ "layout": "Single panel, left-to-right; slice encoder chain feeding two parallel factual/counterfactual branches",
+ "tags": [
+  "world-model",
+  "sequence-modeling",
+  "counterfactual-intervention",
+  "latent-factors",
+  "report-generation"
+ ],
+ "style": [
+  "icon-heavy",
+  "colorful",
+  "photo/real data"
+ ],
+ "description": "A single wide diagram reads left to right. At the bottom left, three CT slices (x1, x2, xt) pass upward through image encoders f_img into embedding blocks e1, e2, et, then into teal prefix-state boxes h1, h2, ht. Curved arrows labeled 'Next Slice Prediction' link the stages, and a dashed box at the bottom holds future slices x_{t+1} to x_{t+K}. On the right, ht feeds a factual world state of three boxes: anatomy a (green), lesion l (red) and uncertainty u (purple). This goes into a blue World Token box and then an LLM. Below it, a red dashed arrow zeroes the lesion factor, giving a counterfactual state with an orange World Token and an LLM. The outputs are a green Factual Report ('Large left upper-lobe mass') and an orange Counterfactual Report ('No focal lesion is identified'). Color coding makes the factual and counterfactual paths easy to tell apart.",
+ "caption": "Overview of SliceWorld. Ordered axial CT slices are encoded into prefix states ht = fseq(e1:t) without accessing future slices. Each ht is decomposed into anatomy at, lesion lt, and uncertainty ut factors, projected into world tokens for LLM-based report generation, and optionally modified through lesion-factor neutralization to produce a latent lesion-neutral report variant.",
+ "caption_source": "pdf",
+ "abstract": "CT report generation (CTRG) requires models to summarize three-dimensional anatomical context and pathological findings from hundreds of axial slices. Existing methods typically learn a direct image-to-text mapping, providing limited mechanisms for modeling how CT evidence evolves across slices or how reports respond to controlled changes in latent lesion-related factors. We propose SliceWorld, a CT-specific world-state framework that treats an axial CT scan as an ordered sequence along the z-axis. SliceWorld encodes prefix CT evidence into factor-aware latent states containing anatomy, lesion, and uncertainty components, and projects these states into world tokens used for multi-step future-slice feature prediction, lesion-factor intervention, and LLM-based report generation. The model is first pretrained on CT slice sequences with predictive, factor-aware, and counterfactual objectives, and is then fine-tuned on paired CT-report data. Experiments on M3D-Cap and CT-RATE show that SliceWorld improves natural language generation metrics and clinically oriented automatic evaluation. Further analyses demonstrate multi-horizon future-slice prediction, measurable factor alignment, reduced-slice robustness, and selective lesion-sensitive report modulation. Code is available at https://github.com/synlp/SliceWorld.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=jsUEiC09mt",
+  "arxiv": "https://arxiv.org/abs/2605.24371",
+  "pdf": "https://arxiv.org/pdf/2605.24371",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/150217",
+  "code": "https://github.com/synlp/SliceWorld"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-6668.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-6668.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.8
+}

@@ -1,0 +1,54 @@
+{
+ "id": "icml26-0088",
+ "title": "TriAttention: Efficient Long Reasoning with Trigonometric KV Compression",
+ "authors": [
+  "Weian Mao",
+  "Xi Lin",
+  "Wei Huang",
+  "Yuxin Xie",
+  "Tianfu Fu",
+  "Bohan Zhuang",
+  "Song Han",
+  "Yukang Chen"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Large Language Models",
+ "role": "teaser-result",
+ "role2": null,
+ "claim": "Our method keeps full-model accuracy while giving large efficiency gains and beating the leading baseline across the whole trade-off curve.",
+ "layout": "2 side-by-side line plots, left-to-right, red arrows marking speedup and memory savings",
+ "tags": [
+  "efficiency-tradeoff",
+  "kv-cache-compression",
+  "pareto-curve",
+  "long-reasoning",
+  "throughput-memory"
+ ],
+ "style": [
+  "plot",
+  "colorful",
+  "minimal"
+ ],
+ "description": "Two side-by-side line charts share an accuracy y-axis. Panel (A) plots accuracy against throughput in tokens/s on a log axis. Panel (B) plots accuracy against KV cache memory as a percentage, also on a log axis. In both panels a green square-marked line for TriAttention sits well above a blue circle-marked line for the R-KV baseline. A red star marks Full Attention, and a double-headed red arrow runs from the star to the green curve at the same accuracy level. Bold red text beneath each arrow reads '2.5X Faster' in (A) and '10.7X Smaller' in (B). The panels have bold serif titles and a light grey grid. The eye goes first to the red arrows and labels, then to the gap between the green and blue curves.",
+ "caption": "Performance trade-offs on AIME25 (Qwen3-8B). (A) At equivalent accuracy (40.8%), TriAttention achieves 2.5× higher throughput than Full Attention. (B) TriAttention reduces KV cache memory by 10.7× while matching Full Attention accuracy.",
+ "caption_source": "pdf",
+ "abstract": "Extended reasoning in large language models (LLMs) creates severe KV cache memory bottlenecks. Leading KV cache compression methods estimate KV importance using attention scores from recent post-RoPE queries. However, queries rotate with position during RoPE, making representative queries very few, leading to poor top-key selection and unstable reasoning. To avoid this issue, we turn to the pre-RoPE space, where we observe that Q and K vectors are highly concentrated around fixed non-zero centers and remain stable across positions -- Q/K concentration. We show that this concentration causes queries to preferentially attend to keys at specific distances (e.g., nearest keys), with the centers determining which distances are preferred via a trigonometric series. Based on this, we propose TriAttention to estimate key importance by leveraging these centers. Via the trigonometric series, we use the distance preference characterized by these centers to score keys according to their positions, and also leverage Q/K norms as an additional signal for importance estimation. On AIME25 with 32K-token generation, TriAttention matches Full Attention reasoning accuracy while achieving 2.5x higher throughput or 10.7x KV memory reduction, whereas leading baselines achieve only about half the accuracy at the same efficiency. TriAttention enables OpenClaw deployment on a single consumer GPU, where long context would otherwise cause out-of-memory with Full Attention.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=0tgzJK50Jz",
+  "arxiv": "https://arxiv.org/abs/2604.04921",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/mao26e/mao26e.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/mao26e.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/66741",
+  "code": "https://weianmao.github.io/tri-attention-project-page/"
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 0,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.93
+}

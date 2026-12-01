@@ -1,0 +1,54 @@
+{
+ "id": "icml26-5019",
+ "title": "WinQ: Accelerating Quantization-Aware Training of Language Models Around Saddle Points",
+ "authors": [
+  "Dongyue Li",
+  "Zechun Liu",
+  "Kai Yi",
+  "Zhenshuo Zhang",
+  "Changsheng Zhao",
+  "Raghuraman Krishnamoorthi",
+  "Harshit Khaitan",
+  "Hongyang Zhang",
+  "Steven Li"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Large Language Models",
+ "role": "analysis-finding",
+ "role2": "teaser-result",
+ "claim": "Training stalls because weights settle in flat saddle regions with shrinking, near-zero curvature, and our method trains faster.",
+ "layout": "4 plot panels in a row, left-to-right, captions below, final panel highlights ours",
+ "tags": [
+  "quantization-aware-training",
+  "hessian-spectrum",
+  "saddle-points",
+  "convergence",
+  "speedup"
+ ],
+ "style": [
+  "plot",
+  "minimal"
+ ],
+ "description": "A single row of four line and histogram plots with captions (a) to (c). The first two panels are log-scale histograms of Hessian eigenvalue distributions for 1-bit QAT. At step 0 the spread is wide, about -1000 to 1000, with dashed and dotted vertical lines marking the estimated minimum and maximum eigenvalues. At step 80K the distribution collapses to a narrow peak near zero. The third panel plots the maximum absolute eigenvalue against steps for 1-, 2-, 3- and 4-bit models. Lower bit-widths give smaller values. The fourth panel plots training loss for QAT with STE (black) against WinQ (green). WinQ reaches the same loss sooner, marked '2.8× Speedup' with a dashed gray line. Green is used for the 1-bit and WinQ curves.",
+ "caption": "We investigate the slow convergence of quantization-aware training by analyzing the loss Hessian with respect to model weights. Figure 1a: By estimating the Hessian spectrum, we find that slow convergence is mainly because the model weights converge to a flat surface around saddle points, where the rate is governed by the magnitude of Hessian eigenvalues. In low precision, over 40% of the Hessian eigenvalues are near zero, and the maximum absolute eigenvalue decreases markedly during training. Figure 1b: We further observe that at lower bit-widths, Hessian eigenvalues have much smaller magnitudes, consistent with the slower convergence in these settings. Figure 1c: We propose WINQ, which integrates a weight interpolation technique with noise injection. Our approach applies to various quantized training methods with minimal overhead and significantly speeds up SoTA methods at extremely low precision.",
+ "caption_source": "pdf",
+ "abstract": "Quantization-aware training (QAT) is widely adopted to quantize language models by training full-precision weights using gradients from the quantized model. The main bottleneck is its slow convergence and early performance plateau, particularly below 4-bit-widths. While this problem has been observed in prior work, its precise cause remains unclear. In this paper, we analyze the convergence of QAT by estimating the spectrum of the loss-surface Hessians. We find that the weights converge to flat regions around saddle points, where a large fraction of the Hessian eigenvalues are both positive and negative. During training, an increasing fraction of Hessian eigenvalues concentrates around zero, whose magnitude decreases. At lower bit-widths, the magnitude of eigenvalues in the Hessian spectrum is significantly smaller. To mitigate these issues, we propose an algorithm called WinQ to accelerate QAT, which involves: (1) periodically resetting weights to the linear interpolation of full-precision and quantized weights, reducing the distance to the quantization grid and increasing eigenvalue magnitude, and (2) computing gradients of noise-injected weights to regularize the Hessian. Extensive experiments show that WinQ accelerates QAT by up to 4 times across various quantization methods and models. Under the same training cost, WinQ improves state-of-the-art sub-4-bit quantization by up to 8.8%. These results are consistent across 16 settings with different language models, quantization methods, and bit widths.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=lIQnUtwWVb",
+  "arxiv": "https://arxiv.org/abs/2605.17471",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/li26dr/li26dr.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/li26dr.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/61959",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/icml26-5019.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/icml26-5019.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.8
+}

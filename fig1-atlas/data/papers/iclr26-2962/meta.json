@@ -1,0 +1,51 @@
+{
+ "id": "iclr26-2962",
+ "title": "SliderQuant: Accurate Post-Training Quantization for LLMs",
+ "authors": [
+  "Shigeng Wang",
+  "Chao Li",
+  "Yangyuxuan Kang",
+  "Jiawei Fan",
+  "Zhonghong Ou",
+  "Anbang Yao"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Algorithms",
+ "role": "analysis-finding",
+ "role2": "teaser-result",
+ "claim": "Quantization sensitivity is highest in the first and last layers, and errors accumulate as more layers are quantized; ours stays lowest.",
+ "layout": "2x3 grid of line plots, rows are single-layer and cumulative, columns are models",
+ "tags": [
+  "quantization",
+  "layer-sensitivity",
+  "empirical-study",
+  "error-accumulation",
+  "llm-compression"
+ ],
+ "style": [
+  "plot",
+  "colorful"
+ ],
+ "description": "A 2x3 grid of line charts, with one column per model: Llama2-7B, Llama2-13B and Qwen2.5-14B. The y-axis is WikiText2 perplexity. The top row plots perplexity against layer index when only a single layer is quantized. Curves for SmoothQuant (green), OmniQuant (orange) and CBQ (blue) form a U shape. They spike at the first and last layers and stay flat in the middle. SliderQuant (red) stays low and flat, close to the dashed grey FP16 baseline. The bottom row plots perplexity against the number of quantized layers, which is cumulative. SmoothQuant rises steeply to 60 to 130 perplexity. OmniQuant and CBQ rise gently. SliderQuant stays lowest, near FP16. Each panel has a legend in its upper area. The eye goes first to the green spikes and the steep green curve.",
+ "caption": "Illustrations on the quantization impact of different layers to model accuracy: (1) quantizing a single layer (the first row) and (2) quantizing the first l layers (the second row) of Llama2-7B, Llama2-13B and Qwen2.5-14B. Here, we select 3 representative layer-wise, block-wise and multiblock-wise quantization methods, SmoothQuant, OmniQuant and CBQ, and examine them under 4-bit weight-activation (W4A4) quantization on WikiText2. In the Appendix, Figure C provides more illustrations on Llama3-8B, Qwen2.5-7B and Qwen2.5-32B, showing similar observations.",
+ "caption_source": "pdf",
+ "abstract": "In this paper, we address post-training quantization (PTQ) for large language models (LLMs) from an overlooked perspective: given a pre-trained high-precision LLM, the predominant sequential quantization framework treats different layers equally, but this may be not optimal in challenging bit-width settings. We empirically study the quantization impact of different layers on model accuracy, and observe that: (1) shallow/deep layers are usually more sensitive to quantization than intermediate layers; (2) among shallow/deep layers, the most sensitive one is the first/last layer, which exhibits significantly larger quantization error than others. These empirical observations imply that the quantization design for different layers of LLMs is required on multiple levels instead of a single level shared to all layers. Motivated by this, we propose a new PTQ framework termed Sliding-layer Quantization (SliderQuant) that relies on a simple adaptive sliding quantization concept facilitated by few learnable parameters. The base component of SliderQuant is called inter-layer sliding quantization, which incorporates three types of novel sliding window designs tailored for addressing the varying quantization sensitivity of shallow, intermediate and deep layers. The other component is called intra-layer sliding quantization that leverages an incremental strategy to quantize each window. As a result, SliderQuant has a strong ability to reduce quantization errors across layers. Extensive experiments on basic language generation, zero-shot commonsense reasoning and challenging math and code tasks with various LLMs, including Llama/Llama2/Llama3/Qwen2.5 model families, DeepSeek-R1 distilled models and large MoE models, show that our method outperforms existing PTQ methods (including the latest PTQ methods using rotation transformations) for both weight-only quantization and weight-activation quantization.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=YNqZqw4fLT",
+  "arxiv": "https://arxiv.org/abs/2603.25284",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/b08ac1692309611b6f1adce96e96816f-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/b08ac1692309611b6f1adce96e96816f-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10008897",
+  "code": "https://github.com/deep-optimization/SliderQuant"
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.85
+}

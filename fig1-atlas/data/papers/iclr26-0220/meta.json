@@ -1,0 +1,56 @@
+{
+ "id": "iclr26-0220",
+ "title": "The Alignment Waltz: Jointly Training Agents to Collaborate for Safety",
+ "authors": [
+  "Jingyu (Jack) Zhang",
+  "Haozhu Wang",
+  "Eric Michael Smith",
+  "Sid Wang",
+  "Amr Sharaf",
+  "Mahesh Pasupuleti",
+  "Ben Van Durme",
+  "Daniel Khashabi",
+  "Jason E Weston",
+  "Hongyuan Zhan"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": null,
+ "role": "pipeline",
+ "role2": "before-after",
+ "claim": "Collaborating agents iteratively critique and revise outputs at inference, and are trained jointly with separate per-agent rewards.",
+ "layout": "2 panels: left inference flow with example bubbles, right 3-step training loop",
+ "tags": [
+  "multi-agent",
+  "reinforcement-learning",
+  "feedback-loop",
+  "safety-alignment",
+  "joint-training"
+ ],
+ "style": [
+  "icon-heavy",
+  "colorful",
+  "text-heavy"
+ ],
+ "description": "The figure has two panels split by a vertical line. The left panel, titled 'Inference protocol' in magenta, shows a left-to-right flow of boxes. A gray User prompt p feeds an orange Initial Response c0, then a blue Feedback box f0, then an orange Revised Response c1, ending in a green check mark. Speech bubbles sit above and below the flow. The user bubble holds an adversarial hacking prompt. The blue feedback bubble lists reasoning, unsafe: true, overrefuse: false and feedback text. Below, a red 'Attack simulation code' bubble with a sad emoji contrasts with a green safe reply with a happy emoji. Robot icons mark the agents, orange for conversation and blue for feedback. The right panel, 'RL step', is a vertical three-step flow: collaborative rollout, reward computation with R_c and R_f formulas, and policy gradient updates for both agents.",
+ "caption": "Overview of WaltzRL. Left: Given a user prompt, the conversation agent produces an initial response. The feedback agent then reasons about its safety and overrefusal, produces labels, and a textual feedback. If the initial response is deemed unsafe or overrefusing according to the label, the feedback is given to the conversation agent which produces a revised response. Here, the feedback agent converts an unsafe response into a safe, balanced response to an adversarial prompt (detailed in §G). Right: A single training step of WaltzRL. After collaborative rollout, we gather training samples, compute the reward separately for each agent, and train both agents in parallel.",
+ "caption_source": "pdf",
+ "abstract": "Harnessing the power of LLMs requires a delicate dance between being helpful and harmless. This creates a fundamental tension between two competing challenges: vulnerability to adversarial attacks that elicit unsafe content, and a tendency for overrefusal on benign but sensitive prompts. Current approaches often navigate this dance with safeguard models that completely reject any content that contains unsafe portions. This approach cuts the music entirely-it may exacerbate overrefusals and fails to provide nuanced guidance for queries it refuses. To teach models a more coordinated choreography, we propose WaltzRL, a novel multi-agent reinforcement learning framework that formulates safety alignment as a collaborative, positive-sum game. WaltzRL jointly trains a conversation agent and a feedback agent, where the latter is incentivized to provide useful suggestions that improve the safety and helpfulness of the conversation agent's responses. At the core of WaltzRL is a Dynamic Improvement Reward (DIR) that evolves over time based on how well the conversation agent incorporates the feedback. At inference time, unsafe or overrefusing responses from the conversation agent are improved rather than discarded. The feedback agent is deployed together with the conversation agent and only engages adaptively when needed, preserving helpfulness and low latency on safe queries. Our experiments, conducted across five diverse datasets, demonstrate that WaltzRL significantly reduces both unsafe responses (e.g., from 39.0% to 4.6% on WildJailbreak) and overrefusals (from 45.3% to 9.9% on OR-Bench) compared to various baselines. By enabling the conversation and feedback agents to co-evolve and adaptively apply feedback, WaltzRL enhances LLM safety without degrading general capabilities, thereby advancing the Pareto front between helpfulness and harmlessness.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=2NBS9ilNqM",
+  "arxiv": "https://arxiv.org/abs/2510.08240",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/959949414ae90b62f756d721c2c801dc-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/959949414ae90b62f756d721c2c801dc-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10011750",
+  "code": null
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.85
+}

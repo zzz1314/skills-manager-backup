@@ -1,0 +1,53 @@
+{
+ "id": "neurips26-7189",
+ "title": "Taming CoT Obfuscation in VLMs: From Mechanistic Evidence to Activation-Level Enforcement",
+ "authors": [
+  "Xutao Mao",
+  "Jianing Zhu",
+  "Jinman Zhao",
+  "Tongliang Liu",
+  "Xiaowen Chu",
+  "Cong Wang",
+  "Bo Han"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Social Aspects->Accountability, Transparency and Interpretability",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "A two-stage training loop combines grounding-guided retries with a frozen-feature penalty to suppress template shortcuts while preserving grounded reasoning.",
+ "layout": "2 stacked panels, left-to-right then top-down, loss equations in bottom box",
+ "tags": [
+  "pipeline",
+  "reinforcement-learning",
+  "sparse-autoencoder",
+  "context-distillation",
+  "regularization"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy",
+  "math-heavy"
+ ],
+ "description": "The figure has two stacked panels with a final loss box. Step 1 (top) runs left to right. Token-block inputs p0 and x, plus a meme image, feed a green policy model with a flame icon. The model produces G rollouts, which are split by reward thresholds into low and high groups. These go to a gray 'Prompt Updater' (GPT-4o) that outputs guidance p_e, with an example text box below. Step 2 (bottom) has two columns. The left column is a context-conditioned rollout flow. It runs from a 'With Context' model through a reward-comparison diamond and a 'drop context' step to a 'No Context' model, ending in an L_RAFT formula. The right column compares a frozen base model with the student. Both feed a yellow SAE Encoder, and bar charts show a red template-feature spike. An L_SAE formula sits in a purple box. A gray box at the bottom gives L_TAME. Colored token pills and loss terms in matching colors tie the parts together.",
+ "caption": "Overview of TAME. Step 1 trains first-round rollouts with GRPO; Step 2 retries low-reward attempts under GPT-4o-evolved grounding guidance pe and distills improved retries via LRAFT, while a frozen SAE penalizes template activations above the pre-RL level. All terms form LTAME.",
+ "caption_source": "pdf",
+ "abstract": "Reinforcement learning (RL) has substantially improved the reasoning capabilities of vision-language models (VLMs), yet it can induce chain-of-thought (CoT) obfuscation, an operational, non-intentional regime where models achieve high accuracy while producing reasoning traces that are less grounded and harder to monitor. While prior work documents this decay at the behavioral level, the underlying representational correlates of such drift remain poorly understood. In this work, we find that obfuscation is accompanied by a representational shift, where RL-induced optimization makes task-agnostic template features less separable from visually grounded content in the model's activation space. Based on this insight, we propose TAME, an activation-level intervention framework that leverages Sparse Autoencoders (SAEs) to regularize VLM internal features during RL training. Specifically, TAME utilizes an anti-obfuscation feedback loop to reduce behavioral obfuscation and applies an asymmetric SAE constraint to specific internal directions, penalizing template activations while preserving visual evidence. By directly intervening on the features associated with obfuscation, our method improves the transparency and visual grounding of reasoning traces. Experiments on the VIRL-39k and SPA-VL benchmarks across two model families show that TAME improves CoT monitorability (by up to +30.9 points on VIRL and +16.7 points on SPA-VL over GRPO), while largely preserving task accuracy and general-capability performance across four standard VLM benchmarks, with task-specific trade-offs. Our code is available at https://github.com/henrymao2004/TAME.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=nWvQHaEImN",
+  "arxiv": "https://arxiv.org/abs/2609.24243",
+  "pdf": "https://arxiv.org/pdf/2609.24243",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/149760",
+  "code": null
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.93
+}

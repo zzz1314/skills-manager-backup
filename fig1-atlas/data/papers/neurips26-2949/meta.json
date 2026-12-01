@@ -1,0 +1,48 @@
+{
+ "id": "neurips26-2949",
+ "title": "Self-Trained Verification for Training- and Test-Time Self-Improvement",
+ "authors": [
+  "Chen Wu",
+  "Aditi Raghunathan"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": null,
+ "role": "teaser-result",
+ "role2": "pipeline",
+ "claim": "Training the verifier on informed self-feedback scales better at test time and also lifts generator performance beyond RL convergence.",
+ "layout": "3 panels, left-to-right: loop diagram, scaling curves, training curves with shaded gain",
+ "tags": [
+  "verifier-training",
+  "self-improvement",
+  "test-time-scaling",
+  "reinforcement-learning",
+  "scaling-curves"
+ ],
+ "style": [
+  "plot",
+  "minimal",
+  "colorful"
+ ],
+ "description": "Three panels labeled (a), (b), (c). Panel (a) has a color legend (gray Problem, purple Solution, red Verdict & feedback) above a rectangular loop diagram. A problem enters a Generator box, which outputs a solution. The solution goes down into a Verifier box, which emits a verdict and feedback that returns up to the Generator. A diagonal slash in the middle splits the loop into test-time compute (b) and training-time compute (c). Panel (b) plots Pass@1 against verifier score for three curves. The blue STV verifier curve rises steeply, the dark Verdict-RL curve sits in the middle, and the light gray no-training curve is lowest. An arrow marks more test-time compute. Panel (c) plots Pass@1 against generator training compute. An RLVR curve plateaus at a dashed 'RL converged' line. Past that line, the red STV curve keeps climbing, and a pink shaded region marks the standalone gain.",
+ "caption": "(a) We propose self-trained verification (STV), a scalable recipe for training verifiers that judge solutions and provide feedback for generators to refine. STV unlocks both self-improvement for test-time iterative refinement and training-time generator improvement. (b) STV scales much better with test-time compute than untrained or verdict-only-RL verifiers. (c) After standard RLVR converges, training the generator with verifier feedback in the loop (ViL) yields further pass@1 gain, along with a standalone gain (shaded) visible without any verification at test time.",
+ "caption_source": "pdf",
+ "abstract": "Self-improvement at scale has been a longstanding goal for reasoning models, and there are two natural places to do it: at test time, through verification-refinement (V-R) loops; and at training time, through self-training methods. Both are gated by the same bottleneck: the verifier. V-R loops stall when verifier scores inflate while accuracy stagnates, and when feedback is too generic to act on; self-training fails similarly when bad self-generated data are added to training. Better verification would unlock both, but the capability we want to train, i.e., catching self-generated errors, lacks training signal. To address this challenge, we propose self-trained verification (STV). Our key observation is that, while a model cannot catch these errors alone, it can when shown the reference solution. We turn this asymmetry into a supervision target and train the verifier to imitate a more informed version of itself. At test time, STV substantially improves V-R loops on hard problems, while alternatives (e.g., SFT, RL on verifier scores, and even meta-verifiers) do not. STV roughly doubles accuracy on hard math and lifts it 14x on scientific reasoning tasks (1.5% to 21%). At training time, we additionally train the generator using RL with STV verifier's feedback inside the V-R loop - a procedure we call verifier-in-the-loop training (ViL). Starting from an RL-converged generator, ViL yields a further 33% gain in pass@1. More notably, the generator's standalone pass@1, with no verifier at test time, climbs 30% relative past where standard RL had converged. Hence, the next frontier in reasoning on hard problems may lie in how we train for and with verification. Website: https://ar-forum.github.io/stv-webpage",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=KdMT1obOmV",
+  "arxiv": "https://arxiv.org/abs/2605.30290",
+  "pdf": "https://arxiv.org/pdf/2605.30290",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/153533",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-2949.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-2949.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.6
+}

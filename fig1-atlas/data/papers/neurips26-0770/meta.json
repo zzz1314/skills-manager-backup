@@ -1,0 +1,50 @@
+{
+ "id": "neurips26-0770",
+ "title": "Before It Fades: Reinforcing Temporal Representations at Inference Time in VideoLLMs",
+ "authors": [
+  "Youngwoo Shin",
+  "Yusung Ro",
+  "Minseo Kim",
+  "Junmo Kim"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Computer Vision->Vision Models & Multimodal",
+ "role": "problem-setup",
+ "role2": "analysis-finding",
+ "claim": "Reversing the input order should flip the answer, but intermediate-layer temporal signals get overturned later, so both inputs yield the same wrong prediction.",
+ "layout": "2 rows of filmstrips left, layer columns right, green arrow across forward row",
+ "tags": [
+  "failure-case",
+  "logit-lens",
+  "temporal-reasoning",
+  "layer-wise-analysis",
+  "video-llm"
+ ],
+ "style": [
+  "photo/real data",
+  "colorful",
+  "icon-heavy"
+ ],
+ "description": "The left side shows the prompt 'Are the snow particles solidifying?' above two film strips. The forward input shows snow melting into grass, and the reversed input shows the same frames in reverse order. The right side shows a row of gray vertical bars for VideoLLM layers on a cream background, with a magnifier icon for the logit lens. Each bar carries a Yes/No label for the forward row (top) and the reversed row (bottom). A purple dashed box marks the intermediate layers, labeled L_intermediate. In the forward row, every layer says No in green, and a thick green arrow leads to 'No ✓'. In the reversed row, the intermediate layers say Yes in green, but the final layers go back to No in red, ending in 'No ✗'. The eye goes first to the green arrow, then to the purple box where the labels flip.",
+ "caption": "A representative failure case of temporal reasoning. Logit lens [17] shows the higherprobability answer between Yes and No at each layer. The forward video maintains the correct answer throughout, while the reversed video shifts toward the correct answer at Lintermediate before subsequent layers overturn it, converging both inputs to the same prediction by Llast.",
+ "caption_source": "pdf",
+ "abstract": "Video Large Language Models (VideoLLMs) receive frames in sequential order and interpret how visual content evolves along the temporal axis, yet temporal reasoning remains a persistent weakness across architectures. Reversing the frame order of a video, a transformation that should invert temporal answers, often leaves the final prediction unchanged. We investigate where this failure originates by defining the temporal divergence vector $Ï_l$, the layer-wise representational difference induced by reversing temporal order. Tracking its magnitude across layers reveals a consistent temporal divergence profile where the divergence peaks at intermediate layers and progressively diminishes toward the output. We confirm this peak is specific to temporal reasoning and functionally critical for predictions, establishing that VideoLLMs acquire temporal information at intermediate layers but fail to maintain it to the output. This progressive fading motivates our method, Temporal Activation Injection (TAI), which extracts $Ï_l$ at the peak of the profile for each input and reinjects it into subsequent layers following the measured decay. TAI requires no training and consistently improves temporal reasoning across three VideoLLMs and four benchmarks with negligible impact on non-temporal tasks. Code is available at https://github.com/Youngwoo-git/Before-It-Fades.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=5RsZhv1NUe",
+  "arxiv": "https://arxiv.org/abs/2610.01595",
+  "pdf": "https://arxiv.org/pdf/2610.01595",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/155460",
+  "code": "https://github.com/Youngwoo-git/Before-It-Fades"
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.82
+}

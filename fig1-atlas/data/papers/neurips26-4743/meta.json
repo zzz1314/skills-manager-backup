@@ -1,0 +1,50 @@
+{
+ "id": "neurips26-4743",
+ "title": "Neural Garbage Collection: Learning to Forget while Learning to Reason",
+ "authors": [
+  "Michael Li",
+  "Jubayer Ibn Hamid",
+  "Emily Fox",
+  "Noah Goodman"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": null,
+ "role": "pipeline",
+ "role2": "teaser-result",
+ "claim": "Jointly learning discrete reasoning tokens and memory-eviction decisions from a single outcome reward yields far better efficiency than hand-designed eviction heuristics.",
+ "layout": "Top pipeline left-to-right with feedback loop; bottom bar charts plus line plot",
+ "tags": [
+  "reinforcement-learning",
+  "kv-cache",
+  "memory-efficiency",
+  "end-to-end",
+  "discrete-actions"
+ ],
+ "style": [
+  "colorful",
+  "plot",
+  "icon-heavy"
+ ],
+ "description": "The top half is a left-to-right pipeline. A question and chain-of-thought tokens appear as colored pills above a KV cache grid (3 layers, hatched cells). An arrow leads to an LM box labeled π_θ. It then produces per-layer softmax score bars, and a wavy arrow leads to a pruned cache with dashed empty evicted cells. A second LM box generates the next tokens 'x = 1', and a green check marks the task reward. Dashed blue feedback arrows carry the policy gradient through sampled evictions and sampled tokens back to the LMs. The bottom half has two horizontal bar charts, for AIME 2025 and Countdown. NGC (ours) is in blue and far ahead of SnapKV, KeyDiff, KNorm and StreamingLLM. A line plot on the right compares NGC with and without interoception across peak KV cache sizes.",
+ "caption": "Neural Garbage Collection: Learning to Forget while Learning to Reason. (top) As the language model (LM) generates its chain-of-thought, it periodically enters an eviction round: (1) the LM scores KV cache entries via softmax, (2) samples cache evictions using those scores via Gumbel top-k, and (3) samples the next token conditioned only on the pruned cache. Since both tokens and cache evictions are discrete actions sampled from the LM, we can jointly train the LM to reason and manage its memory via end-to-end reinforcement learning from outcome-based task reward alone (e.g., binary correctness) — no proxy objectives, no supervised finetuning. (bottom left) NGC substantially outperforms baseline eviction methods at a 50% eviction rate per round, corresponding to 2.4x reduction in peak KV cache size for Countdown and 4.6x for AIME 2025. (bottom right) To give the LM explicit awareness of its resource constraint before it reasons, we include the eviction rate in the prompt during training — a technique we call budget-aware interoception. This technique improves generalization across cache budgets at test time.",
+ "caption_source": "pdf",
+ "abstract": "Chain-of-thought reasoning has driven striking advances in language model capability, yet every reasoning step grows the KV cache, creating a bottleneck to scaling this paradigm further. Current approaches manage these constraints on the model's behalf using hand-designed criteria. A more scalable approach would let end-to-end learning subsume this design choice entirely, following a broader pattern in deep learning. After all, if a model can learn to reason, why can't it learn to forget? We introduce Neural Garbage Collection (NGC), in which a language model learns to forget while learning to reason, trained end-to-end from outcome-based task reward alone. As the model reasons, it periodically pauses, decides which KV cache entries to evict, and continues to reason conditioned on the remaining cache. By treating tokens in a chain-of-thought and cache-eviction decisions as discrete actions sampled from the language model, we can use reinforcement learning to jointly optimize how the model reasons and how it manages its own memory: what the model evicts shapes what it remembers, what it remembers shapes its reasoning, and the correctness of that reasoning determines its reward. Crucially, the model learns this behavior entirely from a single learning signal - the outcome-based task reward - without supervised fine-tuning or proxy objectives. On Countdown, AMC, and AIME tasks, NGC maintains strong accuracy relative to the full-cache upper bound at 2-3x peak KV cache size compression and substantially outperforms eviction baselines. Our results are a first step towards a broader vision where end-to-end optimization drives both capability and efficiency in language models.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=WibVOPxZMf",
+  "arxiv": "https://arxiv.org/abs/2604.18002",
+  "pdf": "https://arxiv.org/pdf/2604.18002",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/151937",
+  "code": null
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.8
+}

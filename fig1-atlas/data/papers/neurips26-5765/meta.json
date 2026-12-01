@@ -1,0 +1,51 @@
+{
+ "id": "neurips26-5765",
+ "title": "Normalized Architectures are Natively 4-Bit",
+ "authors": [
+  "Maxim Fishman",
+  "Brian Chmiel",
+  "Ron Banner",
+  "Daniel Soudry",
+  "Boris Ginsburg"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Everything Else",
+ "role": "teaser-result",
+ "role2": "analysis-finding",
+ "claim": "A normalized architecture matches the baseline at every earlier stage, but its final summation gains a large, consistent signal-to-noise advantage.",
+ "layout": "2 panels, left-to-right; bar chart plus line plot, with a bracket and delta annotations",
+ "tags": [
+  "quantization",
+  "normalized-architecture",
+  "signal-to-noise",
+  "low-precision",
+  "robustness"
+ ],
+ "style": [
+  "plot",
+  "colorful",
+  "minimal"
+ ],
+ "description": "Two plots side by side, both comparing nGPT (green) with GPT (red). Panel (a) is a grouped bar chart of SNR in dB across four stages of a matrix multiplication: weights, activations, elementwise products and the final summed dot product. A bracket labeled 'Same for both models' spans the first three groups, whose bars are nearly equal, at about 19.3, 19.9 and 16.6 dB. A dashed vertical line separates them from the last group. There nGPT reaches 26.0 dB against 18.6 for GPT, with arrows and '+9.4' and '+2.2' annotations. Panel (b) is a line plot of dot-product SNR against layer index. The green nGPT line stays near 25 to 26 dB and the red GPT line near 18 to 19 dB. The gap between them is shaded and labeled '+7.4 dB'. The eye goes first to the tall green bar and the shaded gap.",
+ "caption": "(a): SNR at each stage of a matrix multiplication under NVFP4, averaged over all 12 layers. The first three stages (individual weights, activations, and their products) are identical for both models. The difference appears only at the final summation step. (b): Dot product SNR under NVFP4 at each layer. nGPT maintains a consistent ∼7 dB advantage in all layers. Both graphs are based on a 3.6B model, built on the nanoGPT baseline [9].",
+ "caption_source": "pdf",
+ "abstract": "Training large language models at 4-bit precision is critical for efficiency. We show that nGPT, an architecture that constrains weights and hidden representations to the unit hypersphere, is inherently more robust to low-precision arithmetic. This removes the need for interventions-such as applying random Hadamard transforms and performing per-tensor scaling calculations-to preserve model quality, and it enables stable end-to-end NVFP4 training. We validate this approach on both a 1.2B dense model and hybrid (Mamba-Transformer) MoE models of up to 3B/30B parameters. We trace this robustness to the dot product: while quantization noise remains largely uncorrelated in both standard and normalized architectures, the signal behaves differently. In nGPT, the hypersphere constraint enhances weak positive correlations among the element-wise products, leading to a constructive accumulation of the signal across the hidden dimension while the noise continues to average out. This yields a higher effective signal-to-noise ratio and a flatter loss landscape, with the effect strengthening as the hidden dimension grows, suggesting increasing advantages at scale. A reference implementation is available at https://github.com/anonymous452026/ngpt-nvfp4",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=dcb94zxXYq",
+  "arxiv": "https://arxiv.org/abs/2605.06067",
+  "pdf": "https://arxiv.org/pdf/2605.06067",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/151008",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-5765.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-5765.webp",
+ "figure_page": 3,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.55
+}

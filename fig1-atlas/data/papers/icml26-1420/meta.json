@@ -1,0 +1,50 @@
+{
+ "id": "icml26-1420",
+ "title": "Plan for Speed: Dilated Scheduling for Masked Diffusion Language Models",
+ "authors": [
+  "Omer Luxembourg",
+  "Haim Permuter",
+  "Eliya Nachmani"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Large Language Models",
+ "role": "teaser-result",
+ "role2": "before-after",
+ "claim": "Our planner keeps accuracy much higher than the baseline as speedup grows, and finishes full reasoning where the baseline truncates.",
+ "layout": "3 panels: left 2x3 plot grid, right stacked text examples, shared color bar",
+ "tags": [
+  "parallel-decoding",
+  "diffusion-lm",
+  "speed-accuracy-tradeoff",
+  "scheduling",
+  "efficiency"
+ ],
+ "style": [
+  "plot",
+  "colorful",
+  "text-heavy",
+  "photo/real data"
+ ],
+ "description": "The figure has two halves. On the left, panel (a) is a 2x3 grid of line plots. Columns are LLaDA-Base-8B, LLaDA-Instruct-8B and Dream-Instruct-7B. Rows are GSM8K accuracy and MBPP Pass@1. The x-axis is speedup (1.0 to 10.7x). Each plot has an orange DUS curve and a blue self-confidence curve. The orange curve stays high while the blue curve falls steeply. A black star marks the 1x SOTA baseline, and a dashed gray line marks AR LLaMA3-8B. On the right, panels (b) and (c) show the same GSM8K math question answered by each planner. Each token is shaded on a blue-to-orange gradient by unmasking time. The DUS answer (b) is a full chain of thought that reaches the answer 50. The self-confidence answer (c) is much shorter and ends at an incorrect 30. A color bar from 'Generation Start' to 'Generation End' sits below.",
+ "caption": "(a) Trade-off between inference speedup and task accuracy on math (GSM8K, MATH500) and code (HumanEval, MBPP) benchmarks. Solid orange curves show DUS planner results; solid blue curves show self-confidence planner results. The star (⋆) marks the single-token, token-by-token SOTA baseline, and dashed gray lines denote AR LLaMA3-8B performance under the same protocol (Nie et al., 2025b; Ye et al., 2025; Grattafiori et al., 2024). (b), (c) Chain-of-thought on a GSM8K example with block size B = 32 (speedup 6.4×). Token shading (blue→orange) encodes the unmasking iteration. (b), DUS, generates a full, coherent reasoning trace; (c), self-confidence, truncates its chain-of-thought prematurely.",
+ "caption_source": "pdf",
+ "abstract": "Masked diffusion language models (MDLMs) promise fast, non-autoregressive text generation, yet existing samplers, which pick tokens to unmask based on model confidence, ignore interactions when unmasking multiple positions in parallel and effectively reduce to slow, autoregressive behavior. We propose the Dilated Unmasking Scheduler (DUS), an inference-only, planner-model-free method that partitions sequence positions into non-adjacent dilated groups and unmasks them in parallel so as to minimize an upper bound on joint entropy gain at each denoising step. By explicitly trading off the number of network calls against generation quality, DUS recovers most of the performance lost under traditional parallel unmasking strategies. Across math (GSM8K, MATH500), code (HumanEval, MBPP), general-knowledge (BBH, MMLU-Pro), and instruction following (IFEval) benchmarks, DUS outperforms confidence-based planners and turns the diffusion-specific quality-speed trade-off into a deterministic, predictable speedup set by the block size $B$, yielding up to $5.8\\times$ wall-clock speedup over token-by-token MDLM decoding without modifying the underlying denoiser. Applied as a drop-in post-filter, dilated spacing also improves adaptive samplers. Code is available at https://github.com/omerlux/DUS.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=DbzAsMRNhy",
+  "arxiv": "https://arxiv.org/abs/2506.19037",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/luxembourg26a/luxembourg26a.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/luxembourg26a.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/65445",
+  "code": "https://github.com/omerlux/DUS"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/icml26-1420.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/icml26-1420.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.7
+}

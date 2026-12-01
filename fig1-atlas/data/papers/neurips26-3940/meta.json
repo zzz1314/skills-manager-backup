@@ -1,0 +1,53 @@
+{
+ "id": "neurips26-3940",
+ "title": "Inline Critic Steers Image Editing",
+ "authors": [
+  "Weitai Kang",
+  "Xiaohang Zhan",
+  "Yizhou Wang",
+  "Mang Tik Chiu",
+  "Jason Kuen",
+  "Kangning Liu",
+  "Yan Yan"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Computer Vision->Image and Video Generation",
+ "role": "analysis-finding",
+ "role2": "pipeline",
+ "claim": "Although generation quality emerges only in late layers, the spatial error pattern is already fixed early and agrees with the final one.",
+ "layout": "3 stacked rows, left-to-right, dashed color-coded arrows linking layers to outputs and error maps",
+ "tags": [
+  "probing",
+  "intermediate-layers",
+  "error-maps",
+  "motivation",
+  "image-editing"
+ ],
+ "style": [
+  "photo/real data",
+  "colorful",
+  "plot"
+ ],
+ "description": "A three-row figure that probes a frozen image-editing model. At top left, an input photo of a porch with an edit instruction sits beside a layer bar for Qwen-Image-Edit. The bar has color-coded markers at layers L6 to L54 and a black marker at the final layer L60. A ground-truth image sits at top right. Dashed arrows in matching colors run from each layer to a row of generated images below. The early images are blurry and corrupted, and they gradually sharpen into a clear black leather recliner. The bottom row shows viridis heatmaps of rank-normalized per-position error. Each is labeled with its Spearman ρ against the final L60 map, rising from 0.83 at L6 to 0.97 at L54. A colorbar sits at far right. The eye goes first to the progression of generated images.",
+ "caption": "Motivation for inline critic. Top: On a frozen model, we add lightweight heads at intermediate blocks (L6–L54) to probe the generation outputs, with the original final output at L60. Middle: Each head runs its own multi-step denoising to generate an image. Bottom: Based on the final output, we compute a MSE map against the ground truth in each block. After 8x pooling and rank-normalization, we measure the Spearman correlation between each intermediate map and the final map. Results: Although generation capability only emerges in the last few blocks, the spatial error pattern is set far earlier. Even at L6, agreement with the final-layer map already reaches ρ = 0.83, and grows monotonically with depth. We therefore ask whether this prior can be exploited within the forward pass to let the model recognize and correct its weak regions in time.",
+ "caption_source": "pdf",
+ "abstract": "Instruction-based image editing exhibits heterogeneous difficulty not only across cases but also across regions of an image, motivating refinement approaches that allocate correction to where the model struggles. Existing refinement signals arrive late, after a fully generated image or a completed denoising step. We ask whether such a signal can act within an ongoing forward pass. To investigate this, we probe a frozen image-editing model and find that although generation capability emerges only in the last few layers, the error pattern is already set in early layers (rank correlation \\r{ho} = 0.83 with the final-layer error map). Based on this, we introduce Inline Critic, a learnable token that critiques a frozen model's predictions at its intermediate layers and steers its hidden states to refine generation during the forward pass. A three-stage recipe is proposed to stabilize the training from learning how to critique to steering generation. As a result, we achieve state of the art on GEdit-Bench (7.89), a +9.4 gain on RISEBench over the same backbone, and the strongest open-source result on KRIS-Bench (81.92, surpassing GPT-4o). We further provide analyses showing that the critic genuinely shapes the model's attention and prediction updates at subsequent layers.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=RT1DXXQkZm",
+  "arxiv": "https://arxiv.org/abs/2605.12724",
+  "pdf": "https://arxiv.org/pdf/2605.12724",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/152644",
+  "code": null
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.62
+}

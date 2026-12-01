@@ -1,0 +1,55 @@
+{
+ "id": "iclr26-2493",
+ "title": "d$^2$Cache: Accelerating Diffusion-Based LLMs via Dual Adaptive Caching",
+ "authors": [
+  "Yuchu Jiang",
+  "Yue Cai",
+  "Xiangzhong Luo",
+  "Jiale Fu",
+  "Jiarui Wang",
+  "CHONGHAN LIU",
+  "xu yang"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Algorithms",
+ "role": "prior-vs-ours",
+ "role2": "pipeline",
+ "claim": "Prior attention schemes force costly recomputation when context changes; ours selectively updates a few tokens in two stages and reuses cached states for the rest.",
+ "layout": "3 panels: (a) and (b) stacked step t/t+1 on left, (c) larger on right with shared legend box on top; top-to-bottom within panels, dashed divider",
+ "tags": [
+  "kv-cache",
+  "diffusion-llm",
+  "token-selection",
+  "efficiency",
+  "training-free",
+  "inference-acceleration",
+  "bidirectional-attention"
+ ],
+ "style": [
+  "icon-heavy",
+  "colorful",
+  "minimal"
+ ],
+ "description": "A legend box sits at top left. It maps gray squares to masked tokens, green to decoded tokens, and blue to cached tokens. Yellow arrows mark new attention, dashed gray arrows mark reusable attention, and a check badge marks a token selected for update. Below the legend, panels (a) causal and (b) bidirectional show rows of colored token squares at step t and step t+1, with curved arrows for attention. Causal attention reuses earlier links. Bidirectional attention has dense yellow arrows, so everything is recomputed. Panel (c) on the right is split by a dashed divider. It shows a ten-token row at step t, then a peach Stage 1 band with red tokens shaded by certainty. Below that is a lavender Stage 2 band with purple tokens shaded by attention. A final step t+1 row mixes green, blue and gray tokens. A vertical note reads 'Cached 5 out of 10 tokens'.",
+ "caption": "(a) In ARMs, causal attention requires each token to interact only with its preceding tokens. (b) In dLLMs, bidirectional attention requires each token to attend to both its preceding and subsequent tokens, such that any modification in the subsequent tokens necessitates recomputation of the entire sequence. (c) The proposed d2Cache adaptively selects a small subset of tokens in dLLMs and updates their KV states through a two-stage fine-grained process. The KV states of the remaining tokens can be approximately cached for reuse in subsequent decoding step.",
+ "caption_source": "pdf",
+ "abstract": "Diffusion-based large language models (dLLMs), despite their promising performance, still suffer from inferior inference efficiency. This is because dLLMs rely on bidirectional attention and cannot directly benefit from the standard key-value (KV) cache as autoregressive models (ARMs) do. To tackle this issue, we introduce \\textit{Dual aDaptive Cache} (d$^2$Cache), which is a training-free approximate KV cache framework for accelerating dLLM inference. d$^2$Cache features a two-stage fine-grained selection strategy to identify tokens and adaptively update their KV states at each decoding step, while caching the KV states of the remaining tokens for reuse. Furthermore, d$^2$Cache naturally offers a more reliable decoding alternative, which can enable quasi left-to-right generation and mitigate premature overconfidence in tokens at the end of the sequence. Extensive experimental results on two representative dLLMs (\\ie, LLaDA and Dream) demonstrate that d$^2$Cache not only achieves substantial inference speedups, but also yields consistent improvements in generation quality. The code is available at https://github.com/Kamichanw/d2Cache.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=SjInfpK5RM",
+  "arxiv": "https://arxiv.org/abs/2509.23094",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/de4f2e3b8263aff39f0dd7571a8dc4b1-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/de4f2e3b8263aff39f0dd7571a8dc4b1-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10009386",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/iclr26-2493.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/iclr26-2493.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.6
+}

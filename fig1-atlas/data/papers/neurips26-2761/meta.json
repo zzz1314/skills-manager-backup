@@ -1,0 +1,52 @@
+{
+ "id": "neurips26-2761",
+ "title": "Learning What to Remember: Test-Time Training via Context Distillation",
+ "authors": [
+  "Zixuan Wang",
+  "Xingyu Dang",
+  "Rui-Jie Zhu",
+  "Zixin Wen",
+  "Hengyu Fu",
+  "Wenhao Chai",
+  "Jason Lee"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": null,
+ "role": "pipeline",
+ "role2": null,
+ "claim": "A frozen model run on short and long contexts yields a distillation signal that writes useful long-range information into fast weights.",
+ "layout": "1 panel, bottom-to-top flow, student left and teacher right, loss box top",
+ "tags": [
+  "test-time-training",
+  "context-distillation",
+  "teacher-student",
+  "fast-weights",
+  "long-context"
+ ],
+ "style": [
+  "minimal",
+  "math-heavy"
+ ],
+ "description": "A single diagram read bottom-to-top with two columns. At the bottom left, five light-gray token boxes are labeled 'Local context (recent tokens)'. They feed a gray 'Student Model (short context window)' box. At the bottom right, a longer row of tokens, with the older ones shaded darker, is labeled 'Context of past histories (longer context)'. It feeds a 'Teacher Model (long context window)' box. A dashed line labeled 'shared and frozen' joins the two model boxes. The student outputs h_t^(S) up to a red-outlined box, 'MLP Down-Projection, fast weight W_down'. The teacher outputs stopgrad(y_t^(T)) up to a red-outlined box that holds the context-distillation loss equation. Red dashed arrows labeled 'TTT update' connect the loss box and the weight box. Red marks the learned and updated components, and gray marks the frozen ones.",
+ "caption": "Overview of TTCD. A shared and frozen backbone is run with two context lengths: a short-window student that observes only recent tokens and a long-window teacher that observes a longer history. TTCD treats the discrepancy between the teacher representation and the student’s projected hidden state as a context-distillation loss, and uses this loss to update the down-projection fast weight at test time. The predictive contribution of the self-teacher relative to a short-context student is distilled into fast weights, which persists after the evidence leaves the local window. The learned information can be retrieved by later related queries, benefiting future predictions.",
+ "caption_source": "pdf",
+ "abstract": "Effective long-context modeling is not merely about retaining more of the past, but about preserving the information that may prove relevant later. Test-time training (TTT) is an appealing approach that performs online parameter updates for long-context modeling, yet existing TTT methods only optimize either reconstruction or online adaptation objectives without considering the future utility of retained information. In this work, we propose \\textbf{T}est-\\textbf{T}ime \\textbf{C}ontext \\textbf{D}istillation (TTCD), a TTT framework that introduces a self-supervised objective for allocating limited memory capacity for future use. Specifically, TTCD uses a long-window teacher to supervise the fast weights of a short-window student, where the hidden-state discrepancy between them offers a dense, self-supervised signal guiding the model to memorize the contextual information crucial for future token predictions. We focus on an in-place variant: In-Place TTCD (IP-TTCD), which uses the existing MLP parameters as the fast weights. Experiments on long-context language modeling tasks show IP-TTCD consistently outperforms DeltaNet, Gated DeltaNet, sliding-window attention, and TTT when pre-trained from scratch. Furthermore, IP-TTCD allows pre-trained transformer models to adapt their parameters during inference through continual pre-training, gaining long-context capabilities with only a lightweight architectural augmentation. Our results position TTCD as a step toward architectural continual learning.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=JSruMJtXkx",
+  "arxiv": "https://arxiv.org/abs/2608.01672",
+  "pdf": "https://arxiv.org/pdf/2608.01672",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/153696",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+ "img": "cc-by-nc-sa",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-2761.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-2761.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.9
+}

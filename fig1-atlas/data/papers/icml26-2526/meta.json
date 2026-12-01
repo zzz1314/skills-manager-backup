@@ -1,0 +1,50 @@
+{
+ "id": "icml26-2526",
+ "title": "Retaining by Doing: The Role of On-Policy Data in Mitigating Forgetting",
+ "authors": [
+  "Howard Chen",
+  "Noam Razin",
+  "Karthik Narasimhan",
+  "Danqi Chen"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Large Language Models",
+ "role": "concept",
+ "role2": "prior-vs-ours",
+ "claim": "Forward-KL training spreads probability mass and erodes existing modes, while reverse-KL training shifts a single mode and preserves prior knowledge.",
+ "layout": "Left setup panel, arrows to two rows of two panels, time left-to-right",
+ "tags": [
+  "forgetting",
+  "mode-seeking",
+  "forward-vs-reverse-kl",
+  "toy-distribution",
+  "on-policy"
+ ],
+ "style": [
+  "plot",
+  "colorful",
+  "minimal"
+ ],
+ "description": "A left box labeled t=0 shows a toy 1-D mixture. A solid gray training policy and a dashed black optimal policy each have a tall 'prior knowledge (old mode)' bump and a smaller 'target (new mode)' bump. Two gray arrows lead to two rows, each with two boxed panels at t=1 and t=T. The top row, 'Forward KL (Supervised Fine-Tuning)', uses a red curve. The new mode stretches out, then the old mode drops sharply, marked 'Large Drop' with a teal arrow and a yellow 'Gain' area. The bottom row, 'Reverse KL (Reinforcement Learning)', uses a blue curve. The new mode shifts toward the target and the old mode barely changes ('Negligible Drop'). Pink shaded boxes mark the sampling distribution. Italic red and blue captions summarize each row. A legend at bottom left explains the curves.",
+ "caption": "Illustration of the forgetting dynamics for the forward KL objective, corresponding to SFT, and the reverse KL objective, corresponding to RL. Left: we model LM post-training as a mixture of two modes. The “old” mode represents prior knowledge and the “new” mode represents a target task. Initially, the old mode of the training policy πθ roughly matches the old mode of the optimal policy π∗, but its additional “new” mode does not match the new target mode. The goal is for the training policy to match the optimal policy. Top right: minimizing forward KL first stretches the new mode of πθ and then moves probability mass from the old mode to cover the target, leading to forgetting. Bottom right: in contrast, minimizing reverse KL maintains the shape of the old mode and covers the target distribution by shifting the new mode of πθ.",
+ "caption_source": "pdf",
+ "abstract": "Adapting language models (LMs) to new tasks via post-training carries the risk of degrading existing capabilities -- a phenomenon classically known as catastrophic forgetting. In this paper, toward identifying guidelines for mitigating this phenomenon, we systematically compare the forgetting patterns of two widely adopted post-training methods: supervised fine-tuning (SFT) and reinforcement learning (RL). Our experiments reveal a consistent trend across LM families (Llama, Qwen) and tasks (instruction following, general knowledge, and arithmetic reasoning): RL leads to less forgetting than SFT while achieving comparable or higher target task performance. To investigate the cause for this difference, we consider a simplified setting in which the LM is modeled as a mixture of two distributions, one corresponding to prior knowledge and the other to the target task. We identify that the mode-seeking nature of RL, which stems from its use of on-policy data, enables keeping prior knowledge intact when learning the target task. We then verify this insight by demonstrating that the use on-policy data underlies the robustness of RL to forgetting in practical settings, as opposed to other algorithmic choices such as the KL regularization or advantage estimation. Lastly, as a practical implication, our results highlight the potential of mitigating forgetting using approximately on-policy data, which can be substantially more efficient to obtain than fully on-policy data.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=ODTM64azGa",
+  "arxiv": "https://arxiv.org/abs/2510.18874",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/chen26do/chen26do.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/chen26do.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/64375",
+  "code": null
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.85
+}

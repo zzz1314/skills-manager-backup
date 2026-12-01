@@ -1,0 +1,54 @@
+{
+ "id": "iclr26-0868",
+ "title": "Learnable Sparsity for Vision Generative Models",
+ "authors": [
+  "Yang Zhang",
+  "Er Jin",
+  "Wenzhong Liang",
+  "Yanfei Dong",
+  "Ashkan Khakzar",
+  "Philip Torr",
+  "Johannes Stegmaier",
+  "Kenji Kawaguchi"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Computer Vision->Image and Video Generation",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "Learning one mask applied across all denoising steps and matching the final latent to a frozen model, with checkpointing, makes end-to-end optimization affordable.",
+ "layout": "2 panels split by dashed line, left-to-right flow, frozen branch below",
+ "tags": [
+  "pruning",
+  "diffusion",
+  "learnable-mask",
+  "gradient-checkpointing",
+  "memory-efficiency"
+ ],
+ "style": [
+  "icon-heavy",
+  "colorful",
+  "minimal"
+ ],
+ "description": "Two panels separated by a dashed vertical line. Panel a) shows end-to-end pruning via latent matching. An input x_T goes through a VAE encoder to give z_T. The latent then feeds two parallel rows of denoising steps. The top row uses masked noise predictors (blue-grey trapezoids) with locks, and a light-blue 'Learnable Mask' box M has curved arrows to three of the predictors. The bottom row uses the frozen original predictors in grey, with latents ẑ. Both rows end at z_0 and ẑ_0, which feed a Loss node through hollow arrows. The top row also continues through a VAE decoder to x_0. Panel b) shows time step gradient checkpointing. A forward pass row has yellow checkpoint arrows over selected latents. A backward pass row shows a forward-recompute arrow in orange and a gradient-calculation arrow in magenta. Red latent blocks and grey trapezoids repeat in both panels.",
+ "caption": "Overview of end-to-end pruning framework and time step gradient checkpointing. In a), end-to-end pruning learns a mask that applies to all denoising steps, thereby reducing model size while preserving the final denoised latent for semantic integrity. In b), only checkpoints are stored during the forward pass. During the backward pass, we first recompute the intermediate states between checkpoints at each step, then perform gradient calculation. Therefore, memory usage is reduced by T times with only one additional forward pass.",
+ "caption_source": "pdf",
+ "abstract": "Diffusion models have achieved impressive advancements in various vision tasks. However, these gains often rely on increasing model size, which escalates computational complexity and memory demands, complicating deployment, raising inference costs, and causing environmental impact. While some studies have explored pruning techniques to improve the memory efficiency of diffusion models, most existing methods require extensive retraining to retain the model performance. Retraining a modern large diffusion model is extremely costly and resource-intensive, which limits the practicality of these methods. In this work, we achieve low-cost diffusion pruning without retraining by proposing a model-agnostic structural pruning framework for diffusion models that learns a differentiable mask to sparsify the model. To ensure effective pruning that preserves the quality of the final denoised latent, we design a novel end-to-end pruning objective that spans the entire diffusion process. As end-to-end pruning is memory-intensive, we further propose time step gradient checkpointing, a technique that significantly reduces memory usage during optimization, enabling end-to-end pruning within a limited memory budget. Results on state-of-the-art U-Net diffusion models SDXL and diffusion transformers (FLUX) demonstrate that our method can effectively prune up to 20% parameters with minimal perceptible performance degradation, and notably, without the need for model retraining. We also showcase that our method can still prune on top of time step distilled diffusion models.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=9pNWZLVZ4r",
+  "arxiv": "https://arxiv.org/abs/2412.02852",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/dbe0e575e4604367a989e850c9b28401-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/dbe0e575e4604367a989e850c9b28401-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10011079",
+  "code": "https://yangzhang-v5.github.io/EcoDiff/"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/iclr26-0868.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/iclr26-0868.webp",
+ "figure_page": 2,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.85
+}

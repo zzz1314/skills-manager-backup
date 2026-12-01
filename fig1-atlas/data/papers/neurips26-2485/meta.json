@@ -1,0 +1,59 @@
+{
+ "id": "neurips26-2485",
+ "title": "Communication-Efficient LLM Adaptation over Decentralized GPU Meshes",
+ "authors": [
+  "Sameera Ramasinghe",
+  "Shamane Siriwardhana",
+  "Thalaiyasingam Ajanthan",
+  "Hadi Mohaghegh Dolatabadi",
+  "Chamin Hewa Koneputugodage",
+  "Gil Avraham",
+  "Violetta Shevchenko",
+  "James Snewin",
+  "Karol Pajak",
+  "Harry Xi",
+  "Alexander Long"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Optimization->Large Scale, Parallel and Distributed",
+ "role": "pipeline",
+ "role2": "overview-framework",
+ "claim": "A small clean slow loop supplies delayed corrections to a compressed fast loop, recovering dense-quality updates without blocking throughput.",
+ "layout": "2 stacked dashed regions, vertical arrows to central module, axes labeled PP and DP",
+ "tags": [
+  "two-circuit",
+  "asynchronous",
+  "gradient-correction",
+  "communication-efficiency",
+  "decentralized-training"
+ ],
+ "style": [
+  "minimal",
+  "icon-heavy",
+  "colorful"
+ ],
+ "description": "A system diagram with two large dashed rectangles. The top one is a light orange region labeled '1×Y unmasked (anchor)'. It holds two chip icons joined by forward and backward arrows with an ellipsis between them. The bottom one is a light blue region labeled '(X−1)×Y masked (fast)'. It holds a grid of chip icons, with rows of bidirectional arrows, ellipses, and vertical dots for the DP replicas. Between the regions sit a white rounded box, 'async. spectral correction', and a brown dashed box, 'w snapshot'. An orange dashed arrow carries G_τ^anc from the anchor into the corrector. A blue arrow carries G_t^mask up from the fast circuit into the corrector, and a blue arrow carries G_t^proj back down. Dashed brown arrows run from the fast circuit through the snapshot box to the anchor. A PP axis arrow runs along the top and a DP axis arrow runs up the left side. Color separates the two circuits, and the eye goes first to the central corrector box.",
+ "caption": "System overview. A small unmasked anchor circuit (orange, 1×𝑌PP stages) asynchronously supplies clean gradients 𝐺anc 𝑡 . Slow circuit periodically pulls fresh weight snapshots from the fast circuit.",
+ "caption_source": "pdf",
+ "abstract": "Decentralized training enables large-model training over low-end GPUs and internet-grade connections, but communication along both data-parallel and pipeline-parallel axes becomes the primary bottleneck. We study post-pretraining adaptation in this setting. We propose an asynchronous two-circuit system: a fast compressed training circuit drives throughput using activation masking for pipeline-parallel (PP) transfer and compressed data-parallel (DP) synchronization, while a slow anchor circuit runs occasional unmasked forward--backward passes off the critical path. Then, we introduce a spectral correction optimizer that uses these delayed anchor priors to denoise masked gradients without blocking the fast stream. Although prior work has found aggressive activation compression unreliable, we show that masking supports post-pretraining adaptation at high compression rates when anchored this way. Pipeline-parallel compression alone yields up to a $9\\times$ throughput gain, and combining it with data-parallel compression increases beyond $40\\times$ over internet-grade $\\sim 200$Mbps connections, while matching dense uncompressed performance across domain adaptation and continual pretraining.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=HQjC0u4Aih",
+  "arxiv": "https://arxiv.org/abs/2609.14339",
+  "pdf": "https://arxiv.org/pdf/2609.14339",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/153942",
+  "code": null
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 2,
+ "qc_flags": [
+  "bad-crop"
+ ],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.8
+}

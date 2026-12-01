@@ -1,0 +1,49 @@
+{
+ "id": "neurips26-1425",
+ "title": "PATCH: Learnable Tile-Level Hybrid Sparsity for LLMs",
+ "authors": [
+  "Mohammad Mozaffari",
+  "Younes Hourri",
+  "Maryam Mehri Dehnavi"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Algorithms",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "A learnable per-tile distribution is sampled and expanded, then merged with a structured mask to yield a hybrid mask applied to weights.",
+ "layout": "Left-to-right flow, two rows, converging into final mask, dashed box for optional module",
+ "tags": [
+  "learnable-mask",
+  "gumbel-softmax",
+  "structured-sparsity",
+  "pruning",
+  "hybrid-sparsity"
+ ],
+ "style": [
+  "colorful",
+  "math-heavy",
+  "minimal"
+ ],
+ "description": "A two-row flow diagram in green heatmap tones. The top row starts with a 3x3 grid of integer logits (P_tile), then an arrow labeled Gumbel Softmax leads to a 3x3 grid of probabilities (0.95, 0.15, 0.98 and so on) shaded from white to dark green. A second arrow labeled Repeat Interleave leads to a larger 12x12 block mask (M_tile) made of coarse tiles. The bottom row sits in a dashed rounded box. A weight matrix W feeds a dashed box labeled 'Generate 2:4 Mask (Frozen or Jointly Learned)'. That box outputs a fine-grained speckled grid (M_2:4). A vertical line joins the two masks and an arrow points to the merged mask M. M is then multiplied element-wise (⊙) with a blank W square. A 0-to-1 green color bar sits at top right. The eye goes first to the dark and light green grids.",
+ "caption": "Illustration of the PATCH learning process for generating tile-level hybrid masks. Each tile is parameterized by a learnable distribution and sampled with Gumbel Softmax to produce ˜ Mtile. The dense probability is expanded and merged with a 2:4 mask ˜ M2:4, which can be fixed or jointly learned during training, yielding ˜ M. The final mask assigns each tile to remain dense or follow the 2:4 pattern, enabling flexible sparsity across the weight matrix.",
+ "caption_source": "pdf",
+ "abstract": "Large language models (LLMs) deliver impressive performance but incur prohibitive memory and compute costs at deployment. Model pruning is an effective way to reduce these overheads, yet existing approaches face challenges: unstructured sparsity, where nonzeros can appear anywhere, preserves accuracy but yields irregular access patterns that prevent GPU acceleration, while semi-structured 2:4 sparsity is hardware-friendly but enforces a rigid 50% pattern that degrades model quality. To bridge this gap, we introduce PATCH, a hybrid sparsity framework that enables a continuous sparsity ratio between 0% and 50%. PATCH partitions weight matrices into tiles, assigning each tile to be either dense or 2:4 sparse via a learnable mask selection mechanism. This design provides fine-grained control over accuracy-acceleration tradeoffs and supports non-uniform sparsity across layers, leading to superior overall quality. Across models from 0.5B to 13B parameters, PATCH consistently narrows the gap to dense accuracy while delivering practical speedups. For instance, on LLaMA-2 7B with an A6000 GPU, PATCH achieves 1.18x-1.38x end-to-end speedup over dense baselines while improving accuracy by 0.37%-2.96% compared to the state-of-the-art 2:4 pruning method, MaskLLM.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=ABuaxVr804",
+  "arxiv": "https://arxiv.org/abs/2509.23410",
+  "pdf": "https://arxiv.org/pdf/2509.23410",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/154882",
+  "code": "https://github.com/Paramathic/patch"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-1425.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-1425.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.95
+}

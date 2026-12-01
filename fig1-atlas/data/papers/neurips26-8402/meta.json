@@ -1,0 +1,57 @@
+{
+ "id": "neurips26-8402",
+ "title": "Focused Forcing: Content-Aware Per-Frame KV Selection for Efficient Autoregressive Video Diffusion",
+ "authors": [
+  "Peiliang Cai",
+  "Evelyn Zhang",
+  "Jiacheng Liu",
+  "Hao Lin",
+  "Ruiqi Zhang",
+  "Weile Mo",
+  "Yue Ma",
+  "Shikang Zheng",
+  "Jiehang Huang",
+  "Dongrui Liu",
+  "Linfeng Zhang"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Computer Vision->Image and Video Generation",
+ "role": "prior-vs-ours",
+ "role2": "teaser-result",
+ "claim": "Prior methods select history coarsely, using shared choices, attention-only scores and uniform budgets; ours selects per frame and per head, which gives speedups without quality loss.",
+ "layout": "3 panels: stacked prior/ours rows on left, speedup image grid on right",
+ "tags": [
+  "kv-cache",
+  "token-selection",
+  "efficiency",
+  "training-free",
+  "video-generation"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy",
+  "photo/real data"
+ ],
+ "description": "The figure has three parts. Panel (a), top left, is titled 'Limitations of Prior Work'. It has three mini-diagrams of query-key score grids and a bar chart. They show shared history selection with averaged scores, attention-only scoring that picks redundant frames, and a uniform 50% head budget. Red crosses and sad faces mark the failures. Panel (b), below it, is titled 'Key Advantages of Our Method' and mirrors (a). It shows per-frame selection, attention and diversity scores combined by weighted average, and head-wise budgets of 70%, 50% and 20%. Green checks and smiley faces mark the successes. Blue shades encode the score values. Panel (c), on the right, is a four-row grid of generated video frame stacks for Self Forcing, Long Live, Rolling Forcing and Causal Forcing. Each row shows 'Previous' on the left, 'Ours' on the right, and a speedup between them (1.31x to 1.48x). The eye goes first to the colorful frames, then to the paired panels on the left.",
+ "caption": "Overview of Focused Forcing. (a) Existing methods use shared history selection, attentiononly scoring, and coarse head budgeting, illustrated here with uniform budgets. (b) Focused Forcing uses per-frame history selection, content-aware scoring, and head-adaptive budgets. (c) Focused Forcing achieves up to 1.48× speedup across multiple paradigms while preserving quality.",
+ "caption_source": "pdf",
+ "abstract": "Recent advances in autoregressive video diffusion have enabled sequential and streaming video generation. However, long-horizon generation requires increasingly large KV caches, making efficient compression without sacrificing quality challenging. Existing methods mostly select historical frames based on attention scores, but their context decisions remain coarse. When multiple frames are generated in the same chunk, these methods often apply a shared history selection to the whole chunk, score historical frames solely by attention, and assign head-wise budgets either uniformly or by attention-pattern heuristics rather than explicit head-importance estimation. We show that frames within the same generated chunk can depend on distinct historical frames, that the same historical frame can receive different attention scores as its relative temporal distance to the current frames changes, and that masking different heads induces unequal generation degradation. Motivated by these findings, we propose Focused Forcing, a training-free KV selection method that focuses cached history along both generated-frame and head dimensions. For each generated frame, Focused Forcing preserves the most relevant and distinctive historical frames by combining attention scores with diversity scores of historical frames, while assigning larger budgets to heads with higher estimated importance. Across multiple autoregressive generation paradigms, Focused Forcing achieves up to 1.48x end-to-end acceleration without training, while improving visual quality and text alignment. Our code is available at https://github.com/caipeiliang2004/Focused-Forcing.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=vvkRFRkj8O",
+  "arxiv": "https://arxiv.org/abs/2605.18346",
+  "pdf": "https://arxiv.org/pdf/2605.18346",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/148676",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-8402.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-8402.webp",
+ "figure_page": 0,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.8
+}

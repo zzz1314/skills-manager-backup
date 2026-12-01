@@ -1,0 +1,50 @@
+{
+ "id": "neurips26-1995",
+ "title": "Every Bit, Everywhere, All At Once: A Binomial Multibit LLM Watermark",
+ "authors": [
+  "Thibaud Gloaguen",
+  "Robin Staab",
+  "Mark Vero",
+  "Martin Vechev"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": null,
+ "role": "pipeline",
+ "role2": null,
+ "claim": "Encode every payload bit at every token by combining pseudorandom Bernoulli bits into binomial scores, then decode by per-position majority.",
+ "layout": "Single wide panel, left-to-right encoder then decoder, bit-grid rows with XNOR",
+ "tags": [
+  "multibit-watermark",
+  "binomial-encoding",
+  "encoder-decoder",
+  "llm-generation",
+  "pseudorandom-seeding"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy",
+  "minimal"
+ ],
+ "description": "A single wide diagram that runs left to right. At the far left, the prompt 'He is a' goes into an LLM box (blue) and also feeds a PRNG box (orange). The PRNG emits G, a stack of 3-bit Bernoulli rows, one row per vocabulary token. A pink 3-bit message '0 1 0' is combined with each row through a circled-dot XNOR operator. This gives red and green encoded bits, which are summed (+) into blue integer scores G~. The scores appear as blue bars on the next-token logits for words like great, nice, must and bit. A dashed 'Sampling' arrow leads to the chosen token 'nice' in the generated text. On the right, a second PRNG recovers the 3-bit rows for every token. The rows are reduced by argmax to the decoded green bits '0 1 0'. Bold outlines mark the sampled token's rows.",
+ "caption": "Overview of Our Multibit Watermark Algorithm Encoder and Decoder: Given an m-bit bitstring (here 010), at each step of the generation process, we use the context to seed a pseudorandom number generator (PRNG) that samples m Bernoulli variables (G) for each token in the vocabulary. We encode our bitstring with an XNOR operation and sum the encoded Bernoulli variables to obtain binomial token scores ( ˜G). We then modify the next-token logit distribution with",
+ "caption_source": "pdf",
+ "abstract": "With LLM watermarking already being deployed commercially, practical applications increasingly require multibit watermarks that encode more complex payloads, such as user IDs or timestamps, into the generated text. In this work, we propose a fundamentally new approach for multibit watermarking: introducing binomial encoding to directly encode every bit of the payload at every token position. We complement our approach with a stateful encoder that during generation dynamically redirects encoding pressure toward underencoded bits. Our evaluation against 8 baselines on up to 64-bit payloads shows that our scheme achieves superior message accuracy and robustness, with the gap to baseline methods widening in more relevant settings (i.e., large payloads and low-distortion regimes). At the same time, we challenge prior works' evaluation metrics, highlighting their lack of practical insights, and introduce per-bit confidence scoring as a practically relevant metric for evaluating multibit LLM watermarks.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=E6Jp4SaVf6",
+  "arxiv": "https://arxiv.org/abs/2605.11653",
+  "pdf": "https://arxiv.org/pdf/2605.11653",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/154368",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-1995.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-1995.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.93
+}

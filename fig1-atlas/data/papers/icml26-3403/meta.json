@@ -1,0 +1,46 @@
+{
+ "id": "icml26-3403",
+ "title": "Scaling depth capacity via zero/one-layer model expansion",
+ "authors": [
+  "Zhiqi Bu"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Large Language Models",
+ "role": "teaser-result",
+ "role2": "analysis-finding",
+ "claim": "Starting small and expanding capacity mid-training reaches the same final loss as fixed-size training with a fraction of the compute.",
+ "layout": "2x2 grid of line plots; loss vs iterations and loss vs FLOPs; speedup arrows",
+ "tags": [
+  "progressive-training",
+  "model-expansion",
+  "compute-efficiency",
+  "speedup",
+  "scaling"
+ ],
+ "style": [
+  "plot",
+  "colorful"
+ ],
+ "description": "A 2x2 grid of matplotlib line plots showing validation loss for GPT2 pre-training. The top row is the 12-layer model and the bottom row is the 60-layer model. Left column plots loss against iterations. Right column plots loss against FLOPs. Every panel has a legend. Red lines are zero-layer expansion, blue lines are one-layer expansion, green crosses mark copying initialization, dashed lines are early-stopped runs, and black is the fixed-size baseline. The left panels show a high plateau after the small model starts, then a sharp spike at about 480k iterations when depth expands, then a drop to match the black curve at the end. The right panels show the red and blue curves reaching the baseline's final loss at much lower FLOPs. A horizontal grey arrow marks the gap, labeled '2.2/2.0X speedup' in the top row and '4.8/4.4X speedup' in the bottom row.",
+ "caption": "Zero-layer (red, 39M or 0.15B) and one-layer (blue, 46M or 0.27B) progressive training can achieve significant speedup over fixed-sized training (black, 12-layer 124M or 60-layer 7B) in GPT2 pre-training on OpenWebText under WSD schedule. The difference in final validation loss is < 0.5% for 124M runs and < 0.2% for 7B runs. For full runs, the depth expansion happens at 80% of iterations; for early stopped runs, the depth expansion happens at 2% of iterations where the warmup ends.",
+ "caption_source": "pdf",
+ "abstract": "Model depth is a double-edged sword in deep learning: deeper models achieve higher accuracy but require higher computational cost. To efficiently train models at scale, progressive training (also known as model expansion) scales up model capacity during training and significantly reduces computation with little performance degradation. In this work, we study the depth expansion of large-scale models through the lens of optimization theory and feature learning, offering insights on the initialization of new layers, hyperparameter transfer, learning rate schedule, and timing of model expansion. Specifically, we propose zero/one-layer progressive training to achieve an optimal tradeoff between computation and loss, with a comprehensive ablations on our expansion strategy. For example, zero/one-layer progressive training on GPT2 can save $\\approx 80\\%$ compute, or equivalently achieve an $\\approx 5\\times$ acceleration, while attaining a loss comparable to that of a fully trained 60-layer model with 7B parameters, thus demonstrating a mixing behavior in terms of loss. Furthermore, scaling laws on LLAMA3 and DeepSeekV3 models show a $3\\sim 5\\times$ improvement in compute efficiency, with an increasing advantage at larger scales.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=WP5q6Hn3Cv",
+  "arxiv": "https://arxiv.org/abs/2511.04981",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/bu26c/bu26c.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/bu26c.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/63529",
+  "code": null
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.8
+}

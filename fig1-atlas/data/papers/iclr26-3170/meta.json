@@ -1,0 +1,50 @@
+{
+ "id": "iclr26-3170",
+ "title": "What Layers When: Learning to Skip Compute in LLMs with Residual Gates",
+ "authors": [
+  "Filipe Laitenberger",
+  "Dawid Kopiczko",
+  "Cees G Snoek",
+  "Yuki Asano"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Algorithms",
+ "role": "pipeline",
+ "role2": "teaser-result",
+ "claim": "A lightweight learned gate on each residual branch yields importance scores for skipping compute, improving accuracy while saving compute.",
+ "layout": "3 panels, left-to-right, labeled (a)-(c): diagram, token heatmap, line plot",
+ "tags": [
+  "residual-gating",
+  "layer-skipping",
+  "efficiency",
+  "token-importance",
+  "adaptive-compute"
+ ],
+ "style": [
+  "colorful",
+  "plot",
+  "icon-heavy"
+ ],
+ "description": "A three-panel horizontal figure. Panel (a) shows a faded transformer block with Self-Attention (orange) and MLP (green) boxes. Each branch has a linear+sigmoid box feeding a clock-like gate symbol, which multiplies element-wise with the branch output before it rejoins the residual line along the bottom. A legend at top explains the gate icon and the element-wise product symbol. Panel (b) is a heatmap of blue squares for the tokens 'The capital of France is Paris' across layers. Dashed-outline cells are computed and solid cells are skipped. Darker blue means higher importance. Panel (c) is a line plot of accuracy against speed increase. A green GateSkip-3b-Instruct curve stays above an orange dashed Llama-3b-Instruct no-skipping baseline until about 45% speed increase. Each panel has a caption beneath it.",
+ "caption": "We introduce gating mechanisms that regulate the flow of information into the residual stream and can be used to skip layers altogether. Our mechanism enhances downstream accuracy of instruction-tuned models even when skipping ∼25% of the model.",
+ "caption_source": "pdf",
+ "abstract": "We introduce GateSkip, a simple residual-stream gating mechanism that enables token-wise layer skipping in decoder-only LMs. Each Attention/MLP branch is equipped with a sigmoid-linear gate that condenses the branch's output before it re-enters the residual stream. During inference we rank tokens by the gate values and skip low-importance ones using a per-layer budget. While early-exit or router-based Mixture-of-Depths models are known to be unstable and need extensive retraining, our smooth, differentiable gates fine-tune stably on top of pretrained models. On long-form reasoning, we save up to 15% compute while retaining over 90% of baseline accuracy. For increasingly larger models, this tradeoff improves drastically. On instruction-tuned models we see accuracy gains at full compute and match baseline quality near 50% savings. The learned gates give insight into transformer information flow (e.g., BOS tokens act as anchors), and the method combines easily with quantization, pruning, and self-speculative decoding.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=aiP6XfaYZR",
+  "arxiv": "https://arxiv.org/abs/2510.13876",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/7e3491e922bfd199ea34ecafeb7380f0-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/7e3491e922bfd199ea34ecafeb7380f0-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10008676",
+  "code": "https://github.com/Thiggel/GateSkip"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/iclr26-3170.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/iclr26-3170.webp",
+ "figure_page": 0,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.6
+}

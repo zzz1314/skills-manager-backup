@@ -1,0 +1,53 @@
+{
+ "id": "neurips26-4908",
+ "title": "Speeding up Log-Sum-Exp: Kernel Fusion at the Memory Wall, Integer Arithmetic at the Compute Wall",
+ "authors": [
+  "Lingyun Yao",
+  "Martin Andraud",
+  "Niki Loppi",
+  "Andrea Pilzer",
+  "Anji Liu",
+  "Guy Van den Broeck",
+  "Martin Trapp"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Optimization->Large Scale, Parallel and Distributed",
+ "role": "teaser-result",
+ "role2": "prior-vs-ours",
+ "claim": "The standard implementation splits one operation into many costly kernels; our fused versions do it in one pass at the speed of a bare sum.",
+ "layout": "4 stacked horizontal bars, time-proportional widths, brace title, arrows pointing to speedup text",
+ "tags": [
+  "kernel-fusion",
+  "profiling",
+  "efficiency",
+  "gpu-memory-bandwidth",
+  "speedup"
+ ],
+ "style": [
+  "minimal",
+  "colorful",
+  "plot"
+ ],
+ "description": "A horizontal timeline-style profile. A brace labeled 'Profile of torch.logsumexp (1.95 ms in total)' spans a long top bar. The bar is split into colored segments whose widths are proportional to time: gray amax (312 µs, 1× transfer), purple sub (654 µs, 2×), magenta exp (642 µs, 2×) and green sum (317 µs, 1×). Thin colored stripes between and after them stand for the minor ops. Three short bars sit below, each about as wide as the amax segment: teal Torch.sum (311 µs), pink FuseLSE (312 µs) and blue IntLSE (315 µs). Left-pointing arrows lead from each short bar to text saying it is about 6× faster than torch.logsumexp and as fast as torch.sum. The eye goes first to the wide colored top bar, then to the contrastingly short bars below.",
+ "caption": "Per-call profile at (B, N) = (512, 128256), on V100-PCIe-32 GB. Top row: torch.logsumexp with nine CUDA sub-kernels; the four heavy ops (amax, sub, exp, sum) are labeled with kernel name, GPU time, and HBM traffic as a multiple of the input volume, and the five narrow ops (abs, unary, mask_fill, log, add) are shown as thin coloured stripes. Bottom three rows: torch.sum for reference, FuseLSE, and IntLSE using only one kernel. Bar widths are linear in time. Per-launch times from torch.profiler; HBM traffic data from Nsight Compute.",
+ "caption_source": "pdf",
+ "abstract": "While the Log-Sum-Exp (LSE) function is a foundational numerical primitive for stable log-domain computation in modern machine learning, its fast and efficient computation on generic platforms (\\ie, CPUs and GPUs) has been underexplored, potentially creating execution bottlenecks for large workloads. On GPU, the de facto implementation PyTorch logsumexp dispatches a chain of nine sub-kernels per call, incurring redundant High Bandwidth Memory (HBM) traffic and launch overhead. On CPU, exp and log operations are hardware-hungry, limiting the computing efficiency. To address these bottlenecks, we propose two drop-in kernels to significantly accelerate LSE computation on both GPUs and CPUs: FuseLSE, a single-pass fused kernel that evaluates LSE's exp and log functions on the GPU's Special Function Unit (SFU); and IntLSE, which further replaces the LSE computation with approximated integer arithmetic for CPU computation. Our experiments, validated by benchmarks across workload sizes and hardware platforms, show that both kernels are ${\\sim}10-11\\times$ faster than PyTorch at small workloads and ${\\sim}6\\times$ faster on larger ones on GPUs, where the speed-up is attributed to reduced launch overhead and HBM traffic. On CPU, where no SFU is available, LSE computation dominates the cost, allowing IntLSE to gain ${\\sim}3-6\\times$ execution speed over FuseLSE.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=Xz4CvAU4eg",
+  "arxiv": "https://arxiv.org/abs/2610.33647",
+  "pdf": "https://arxiv.org/pdf/2610.33647",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/151791",
+  "code": "https://github.com/lingyunyao/fuselse"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-4908.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-4908.webp",
+ "figure_page": 2,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.6
+}

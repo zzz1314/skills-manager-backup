@@ -1,0 +1,54 @@
+{
+ "id": "iclr26-5351",
+ "title": "vAttention: Verified Sparse Attention via Sampling",
+ "authors": [
+  "Aditya Desai",
+  "Kumar Agrawal",
+  "Shuo Yang",
+  "Alejandro Cuadron Lafuente",
+  "Luis Gaspar Schroeder",
+  "Matei Zaharia",
+  "Joseph E Gonzalez",
+  "Ion Stoica"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Attention Mechanisms",
+ "role": "teaser-result",
+ "role2": "analysis-finding",
+ "claim": "Our method delivers a controllable error knob and a better quality-efficiency trade-off than strong baselines, with measured error tracking the user tolerance.",
+ "layout": "3 panels left-to-right: input/output schematic, line plot, scatter with linear fit",
+ "tags": [
+  "sparse-attention",
+  "guarantees",
+  "efficiency-tradeoff",
+  "error-control",
+  "long-context"
+ ],
+ "style": [
+  "plot",
+  "text-heavy",
+  "minimal"
+ ],
+ "description": "Three panels sit side by side. On the left is a vertical schematic. A text box holds a context and prompt about a book. An arrow passes through a box labeled 'Local Error Tolerance (ε)' into a neural-network icon labeled 'vAttention', and then up to a response box. The middle panel is a line plot titled 'Performance-Efficiency Trade-off'. It plots average quality against reduction in KV-cache reads, from 1x to 20x. Dashed lines compare Full Attention (a star), HashAttention, Oracle top-k, Oracle top-p, and two vAttention variants. The blue vAttention (Oracle-top-k) curve stays highest and near the full-attention star. The right panel is a scatter plot of average layer error against tolerance ε. It has an orange linear fit and a box reporting R²=0.98 and correlation=0.99. The eye goes first to the middle plot, where the blue line is on top.",
+ "caption": "[Left:] vAttention accepts user tolerance parameter ϵ and ensures that sparse attention errors are controlled to be within this tolerance. [Middle] vAttention achieves a SOTA trade-off, outperforming leading methods like HashAttention and even a strong oracle top-p on a mix from longcontext benchmarks (RULER32K, LongBench, Loogle). [Right] There is a strong correlation between the approximation error in the layer attention output and the user-defined parameter ϵ accepted by vAttention with verified denominator-only approximation, validating the practical relevance of ϵ parameter",
+ "caption_source": "pdf",
+ "abstract": "State-of-the-art sparse attention methods for reducing decoding latency fall into two main categories: approximate top-$k$ (and its extension, top-$p$) and recently introduced sampling-based estimation. However, these approaches are fundamentally limited in their ability to approximate full attention: they fail to provide consistent approximations across heads and query vectors and, most critically, lack guarantees on approximation quality, limiting their practical deployment. We observe that top-$k$ and random sampling are complementary: top-$k$ performs well when attention scores are dominated by a few tokens, whereas random sampling provides better estimates when attention scores are relatively uniform. Building on this insight and leveraging the statistical guarantees of sampling, we introduce vAttention, the first practical sparse attention mechanism with user-specified $(\\epsilon, \\delta)$ guarantees on approximation accuracy. These guarantees make vAttention a compelling step toward practical, reliable deployment of sparse attention at scale. By unifying top-k and sampling, vAttention outperforms both individually, delivering a superior quality–efficiency trade-off. Our experiments show that vAttention significantly improves the quality of sparse attention (e.g., $\\sim$4.5 percentage points for Llama-3.1-8B-Inst and Deepseek-R1-Distill-Llama-8B on RULER-HARD ), and effectively bridges the gap between full and sparse attention (e.g., across datasets, it matches full model quality at 10x–20x sparsity). We also demonstrate that it can be deployed in long-generation scenarios to achieve fast decoding without compromising model quality (e.g., vAttention achieves full model quality on AIME2024 at 10\\% sparsity with up to 32K token generations).",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=zzTDulLys0",
+  "arxiv": "https://arxiv.org/abs/2510.05688",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/55cb562b1f5af71f6707f3ff3c7941e6-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/55cb562b1f5af71f6707f3ff3c7941e6-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10006397",
+  "code": "https://sky-light.eecs.berkeley.edu/#/home"
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.6
+}

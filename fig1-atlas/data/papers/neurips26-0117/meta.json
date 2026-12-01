@@ -1,0 +1,56 @@
+{
+ "id": "neurips26-0117",
+ "title": "Imagine Before You Draw: Visual Prompt Engineering for Image Generation",
+ "authors": [
+  "Liyu Jia",
+  "Fengda Zhang",
+  "Jiachun Pan",
+  "Kesen Zhao",
+  "Saining Zhang",
+  "Wang Lin",
+  "Weijia Wu",
+  "Yue Liao",
+  "Aojun Zhou",
+  "Hanwang Zhang"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Computer Vision->Image and Video Generation",
+ "role": "prior-vs-ours",
+ "role2": "pipeline",
+ "claim": "Integrating intermediate semantic planning inside one shared-attention model avoids the bottleneck of routing it to a separate decoder.",
+ "layout": "2 panels side-by-side, top-to-bottom flow, dashed joint-attention box versus handoff arrow",
+ "tags": [
+  "unified-architecture",
+  "semantic-planning",
+  "information-bottleneck",
+  "autoregressive-diffusion",
+  "internal-vs-external"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy",
+  "minimal"
+ ],
+ "description": "Two side-by-side panels show the same method in two architectures. Each panel has four inputs along the top: Reference image, Text, Target image and Noise Input. Reference goes through a VAE Encoder, text through a Text Tokenizer, and the target through a SigLIP VQ encoder. These produce rows of colored tokens: green for VAE, yellow for text, purple for SigLIP, and pink for noise. Panel (a), the internal architecture, puts an Autoregressive Model and a Diffusion Model inside one dashed box repeated xN. Both share a Joint Self Attention bar between their QKV and FFN blocks. Panel (b), the external architecture, has stacked Autoregressive Blocks 1..N with a curved arrow carrying output to separate Diffusion Blocks. Both panels show a cross-entropy loss L_ce on the purple SigLIP tokens and a flow-matching loss L_FM on the pink tokens at the bottom. Blue marks autoregressive parts and pink marks diffusion parts. The eye goes first to the left panel's large dashed box.",
+ "caption": "VPE in two architectural frameworks. VPE inserts SigLIP 2 visual prompts before image generation as a semantic plan. (a) In the internal architecture, all modalities (text, SigLIP 2 tokens, image tokens) share attention within a single model via Eq. 4, enabling direct cross-referencing during generation. (b) In the external architecture, an AR model first produces SigLIP 2 features, which are then routed to a separate DiT decoder. While both frameworks benefit from VPE for generation, the external pipeline with semantic-only DiT conditioning introduces an information bottleneck that limits editing fidelity (Section 4.3).",
+ "caption_source": "pdf",
+ "abstract": "Incorporating visual semantic representations as an intermediate step before image generation can reduce the modeling difficulty between text and images, thereby improving generation quality. Recent works such as X-Omni and BLIP3o-Next have explored this direction, but they typically use a two-stage external pipeline: a separate autoregressive model first generates semantic tokens, which are then fed as conditioning to an independent diffusion decoder. When the decoder is conditioned only on the compressed semantic plan, it cannot directly access the original input, which introduces an information bottleneck that limits detail preservation in downstream tasks such as editing. Internal architectures such as Transfusion, BAGEL, and Show-o2 avoid this bottleneck by enabling cross-modal interaction within a single model, but they still face the difficult text-to-pixel modeling gap without intermediate semantic guidance. We propose Visual Prompt Engineering (VPE), which can be seamlessly integrated into such internal frameworks. Specifically, the model first autoregressively generates visual semantic tokens ($e.g.$, SigLIP 2) as \"visual prompts\" that capture the semantic layout, then generates the full image tokens conditioned on this plan. We validate VPE across class-conditional generation, text-to-image generation, and image editing, covering various token types and model architectures. Results show that VPE can accelerate convergence, raise quality ceilings, and through internal integration, achieve substantially better editing preservation (PSNR: $26.76$ vs. $19.92$) than a matched external pipeline with semantic-only decoder conditioning, while maintaining competitive editing responsiveness.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=0qIxwwc2xH",
+  "arxiv": "https://arxiv.org/abs/2606.04457",
+  "pdf": "https://arxiv.org/pdf/2606.04457",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/156043",
+  "code": null
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 2,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.5
+}

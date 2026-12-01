@@ -1,0 +1,51 @@
+{
+ "id": "icml26-5565",
+ "title": "A Single Layer to Explain Them All: Understanding Massive Values in Large Language Models",
+ "authors": [
+  "Zeru Shi",
+  "Zhenting Wang",
+  "Fan Yang",
+  "Qifan Wang",
+  "Ruixiang Tang"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Attention Mechanisms",
+ "role": "analysis-finding",
+ "role2": "pipeline",
+ "claim": "Extreme activations arise at one specific layer's feed-forward block and then persist to deeper layers through residual connections.",
+ "layout": "Top block diagram of three layers, bottom three 3D plots, left-to-right",
+ "tags": [
+  "massive-activations",
+  "residual-stream",
+  "layer-wise-analysis",
+  "transformer",
+  "emergence"
+ ],
+ "style": [
+  "plot",
+  "colorful",
+  "icon-heavy"
+ ],
+ "description": "The top panel shows three consecutive transformer decoder layers as boxes: ME Layer - 1 and ME Layer + 1 in blue, ME Layer in the middle in red/pink. Each box contains RMSNorm, MHA and FFN blocks with residual-add circles. Numbered circles 1, 2 and 3 mark the RMSNorm output, the FFN output and the decoder layer output. Bold red arrows start at the FFN of the ME Layer and run along the residual paths into the next layer. A dashed legend box at the right explains the arrows and numbers. The bottom panel has three 3D surface and line plots of L2 norm over layer index and token index. Each plot has a single orange line that spikes sharply at the ME Layer, and arrows point to the spike. The RMSNorm output stays near 160 at most. The FFN output and decoder output spike to about 8000.",
+ "caption": "This figure illustrates how massive activations emerge and propagate. In the top panel, we trace the flow of massive activations: they arise only at the FFN of a specific layer and then propagate to subsequent layers through residual connections. The →arrows denote the generation and propagation of massive activations. The bottom panel shows how the output ℓ2 norm changes across layers. ME Layer means Massive Emergence Layer. starts from the ME Layer and selectively masks dimensions in the attention input corresponding to large RMSNorm weights, which tend to amplify dominant directions in the hidden state. This operation relaxes the directional rigidity of the massive activation token while preserving the overall structure of the representation, thereby restoring greater directional diversity in the attention input. As a result, the attention mechanism can better adjust its similarity structure across different inputs. Experimental results show that our method consistently improves model performance across downstream tasks, both as an inference-time, training-free intervention and when applied during fine-tuning.",
+ "caption_source": "pdf",
+ "abstract": "We investigate the origins of massive activations in large language models (LLMs) and identify a specific layer named the \\textbf{Massive Emergence Layer (ME Layer)}, that is consistently observed across model families, where massive activations first emerge and subsequently propagate to deeper layers through residual connections. We show that, within the ME Layer both the RMSNorm and the FFN parameters jointly contribute to the emergence of massive activations. Once formed, the massive activation token representation remains largely invariant across layers, reducing the diversity of hidden representations passed to the attention module. Motivated by this limitation, we propose a simple and effective method to reduce the rigidity of the massive activation token. Our approach consistently improves LLM performance across multiple tasks, including instruction following and math reasoning, in both training free and fine tuning settings. Moreover, we show that our method mitigates attention sinks by selectively weakening their influence, elucidating their origin at the hidden state level and shedding new light on principled mitigation strategies.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=qAqp0k2SBP",
+  "arxiv": "https://arxiv.org/abs/2605.08504",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/shi26y/shi26y.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/shi26y.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/61433",
+  "code": "https://vanpe20.github.io/ME-Layer.github.io/"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/icml26-5565.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/icml26-5565.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.6
+}

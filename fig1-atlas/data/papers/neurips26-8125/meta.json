@@ -1,0 +1,48 @@
+{
+ "id": "neurips26-8125",
+ "title": "TEMPO: Temporal Enforcement via Mode-Separated Policy Optimization for Trustworthy LLM Backtesting",
+ "authors": [
+  "Zeyu Zhang",
+  "Bradly Stadie"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Social Aspects->Trustworthy Machine Learning",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "Training proceeds in stages where a group-level gate routes rewards to a leakage penalty first and a performance objective only when clean.",
+ "layout": "Single row left-to-right flow, branching into two modes, with bottom stage ribbon",
+ "tags": [
+  "reward-design",
+  "grpo",
+  "gating",
+  "reinforcement-learning",
+  "constraint-enforcement"
+ ],
+ "style": [
+  "colorful",
+  "math-heavy",
+  "icon-heavy"
+ ],
+ "description": "A wide left-to-right flow diagram of one training step. A beige training-instance box (x, t, y) feeds a blue policy box, which emits a stack of cards labeled y1..yG. These pass into a dashed-outline Structured Parsing column (Evidence, Reasoning, Prediction), then into a purple date-plausibility verifier box with a magnifying-glass and calendar icon and the check s*>t. The output n_leak goes to a yellow diamond mode gate (n_leak=0 for all i). The gate branches upward on No (any leaks) to a red Leakage Mode box with an exponential penalty formula and an advantage box. It branches downward on Yes (all clean) to a green Performance Mode box with a product-form reward and an advantage box. Dashed arrows from both lead to a gray Clipped GRPO Policy Update box with the update equation. A bottom ribbon of seven chevrons numbers the stages with colors that match the boxes above.",
+ "caption": "Overview of one TEMPO training step. For each training instance (x, t, y), the policy πθ generates G completions, each parsed into a structured output with an evidence list, reasoning, and prediction. A date-plausibility verifier counts leaked claims per completion. The core design contribution is the group-level mode gate: if any completion in the group contains a leaked claim, the entire group enters leakage mode with an exponential penalty reward (Eq. 3); only when all completions are clean does the group enter performance mode to optimize task accuracy (Eq. 4). This hard separation ensures leakage elimination is a prerequisite for performance optimization. The resulting rewards drive a clipped GRPO policy update.",
+ "caption_source": "pdf",
+ "abstract": "Backtesting large language models on historical events requires reasoning exclusively from information available before a specified cutoff date. Yet models routinely leak post-cutoff knowledge from pre-training into their reasoning, inflating apparent accuracy and undermining evaluation validity. Prompt-based constraints fail when suppressed content is causally related to the prediction, and knowledge unlearning cannot address this problem because temporal compliance is instance-specific: the same fact may be legitimate evidence for one cutoff date and a violation for another. Rather than erasing knowledge, the model must learn temporal discipline: selecting evidence conditioned on each instance's cutoff date. We propose TEMPO (Temporal Enforcement via Mode-separated Policy Optimization), which trains this discipline via two contributions: (1) a two-mode reward where a leakage mode drives post-cutoff claims to zero as a hard prerequisite before a performance mode optimizes task performance; and (2) a GRPO-based training pipeline that enables the model to discover temporally valid reasoning strategies. We prove that training monotonically decreases leakage, converges to the leak-free optimum, and improves task performance once compliance is achieved. On three prediction tasks and two models, TEMPO reduces leakage from 2~13% to 0.6~3.7% across all conditions, with task performance improving 6~13% where strong pre-cutoff signals exist and maintained where the prediction task is inherently difficult from valid information alone.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=uBLxMX8IFP",
+  "arxiv": "https://arxiv.org/abs/2605.18843",
+  "pdf": "https://arxiv.org/pdf/2605.18843",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/148926",
+  "code": null
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 2,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.93
+}

@@ -1,0 +1,55 @@
+{
+ "id": "iclr26-2571",
+ "title": "Test-Time Training Done Right",
+ "authors": [
+  "Tianyuan Zhang",
+  "Sai Bi",
+  "Yicong Hong",
+  "Kai Zhang",
+  "Fujun Luan",
+  "Songlin Yang",
+  "Kalyan Sunkavalli",
+  "William Freeman",
+  "Hao Tan"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Algorithms",
+ "role": "teaser-result",
+ "role2": null,
+ "claim": "Using much larger update chunks raises hardware utilization, enabling larger state sizes and better performance in less training time.",
+ "layout": "4 plot panels in a row, each with caption title below; ours in red",
+ "tags": [
+  "efficiency",
+  "scaling",
+  "throughput",
+  "test-time-training",
+  "long-context"
+ ],
+ "style": [
+  "plot",
+  "colorful",
+  "minimal"
+ ],
+ "description": "A single horizontal strip of four rounded-card panels, each holding a plot with a bold caption beneath. (a) GPU Throughput is a pair of bar charts for H100 and A100 comparing TTT-MLP, Mamba and Ours in TFLOPS, with a dashed blue line marking theoretical peak. Ours is far taller than the others (515 vs 31 and 221 on H100). (b) Efficient state scaling is a log-log line plot of tokens per second against state size. The red Ours line sits well above the gold and green original TTT lines. (c) Effective state scaling is a scatter of validation loss against state size, with blue stars falling below a dashed orange trend line. (d) Training Efficiency plots PSNR against wallclock time, with the red and blue curves rising faster than the gold and light-blue baselines.",
+ "caption": "Using larger chunk sizes significantly improves GPU utilization compared to the original test-time training (TTT) method that even uses customized kernels (a). This enhanced utilization enables efficient and effective scaling to larger state sizes (b), (c), leading to better overall performance in less wall-clock time (d). The dotted line in (a) is the theoretical peak BF16 throughput of the GPU. Panel (c) measure average validation loss of the last 2K tokens in sequences processed by a LaCT language model across varying state sizes, demonstrating benefits of larger state size. Panel (d) compares performance versus training time across different baselines on the novel view synthesis benchmark. Further experimental details can be found in Sec. C.4.",
+ "caption_source": "pdf",
+ "abstract": "Test-Time Training (TTT) models context dependencies by adapting part of the model's weights (referred to as fast weights) during inference. This fast weight, akin to recurrent states in RNNs, stores temporary memories of past tokens in the current sequence. Existing TTT methods struggled to show effectiveness in handling long-context data, due to their inefficiency on modern GPUs. The TTT layers in many of these approaches operate with extremely low FLOPs utilization (often <5%) because they deliberately apply small online minibatch sizes (e.g., updating fast weights every 16 or 64 tokens). Moreover, a small minibatch implies fine-grained block-wise causal dependencies in the data, unsuitable for data beyond 1D ordered sequences, like sets or N-dimensional grids such as images or videos. In contrast, we pursue the opposite direction by using an extremely large chunk update, ranging from 2K to 1M tokens across tasks of varying modalities, which we refer to as Large Chunk Test-Time Training (LaCT). It improves hardware utilization by orders of magnitude, and more importantly, facilitates scaling of nonlinear state size (up to 40% of model parameters), hence substantially improving state capacity, all without requiring cumbersome and error-prone kernel implementations. It also allows easy integration of sophisticated optimizers, e.g. Muon for online updates. We validate our approach across diverse modalities and tasks, including novel view synthesis with image set, language models, and auto-regressive video diffusion. Our approach can scale up to 14B-parameter AR video diffusion model on sequences up to 56K tokens. In our longest sequence experiment, we perform novel view synthesis with 1 million context length. We hope this work will inspire and accelerate new research in the field of long-context modeling and test-time training. Website: https://tianyuanzhang.com/projects/ttt-done-right",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=Tb9qAxT3xv",
+  "arxiv": "https://arxiv.org/abs/2505.23884",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/ffbfff81fb78e4bb558273b91e12e318-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/ffbfff81fb78e4bb558273b91e12e318-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10009303",
+  "code": "https://tianyuanzhang.com/projects/ttt-done-right/"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/iclr26-2571.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/iclr26-2571.webp",
+ "figure_page": 2,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.9
+}

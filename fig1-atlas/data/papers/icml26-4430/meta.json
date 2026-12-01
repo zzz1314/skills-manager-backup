@@ -1,0 +1,53 @@
+{
+ "id": "icml26-4430",
+ "title": "ManifoldKV: Training-Free KV Cache Compression via Euclidean Outlier Detection",
+ "authors": [
+  "Debajyoti Datta",
+  "Trishala Neeraj",
+  "Bibek Paudel",
+  "Vyom Sharma",
+  "subhabrata mukherjee"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": null,
+ "role": "concept",
+ "role2": "prior-vs-ours",
+ "claim": "Angle-only scoring misses magnitude outliers that distance-based scoring catches, and a single global centroid loses meaning as context grows.",
+ "layout": "3 panels, left-to-right, shared 2-D axes, color-coded outlier markers",
+ "tags": [
+  "geometric-intuition",
+  "outlier-detection",
+  "kv-cache",
+  "scoring-metric",
+  "centroid-dilution"
+ ],
+ "style": [
+  "minimal",
+  "colorful",
+  "plot"
+ ],
+ "description": "Three side-by-side 2-D sketches, each on its own axes, with bold titles (the first two titles overlap slightly). Panels (a) and (b) show the same layout. A gray cluster of common tokens sits around a black centroid dot with a dashed gray arrow μ. A blue square (angular outlier) lies up and to the left, and a red triangle (critical token) lies far to the right along nearly the same direction as μ. In (a), angle arcs θ_B and θ_A are drawn, and red text says cos θ_A≈1 → Evict!. In (b), the arrows are labeled with distances d_B and d_A, and the red text says Keep!. Panel (c) contrasts a 4K context, with a tight cluster and a clear red outlier at distance d, against a 64K context, with many scattered clusters and similar dashed distances d to every point. A legend runs along the bottom. The eye goes first to the red and blue outliers.",
+ "caption": "Geometric Intuition and the Centroid Dilution Problem. (a) Cosine similarity (KeyDiff) captures only angular deviation—Token A (a radial outlier with kA = 2µ) has cos θA ≈1 and is incorrectly evicted. (b) L2 distance (ManifoldKV) captures both angular and radial deviation, correctly retaining both outliers. (c) The Centroid Dilution Problem: at short contexts (4K), tokens cluster around few themes and the centroid µ is meaningful—outliers are clearly separable. At long contexts (>64K), tokens span many clusters; the centroid converges to a meaningless grand mean where all tokens appear equidistant.",
+ "caption_source": "pdf",
+ "abstract": "Long-context inference is constrained by KV-cache memory, which grows linearly with sequence length; KV-cache compression therefore hinges on reliably selecting which past tokens to retain. Most geometry-based eviction methods score keys by cosine similarity to a global centroid, but cosine is scale-invariant and can discard magnitude cues that distinguish semantically salient tokens. We propose ManifoldKV, a training-free scorer that ranks tokens by Euclidean distance to the key centroid, capturing both angular and radial deviations. On the RULER benchmark, ManifoldKV achieves 95.7% accuracy at 4K-16K contexts with 20% compression; matching the best geometric baseline while improving robustness in two regimes where cosine scoring fails. First, on multi-key retrieval, ManifoldKV reduces directional collisions, achieving 92.4% vs KeyDiff's 77.0% (+15.4 points) on 3-key NIAH at 50% compression. Second, to address dilution and performance collapse of global centroids at 64K context, we introduce WindowedManifoldKV, which restores accuracy to 84.3% at 25% compression, a 49-point recovery over global L2 and +3.2 points over KeyDiff. The method requires only 3 lines of code and works across 4 architectures without tuning.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=fo77TzkulW",
+  "arxiv": "https://arxiv.org/abs/2602.08343",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/datta26b/datta26b.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/datta26b.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/62526",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/icml26-4430.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/icml26-4430.webp",
+ "figure_page": 1,
+ "qc_flags": [
+  "bad-crop"
+ ],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.6
+}

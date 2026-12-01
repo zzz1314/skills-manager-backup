@@ -1,0 +1,54 @@
+{
+ "id": "icml26-1260",
+ "title": "RaBiT: Residual Aware Binarization Training for Accurate and Efficient LLMs",
+ "authors": [
+  "Youngcheon You",
+  "Banseok Lee",
+  "Minseop Choi",
+  "Seonyoung Kim",
+  "Hyochan Chong",
+  "Changdong Kim",
+  "Youngmin Kim",
+  "Dongkyu Kim"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Large Language Models",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "Each binary path is derived on the fly from one shared weight as a residual of the previous, then run in parallel and trained jointly.",
+ "layout": "3 panels, left-to-right, dotted dividers, color-coded flow legend on top",
+ "tags": [
+  "residual-binarization",
+  "quantization-aware-training",
+  "shared-weights",
+  "matmul-free",
+  "efficiency"
+ ],
+ "style": [
+  "icon-heavy",
+  "colorful",
+  "minimal"
+ ],
+ "description": "A three-panel diagram under a legend bar that defines dotted blue (dynamic compute), solid black (forward) and dashed green (backward) flows, plus lightning, sign-function brackets and flame icons. Panel (a) shows a full-precision weight W_FP, a gradient square, feeding the first binary path (scales g1 and h1 around a sign-bracketed matrix). A subtraction node then computes the residual W_FP − Ŵ1 for the second path. Panel (b) shows the inference forward pass: input X splits into two parallel branches, each with g, a black-and-white binary matrix B and h. The branches are summed (⊕) into output Y, and the greyed W_FP shows it is unused. Panel (c) shows green dashed gradient arrows from loss L flowing back to the scales and W_FP, with flame icons marking the learnable parts. The eye goes first to the gradient weight blocks and the colored arrows.",
+ "caption": "Overview of the RaBiT Training Framework. (a) Dynamic Compute Process: During training, binary paths are dynamically derived from a shared weight WFP to enforce a residual hierarchy. (b) Forward Pass: For inference, these paths execute in parallel for matmul-free efficiency. (c) Backward Pass: Gradients from the loss L update both the learnable scales (gi, hi) and the shared WFP.",
+ "caption_source": "pdf",
+ "abstract": "Efficient deployment of large language models (LLMs) requires extreme quantization, forcing a critical trade-off between low-bit efficiency and performance. Residual binarization enables hardware-friendly, matmul-free inference by stacking binary ($\\pm$1) layers, but is plagued by pathological feature co-adaptation. We identify a key failure mode, which we term inter-path adaptation: during quantization-aware training (QAT), parallel residual binary paths learn redundant features, degrading the error-compensation structure and limiting the expressive capacity of the model. While prior work relies on heuristic workarounds (e.g., path freezing) that constrain the solution space, we propose RaBiT, a novel quantization framework that resolves co-adaptation by algorithmically enforcing a residual hierarchy. Its core mechanism sequentially derives each binary path from a single shared full-precision weight, which ensures that every path corrects the error of the preceding one. This process is stabilized by a robust initialization that prioritizes functional preservation over mere weight approximation. RaBiT redefines the 2-bit accuracy-efficiency frontier: it achieves state-of-the-art performance, rivals even hardware-intensive Vector Quantization (VQ) methods, and delivers a $4.49\\times$ inference speed-up over full-precision models on an RTX 4090. Code is available at https://github.com/SamsungLabs/RaBiT.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=BypcZOrSUV",
+  "arxiv": "https://arxiv.org/abs/2602.05367",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/you26b/you26b.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/you26b.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/65601",
+  "code": "https://github.com/SamsungLabs/RaBiT"
+ },
+ "license": "http://creativecommons.org/licenses/by-nc-nd/4.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.9
+}

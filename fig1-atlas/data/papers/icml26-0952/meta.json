@@ -1,0 +1,49 @@
+{
+ "id": "icml26-0952",
+ "title": "AG-REPA: Causal Layer Selection for Representation Alignment in Audio Flow Matching",
+ "authors": [
+  "Pengfei Zhang",
+  "Tianxin Xie",
+  "Yang Minghao",
+  "Li Liu"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Applications->Language, Speech and Dialog",
+ "role": "analysis-finding",
+ "role2": null,
+ "claim": "Where a network stores information differs from where it causally drives output, so fixed-depth heuristics for supervising layers are suboptimal.",
+ "layout": "2 side-by-side heatmaps, shared axes, dashed highlight boxes with labels",
+ "tags": [
+  "heatmap",
+  "layer-attribution",
+  "representation-alignment",
+  "store-contribute-dissociation",
+  "interpretability"
+ ],
+ "style": [
+  "plot",
+  "colorful"
+ ],
+ "description": "Two side-by-side heatmaps share the same axes: layer depth (1–24) on x and diffusion time t (0–1) on y. Panel (a), titled 'Representation: What the Network Knows', uses a viridis colormap for LASP score. It is purple and blue across shallow and middle layers and bright yellow in layers about 21–24. A white dashed box labeled 'Semantic Storage' marks those deep layers. Panel (b), titled 'Contribution: What the Network Uses', uses a magma colormap for FoG-A score. It is mostly black except for a bright cyan-boxed strip at layers 1–3 labeled 'Causal Driver'. A yellow dashed box labeled 'Dynamic Transition' marks a purple blob in layers 6–12 around t≈0.5. The right side is labeled 'Low Contribution'. Each panel has its own colorbar. The eye goes first to the bright yellow and cream strips, which sit at opposite ends of the depth axis.",
+ "caption": "The Spatiotemporal Anatomy of SCD. We visualize the layer-wise dynamics across diffusion time steps (t = 0 →1). (a) Representation: LASP reveals teacher-dependent storage reservoirs: semantic storage is strongest in deep layers, while acoustic/event storage can shift toward middle layers under dense acoustic conditioning. (b) Contribution: In contrast, FoG-A reveals a dynamic functional landscape. Early layers (L1–3) act as strong Causal Drivers, and a Dynamic Transition emerges in the middle layers (L6–12) during the intermediate denoising phase (t ≈0.5). Key Insight: The mismatch between teacher-similarity peaks and velocity-field attribution explains why fixed-depth alignment heuristics can be suboptimal.",
+ "caption_source": "pdf",
+ "abstract": "REPresentation Alignment (REPA) improves the training of generative flow models by aligning intermediate hidden states with pretrained teacher features, but its effectiveness in token-conditioned audio Flow Matching critically depends on the choice of supervised layers, which is typically made heuristically based on the depth. In this work, we introduce Attribution-Guided REPresentation Alignment (AG-REPA), a novel causal layer selection strategy for representation alignment in audio Flow Matching. Firstly, we find that layers that best store semantic/acoustic information (high teacher-space similarity) are not necessarily the layers that contribute most to the velocity field that drives generation, and we call it Store-Contribute Dissociation (SCD). To turn this insight into an actionable training guidance, we propose a forward-only gate ablation (FoG-A) that quantifies each layer's causal contribution via the induced change in the predicted velocity field, enabling sparse layer selection and adaptive weighting for alignment. Across unified speech and general-audio training (LibriSpeech + AudioSet) under different token-conditioning topologies, AG-REPA consistently outperforms REPA baselines. Overall, our results show that alignment is most effective when applied to the causally dominant layers that drive the velocity field, rather than to layers that are representationally rich but functionally passive.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=93Yh3Mvg37",
+  "arxiv": "https://arxiv.org/abs/2603.01006",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/zhang26gw/zhang26gw.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/zhang26gw.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/65899",
+  "code": "https://github.com/zpforlove/AG-REPA"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/icml26-0952.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/icml26-0952.webp",
+ "figure_page": 2,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.9
+}

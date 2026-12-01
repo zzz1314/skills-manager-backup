@@ -1,0 +1,50 @@
+{
+ "id": "neurips26-5477",
+ "title": "MedFlowSeg: Flow Matching for Medical Image Segmentation with Frequency-Aware Attention",
+ "authors": [
+  "Zhi Chen",
+  "Runze Hu",
+  "Le Zhang"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Computer Vision->Segmentation",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "Generation is a continuous noise-to-label transport, guided by an image-conditioned network that predicts the velocity field and supervises training.",
+ "layout": "Nested dashed module over a bottom trajectory arrow, left-to-right, math beneath arrows",
+ "tags": [
+  "flow-matching",
+  "conditional-generation",
+  "segmentation",
+  "velocity-prediction",
+  "pipeline"
+ ],
+ "style": [
+  "icon-heavy",
+  "math-heavy",
+  "colorful",
+  "photo/real data"
+ ],
+ "description": "A wide diagram with a legend at top left. The legend maps a blue hourglass to Condition Network, a pink hourglass to Flow Network, a bold blue down arrow to Condition Injection, and an orange double arrow to Velocity Loss. The centre is a blue dashed box titled MedFlowSeg. Top row, right to left: a cardiac MRI labelled 'cond I' feeds the blue Condition Network, which outputs an 'Aux. Seg.' mask. A thick blue arrow injects the condition into the pink Flow Network below. Bottom row, left to right: noisy x_t goes into the Flow Network, which outputs predicted velocity û_t. An orange double arrow links û_t to the target u_t. Below, a long black trajectory arrow runs from the noise image x_0 at far left to the segmentation x_1 at far right. Curved arrows branch up from it to x_t and u_t, with the formulas x_t=(1-t)x_0+t and u_t=dx_t/dt=x_1-x_0.",
+ "caption": "Overview of the proposed MedFlowSeg pipeline. The generative process is defined as a continuous trajectory from a random noise prior x0 to the final segmentation label x1. At a given time step t, the intermediate state xt is generated. The raw medical image I is processed by a Condition Network to provide structural and semantic guidance to the Flow Network. The model takes xt, I, and t as inputs to predict the image-guided velocity ˆut. During training, the model is optimized by minimizing the velocity loss between ˆut and the target velocity ut = x1 −x0, together with an auxiliary segmentation loss applied on the condition branch.",
+ "caption_source": "pdf",
+ "abstract": "Flow matching has recently emerged as a principled framework for learning continuous-time transport maps, enabling efficient ODE-based sampling without relying on stochastic diffusion processes. While generative modeling has shown promise for medical image segmentation, particularly in capturing uncertainty and complex anatomical variability, existing approaches are predominantly based on diffusion models, which require iterative sampling and incur substantial computational overhead. In this work, we propose MedFlowSeg, a conditional flow matching framework that formulates medical image segmentation as learning a time-dependent vector field that transports a simple prior distribution to the target segmentation distribution. Compared to diffusion-based methods, our formulation enables more efficient inference through solving an ordinary differential equation, while preserving the flexibility of generative modeling. To effectively incorporate conditional information, we introduce a dual-conditioning mechanism. Specifically, we propose a Dual-Branch Spatial Attention (DB-SA) module to inject multi-frequency structural priors, and a Frequency-Aware Attention (FA-Attention) module to model interactions between spatial and spectral representations via discrepancy-aware fusion and time-dependent modulation. These components improve the alignment between noisy intermediate states and clean semantic features, leading to better structural consistency and boundary delineation. We conduct extensive experiments across multiple medical imaging modalities, where MedFlowSeg consistently outperforms prior state-of-the-art (SOTA) baselines, including diffusion-based and flow-based methods.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=bf3XH3GbLU",
+  "arxiv": "https://arxiv.org/abs/2604.19675",
+  "pdf": "https://arxiv.org/pdf/2604.19675",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/151266",
+  "code": "https://zrs03.github.io/MedFlowSeg/"
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 2,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.93
+}

@@ -1,0 +1,52 @@
+{
+ "id": "iclr26-0971",
+ "title": "One-Prompt Strikes Back: Sparse Mixture of Experts for Prompt-based Continual Learning",
+ "authors": [
+  "Minh Le",
+  "Bao-Ngoc Dao",
+  "Huy Nguyen",
+  "Quyen Tran",
+  "Anh Nguyen",
+  "Nhat Ho"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "General Machine Learning->Transfer, Multitask and Meta-learning",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "A shared prompt split into experts is sparsely activated per input via scored, noised top-K selection inside standard attention.",
+ "layout": "Single large diagram, bottom-to-top and left-to-right flow, legend at bottom right",
+ "tags": [
+  "sparse-mixture-of-experts",
+  "prompt-tuning",
+  "continual-learning",
+  "top-k-routing",
+  "attention-architecture"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy",
+  "minimal"
+ ],
+ "description": "A block diagram of one attention head. At the bottom, the input embeddings X feed two paths. An averaged embedding goes to a learnable key prompt P^K, which produces a row of prompt-expert scores. These scores are compared with an activation-frequency bar chart on a light blue panel. Noise is added to the scores for frequently used experts. A TopK score selection then picks the active experts, and the result is expanded by row into the prompt attention matrix. That matrix sits next to the pre-trained attention matrix, which comes from frozen W^Q and W^K. A softmax and a multiply combine the attention with stacked prompt and pre-trained value experts, which come from P^V and W^V. Pink, red, blue and magenta cells mark inactive, active, pre-trained and noised components. Flame and snowflake icons mark learnable and frozen parts. A legend sits at the bottom right. The eye goes first to the large pink and blue grids in the middle.",
+ "caption": "SMoPE Implementation in Attention Layers. The attention mechanism for each head is composed of both pre-trained and prompt components. The pre-trained attention matrix Apre-trained l , we first calculate the average input representation ˜x, and evaluate the scores for all prompt experts. During training, frequently activated prompt experts are penalized by applying an adaptive noise to their scores, which promotes exploration of underutilized experts for new tasks while preserving essential knowledge in critical experts. A Top-K selection operator then identifies the most relevant experts based on these adjusted scores. The selected scores are row-expanded to form ˜Aprompt",
+ "caption_source": "pdf",
+ "abstract": "Prompt-based methods have recently gained prominence in Continual Learning (CL) due to their strong performance and memory efficiency. A prevalent strategy in this paradigm assigns a dedicated subset of prompts to each task, which, while effective, incurs substantial computational overhead and causes memory requirements to scale linearly with the number of tasks. Conversely, approaches employing a single shared prompt across tasks offer greater efficiency but often suffer from degraded performance due to knowledge interference. To reconcile this trade-off, we propose SMoPE, a novel framework that integrates the benefits of both task-specific and shared prompt strategies. Inspired by recent findings on the relationship between Prefix Tuning and Mixture of Experts (MoE), SMoPE organizes a shared prompt into multiple \"prompt experts\" within a sparse MoE architecture. For each input, only a select subset of relevant experts is activated, effectively mitigating interference. To facilitate expert selection, we introduce a prompt-attention score aggregation mechanism that computes a unified proxy score for each expert, enabling dynamic and sparse activation. Additionally, we propose an adaptive noise mechanism to encourage balanced expert utilization while preserving knowledge from prior tasks. To further enhance expert specialization, we design a prototype-based loss function that leverages prefix keys as implicit memory representations. Extensive experiments across multiple CL benchmarks demonstrate that SMoPE consistently outperforms task-specific prompt methods and achieves performance competitive with state-of-the-art approaches, all while significantly reducing parameter counts and computational costs.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=B8eIc9783S",
+  "arxiv": "https://arxiv.org/abs/2509.24483",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/099ba28b20462dac7bf057d21c27a011-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/099ba28b20462dac7bf057d21c27a011-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10010971",
+  "code": "https://github.com/Minhchuyentoancbn/SMoPE"
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 5,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.93
+}

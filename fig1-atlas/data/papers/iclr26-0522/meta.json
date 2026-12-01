@@ -1,0 +1,59 @@
+{
+ "id": "iclr26-0522",
+ "title": "Flow2GAN: Hybrid Flow Matching and GAN with Multi-Resolution Network for Few-step High-Fidelity Audio Generation",
+ "authors": [
+  "Zengwei Yao",
+  "Wei Kang",
+  "Han Zhu",
+  "Liyong Guo",
+  "Lingxuan Ye",
+  "Fangjun Kuang",
+  "Weiji Zhuang",
+  "Zhaoqing Li",
+  "Zhifeng Han",
+  "Long Lin",
+  "Daniel Povey"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Applications->Language, Speech and Dialog",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "A two-stage recipe first learns generative modeling with a regression-style objective, then initializes a few-step generator from it and fine-tunes it adversarially.",
+ "layout": "2 panels split by a vertical dashed line, left-to-right, bottom-to-top data flow in each panel, a block 'Initialize' arrow bridging the stages, stage labels in dashed boxes at the bottom",
+ "tags": [
+  "two-stage-training",
+  "flow-matching",
+  "gan-fine-tuning",
+  "few-step",
+  "audio-generation",
+  "initialization",
+  "generative"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy",
+  "math-heavy"
+ ],
+ "description": "The figure has two panels separated by a vertical dashed line. The left panel, Stage 1 (Flow Matching training), shows a green box labeled 'Flow Matching endpoint estimator g_θ(x_t, t|c)'. Its inputs are a time variable t ~ U[0,1] and a condition c (Mel-spectrograms or discrete audio tokens), shown as yellow circles. Noise x0 and data x1 waveforms merge into the interpolated waveform x_t = (1-t)x0 + t x1. The box outputs a predicted endpoint waveform x̂1. A large dashed blue 'Initialize' arrow points right to Stage 2 (GAN fine-tuning). There, a green 'Few-step generator G_θ^N(x0|c)' takes noise x0 and condition c and outputs x̂1. A pink 'Discriminators' box compares x̂1 with real x1 and outputs Real/Fake. Blue waveform glyphs show the signals, and the labels are bold serif text.",
+ "caption": "Overall framework of Flow2GAN.",
+ "caption_source": "latex",
+ "abstract": "Existing dominant methods for audio generation include Generative Adversarial Networks (GANs) and diffusion-based methods like Flow Matching. GANs suffer from slow convergence during training, while diffusion methods require multi-step inference that introduces considerable computational overhead. In this work, we introduce Flow2GAN, a two-stage framework that combines Flow Matching training for learning generative capabilities with GAN fine-tuning for efficient few-step inference. Specifically, given audio's unique properties, we first improve Flow Matching for audio modeling through: 1) reformulating the objective as endpoint estimation, avoiding velocity estimation difficulties when involving empty regions; 2) applying spectral energy-based loss scaling to emphasize perceptually salient quieter regions. Building on these Flow Matching adaptations, we demonstrate that a further stage of lightweight GAN fine-tuning enables us to obtain few-step (e.g., 1/2/4 steps) generators that produce high-quality audio. In addition, we develop a multi-branch network architecture that processes Fourier coefficients at different time-frequency resolutions, which improves the modeling capabilities compared to prior single-resolution designs. Experimental results indicate that our Flow2GAN delivers high-fidelity audio generation from Mel-spectrograms or discrete audio tokens, achieving highly favorable quality-efficiency trade-offs compared to existing state-of-the-art GAN-based and Flow Matching-based methods. Online demo samples are available at https://flow2gan.github.io, and the source code is released at https://github.com/k2-fsa/Flow2GAN.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=5eTpRIULtb",
+  "arxiv": "https://arxiv.org/abs/2512.23278",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/01f819fa28564f5ba4039658b4e43c69-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/01f819fa28564f5ba4039658b4e43c69-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10011439",
+  "code": "https://github.com/k2-fsa/Flow2GAN"
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 2,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.93
+}

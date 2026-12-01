@@ -1,0 +1,53 @@
+{
+ "id": "iclr26-1493",
+ "title": "TurboBoA: Faster and Exact Attention-aware Quantization without Backpropagation",
+ "authors": [
+  "Junhan Kim",
+  "Yeo Jeong Park",
+  "Seungwoo Son",
+  "Chungman Lee",
+  "Ho-young Kim",
+  "Joonyoung Kim",
+  "Yongkweon Jeon"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Everything Else",
+ "role": "prior-vs-ours",
+ "role2": "concept",
+ "claim": "Prior methods either process all units jointly without correction or fully sequentially with it; ours groups units to keep correction while reducing sequential steps.",
+ "layout": "3 stacked/offset panels (a)-(c), block bars split into numbered segments; cropped",
+ "tags": [
+  "quantization",
+  "efficiency",
+  "sequential-vs-joint",
+  "error-compensation",
+  "post-training"
+ ],
+ "style": [
+  "minimal"
+ ],
+ "description": "A black-and-white schematic comparing the order in which output channels are quantized by three methods. Panel (a), GPTQ, at top left, shows one long rectangle under a curly brace labeled 'out-channels', containing a single circled number 1, meaning all channels are quantized in one joint step. At top right, a second rectangle is divided into narrow cells numbered 1, 2, 3, 4, which shows the fully sequential, one-channel-at-a-time order. Below, a third rectangle is split into wider cells numbered 1, 2, 3, which shows groups of N channels quantized jointly. Only circled numerals and thin outlines are used, with no color. The eye goes first to the long GPTQ bar and brace. The image is cut off at the right and bottom, so the (b) and (c) labels are missing.",
+ "caption": "Quantization orders in GPTQ, BOA, and the proposed TURBOBOA. (a) GPTQ quantizes all out-channels jointly but without error correction. (b) BOA compensates for the quantization error but requires fully sequential processing across out-channels. (c) TURBOBOA reduces sequential operations by quantizing multiple N out-channels jointly while still applying error compensation.",
+ "caption_source": "pdf",
+ "abstract": "The rapid growth of large language models (LLMs) has heightened the importance of post-training quantization (PTQ) for reducing memory and computation costs. Among PTQ methods, GPTQ has gained significant attention for its efficiency, enabling billion-scale LLMs to be quantized within a few GPU hours. However, GPTQ's assumption of layer-wise independence leads to severe accuracy drops in low-bit regimes. Recently, BoA improved upon GPTQ by incorporating inter-layer dependencies within attention modules, but its reliance on sequential quantization across all out-channels makes it substantially less efficient. In this paper, we propose TurboBoA, a new backpropagation-free PTQ algorithm that preserves the accuracy benefits of BoA while significantly accelerating the process. The proposed TurboBoA introduces three key innovations: (i) joint quantization of multiple out-channels with a closed-form error compensation rule, which reduces sequential bottlenecks and yields more than a three-fold speedup; (ii) a correction mechanism for errors propagated from preceding quantized layers; and (iii) adaptive grid computation with coordinate descent refinement to maintain alignment during iterative updates. Extensive experiments demonstrate that TurboBoA delivers substantial acceleration over BoA while consistently improving accuracy. When combined with outlier suppression techniques, it achieves state-of-the-art results in both weight-only and weight-activation quantization. The code will be available at https://github.com/SamsungLabs/TurboBoA.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=HA0TnV8r7x",
+  "arxiv": "https://arxiv.org/abs/2602.04929",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/dd3bd4e35cdd224ed2153a996f41077f-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/dd3bd4e35cdd224ed2153a996f41077f-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10010426",
+  "code": "https://github.com/samsunglabs/turboboa"
+ },
+ "license": "http://creativecommons.org/licenses/by-nc-nd/4.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 3,
+ "qc_flags": [
+  "bad-crop"
+ ],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.6
+}

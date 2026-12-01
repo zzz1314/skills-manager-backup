@@ -1,0 +1,52 @@
+{
+ "id": "iclr26-2639",
+ "title": "Mitigating Noise Shift in Denoising Generative Models with Noise Awareness Guidance",
+ "authors": [
+  "Jincheng Zhong",
+  "Boyuan Jiang",
+  "Xin Tao",
+  "Pengfei Wan",
+  "Kun Gai",
+  "Mingsheng Long"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Computer Vision->Image and Video Generation",
+ "role": "analysis-finding",
+ "role2": "problem-setup",
+ "claim": "Sampling-time posterior estimates of the noise level are systematically biased toward higher noise than those from training data, revealing a pervasive misalignment.",
+ "layout": "3 panels side by side, shared noise-level axis arrow, dashed mean lines",
+ "tags": [
+  "noise-shift",
+  "diffusion-models",
+  "train-inference-mismatch",
+  "density-estimation",
+  "systematic-bias"
+ ],
+ "style": [
+  "plot",
+  "minimal",
+  "colorful"
+ ],
+ "description": "Three side-by-side kernel density plots share a horizontal arrow axis running from pure noise t=1.0 on the left to clean data t=0 on the right. Each panel is labeled below with a prior noise level: (a) 0.70, (b) 0.50, (c) 0.30. In each panel a yellow curve (posterior of the noise level given sampled intermediate states) sits to the left of an orange curve (posterior given states interpolated from training data). Dashed vertical lines mark each curve's mean and the true prior value in black. A legend at top right lists the three mean values: yellow 0.712, orange 0.695 and black 0.700 in panel (a), with similar numbers in (b) and (c). A color key for the two densities sits at the far right. The eye goes to the offset between the yellow and orange peaks.",
+ "caption": "Empirical observation of noise shift. Denoising generative models suffer from a training–inference misalignment, where the posterior estimation during sampling tends to lean toward larger noise levels. The yellow curves indicate the estimated probability density of the posterior pϕ,t(t | ˆx) for sampled intermediate states ˆx, while the orange curves indicate the posterior pϕ,t(t | x) for intermediate states x stochastically interpolated from training data x0 ∼pdata(x0) on ImageNet. The (a), (b), and (c) show comparisons between posterior estimates obtained at inference and training, for prior noise levels t = 0.7, 0.5, and 0.3, respectively. All density functions are estimated via kernel density estimation with 5,000 samples.",
+ "caption_source": "pdf",
+ "abstract": "Existing denoising generative models rely on solving discretized reverse-time SDEs or ODEs. In this paper, we identify a long-overlooked yet pervasive issue in this family of models: a misalignment between the pre-defined noise level and the actual noise level encoded in intermediate states during sampling. We refer to this misalignment as noise shift. Through empirical analysis, we demonstrate that noise shift is widespread in modern diffusion models and exhibits a systematic bias, leading to sub-optimal generation due to both out-of-distribution generalization and inaccurate denoising updates. To address this problem, we propose Noise Awareness Guidance (NAG), a simple yet effective correction method that explicitly steers sampling trajectories to remain consistent with the pre-defined noise schedule. We further introduce a classifier-free variant of NAG, which jointly trains a noise-conditional and a noise-unconditional model via noise-condition dropout, thereby eliminating the need for external classifiers. Extensive experiments, including ImageNet generation and various supervised fine-tuning tasks, show that NAG consistently mitigates noise shift and substantially improves the generation quality of mainstream diffusion models.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=UMBc0Ky20K",
+  "arxiv": "https://arxiv.org/abs/2510.12497",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/39b6b296c5d19b9bbf67a5320ff6117f-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/39b6b296c5d19b9bbf67a5320ff6117f-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10009232",
+  "code": null
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.9
+}

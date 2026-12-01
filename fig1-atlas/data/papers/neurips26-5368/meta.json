@@ -1,0 +1,51 @@
+{
+ "id": "neurips26-5368",
+ "title": "Inference-Time Refinement Closes the Synthetic-Real Gap in Tabular Diffusion",
+ "authors": [
+  "Eugenio Lomurno",
+  "Filippo Balzarini",
+  "Francesco Benelle",
+  "Francesca Pia Panaccione",
+  "Matteo Matteucci"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Generative Models and Autoencoders",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "A three-stage refinement pipeline that oversamples noise, guides denoising with a bidirectional set-distance gradient, then selects the best samples.",
+ "layout": "3 stage columns left-to-right, stacked guidance panel, legend strip along bottom",
+ "tags": [
+  "inference-time",
+  "guidance",
+  "diffusion",
+  "sample-selection",
+  "tabular-data"
+ ],
+ "style": [
+  "math-heavy",
+  "colorful",
+  "icon-heavy"
+ ],
+ "description": "A wide boxed diagram titled \"BCR: Bidirectional Chamfer Refinement\" with three numbered columns: I Oversampling, II Bidirectional Chamfer Guidance, III Refinement Selection. On the left, a noise point cloud D_noise and a real table D_real feed dashed arrows into the middle. The center is a stacked card showing a reverse-diffusion chain from x_t toward x_0, with a real batch x_r on the left and a Chamfer-gradient arrow below. An orange box holds the modified score equation. Below it, two blue and purple manifolds φ(x_r) and φ(x_t) merge into a Chamfer distance. On the right, the candidate table D_cand goes to two Chamfer Sampler boxes, with an optional f_GKD branch. They meet at an argmax box that outputs the final D_syn table. A four-column legend of symbols runs along the bottom. Color-coded tables carry the data through the stages.",
+ "caption": "TARDIS pipeline. Stage I draws an oversampled noise pool Dnoise of cardinality M · Nr from the latent space Z. Stage II denoises Dnoise via reverse diffusion, perturbing the score εθ(xt, t) with the gradient of the bidirectional Chamfer functional C between the current candidate batch xt and a real reference batch xr, projected through a representation map φ; this produces the candidate pool Dcand. Stage III selects Dsyn of cardinality K · Nr from Dcand via a Chamfer Sampler, optionally preceded by Generative Knowledge Distillation fGKD that relabels candidates with soft targets; the final variant is chosen by argmax over the validation utility U. The figure illustrates the BCR-headline configuration with β-VAE mapping and Chamfer Sampler. The full TARDIS framework generalizes Stage II to also support disabled-guidance and identity-mapping variants, and Stage III to a grid over five samplers (Section 3.3, Appendix D).",
+ "caption_source": "pdf",
+ "abstract": "Diffusion-based generators set the current state of the art for synthetic tabular data. These methods approach but rarely exceed real-data utility, and closing this synthetic-real gap has so far been pursued exclusively at training time, via architectural advances, scaling, and retraining of monolithic generators. The inference-time alternative, i.e., refining the outputs of a pre-trained backbone with parameters left untouched, has remained largely unexplored for tabular synthesis. We introduce TARDIS (Tabular generation through Refinement, Distillation, and Inference-time Sampling), an inference-time refinement framework that operates on a frozen pre-trained backbone, configured per dataset by a Tree-structured Parzen Estimator search over score-level guidance during reverse diffusion, with each trial's objective set by an inner grid search over post-hoc sample selectors and an optional soft-label distillation step. The search space encodes a single mathematical pattern we name Bidirectional Chamfer Refinement (BCR): the symmetric Chamfer functional between synthetic and real samples is minimized both continuously, via a score-level gradient, and discretely, via batch-ranking post-generation. The per-dataset search recovers BCR-aligned configurations on most datasets, evidence for BCR as the dominant refinement pattern. Across 15 binary, multiclass, and regression benchmarks TARDIS achieves a median +8.6% downstream-task improvement over models trained on real data (95% CI [+3.3, +16.4], Wilcoxon p=0.016, 11/15 strict wins) and improves over the TabDiff backbone on all 15 datasets (mean +12.9%, p<10^-4), matching the backbone on manifold fidelity, diversity, and sample-level privacy. Inference-time refinement of a pre-trained tabular diffusion backbone reaches and exceeds real-data utility in 1 to 80 minutes on a single consumer-grade GPU.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=b4cH8bQHbT",
+  "arxiv": "https://arxiv.org/abs/2605.06261",
+  "pdf": "https://arxiv.org/pdf/2605.06261",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/151371",
+  "code": "https://github.com/eugeniolomurno/tardis"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-5368.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-5368.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.93
+}

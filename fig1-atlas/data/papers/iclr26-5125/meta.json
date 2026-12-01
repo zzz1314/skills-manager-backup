@@ -1,0 +1,62 @@
+{
+ "id": "iclr26-5125",
+ "title": "MesaNet: Sequence Modeling by Locally Optimal Test-Time Training",
+ "authors": [
+  "Johannes von Oswald",
+  "Nino Scherrer",
+  "Seijin Kobayashi",
+  "Luca Versari",
+  "Songlin Yang",
+  "Maximilian Schlegel",
+  "Kaitlin Maile",
+  "Yanick Schimpf",
+  "Oliver Sieberling",
+  "Alexander Meulemans",
+  "Guillaume Lajoie",
+  "Rif A. Saurous",
+  "Charlotte Frenkel",
+  "Razvan Pascanu",
+  "Blaise Aguera y Arcas",
+  "Joao Sacramento"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Generative Models and Autoencoders",
+ "role": "pipeline",
+ "role2": "overview-framework",
+ "claim": "A model is built by stacking residual blocks whose sequence-mixing component can be swapped among recurrent rules while everything else stays fixed.",
+ "layout": "3 panels, left-to-right, dashed arrows zooming from block into sub-blocks",
+ "tags": [
+  "architecture",
+  "zoom-in",
+  "sequence-modeling",
+  "recurrent-layer",
+  "modular-swap"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy",
+  "minimal"
+ ],
+ "description": "Three gray rounded panels show the architecture at decreasing granularity. Panel (A), on the left, is a vertical residual block: RMSNorm, a orange Sequence mixing block, a residual add, RMSNorm, a blue MLP, and a second residual add, with skip connections on the left. A dashed blue arrow leads from the MLP to panel (B), a gated MLP with green Linear layers, a nonlinearity icon and a multiplication node. A dashed orange arrow from the sequence mixing block leads to panel (C), labeled 'MHA, xLSTM, Mamba2, DeltaNet or Mesa'. Panel (C) is the recurrent block. Green Linear layers feed yellow Conv layers, which produce k, q and v. Small gate icons sit on the k and q paths, and β and γ pass through sigmoids. All of these feed the orange Mesa Rule box, followed by RMSNorm and Linear. Colors are matched between the arrows and the modules they expand.",
+ "caption": "Model Architecture of the MesaNet. (A) We adopt the widespread decoder-only transformer architecture (Touvron et al., 2023) stacking N residual blocks of a channel mixing (B) and sequence mixing (C) components. (B) Channel mixing is a vanilla SwiGLU MLP. (C) Sequence mixing is performed by the Mesa layer. From its inputs, it generates keys, queries and values as well as input and forget strengths. These are then processed according to the Mesa Rule (Equation 7). We compare the MesaNet to models which share the exact same architecture and only change the sequence mixing rule to multi-head-attention (MHA), xLSTM, Mamba2 or (Gated) DeltaNet.",
+ "caption_source": "pdf",
+ "abstract": "Sequence modeling is currently dominated by causal transformer architectures that use softmax self-attention. Although widely adopted, transformers require scaling memory and compute linearly during inference. A recent stream of work linearized the softmax operation, resulting in powerful recurrent neural network (RNN) models with constant memory and compute costs such as DeltaNet, Mamba or xLSTM. These models can be unified by noting that their recurrent layer dynamics can all be derived from an in-context regression objective, approximately optimized through an online learning rule. Here, we join this line of work and introduce a numerically stable, chunkwise parallelizable version of the recently proposed Mesa layer (von Oswald et al., 2024), which could only run sequentially in time and was therefore not scalable. This layer again stems from an in-context loss, but which is now minimized to optimality at every time point using a fast conjugate gradient solver. Through an extensive suite of experiments study up to the billion-parameter scale, we show that optimal test-time training enables reaching lower language modeling perplexity and higher downstream benchmark performance than previous RNNs, especially on tasks requiring long context understanding. This performance gain comes at the cost of additional flops spent during inference time. Our results are therefore intriguingly related to recent trends of increasing test-time compute to improve performance -- here by spending compute to solve sequential optimization problems within the neural network itself.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=xa3OnTb6c3",
+  "arxiv": "https://arxiv.org/abs/2506.05233",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/2c3d5a4eff20d24390a445762d61bfbb-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/2c3d5a4eff20d24390a445762d61bfbb-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10006633",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/iclr26-5125.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/iclr26-5125.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.85
+}

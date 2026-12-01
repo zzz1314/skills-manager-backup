@@ -1,0 +1,51 @@
+{
+ "id": "neurips26-3248",
+ "title": "CompilerKV: Risk-Adaptive KV Cache Compression via Offline Experience Compilation",
+ "authors": [
+  "Ning Yang",
+  "Chengzhi Wang",
+  "Yibo Liu",
+  "Baoliang Tian",
+  "Haijun Zhang"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Attention Mechanisms",
+ "role": "analysis-finding",
+ "role2": "problem-setup",
+ "claim": "Signals that online methods estimate from one prompt are noisy, bimodal across components, and prompt-dependent, so they need aggregate treatment.",
+ "layout": "3 panels in a row, left-to-right, each labeled with a failure mode (E1–E3)",
+ "tags": [
+  "kv-cache",
+  "failure-modes",
+  "empirical-evidence",
+  "distribution-shift",
+  "calibration"
+ ],
+ "style": [
+  "plot",
+  "colorful",
+  "minimal"
+ ],
+ "description": "A single row of three plots, each titled with a hypothesized failure mode. Panel (a) is an overlaid histogram of raw attention scores. A narrow blue low-noise prompt distribution sits against a red high-noise prompt distribution that is broader and shifted left. A wide grey scale-biased head distribution has a long tail out to 5. Panel (b) is a green histogram of per-head reliability weights, with a dotted vertical line at 1.0 marking the uniform baseline. It is bimodal. A tall cluster below 1 is annotated as noisy heads that are suppressed. A smaller cluster near 1.15 is annotated as retrieval-critical heads, with arrows. Panel (c) is a scatter of attention entropy against local perplexity on a log axis. Points are coloured on a green-to-red scale for the NLL gap under a fixed Top-k rule, and the reddish points are concentrated in the upper right. The eye goes first to the tall blue and green peaks.",
+ "caption": "Empirical evidence that E1–E3 are real, distinct failure modes on calibration data. (a) The same token’s attention score has very different distributions across prompts (low-noise vs. high-noise prompt) and across heads (a scale-biased head spans a much wider range), confirming E1. (b) The aggregated distribution of compiled head-reliability weights is bimodal: a substantial cluster of heads is consistently down-weighted (noise emitters), while a smaller cluster receives weights >1.1 (retrieval-critical), confirming E2. (c) The compression damage of a fixed Top-k rule (color: NLL gap to FullKV) varies systematically with attention entropy and local perplexity, confirming E3 as a prompt-level effect that no global k can absorb.",
+ "caption_source": "pdf",
+ "abstract": "Prefill-only KV compression freezes a token subset at the end of prefill and decodes from it without further eviction. The retention decision is therefore irreversible, yet existing methods estimate the corrective signals it relies on, per-head reliability and prompt-level compression sensitivity, online from a single noisy prompt. We argue this is the wrong statistical unit: these signals exhibit far higher cross-prompt regularity than within-prompt signal-to-noise. We introduce \\textsc{CompilerKV}, a KV-retention policy whose corrective tables are compiled offline from a calibration corpus, reducing online correction after the standard observation-window scan to $O(1)$ lookups plus a budget clamp. We find that compiled retention tables behave as portable architectural priors: rankings transfer across disjoint corpora on four backbones (mean Spearman $\\barÏ{=}0.90$), and direct model-to-model table transfer costs only $0.4$--$0.8$ LongBench points on average. At a 512-token budget, \\textsc{CompilerKV} attains compressed-SOTA on all four backbones, improving over the strongest prefill-only baseline by $+1.67$ points on average (task-bootstrap 95\\% CI $[+1.08,+2.37]$). Pressure regimes amplify the gap: under a fixed $512/32k$ cache ratio, \\textsc{CompilerKV} remains the strongest compressed method through 128k RULER ($\\sim\\!73$ vs.\\ FullKV $\\sim\\!79$, SnapKV $\\sim\\!38$); on 32k NIAH it reaches $0.89$ vs.\\ SnapKV $0.42$; and at 32k input, retaining only $1.56\\%$ of the prefill KV, batch-16 serving remains feasible where FullKV is OOM.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=MYIR2frWUj",
+  "arxiv": "https://arxiv.org/abs/2602.08686",
+  "pdf": "https://arxiv.org/pdf/2602.08686",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/153264",
+  "code": "https://github.com/Chengzhi-W/CompilerKV"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-3248.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-3248.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.85
+}

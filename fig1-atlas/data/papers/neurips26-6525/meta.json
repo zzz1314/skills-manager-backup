@@ -1,0 +1,50 @@
+{
+ "id": "neurips26-6525",
+ "title": "LLM–GNN Co-Teaching for Few-Shot Graph Learning",
+ "authors": [
+  "Zhuoyi Peng",
+  "Hanlin Gu",
+  "Lixin Fan",
+  "Yi Yang"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Graph Neural Networks",
+ "role": "prior-vs-ours",
+ "role2": "concept",
+ "claim": "Prior setups leave two weak models contradicting with no trusted teacher; tracking contradiction-to-agreement across rounds yields preference supervision without any golden teacher.",
+ "layout": "2 panels, left-to-right, red 'prior' box vs green round-by-round flow with feedback arrows",
+ "tags": [
+  "co-teaching",
+  "preference-optimization",
+  "pseudo-labels",
+  "no-golden-teacher",
+  "self-supervision"
+ ],
+ "style": [
+  "colorful",
+  "minimal",
+  "icon-heavy"
+ ],
+ "description": "The figure has two panels. The left panel has a pink background and is titled 'Previously: both weak, they contradict'. It shows a blue circle 'A' (weak GNN) and an orange circle 'C' (weak LLM) with a not-equal sign between them. Below them is a grey box asking 'who should be golden teacher?'. The right panel has a green background and is titled 'Round-by-round structure + RPL-PO'. A dashed red box for R_t shows 'A ≠ C, both weak'. An arrow passes through a teal 'co-teaching' box to a dashed green box for R_{t+1} showing 'B = B, peer-endorsed'. Orange curved arrows from the LLM nodes feed two beige boxes, 'prefer agree, reject contradict' and 'Preference Optimization'. A blue italic caption sits at the bottom. Red marks the failure and green marks the success.",
+ "caption": "Co-teaching without a golden teacher. A single round between two weak models leaves them contradicting on node v, with no way to choose which should serve as the golden teacher (left). After one more round of bidirectional co-teaching, both models evolve, and if they now agree on B, the LLM’s Rt contradicting answer C and Rt+1 peer-endorsed answer B together form a preference pair: the earlier self is rejected, the peer-endorsed self is preferred (right). The reward signal comes from the trajectory itself. No golden teacher, no human label, no reward model, no external judge.",
+ "caption_source": "pdf",
+ "abstract": "Text-attributed graphs (TAGs) underlie real-world applications such as citation networks, social media, and e-commerce. Few-shot graph learning on TAGs is hard: with only a handful of labels per class and the rest of the graph unannotated, neither GNNs nor LLMs can learn well on their own. GNNs read topology and fail on cold nodes; LLMs read text and fail on text-ambiguous nodes. Existing LLM-GNN methods all follow the same recipe: designate one model as the golden teacher and use its outputs (e.g., features or pseudo-labels) to supervise the other. We argue this golden-teacher assumption breaks under sparse supervision: neither model is golden, and treating either as such transfers its blind spots into the student. We therefore ask: can we avoid designating either model as the golden teacher, and still perform effective graph learning? We answer with LLM-GNN Co-Teaching, a bidirectional co-teaching framework in which neither model is fixed as teacher. The GNN and LLM exchange their most confident pseudo-labels under an architecture-specific small-loss criterion, and both update every round. Supervision is then mined from the trajectory: whenever a node moves from cross-model contradiction at round (t) to cross-model agreement at round (t+1), the LLM's two answers on the same input form a preference pair for DPO training. We call this Round-based Pseudo-Label Preference Optimization (RPL-PO). On six benchmarks, LLM-GNN Co-Teaching consistently outperforms GNN-as-Judge and all prior methods; improvements carry over to 5-shot and to zero-shot cross-dataset transfer. Error-structure analysis further shows that abandoning the golden-teacher assumption substantially improves the LLM's graph learning capability on challenging samples.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=iq83tsXsBG",
+  "arxiv": "https://arxiv.org/abs/2606.11583",
+  "pdf": "https://arxiv.org/pdf/2606.11583",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/150344",
+  "code": null
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.55
+}

@@ -1,0 +1,52 @@
+{
+ "id": "neurips26-4334",
+ "title": "SignRot: LLM Quantization with Massive Outlier-Aware Sign-Adjusted Rotation",
+ "authors": [
+  "Jaehun Gim",
+  "Jaewoo Kim",
+  "Gyuwan Kim",
+  "Seo Yeon Park"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Everything Else",
+ "role": "analysis-finding",
+ "role2": "before-after",
+ "claim": "A massive outlier makes standard rotation yield a fragmented bimodal distribution with empty bins, while sign adjustment collapses it into one contiguous mode.",
+ "layout": "2 side-by-side histograms, left-to-right, shared concept contrasted by x-range",
+ "tags": [
+  "quantization",
+  "outlier-handling",
+  "hadamard-rotation",
+  "distribution-shift",
+  "activation-histogram"
+ ],
+ "style": [
+  "plot",
+  "minimal",
+  "photo/real data"
+ ],
+ "description": "Two side-by-side blue histograms show token activation distributions in LLaMA2-7B layer 2 down_proj after rotation. The left panel, titled 'Randomized Hadamard Rotation', spans roughly -15 to 15 on the x-axis. It has two thin, tall spikes near -14.5 and +14.5 and a large empty gap between them, so the distribution is bimodal with many empty bins. The right panel, titled 'Sign-adjusted Hadamard Rotation', zooms into about 13.2 to 15.6. It shows one broad, filled, roughly unimodal mass with a bumpy profile. Y-axes show counts up to about 130. The plots use plain matplotlib styling in a single blue colour with no annotations or arrows. The eye goes first to the stark gap on the left, then to the filled hump on the right.",
+ "caption": "Distributions of token activations in LLaMA2-7B layer 2 down_proj containing massive outliers after rotation using randomized Hadamard and sign-adjusted Hadamard.",
+ "caption_source": "pdf",
+ "abstract": "While quantization compresses LLMs and accelerates inference, outlier activations impede efficient low-bit representation. In particular, massive outliers cause substantial performance degradation. Although rotation-based methods that rely on randomized Hadamard transforms for online inference aim to mitigate this, they can produce fragmented distributions with empty bins when a massive outlier dominates a token's activation. This fragmentation severely undermines uniform quantization performance. Moreover, massive outliers concentrate in the down-projection input, where the preceding nonlinearity requires the rotation to be applied at inference time. This constraint prevents training-based approaches such as SpinQuant from learning the online rotation at this position, as a learned dense matrix cannot use the Fast Walsh-Hadamard Transform and would require a full matrix multiplication during inference. To address this, we propose SignRot (Sign-adjusted Rotation), which identifies massive outlier channels and constructs a sign adjustment vector that unifies the signs of the corresponding Hadamard row, collapsing the bimodal distribution into a unimodal profile amenable to quantization. Since the aligned outlier shifts the activation mean away from zero, we pair SignRot with asymmetric activation quantization, whose zero-point absorbs this shift. As a lightweight, drop-in improvement compatible with any Hadamard-based quantization method, SignRot requires only a single calibration forward pass and adds only element-wise sign flips at inference, without an additional matrix multiplication. Applying SignRot to QuaRot achieves a WikiText2 perplexity of 5.88 and an average zero-shot reasoning accuracy of 72.73, surpassing SpinQuant on the LLaMA3-70B model. Code is available at https://github.com/HYU-ARK-Lab/SignRot.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=U5hyumUfdC",
+  "arxiv": "https://arxiv.org/abs/2611.16502",
+  "pdf": "https://arxiv.org/pdf/2611.16502",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/152299",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-4334.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-4334.webp",
+ "figure_page": 1,
+ "qc_flags": [
+  "tiny-crop"
+ ],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.6
+}

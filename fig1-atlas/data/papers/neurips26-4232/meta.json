@@ -1,0 +1,50 @@
+{
+ "id": "neurips26-4232",
+ "title": "Moir: Let the Model Direct Its Own Story for Robust Cross-Domain Knowledge Editing",
+ "authors": [
+  "Jea Kwon",
+  "Jiwon Kim",
+  "Dong Kyum Kim",
+  "Meeyoung Cha"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Data-centric AI->Data augmentation",
+ "role": "pipeline",
+ "role2": "prior-vs-ours",
+ "claim": "Seeding self-generation with a random token rather than a fixed start token yields diverse, domain-spanning samples for estimating preservation statistics.",
+ "layout": "3 columns, left-to-right; middle has two stacked contrast panels with histograms",
+ "tags": [
+  "self-generation",
+  "covariance-estimation",
+  "knowledge-editing",
+  "data-free",
+  "seed-token"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy",
+  "text-heavy"
+ ],
+ "description": "The figure shows a left-to-right pipeline. On the left, a green hexagon labeled Seed Token feeds a Model box with a circular Self-gen arrow. The model outputs a Text Corpus icon, drawn as stacked documents. Dotted arrows from the corpus lead to two stacked middle panels. The top panel, with a blue 'bos' tag, shows begin-of-sentence prefix samples. Each sample starts with <|assistant|> and is an assistant-style reply such as 'Certainly!' or 'Sure!'. A skewed blue histogram labeled Skewed sits at its right. The bottom panel, with a red 'rand' tag, shows random-token prefix samples of general text, code and math. A flat red histogram labeled Diverse sits at its right, with Code and Math annotations. On the right, the corpus feeds a Model box, which produces a Covariance matrix C. Green arrows show the main flow.",
+ "caption": "MOIR’s self-generation pipeline. The model autoregressively generates samples from a seed token, from which C is estimated. Using begin-of-sentence token (top) collapses generations skewed toward an instruction-style, whereas a random token (bottom) diversifies generations across domains (e.g., general text, code, and math) better approximating the model’s internalized distribution.",
+ "caption_source": "pdf",
+ "abstract": "While language models remain frozen at their training state, the world evolves continuously. Knowledge editing has emerged as a key alternative to full retraining, but its deployment is bottlenecked by the erosion of core capabilities: mathematical and programmatic reasoning collapse while encyclopedic recall remains intact. We trace this asymmetric degradation to a distributional mismatch. Covariance-based editors preserve only the subspaces spanned by their reference corpus, but fail to capture the operative distribution shaped by post-training such as SFT and DPO. Static external corpora, including Wikipedia and even the original pretraining mixture, cannot recover this shifted manifold. We propose Moir, which estimates the preservation covariance $C$ directly from the model itself by sampling from its own decoding distribution. Seeding generation with a single random vocabulary token bypasses the instruction-following templates that otherwise dominate sampled outputs, exposing the broader subspaces the model has internalized. Moir requires no external data and serves as a drop-in component for any covariance-based editor, a practical advantage given that the pre- and post-training corpora of most modern LLMs are not publicly accessible. Across OLMo-2, Llama-3.1, and Qwen-3 (7-8B), under both MEMIT and AlphaEdit and in batch and sequential regimes, Moir consistently extends preservation in the most vulnerable domains, most strikingly on Qwen3-8B after 20,000 AlphaEdit batch edits, it retains 79.9% GSM8K accuracy compared to 10.9% with the Wikipedia baseline. These results suggest that aligning the preservation distribution with the model's operative distribution is a key factor in non-destructive editing, and that the model itself may be the most accessible source of that distribution for deployed systems.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=TU4Q4XqnGp",
+  "arxiv": "https://arxiv.org/abs/2607.20433",
+  "pdf": "https://arxiv.org/pdf/2607.20433",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/152387",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-4232.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-4232.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.8
+}

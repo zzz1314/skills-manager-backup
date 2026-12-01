@@ -1,0 +1,48 @@
+{
+ "id": "neurips26-8213",
+ "title": "Parallel-in-Time Training of Recurrent Neural Networks for Dynamical Systems Reconstruction",
+ "authors": [
+  "Florian Hess",
+  "Florian Götz",
+  "Daniel Durstewitz"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "spotlight",
+ "track": "main",
+ "topic": "Deep Learning->Algorithms",
+ "role": "analysis-finding",
+ "role2": "teaser-result",
+ "claim": "Parallel-in-time training scales well with sequence length, and a forcing parameter cuts the iterations needed for convergence.",
+ "layout": "2 panels side by side, log-log line plots, legends inside axes",
+ "tags": [
+  "parallel-scan",
+  "scaling",
+  "convergence",
+  "efficiency",
+  "recurrent-models"
+ ],
+ "style": [
+  "plot",
+  "colorful"
+ ],
+ "description": "Two line plots sit side by side. Panel A plots speedup, as GTF over GTF-DEER, against sequence length on a log y-axis. The x-axis runs from 128 to 32k. Four blue curves, one per hidden dimension M=4 to M=128, all rise at first. The M=4 and M=16 curves keep climbing to several hundred times. The M=64 and M=128 curves plateau or fall at about 10x, which shows the GPU saturating. Panel B plots Newton iterations against the forcing parameter α on log-log axes, at T=16,384. Six curves compare initializations (Zero, N(0,1), P-inv) for N=M=3, drawn in blue, and N<M=8, drawn in orange. All curves start at a high plateau and drop sharply as α grows. The blue P-inv curve drops earliest and lowest. Bold panel letters mark each panel.",
+ "caption": "A: GTF-DEER scales favorably in sequence length, but the GPU quickly saturates for larger problems. Note the logarithmic scaling of the y-axis. B: The forcing parameter α controls Jacobian norms and hence reduces the number of Newton iterations needed for convergence of the GTF-DEER forward pass. Initializing the model trajectory using estimated latents through ˆzt = B+xt (‘P-inv’) improves GTF-DEER convergence over naive initializations for N = M; however, the effect vanishes for M > N. All analyses were performed on an NVIDIA RTX PRO 6000 Blackwell (96GB) GPU.",
+ "caption_source": "pdf",
+ "abstract": "Reconstructing nonlinear dynamical systems (DS) from data (DSR) is a fundamental challenge in science and engineering, but it inherently relies on sequential models. Recent breakthroughs for sequential models have produced algorithms that parallelize computation along sequence length $T$, achieving logarithmic time complexity, $\\mathcal{O}(\\log T)$. Since sequence lengths have been practically limited due to the linear runtime complexity $\\mathcal{O}(T)$ of classical backpropagation through time, this opens new avenues for DSR. This paper studies two prominent classes of parallel-in-time algorithms for this task, both of which leverage parallel associative scans as their core computational primitive. The first class comprises models with linear yet non-autonomous dynamics and a nonlinear readout, such as modern State Space Models (SSMs), while the second consists of general nonlinear models which can be parallelized using the DEER framework. We find that the linear training-time recurrence of the first class of models imposes limitations that often hinder learning of accurate nonlinear dynamics. To address this, we augment DEER with Generalized Teacher Forcing (GTF), a novel variant within the more general nonlinear framework that ensures stable and effective learning of nonlinear dynamics across arbitrary sequence lengths. Using GTF-DEER, we investigate the benefits of training on extremely long sequences ($T$ approaching $10^5$) for DSR. Our results show that access to such long trajectories significantly improves DSR if the data features long time scales. This work establishes GTF-DEER as a robust tool for data-driven discovery and underscores the largely untapped potential of long-sequence learning in modeling complex DS.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=uhe6KW6jyO",
+  "arxiv": "https://arxiv.org/abs/2605.12683",
+  "pdf": "https://arxiv.org/pdf/2605.12683",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/148849",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-8213.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-8213.webp",
+ "figure_page": 6,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.5
+}

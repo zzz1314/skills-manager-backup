@@ -1,0 +1,58 @@
+{
+ "id": "neurips26-0016",
+ "title": "AsyncOPD: How Stale Can On-Policy Distillation Be?",
+ "authors": [
+  "Wonjun Kang",
+  "Kevin Galim",
+  "Seunghyuk Oh",
+  "Minjun Kang",
+  "Sanghyun Park",
+  "Donghoon Kim",
+  "Minjae Lee",
+  "Minseo Kim",
+  "Rishabh Tiwari",
+  "Yuchen Zeng",
+  "HYUNG IL KOO",
+  "Kangwook Lee"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Algorithms",
+ "role": "pipeline",
+ "role2": "prior-vs-ours",
+ "claim": "Naive cached estimators suffer support mismatch or high variance under staleness; recomputing at learner time with multi-sample estimation fixes both.",
+ "layout": "3 panels left-to-right, token-box columns with arrows, math formulas above",
+ "tags": [
+  "asynchronous-training",
+  "distillation",
+  "estimator-design",
+  "variance-reduction",
+  "caching"
+ ],
+ "style": [
+  "colorful",
+  "math-heavy",
+  "icon-heavy"
+ ],
+ "description": "Three side-by-side panels. Panel (a), on a gray background, is titled Dense KL (Reference). It gives forward and reverse KL formulas, then shows three dotted stages: Actor (student rollout), Teacher (scoring) and Learner (student update). Each stage is a column of five tokens a1–a5, blue for the old policy, red for the teacher q and green for the student p_theta, with double-headed arrows linking q to p_theta. The caption says a full teacher cache is costly. Panel (b) is Sparse Top-k. Its forward-KL row caches the teacher's top-3 and drops the rest. Its reverse-KL row shows old versus new top-3 sets, and a red X marks a cache miss. Panel (c) is Monte Carlo. The top row is one-sample MC with importance sampling, flagged as high variance. The bottom row is Ours, which uses multi-sample MC and a recomputed advantage A_theta. Bar glyphs beside the blue tokens show sample probabilities.",
+ "caption": "Estimator design for asynchronous OPD. (a) Dense KL is the full-vocabulary reference, but full teacher-logit caches are costly to store or transfer in asynchronous OPD. (b) Sparse top-k exposes a support mismatch under staleness: forward KL is teacher-supported, but reverse KL is studentsupported and may require actions outside the cached teacher-scored support. (c) One-sample Monte Carlo is correctable in expectation by importance sampling, but has high variance; our estimator recomputes Aθ at learner time and uses multi-sample MC to reduce variance.",
+ "caption_source": "pdf",
+ "abstract": "On-policy distillation (OPD) trains a student on its own rollouts guided by teacher feedback and is becoming increasingly important for large language model (LLM) post-training. Like reinforcement learning (RL), however, OPD faces an on-policy systems bottleneck, as rollouts can dominate training time for reasoning workloads. Asynchronous training pipelines can alleviate this bottleneck by decoupling rollout generation from learner updates, but doing so introduces stale-policy data. While prior work has studied stale data in asynchronous RL, its effects in OPD remain underexplored. We present the first systematic study of staleness in asynchronous OPD, focusing on a practical setting where teacher feedback is implemented through local KL losses and full-vocabulary teacher logits are too expensive to store or transfer, necessitating finite teacher-score caches. We first show that KL direction changes the stale-data problem: teacher-weighted forward KL is more robust to stale rollouts, whereas student-weighted reverse KL is vulnerable. Second, for this vulnerable reverse-KL case, we study whether methods designed to stabilize asynchronous RL can mitigate OPD staleness. In our experiments, they do not improve over a simpler OPD-specific surrogate: recomputing the reverse-KL signal under the current student at learner time. Third, we analyze how finite teacher-score caches create a bias-variance tradeoff for sparse and sampled reverse-KL OPD estimators. This motivates multi-sample Monte Carlo (MC), which preserves MC correctability while reducing one-sample variance. Finally, we present and open-source AsyncOPD, a fully asynchronous OPD training pipeline built from these estimator choices. Experiments show that AsyncOPD improves training throughput by $1.6\\times$ to $3.8\\times$ over strict synchronous training while reaching comparable accuracy.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=09mcfBxsZ4",
+  "arxiv": "https://arxiv.org/abs/2606.24143",
+  "pdf": "https://arxiv.org/pdf/2606.24143",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/156136",
+  "code": "https://github.com/furiosa-ai/async-opd"
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.6
+}

@@ -1,0 +1,48 @@
+{
+ "id": "icml26-3331",
+ "title": "Learning the Neighborhood: Contrast-Free Multimodal Self-Supervised Molecular Graph Pretraining",
+ "authors": [
+  "Boshra Ariguib",
+  "Mathias Niepert",
+  "Andrei Manolache"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Graph Neural Networks",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "Predict a subgraph's latent embedding from its complementary neighborhood, using paired 2D and 3D encoders and an EMA target, with no contrastive negatives.",
+ "layout": "Single panel, left-to-right; molecule inputs feed context and target branches, dashed loss loop on right",
+ "tags": [
+  "self-supervised",
+  "predictive-architecture",
+  "multimodal",
+  "molecular-graphs",
+  "ema-target"
+ ],
+ "style": [
+  "icon-heavy",
+  "colorful"
+ ],
+ "description": "A left-to-right pipeline diagram. On the left are a 2D molecular structure and a 3D ball-and-stick conformer of the same molecule, with a red target atom and a blue magnifier marking the center of the ego-net. Red and blue arrows fan out to two gray rounded boxes: the top box shows the context subgraph (2D and 3D) and the bottom box shows the target subgraph (2D and 3D). Each subgraph feeds a 2D Encoder and a 3D Encoder (salmon boxes). Their outputs are concatenated into a token sequence H and passed through a blue Transformer. The top context encoder is followed by a Predictor transformer and a trapezoid output. The bottom target encoder has a dashed outline and a similar trapezoid. A double-headed EMA arrow links the two encoders. A dashed arrow on the right marks the L2 loss between predicted and target embeddings.",
+ "caption": "From each molecular graph, we sample a random node and extract its k-EgoNet (Bevilacqua et al., 2022) with k ∈{3, 4} to form complementary context and target subgraphs. Both 2D and 3D views are encoded with a GINE and a PaiNN, concatenated, and passed through a transformer; the context embedding is further processed by a predictor to estimate the target. Training minimizes the mean squared L2 loss between predicted and encoded targets, with the target encoder updated as an exponential moving average (EMA) of the context encoder (Grill et al., 2020b; Assran et al., 2023). Though we show one 3D conformation, we use three in practice. During fine-tuning, the target encoder serves as the pretrained backbone with task-specific heads added. See Appendix Figure 5 for details.",
+ "caption_source": "pdf",
+ "abstract": "High-quality molecular representations are essential for property prediction and molecular design, yet large labeled datasets remain scarce. While self-supervised pretraining on molecular graphs has shown promise, many existing approaches either depend on hand-crafted augmentations or complex generative objectives, and often rely solely on 2D topology, leaving valuable 3D structural information underutilized. To address this gap, we introduce C-FREE (Contrast-Free Representation learning on Ego-nets), a simple framework that integrates 2D graphs with ensembles of 3D conformers. C-FREE learns molecular representations by predicting subgraph embeddings from their complementary neighborhoods in the latent space, using fixed-radius ego-nets as modeling units across different conformers. This design allows us to integrate both geometric and topological information within a hybrid Graph Neural Network (GNN)-Transformer backbone, without negatives, positional encodings, or expensive pre-processing. Pretraining on the GEOM dataset, which provides rich 3D conformational diversity, C-FREE achieves state-of-the-art results on MoleculeNet, surpassing contrastive, generative, and other multimodal self-supervised methods. Fine-tuning across datasets with diverse sizes and molecule types further demonstrates that pretraining transfers effectively to new chemical domains, highlighting the importance of 3D-informed molecular representations.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=Vbj1jSaqTo",
+  "arxiv": "https://arxiv.org/abs/2509.22468",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/ariguib26a/ariguib26a.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/ariguib26a.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/63596",
+  "code": "https://github.com/ariguiba/C-FREE"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/icml26-3331.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/icml26-3331.webp",
+ "figure_page": 2,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.93
+}

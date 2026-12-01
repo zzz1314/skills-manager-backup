@@ -1,0 +1,53 @@
+{
+ "id": "neurips26-6047",
+ "title": "LangFlow: Continuous Diffusion Rivals Discrete in Language Modeling",
+ "authors": [
+  "Yuxin Chen",
+  "Chumeng Liang",
+  "Hangke Sui",
+  "Ruihan Guo",
+  "Chaoran Cheng",
+  "Jiaxuan You",
+  "Ge Liu"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Generative Models and Autoencoders",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "Our method embeds tokens, adds noise, and denoises to clean probabilities in training; sampling iteratively refines noise into tokens.",
+ "layout": "2 panels, top-to-bottom flow each, dashed divider, training left, sampling right",
+ "tags": [
+  "continuous-diffusion",
+  "language-modeling",
+  "self-conditioning",
+  "training-and-sampling",
+  "token-embeddings"
+ ],
+ "style": [
+  "colorful",
+  "math-heavy",
+  "icon-heavy"
+ ],
+ "description": "A two-panel diagram split by a vertical dashed line: 'Training' on the left and 'Sampling' on the right. Both panels flow top to bottom. In Training, colored token chips (dog, runs, fast) are embedded into colored bars. The bars are perturbed into noisy, speckled bars. The noisy bars go through a lavender 'Denoiser' box, which outputs small bar-chart probability histograms. These are mapped back to embeddings through E^T, a self-conditioning branch concatenates them with the noisy input, and a second Denoiser produces final probabilities that feed a CE Loss. A dashed rounded box groups the self-conditioning block. In Sampling, Gaussian-noise embeddings pass through dashed teal boxes labeled 'k steps' and 'N-k-1 steps'. Between them is a Denoiser (w/ SC) with an Euler step that goes from predicted probabilities, through E, to the next noisy embeddings. The final Denoiser output is decoded by Argmax into the tokens dog runs fast. Orange math symbols mark the predictions, and blue ones mark the embeddings.",
+ "caption": "LangFlow takes noisy token embeddings as inputs and predicts clean probabilities. In the training (left), we first map discrete token sequence x to token embeddings z via a learnable embedding matrix E. Then, we perturb z into noisy embeddings zγ according to γ, the sampled logarithmic noise-to-signal ratio. Finally, we use a denoiser network to predict the categorical distribution ˆxθ(zγ, γ) and supervise this prediction with the cross-entropy loss. Self-conditioning is randomly activated. In the sampling (right), we start from Gaussian noise zγ0 and iteratively denoise it towards clean token embeddings zγN . We define the moving target ˆzθ for every step by embedding predicted clean probabilities ˆxθ with E. The final token sequence is obtained by arg max decoding of ˆxθ(zγN , γN).",
+ "caption_source": "pdf",
+ "abstract": "Continuous diffusion has served as a foundation for high-fidelity, controllable, and few-step generation across continuous data modalities such as images, videos, and molecular structures. However, in language modeling, prior continuous diffusion language models (DLMs) lag behind discrete counterparts. Existing categorical and simplex-based approaches operate over extremely large and sparse language spaces, while prior embedding-space approaches avoid this sparsity but lack a well-selected design space. In this work, we close this gap with LangFlow by connecting embedding-space DLMs to Flow Matching, alongside three key innovations: (1) we derive a novel ODE-based NLL bound for principled evaluation of continuous flow-based language models; (2) we propose an information-uniform principle for setting the noise schedule, which motivates a learnable noise scheduler based on a Gumbel distribution; and (3) we revise prior training protocols by incorporating self-conditioning, which improves both likelihood and sample quality for embedding-space DLMs and behaves differently from its use in discrete diffusion. Putting everything together, LangFlow is competitive with top discrete DLMs on generative quality, reaching a generative perplexity of 92.3 on LM1B and 36.5 on OpenWebText. It also outperforms discrete counterparts on reasoning tasks like Sudoku. As the first continuous DLM shown to rival discrete diffusion in generative quality, LangFlow provides clear evidence that continuous diffusion is a promising paradigm for language modeling. Code: https://github.com/nealchen2003/LangFlow.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=fUzRdnKBK4",
+  "arxiv": "https://arxiv.org/abs/2604.11748",
+  "pdf": "https://arxiv.org/pdf/2604.11748",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/150769",
+  "code": "https://github.com/nealchen2003/LangFlow"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-6047.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-6047.webp",
+ "figure_page": 4,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.95
+}

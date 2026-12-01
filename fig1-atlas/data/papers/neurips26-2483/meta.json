@@ -1,0 +1,52 @@
+{
+ "id": "neurips26-2483",
+ "title": "Rethinking Projector Training in Multimodal LLMs",
+ "authors": [
+  "Fabian Gröger",
+  "Naël Ouerghemi",
+  "Shuo Wen",
+  "Maria Brbic"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Computer Vision->Vision Models & Multimodal",
+ "role": "prior-vs-ours",
+ "role2": "concept",
+ "claim": "Standard training fits a projector on paired data, but many projectors work equally well, so a closed-form construction can replace training.",
+ "layout": "3 panels, left-to-right, colored headers, interpolation line in middle, distribution transport at right",
+ "tags": [
+  "training-free",
+  "initialization",
+  "optimal-transport",
+  "solution-space",
+  "alignment"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy",
+  "minimal"
+ ],
+ "description": "Three rounded panels with colored title banners, read left to right as an argument. The left panel (blue) shows the standard pipeline as a vertical stack: Vision Encoder (frozen, snowflake icon) feeds a Projector (trainable, flame icon), then Vision Tokens, a Language Model (frozen) and Answer Tokens, with Question Tokens joining. A dashed legend explains the icons. A green arrow leads to the middle panel (green). There, Dataset A and Dataset B give trained projectors W_A and W_B. A parameter-space line interpolates between them with alpha values from 1 to 0, with the formula W(α)=αW_A+(1−α)W_B. A caption says all interpolated projectors perform well. The right panel (purple) shows Vision Encoder Space to Projector W (PORTAL) to Language Model Space. Below it, a blue distribution is mapped to a yellow one by an optimal-transport ellipse and green arrows.",
+ "caption": "Projector alignment as a coarse alignment with a broad solution space. (Left) Standard pipeline: during projector alignment, the vision encoder and language model are frozen, and only the projector is trained to map visual tokens into a representation space compatible with the LLM using image-caption pairs. (Middle) We show that projectors trained on different image-caption datasets can be linearly interpolated while largely preserving downstream performance, indicating that there is a large solution space for the weights of the projector. (Right) This observation motivates a closedform solution of projector alignment. We propose a training-free projector PORTAL constructed by optimal transport between the two modalities’ marginal statistics.",
+ "caption_source": "pdf",
+ "abstract": "Multimodal LLMs are typically trained by first aligning a vision encoder with a language model via projector training on large image-caption datasets, followed by joint training of the full multimodal model. Despite its widespread use, the role of the projector training stage remains poorly understood. We find that (i) using only $10$ to $20\\%$ of the data for training the projector already recovers most downstream performance gains, and (ii) projectors trained on different datasets can be linearly interpolated while largely preserving performance. These results suggest that projector training mainly performs a coarse alignment, which many different projectors achieve equally well. Motivated by these findings, we propose PORTAL, a training-free projector initialization that requires neither paired image-caption data nor gradient-based optimization, but only per-modality summary statistics. PORTAL computes an optimal-transport-based map between Gaussian approximations of the vision and language feature distributions on a shared principal subspace, so that the projector training stage can be skipped entirely. Without any paired data, PORTAL matches the standard pipeline trained on 558k image-caption pairs across six LLM backbones, two vision encoders, and 16 benchmarks. It outperforms that pipeline in $3$ of $7$ (vision encoder, LLM) settings and reaches an average $98\\%$ of its score across the other four.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=HObX41utGv",
+  "arxiv": "https://arxiv.org/abs/2610.18598",
+  "pdf": "https://arxiv.org/pdf/2610.18598",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/153944",
+  "code": "https://brbiclab.epfl.ch/projects/portal/"
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 1,
+ "qc_flags": [
+  "low-role-confidence"
+ ],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.4
+}

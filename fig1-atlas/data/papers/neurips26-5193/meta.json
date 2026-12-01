@@ -1,0 +1,50 @@
+{
+ "id": "neurips26-5193",
+ "title": "Dual Dimensionality for Local and Global Attention",
+ "authors": [
+  "Zhiyuan Wang",
+  "Xuan Luo",
+  "Sirui Zeng",
+  "Xifeng Yan"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Attention Mechanisms",
+ "role": "analysis-finding",
+ "role2": null,
+ "claim": "Representational demand decays with distance: distant context needs far fewer effective dimensions than nearby context, across layers.",
+ "layout": "single line plot, distance on x-axis, two-column legend top-right, bold mean curve",
+ "tags": [
+  "effective-dimensionality",
+  "kv-cache",
+  "attention",
+  "empirical-trend",
+  "distance-decay"
+ ],
+ "style": [
+  "plot",
+  "minimal",
+  "colorful"
+ ],
+ "description": "A single line chart with token distance (0 to about 1,850) on the x-axis and d90/d_head (0 to 1) on the y-axis. Nine thin viridis-colored curves show individual layers (L0, L4, L8, L12, L16, L20, L24, L28, L31). A thick black curve shows the mean over all 32 layers. Almost every curve starts near 0.65 to 0.75 at short distance. They fall steeply over the first few hundred tokens, then decline more slowly to about 0.1 to 0.3 at long distance. The mean ends near 0.2. The exception is layer 0 (dark purple), which levels off near 0.45 to 0.5. A two-column legend sits in the upper right. The axes are clean, with light gridlines and no top or right spines. The eye goes first to the bold black mean line and the steep drop at the left.",
+ "caption": "Query-conditioned effective dimensionality across token distance for the pretrained Pythia- 2.8B-deduped checkpoint. For clarity, we show nine representative layers from L0 to L31, together with the mean across all 32 layers. Each curve reports d90/dhead averaged across attention heads, where d90 is the number of principal components required to explain 90% of the variance in the attention-weighted value aggregates. Relative token distances range from 1 to 1,856.",
+ "caption_source": "pdf",
+ "abstract": "Decoder-only Transformers compute attention over the KV cache of preceding tokens. Keys and Values are typically represented with the same dimensionality, regardless of their distance from the prediction target. In natural language, however, the next word is most strongly influenced by the immediately preceding tokens. We hypothesize that local and distant tokens impose asymmetric demands on representational capacity: local tokens are more critical for predicting immediate outputs and thus require richer representations, whereas distant tokens primarily serve as long-range memory, for which lower-dimensional representations may suffice. We formalize this idea as Distance-Adaptive Representation (DAR), which preserves full-dimensional representations within a local context window while assigning reduced-dimensional representations (e.g. 1/2 or 1/4 of the original dimensionality) to tokens beyond that window. Across multiple pretraining scales (70M to 410M parameters), as well as continued supervised fine-tuning on a 1B-scale model, this approach closely matches the performance of full-dimensional baselines. In contrast, uniformly reducing dimensionality across all token positions leads to worse performance. These results challenge the common assumption that key and value dimensionality should be uniform across token positions. We further develop an efficient realization of DAR that achieves model quality comparable to the MLA baseline while reducing the average KV-cache size by 68.8\\% at 8K context and achieving up to a $1.9\\times$ decoding speedup at 128K context on the evaluated models. Our findings suggest a new direction for designing attention architectures that allocate representational capacity according to token distance to reduce KV-cache during inference.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=Zujn6IDCvy",
+  "arxiv": "https://arxiv.org/abs/2606.18587",
+  "pdf": "https://arxiv.org/pdf/2606.18587",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/151540",
+  "code": null
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.93
+}

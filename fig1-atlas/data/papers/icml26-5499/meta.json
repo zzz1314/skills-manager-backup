@@ -1,0 +1,50 @@
+{
+ "id": "icml26-5499",
+ "title": "Cross-Subject Modeling for Widefield Calcium Imaging via Atlas-Aligned Spatiotemporal Tokenization",
+ "authors": [
+  "Mohammad Hosseini",
+  "Eray Erturk",
+  "Saba Hashemi",
+  "Maryam Shanechi"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Applications->Neuroscience, Cognitive Science",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "Aligning heterogeneous inputs to a shared reference and tokenizing them lets one model encode all sources and feed lightweight task decoders.",
+ "layout": "1 panel, left-to-right flow, dashed boxes group tokenizer stage and embeddings",
+ "tags": [
+  "tokenization",
+  "atlas-alignment",
+  "multi-subject",
+  "transformer",
+  "self-supervised"
+ ],
+ "style": [
+  "icon-heavy",
+  "colorful",
+  "photo/real data"
+ ],
+ "description": "A single wide left-to-right pipeline diagram. At left, stacked widefield calcium image sequences for Session 1 through Session N, shown as heatmap frames over time. A large dashed box labeled Neural Image Tokenizer contains Allen Brain Atlas registration and a patching grid. The grid has colored spatial IDs 1-4 and temporal IDs 1..T. A gray Conv Embedder block outputs rows of colored token bars, one row per spatial ID across time. A Global Spatial Embeddings inset shows a color-coded brain map with vectors e1 to e4. Those embeddings are added to the tokens at a plus node. The sum goes into a stacked blue Transformer Encoder with normalization and spatiotemporal attention layers. After spatial average pooling, linear decoders output behavior traces for Session 1 and Session N. The eye goes first to the colorful heatmaps and patch grid at left.",
+ "caption": "Overview of WiCAT architecture. Widefield calcium imaging frames are first registered to a common atlas (Allen Brain Atlas) and reshaped to a common spatial resolution of 128 × 128 to align cortical regions across subjects. Tokenization and Embedding: The aligned recordings are then partitioned into spatiotemporal patches. Each patch is projected into a d-dimensional latent space using a shared convolutional embedder. To enable cross-subject generalization, we learn a set of global spatial embeddings that are shared across all subjects and sessions and added to the token embeddings, providing a consistent representation of cortical location. For visualization clarity, the figure depicts a coarser 2 × 2 patch grid corresponding to an effective patch size of 64 × 64; however, in the actual model, a finer grid (e.g., 16 patches per frame with 32 × 32 patches) is used. Transformer Backbone: The resulting sequence of spatiotemporal tokens is processed by a Transformer encoder with joint spatial and temporal attention, using rotary positional embeddings (RoPE) to encode temporal information. Downstream Decoding: We apply spatial average pooling over latent embeddings from all spatial locations at each time point and feed the pooled representations to lightweight linear decoders for downstream tasks such as behavior decoding.",
+ "caption_source": "pdf",
+ "abstract": "Large-scale, multi-subject widefield calcium imaging provides unprecedented access to brain-wide cortical dynamics. However, the high dimensionality, complex spatiotemporal structure, and substantial task-irrelevant activity in widefield recordings have largely restricted modeling efforts to single-session analyses, limiting scalability and generalization. While multi-subject pretrained models have been explored for some neural modalities, multi-subject models for widefield calcium imaging have not yet been demonstrated; further, subject-invariant zero-shot behavior decoding remains elusive for multi-subject models across neural modalities more broadly. As a first step toward foundation modeling of widefield data, we introduce WiCAT, a multi-subject model that leverages self-supervised pretraining to both outperform single-session models and enable zero-shot behavior decoding on unseen subjects. WiCAT introduces an atlas-grounded tokenization scheme without session-specific components and learns globally shared spatiotemporal representations. Across multiple widefield datasets, the pretrained model supports lightweight downstream decoding, transfers across subjects, tasks, and datasets, and outperforms baseline models. Notably, the model also achieves robust zero-shot continuous behavior decoding and left-out brain region reconstruction on unseen subjects.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=pZq2RMptsQ",
+  "arxiv": "https://arxiv.org/abs/2607.09754",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/hosseini26a/hosseini26a.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/hosseini26a.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/61497",
+  "code": "https://github.com/ShanechiLab/WiCAT"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/icml26-5499.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/icml26-5499.webp",
+ "figure_page": 2,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.95
+}

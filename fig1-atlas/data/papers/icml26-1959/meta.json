@@ -1,0 +1,52 @@
+{
+ "id": "icml26-1959",
+ "title": "Efficient LLM Moderation with Multi-Layer Latent Prototypes",
+ "authors": [
+  "Maciej Chrabaszcz",
+  "Filip Szatkowski",
+  "Bartosz Wójcik",
+  "Jan Dubiński",
+  "Tomasz Trzcinski",
+  "Sebastian Cygert"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Social Aspects->Safety",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "A lightweight method trains per-layer class prototypes and sparse aggregation weights, then reuses them at inference for cheap, accurate classification.",
+ "layout": "2 panels (Training, Inference), left-to-right, dashed arrows linking trained parameters to inference",
+ "tags": [
+  "pipeline",
+  "intermediate-representations",
+  "sparse-aggregation",
+  "efficiency",
+  "classification"
+ ],
+ "style": [
+  "colorful",
+  "math-heavy",
+  "icon-heavy"
+ ],
+ "description": "A two-panel rounded diagram, with Training on the left and Inference on the right. In Training, a labeled-dataset icon feeds a gray 'Model' box with stacked Layer 1, i, j and L. Each layer emits a last-token hidden state h_{i,T}, drawn as an arrow into a blue 'Calculate prototypes' column with (μ, Σ) boxes. These feed a yellow 'Calculate sparse aggregation weights' column, where |w|=0 boxes are grayed out and |w|>0 boxes are highlighted. In Inference, a prompt enters the model. Only the selected layers (i and L) go through blue GDA score boxes, are multiplied by w_i and w_L, and are summed in a yellow aggregator that outputs P(unsafe). Dashed blue and yellow arrows carry the trained prototypes and weights from the Training panel to the Inference panel. The eye goes first to the bold Training and Inference titles, then to the blue and yellow blocks.",
+ "caption": "Our proposed Multi-Layer Prototype Moderator (MLPM) framework. During training, we compute class-conditional prototypes (µi, Σi) based on last-token hidden representations (hi,T ), which we use to define a per-layer Gaussian Discriminant Analysis (GDA) classifier. We then learn sparse aggregation weights (wi) over the GDA scores. During inference, we use the pre-trained GDA classifiers to compute classification scores from layers with non-zero weights (|wi| > 0), and produce a safety probability, P(unsafe), from their weighted aggregate. MLPM enables state-of-the-art performance with lightweight training and negligible inference overhead.",
+ "caption_source": "pdf",
+ "abstract": "Although modern LLMs are aligned with human values during post-training, robust moderation remains essential to prevent harmful outputs at deployment time. Existing approaches suffer from performance-efficiency trade-offs and are difficult to customize to user-specific requirements. Motivated by this gap, we introduce Multi-Layer Prototype Moderator (MLPM), a lightweight and highly customizable input moderation tool. We propose leveraging prototypes of intermediate representations across multiple layers to improve moderation quality while maintaining high efficiency. By design, our method adds negligible overhead to the generation pipeline and can be seamlessly applied to any model. MLPM achieves state-of-the-art performance on diverse moderation benchmarks and demonstrates strong scalability across model families of various sizes. Moreover, we show that it integrates smoothly into end-to-end moderation pipelines and further improves response safety when combined with output moderation techniques. Overall, our work provides a practical and adaptable solution for safe, robust, and efficient LLM deployment.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=IdfwoUzREG",
+  "arxiv": "https://arxiv.org/abs/2502.16174",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/chrabaszcz26a/chrabaszcz26a.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/chrabaszcz26a.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/64923",
+  "code": "https://github.com/maciejchrabaszcz/latent-prototype-moderator"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/icml26-1959.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/icml26-1959.webp",
+ "figure_page": 2,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.95
+}

@@ -1,0 +1,51 @@
+{
+ "id": "neurips26-0857",
+ "title": "XTC: Head-Aware Sampling by Excluding Top Choices",
+ "authors": [
+  "Philipp E Weidmann",
+  "Allen Roush",
+  "Judah Goldfeder",
+  "Sanjay Basu",
+  "Ravid Shwartz-Ziv"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Algorithms",
+ "role": "concept",
+ "role2": "pipeline",
+ "claim": "Removing the dominant plausible choices and keeping the weakest plausible one lets a lower-ranked alternative become the most likely after renormalization.",
+ "layout": "3 panels, left-to-right, same bar axes with color-coded states",
+ "tags": [
+  "sampling",
+  "decoding",
+  "diversity",
+  "toy-distribution",
+  "token-filtering"
+ ],
+ "style": [
+  "plot",
+  "minimal",
+  "colorful"
+ ],
+ "description": "Three side-by-side bar charts show one toy next-token distribution over six tokens (once, the, a, an, one, in). Panel (a) is titled \"Input p_t: identify eligible set E_t\". Its bars for once (0.34), the (0.28) and a (0.18) are blue, because they lie above a dashed horizontal threshold line at τ=0.10. The three tokens below the line are gray. Panel (b), \"Remove dominant; keep weakest eligible (underdog)\", recolors the two tallest bars orange-red with vertical \"remove\" labels. It recolors the third bar teal with a \"keep\" label. The gray tail is unchanged. Panel (c), \"Renormalize ⇒ q_t\", shows the removed tokens gone, the teal token raised to 0.47, and the gray tokens at 0.18, 0.13 and 0.21. Blue, orange-red and teal carry the story, and the eye goes first to the tall teal bar on the right.",
+ "caption": "The XTC operator at one decoding step. (a) Given the next-token distribution pt and an absolute plausibility floor τ, the eligible set Et = {v : pt(v) ≥τ} is highlighted in blue. The toy distribution shows the head-ambiguity regime: three tokens are individually plausible, with substantial mass concentrated on the most generic continuation. (b) The two dominant eligible tokens are removed and the weakest plausible alternative is kept. The non-eligible tail is untouched. (c) Renormalization redistributes the removed mass over the surviving support, yielding the transformed distribution qt. The retained underdog (green) now carries the largest probability among the surviving options.",
+ "caption_source": "pdf",
+ "abstract": "Standard decoding rules for autoregressive language models promote diversity by rescaling the full next-token distribution or truncating its low-probability tail. These strategies overlook a common regime of open-ended generation in which several continuations are plausible but too much probability mass remains concentrated on the most generic choice. We introduce XTC (Exclude Top Choices), a lightweight head-aware decoding operator that targets this regime directly. XTC identifies tokens whose probabilities exceed an absolute plausibility threshold $Ï$: when at least two qualify, it removes the dominant eligible choices with probability $Ï$ and retains only the weakest plausible alternative before renormalization. Across 60 experiments on Gemma 3 27B Q4, Gemma 3 12B Q6, and DeepSeek R1 14B Q6, with scaling validation on Llama 3.3 70B Q4, XTC improves the diversity-repetition Pareto frontier. On creative generation, Distinct-2 increases by 11--15% and repeat trigrams decrease by 27--47% across the four models. Combined with temperature scaling, gains reach 38% in Distinct-2 and 71% in repeat-trigram reduction over baseline. A blinded Amazon Mechanical Turk study with 150 Master raters yields a 62.3% creativity preference for XTC ($p<10^{-4}$) without reduced fluency, while a GPT-4o control judge reproduces the Anthropic-judge direction on every measure. On IFEval with Llama 3.3 70B Q4, XTC preserves prompt-level strict accuracy within 1.7 percentage points of baseline while recovering most of the diversity gain; a temperature setting matched on Distinct-2 reduces IFEval by 8.8 points. The effect is additive with temperature and repetition penalties, robust across quantization levels and model families, and consistent across twelve prompt genres. XTC has been adopted by llama.cpp, ExLlamaV2, and text-generation-webui.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=63aH2jWRDk",
+  "arxiv": "https://arxiv.org/abs/2608.22758",
+  "pdf": "https://arxiv.org/pdf/2608.22758",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/155382",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-0857.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-0857.webp",
+ "figure_page": 3,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.5
+}

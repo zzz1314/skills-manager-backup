@@ -1,0 +1,50 @@
+{
+ "id": "icml26-5803",
+ "title": "EasyBalance: Cross-Layer Load Balancing in Distributed MoE Inference",
+ "authors": [
+  "Yize Wu",
+  "KE GAO",
+  "Ling Li",
+  "Yanjun Wu"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Large Language Models",
+ "role": "pipeline",
+ "role2": "concept",
+ "claim": "Jointly scheduling workloads from different layers fills idle device time that single-layer execution leaves, giving full utilization.",
+ "layout": "3 columns, left-to-right: layer flow, step i, step i+1; device-lane schedule boxes",
+ "tags": [
+  "load-balancing",
+  "cross-layer-scheduling",
+  "mixture-of-experts",
+  "gpu-utilization",
+  "inference-efficiency"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy",
+  "minimal"
+ ],
+ "description": "A wide diagram in three gray columns. On the left is a vertical MoE layer flow: Attention, Router, All-to-All Dispatch, an Expert Map showing which experts sit on Device 0 and Device 3, then All-to-All Combine. Thick arrows lead into the middle panel, Step i. It shows token sequences as colored bars (red, purple, blue, yellow), a Workload Distributions panel, and a Schedule() box that lists red, purple and blue. That box has four device lanes with a dashed RunSet outline and 'GPU util: 100%' in red. A long arrow carries the remaining work to the right panel, Step i+1. There, a Schedule() box combines yellow, red and purple across four device lanes, again at 100% utilization, with updated token sequences and layer indices such as l0+2 above it. Color codes micro-batches throughout.",
+ "caption": "Demonstration of EasyBalance. MoE workloads of micro-batches (indicated by colors) can be selectively scheduled and jointly executed while residing at different layers, achieving improved GPU utilization. lj indicates the current layer of micro-batch j.",
+ "caption_source": "pdf",
+ "abstract": "Load Balancing has emerged as a critical problem in expert-parallel distributed inference of Mixture-of-Experts (MoE) models. As routing distributions are typically skewed across experts, devices hosting lighter-loaded experts must idle to wait for the heaviest during expert computing, leading to inefficiency. Existing load-balancing approaches primarily rely on expert replication or migration within each layer, which introduce additional overhead and limit their flexibility and scalability. To address this problem, we propose EasyBalance, a cross-layer load balancing strategy that requires no modifications to the expert-device mapping, enabling instant adaptability and incurring essentially no additional overhead. Our key insights are that (1) experts of other layers can be viewed as naturally redundant for the current layer, and (2) cross-layer MoE workloads can be jointly executed to mitigate their individual imbalance. Based on these observations, EasyBalance greedily schedules a subset of cross-layer workloads to run at each MoE step and defers the remaining workloads for future balancing opportunities, effectively leveraging cross-layer imbalance mitigation. Extensive experiments across models, tasks, and configurations demonstrate that EasyBalance consistently accelerates distributed MoE inference, reducing GPU idling by mostly over 40%. Code is available at https://github.com/yize-wu/EasyInfra.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=skvrwTDx3m",
+  "arxiv": "https://arxiv.org/abs/2608.07964",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/wu26o/wu26o.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/wu26o.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/61199",
+  "code": "https://github.com/Yize-Wu/EasyInfra"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/icml26-5803.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/icml26-5803.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.8
+}

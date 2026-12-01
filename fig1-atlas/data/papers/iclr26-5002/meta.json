@@ -1,0 +1,51 @@
+{
+ "id": "iclr26-5002",
+ "title": "Activation Steering with a Feedback Controller",
+ "authors": [
+  "Dung Viet Nguyen",
+  "Yen Pham",
+  "Hieu Vu",
+  "Lei Zhang",
+  "Tan Nguyen"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": null,
+ "role": "pipeline",
+ "role2": null,
+ "claim": "A feedback controller applied at every layer turns contrastive activation differences into a steering signal that corrects the model's hidden states.",
+ "layout": "2 stacked regions, left-to-right flow, feedback loop returning from controller to LLM",
+ "tags": [
+  "closed-loop-control",
+  "activation-steering",
+  "feedback",
+  "layer-wise",
+  "modular-controller"
+ ],
+ "style": [
+  "colorful",
+  "math-heavy",
+  "minimal"
+ ],
+ "description": "A block diagram with two shaded regions. The top pink region, labeled LLM, has two parallel streams: teal boxes for the contrastive activations x_sp(k) and x_sp(k+1), and orange boxes for x̃(k), x(k+1) and x̃(k+1). They pass through a purple layer block f^(k)(·). The bottom blue region, labeled PID Controller, takes a Diff-in-Means signal from the top region and computes the error e(k+1), the proportional term (P). Two more blocks, the integral term (I) and the derivative term (D), receive the error history. All three terms feed a gradient-colored summation block u(k). A Feedback arrow leads from u(k) back up into the orange stream. Smooth rounded arrows connect the blocks. Color distinguishes the data streams from the controller, and the eye lands first on the P, I and D blocks and the feedback loop.",
+ "caption": "PID Steering: To compute the steering vector u(k): a PID controller is applied at every layer f (k)(·), using the diff-in-means between 2 contrastive data xsp(k) and x(k) as the error signal e(k).",
+ "caption_source": "pdf",
+ "abstract": "Controlling the behaviors of large language models (LLM) is fundamental to their safety alignment and reliable deployment. However, existing steering methods are primarily driven by empirical insights and lack theoretical performance guarantees. In this work, we develop a control-theoretic foundation for activation steering by showing that popular steering methods correspond to the proportional (P) controllers, with the steering vector serving as the feedback signal. Building on this finding, we propose Proportional-Integral-Derivative (PID) Steering, a principled framework that leverages the full PID controller for activation steering in LLMs. The proportional (P) term aligns activations with target semantic directions, the integral (I) term accumulates errors to enforce persistent corrections across layers, and the derivative (D) term mitigates overshoot by counteracting rapid activation changes. This closed-loop design yields interpretable error dynamics and connects activation steering to classical stability guarantees in control theory. Moreover, PID Steering is lightweight, modular, and readily integrates with state-of-the-art steering methods. Extensive experiments across multiple LLM families and benchmarks demonstrate that PID Steering consistently outperforms existing approaches, achieving more robust and reliable behavioral control. The code is publicly available at: https://github.com/dungnvnus/pid-steering",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=vzkEX2SwFD",
+  "arxiv": "https://arxiv.org/abs/2510.04309",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/fa5617c176e76fee83f3f9947fdf9f3f-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/fa5617c176e76fee83f3f9947fdf9f3f-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10006765",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/iclr26-5002.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/iclr26-5002.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.93
+}

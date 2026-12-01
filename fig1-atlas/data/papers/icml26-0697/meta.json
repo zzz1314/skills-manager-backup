@@ -1,0 +1,51 @@
+{
+ "id": "icml26-0697",
+ "title": "OmniMoE: An Efficient MoE by Orchestrating Atomic Experts at Scale",
+ "authors": [
+  "Jingze Shi",
+  "Zhangyang Peng",
+  "Yizhang Zhu",
+  "Yifan WU",
+  "Guang Liu",
+  "Yuyu Luo"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Algorithms",
+ "role": "prior-vs-ours",
+ "role2": "problem-setup",
+ "claim": "Coarse-grained experts waste computation and fine-grained experts suffer scattered memory access; ours is accurate and fast.",
+ "layout": "3 stacked rows (a)-(c) beside a backbone sketch; star and clock ratings",
+ "tags": [
+  "mixture-of-experts",
+  "fine-grained-experts",
+  "memory-efficiency",
+  "hardware-co-design",
+  "prior-vs-ours"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy"
+ ],
+ "description": "A legend bar at the top defines the symbols: dashed boxes for experts, with activated, non-activated and inactive variants. Green circles mean valid activation, yellow circles mean redundant activation, and gray circles mean inactive units. A green arrow marks data flow. At the left, a Transformer backbone sketch shows an Attn block and an FNN block with residual arrows. The FNN block is zoomed into three stacked rows. Row (a), Coarse-grained MoE, has big 3x3 expert blocks with many yellow redundant nodes. It is rated two and a half stars with two clocks of latency. Row (b), Fine-grained MoE, has thin single-column experts with sparse green activations. Dashed blue curves link them to show scattered memory fetches. It is rated three stars with three clocks. Row (c), OmniMoE (Ours), has one dense MLP block, a few thin atomic experts and a large greyed 'Skip' region. It is rated three stars with one clock. The eye goes first to the colored node grids.",
+ "caption": "Activation Patterns and System Optimization. (a) Coarse-grained MoE activates large experts, inevitably involving redundant parameters and wasting computation. (b) Fine-grained MoE improves parameter efficiency, but suffers from bandwidth bottlenecks due to scattered, fragmented memory accesses. (c) Our OmniMoE employs a universally activated shared dense MLP, and uses expert-centric scheduling to reorganize fine-grained expert fetches into contiguous, coalesced memory accesses, achieving both high parameter efficiency and hardware-efficient execution.",
+ "caption_source": "pdf",
+ "abstract": "Mixture-of-Experts (MoE) architectures are evolving towards finer granularity to improve parameter efficiency. However, existing MoE designs face an inherent trade-off between the granularity of expert specialization and hardware execution efficiency. We propose OmniMoE, a system-algorithm co-designed framework that pushes expert granularity to its logical extreme. OmniMoE introduces vector-level Atomic Experts, enabling scalable routing and execution within a single MoE layer, while retaining a shared dense MLP branch for general-purpose processing. Although this atomic design maximizes capacity, it poses severe challenges for routing complexity and memory access. To address these, OmniMoE adopts a system-algorithm co-design: (i) a Cartesian Product Router that decomposes the massive index space to reduce routing complexity from O(N) to O(sqrt(N)); and (ii) Expert-Centric Scheduling that inverts the execution order to turn scattered, memory-bound lookups into efficient dense matrix operations. Validated on seven benchmarks, OmniMoE (with 1.7B active parameters) achieves 50.9% zero-shot accuracy across seven benchmarks, outperforming coarse-grained (e.g., DeepSeekMoE) and fine-grained (e.g., PEER) baselines. Crucially, OmniMoE reduces inference latency from 73ms to 6.7ms (a 10.9-fold speedup) compared to PEER, demonstrating that massive-scale fine-grained MoE can be fast and accurate. Our code is open-sourced at https://github.com/flash-algo/omni-moe.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=6OhhF3uPaK",
+  "arxiv": "https://arxiv.org/abs/2602.05711",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/shi26q/shi26q.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/shi26q.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/66148",
+  "code": "https://github.com/HKUSTDial/omni-moe"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/icml26-0697.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/icml26-0697.webp",
+ "figure_page": 0,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.9
+}

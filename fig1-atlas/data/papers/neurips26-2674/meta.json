@@ -1,0 +1,49 @@
+{
+ "id": "neurips26-2674",
+ "title": "Sensorimotor World Models: Perception for Action via Inverse Dynamics",
+ "authors": [
+  "Petr Ivashkov",
+  "Randall Balestriero",
+  "Bernhard Schölkopf"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "General Machine Learning->Representation Learning",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "Jointly training an encoder with forward and inverse dynamics heads prevents collapse and yields action-relevant latent representations.",
+ "layout": "Single panel, left-to-right, two parallel branches (forward top, inverse bottom) with MSE loss circles",
+ "tags": [
+  "world-model",
+  "inverse-dynamics",
+  "anti-collapse",
+  "latent-representation",
+  "joint-training"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy",
+  "minimal"
+ ],
+ "description": "A left-to-right pipeline diagram titled 'Offline dataset'. On the left, two robot-arm images (o_t above, o_{t+1} below) are connected by an orange downward arrow labeled a_t. Each image feeds a blue trapezoid 'Encoder' that outputs a column of dots, z_t (blue) and z_{t+1} (teal). In the top branch, z_t and the dashed action input a_t enter a blue 'Forward model' box, which outputs a predicted embedding z-hat_{t+1}. A dashed line links it through an 'MSE' circle, labeled 'forward loss', to the teal target z_{t+1}. In the bottom branch, z_t and z_{t+1} feed an orange 'Inverse model' box, which outputs a-hat_t. A dashed line links it through an 'MSE' circle, labeled 'inverse loss', to a_t. A small orange note under the inverse model reads 'prevents collapse'. Blue marks the forward path and orange marks the inverse path.",
+ "caption": "Method overview. We train an encoder fθ, a forward dynamics model gϕ, and an inverse dynamics model hψ jointly from an offline dataset of transitions (ot, at, ot+1). The encoder maps each observation to a compact embedding, zt = fθ(ot) and zt+1 = fθ(ot+1). The forward model predicts the next embedding from the current embedding and action, ˆzt+1 = gϕ(zt, at), and is supervised by the mean-squared forward loss Lfwd between ˆzt+1 and zt+1. In parallel, the inverse model predicts the executed action from the two embeddings, ˆat = hψ(zt, zt+1), supervised by the mean-squared inverse loss Linv between ˆat and at. Both losses backpropagate into the encoder through the joint objective L = Lfwd + λ Linv. The inverse loss acts as an anti-collapse mechanism: to enable action recovery, fθ must preserve the action-relevant information contained in (ot, ot+1).",
+ "caption_source": "pdf",
+ "abstract": "Perception for action suggests that representations of the world should be shaped not by visual fidelity alone, but by their relevance for actions. At the same time, latent JEPA-style world models advocate learning compact predictive states from high-dimensional observations to facilitate the prediction of future states, but end-to-end training of these models is nontrivial because representations may collapse if our only goal is to construct a latent state that is easy to predict. We introduce a sensorimotor world model (SMWM): a latent world model trained end-to-end with inverse dynamics regularization. This single regularizer addresses both issues: it prevents representation collapse and induces action-aligned representations. By forcing latent states to preserve information about the action underlying a transition, it biases the model toward the controllable degrees of freedom of the environment while discarding uncontrollable distractors. This yields stable latent world models trained from offline, reward-free trajectories, without frozen encoders, exponential moving averages, or complex latent regularizers. Empirically, SMWM learns compact, interpretable latent spaces and enables competitive planning performance across simple 2D and 3D control tasks.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=InDOasTozM",
+  "arxiv": "https://arxiv.org/abs/2606.20104",
+  "pdf": "https://arxiv.org/pdf/2606.20104",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/153770",
+  "code": "https://petr-ivashkov.github.io/sensorimotor-world-model.github.io/"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-2674.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-2674.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.93
+}

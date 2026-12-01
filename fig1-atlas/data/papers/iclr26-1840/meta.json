@@ -1,0 +1,49 @@
+{
+ "id": "iclr26-1840",
+ "title": "Scalable Multi-Task Low-Rank Model Adaptation",
+ "authors": [
+  "Zichen Tian",
+  "Antoine Ledent",
+  "Qianru Sun"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "General Machine Learning->Transfer, Multitask and Meta-learning",
+ "role": "analysis-finding",
+ "role2": "concept",
+ "claim": "Uniform regularization trades conflict reduction against routing quality, and shared knowledge sits in dominant components, which motivates selective, structure-aware design choices.",
+ "layout": "3 plots in a row, labeled (A)-(C), dual-axis line, bar chart, density",
+ "tags": [
+  "motivating-observations",
+  "low-rank-adaptation",
+  "multi-task",
+  "regularization-tradeoff",
+  "spectral-analysis"
+ ],
+ "style": [
+  "plot",
+  "colorful",
+  "minimal"
+ ],
+ "description": "A single row of three data plots labeled (A), (B) and (C). (A) is a dual-axis line chart. Blue circles show BBH accuracy and orange squares show routing entropy, both against regularization strength λ. Accuracy peaks at a shaded sweet spot around λ=0.25, annotated '+1.71%', then falls, while entropy keeps rising. (B) is a grouped bar chart over singular-value bands (Top-10%, 10-50%, 50-100%). Orange bars show alignment, falling from 89.4 to 7.6 to 3.0. Blue bars show SV importance, at 54.0, 24.0 and 22.1. The top band is shaded. (C) shows overlapping density curves of cosine similarity for component-level (blue) and block-level (orange) adaptation, with a dashed zero line and conflict percentages of 60.6% and 53.6% labeled. The eye goes first to the peak in (A) and the tall orange bar in (B).",
+ "caption": "Motivating observations for our three novel designs. (A) Orthogonal regularization introduces a trade-off between conflict reduction and routing uncertainty. Specifically, through orthogonal regularization, the model accuracy (blue curve) peaks at λ = 0.25 (+1.7%) but degrades at λ = 1.0 (-1.8%), due to increased routing uncertainty (i.e., Routing Entropy in orange curve). (B) Shared knowledge concentrates in high-SV components. Specifically, high-SV (top-20%, highlighted) shows 89% inter-task alignment and encodes 54% of total singular values, while low- SV (50-100%) shows only 3% alignment with 22% of singular values (detailed in Sec. 4.1). This motivates spectral-aware regularization: preserve high-SV shared knowledge, only orthogonalize low- SV components. (C) Block-level LoRA adaptation reduces gradient conflicts. Specifically, blocklevel adaptation achieves higher gradient alignment between tasks (measured by cosine similarity, −0.013±0.169) as compared to component-level adaptation (−0.054±0.201), accompanied by a +2.1% accuracy improvement (91.2% vs. 89.0% in Table 4). See Sec. 4.3 for detailed experimental setups.",
+ "caption_source": "pdf",
+ "abstract": "Scaling multi-task low-rank adaptation (LoRA) to a large number of tasks induces catastrophic performance degradation, such as an accuracy drop from 88.2% to 2.0% on DOTA when scaling from 5 to 15 tasks. This failure is due to parameter and representation misalignment. We find that existing solutions, like regularization and dynamic routing, fail at scale because they are constrained by a fundamental trade-off: strengthening regularization to reduce inter-task conflict inadvertently suppresses the essential feature discrimination required for effective routing. In this work, we identify two root causes for this trade-off. First, uniform regularization disrupts inter-task knowledge sharing: shared underlying knowledge concentrates in high-SV components (89% alignment on Flanv2->BBH). Uniform regularization forces high-SV components to update in orthogonal directions, directly disrupting the shared knowledge. Second, Conflict Amplification: Applying LoRA at the component-level (e.g., W_q, W_v) amplifies gradient conflicts; we show block-level adaptation reduces this conflict by 76% with only 50% parameters. Based on these insights, we propose mtLoRA, a scalable solution with three novel designs: 1) Spectral-Aware Regularization to selectively orthogonalize low-SV components while preserving high-SV shared knowledge, 2) Block-Level Adaptation to mitigate conflict amplification and largely improve parameter efficiency, and 3) Fine-Grained Routing using dimension-specific weights for superior expressive power. On four large-scale (15-25 tasks) vision (DOTA and iNat2018) and NLP (Dolly-15k and BBH) benchmarks, mtLoRA achieves 91.7%, 81.5%, 44.5% and 38.5% accuracy on DOTA, iNat2018, Dolly-15k and BBH respectively, outperforming the state-of-the-art by 2.3% on average while using 47% fewer parameters and 24% less training time.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=L3RSb9yTlL",
+  "arxiv": "https://arxiv.org/abs/2603.01526",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/791de7c35bb49cfca56744e67f90eef4-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/791de7c35bb49cfca56744e67f90eef4-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10010068",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/iclr26-1840.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/iclr26-1840.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.85
+}

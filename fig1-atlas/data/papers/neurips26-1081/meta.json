@@ -1,0 +1,53 @@
+{
+ "id": "neurips26-1081",
+ "title": "Proposing Better Rollouts for On-Policy Distillation",
+ "authors": [
+  "Sirui Chen",
+  "Yunzhe Qi",
+  "Haobo Xu",
+  "Jiaru Zou",
+  "Mengting Ai",
+  "Zihao Li",
+  "Jingrui He"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Reinforcement Learning->Everything Else",
+ "role": "analysis-finding",
+ "role2": "teaser-result",
+ "claim": "The standard training procedure's teacher-student mismatch compounds as training proceeds, while the proposed rollout design keeps it stable and near zero.",
+ "layout": "2 stacked line plots, shared training-step axis, orange delta arrows at right",
+ "tags": [
+  "on-policy-distillation",
+  "teacher-student-mismatch",
+  "failure-mode",
+  "training-dynamics",
+  "rollout-policy"
+ ],
+ "style": [
+  "plot",
+  "colorful",
+  "minimal"
+ ],
+ "description": "Two vertically stacked line charts share a training-step x-axis (10 to 120, uneven ticks). The top panel plots semantic similarity (y from 0.45 to 0.90). Solid lines show the 10th percentile and dashed lines show the mean, each with a shaded 95% CI band. The purple OPD baseline's 10th-percentile curve rises, peaks near step 30, then falls to about 0.43. The green Ours curve stays flat at about 0.72. Orange double-headed arrows mark Δ=0.30, and a red label reads 'OPD peak-to-final -0.24'. The bottom panel plots the fraction of PRM score gaps above 0.1 (solid, circles) and above 0.2 (dashed, triangles). OPD climbs to about 24% while Ours stays near 0%, with a Δ=18 pp arrow. Direct labels 'Ours' and 'OPD' sit at the right ends of the lines. Purple against green draws the eye to the diverging gap.",
+ "caption": "Teacher–student mismatch compounds under OPD. Upper: 10th-percentile similarity between the two completions drops by 0.24 from its peak, while our method remains stable. Lower: fraction of prompts on which the former scores > 0.10 (solid) or > 0.20 (dashed) below the latter in PRM score; the former reaches ∼24% by the end of training, while our method keeps it near zero.",
+ "caption_source": "pdf",
+ "abstract": "On-policy distillation (OPD) improves language-model post-training by letting the student learn from its own sampled trajectories under teacher supervision, aligning the training process with inference-time behavior. However, the rollout policy in OPD is usually treated as fixed: each round samples directly from the current student. We show that this choice can create a compounding teacher--student mismatch, because it requires the teacher to provide effective supervision on whichever trajectories the student samples, including ones less reachable by the teacher itself. On such trajectories, teacher supervision can become noisy or even misleading, leading to undesirable student patterns such as repetition. Moreover, since the updated student in turn defines the rollout policy of subsequent rounds, these patterns persist and potentially amplify over training. This failure mode suggests that improving OPD requires treating the rollout policy itself as an optimization target, rather than only modifying the distillation objective. We propose Mixture Proposal On-Policy Distillation (MPOPD), which derives a student-anchored, teacher-guided rollout distribution from a local trust-region objective based on relative teacher support. The resulting target is a geometric mixture of the student and teacher policies, and we introduce a proposal policy that approximates this mixture, enabling rollout generation in a single forward pass. Experiments on 16 math, knowledge, and medical reasoning benchmarks show consistent gains over OPD and recent variants. On math reasoning, our method improves average accuracy by 6.91 over OPD on Qwen3-4B-Base while reducing average generation length by 41%, suggesting that rollout policy design provides an effective way to improve OPD.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=7b0JDZvzTQ",
+  "arxiv": "https://arxiv.org/abs/2610.36477",
+  "pdf": "https://arxiv.org/pdf/2610.36477",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/155190",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-1081.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-1081.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.6
+}

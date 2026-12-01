@@ -1,0 +1,53 @@
+{
+ "id": "iclr26-4828",
+ "title": "FragFM: Hierarchical Framework for Efficient Molecule Generation via Fragment-Level Discrete Flow Matching",
+ "authors": [
+  "Joongwon Lee",
+  "Seonghwan Kim",
+  "Seokhyun Moon",
+  "Hyunwoo Kim",
+  "Woo Youn Kim"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Applications->Chemistry and Drug Discovery",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "A hierarchical method compresses molecules into coarse fragment graphs plus latents, generates them with discrete and continuous flows, then decodes back to the fine-grained original.",
+ "layout": "2 panels stacked vertically, left-to-right flow with arrows; (a) encoder/flow/decoder pipeline with fragment-bag side panel, (b) decoder detail below",
+ "tags": [
+  "hierarchical",
+  "coarse-to-fine",
+  "flow-matching",
+  "discrete-flow",
+  "autoencoder",
+  "fragment-based",
+  "molecule-generation"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy",
+  "math-heavy"
+ ],
+ "description": "A two-panel diagram of a molecule generation pipeline. Panel (a) begins at the top left with an input molecular graph G. It passes through a teal coarse graph encoder that outputs a fragment-level graph G1 and a latent vector z1 drawn as a row of red squares. A teal decoder trapezoid then reconstructs the molecule, with a crossed-out blurry failure output shown below it. A yellow-orange box at the top right holds the full fragment bag F and a frequency histogram, with sampled sub-bags B feeding arrows down into the middle row. That row is a chain of green f_theta blocks. It shows X0 to Xt to X1, with discrete flow on the graph row and continuous flow on the z row, ending in a decoder and the final molecule G. Panel (b) at the bottom zooms into the decoder. A phi_dec block outputs an edge-probability matrix, and Blossom algorithm scoring marks one candidate with a check and the other with a cross, leading to the reconstructed molecule.",
+ "caption": "Overview of FragFM. (a) FragFM utilizes a hierarchical framework of coarse-to-fine autoencoder (section 3.1) and fragment-level graph flow matching (section 3.2). An input atomlevel graph (G) is initially decomposed via the fragmentation rule. This is then processed by a coarse-to-fine encoder, which compresses it into a joint representation X = (G, z) comprising a fragment-level graph G and a latent vector z designed to capture fine-grained atomistic connectivity information not explicitly present in G. During generation (section 3.3), neural network fθ selects the most probable fragment from a fragment bag B, which is a stochastically sampled subset of the full fragment bag F. FragFM then employs two flow-matching processes: (i) a discrete flow generates the target fragment-level graph G1 from an initial G0 (mask and uniform prior for node and edge, respectively), operating with fragments from B; (ii) a continuous flow generates the target latent vector z1 from a Gaussian prior N(0, 1) (from an initial z0). (b) Finally, given (G1, z1), the coarse-to-fine decoder reconstructs the atom-level molecular graph by first predicting the probabilities of all possible atom-to-atom edges, and then applying the Blossom algorithm to select the edge set that maximizes the likelihood of the true graph. Further details and hyperparameters are described in section E and fig. 21.",
+ "caption_source": "pdf",
+ "abstract": "We introduce FragFM, a novel hierarchical framework via fragment-level discrete flow matching for efficient molecular graph generation. FragFM generates molecules at the fragment level, leveraging a coarse-to-fine autoencoder to reconstruct details at the atom level. Together with a stochastic fragment bag strategy to effectively handle a large fragment space, our framework enables more efficient, scalable molecular generation. We demonstrate that our fragment-based approach achieves better property control than the atom-based method and additional flexibility through conditioning the fragment bag. We also propose a Natural Product Generation benchmark (NPGen) to evaluate the ability of modern molecular graph generative models to generate natural product-like molecules. Since natural products are biologically prevalidated and differ from typical drug-like molecules, our benchmark provides a more challenging yet meaningful evaluation relevant to drug discovery. We conduct a comparative study of FragFM against various models on diverse molecular generation benchmarks, including NPGen, demonstrating superior performance. The results highlight the potential of fragment-based generative modeling for large-scale, property-aware molecular design, paving the way for more efficient exploration of chemical space.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=tr6vRn2aPg",
+  "arxiv": "https://arxiv.org/abs/2502.15805",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/92f556b408cfac2943fb228207487967-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/92f556b408cfac2943fb228207487967-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10006947",
+  "code": "https://github.com/lee-jwon/FragFM?tab=readme-ov-file"
+ },
+ "license": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+ "img": "cc-by-nc-sa",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/iclr26-4828.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/iclr26-4828.webp",
+ "figure_page": 3,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.95
+}

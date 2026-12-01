@@ -1,0 +1,60 @@
+{
+ "id": "icml26-6185",
+ "title": "CoMem: Context Management with A Decoupled Long-Context Model",
+ "authors": [
+  "Yuwei Zhang",
+  "Chengyu Dong",
+  "Shuowei Jin",
+  "Changlong Yu",
+  "Hejie Cui",
+  "Hongye Jin",
+  "Xinyang Zhang",
+  "Hamed Bonab",
+  "Colin Lockard",
+  "Jianshu Chen",
+  "Zhenyu Shi",
+  "Jingbo Shang",
+  "Xian Li",
+  "Bing Yin"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Applications->Language, Speech and Dialog",
+ "role": "prior-vs-ours",
+ "role2": "pipeline",
+ "claim": "Standard agents decode the full history with a large model, creating a bandwidth bottleneck; ours offloads compression to a small asynchronous memory model.",
+ "layout": "2 stacked panels, left-to-right flow, (a) baseline vs (b) ours with icons",
+ "tags": [
+  "context-management",
+  "asynchronous",
+  "long-context",
+  "efficiency",
+  "memory-model"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy",
+  "minimal"
+ ],
+ "description": "Two stacked panels contrast standard agent inference with the proposed CoMem framework. Panel (a) is a simple left-to-right chain. A green 'Full Trajectory' box feeds a blue 'Large Model' box labeled 'Full history decoding → large KV cache reads'. That box feeds a blue 'Action' box. A red 'HBM Bandwidth Bottleneck' callout and a red hourglass icon mark the slowness. Panel (b) has two input streams. 'Full Trajectory' goes to an orange 'Smaller Model (RL-trained memory)', which outputs 'Compressed Text' beside a cube icon. That text goes down into the blue Large Model, which also takes 'Recent Steps' directly. The Large Model is labeled 'Short context decoding → reduced KV cache reads' and feeds 'Action'. A 'k-step-off async' label sits between the two input streams. A green 'Lower KV cache traffic' callout and a race-car icon signal speed. Red tones mark the problem and green tones mark the gain.",
+ "caption": "COMEM framework: a decoupled agent framework that offloads long-context compression to an asynchronous, lightweight memory model, significantly reducing inference latency without compromising reasoning performance.",
+ "caption_source": "pdf",
+ "abstract": "Context management enables agentic models to solve long-horizon tasks through iterative summarization of previous interaction histories. However, this process typically incurs substantial decoding overhead for the extra summarization tokens, which significantly affect the end-to-end response latency at deployment. In this paper, we introduce CoMem, a novel framework that decouples memory management from the primary agent workflow, enabling these processes to execute in parallel. We propose a $k$-step-off asynchronous pipeline that overlaps the memory model's summarization with the agent's inference, effectively masking the latency of context processing. To ensure robustness under this asynchronous setting, we introduce a reward-driven training strategy that aligns the memory model to capture sufficient statistics for the agent's decision-making. Theoretical analysis confirms that CoMem offers a superior efficiency-effectiveness trade-off compared to coupled architectures. Our extensive experimental results on SWE-Bench-Verified show that CoMem provides 1.4x latency improvements upon vanilla long-context solutions while preserving most of the performance. Furthermore, we demonstrate that these latency gains scale favorably with increased system throughput, offering a modular path forward for the independent optimization of agent reasoning and memory compression.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=wInE6qnt9n",
+  "arxiv": "https://arxiv.org/abs/2605.30842",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/zhang26ai/zhang26ai.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/zhang26ai.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/60825",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/icml26-6185.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/icml26-6185.webp",
+ "figure_page": 2,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.85
+}

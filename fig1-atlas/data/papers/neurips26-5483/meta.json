@@ -1,0 +1,48 @@
+{
+ "id": "neurips26-5483",
+ "title": "FARE: Forensic Acceptance Region Estimation for Catching Bait-and-Switch Image Generators",
+ "authors": [
+  "Kai Yao",
+  "Marc Juarez"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Social Aspects->Trustworthy Machine Learning",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "A detector trained only on a certified source's patches, with synthesized hard positives, can flag outputs from any swapped-in source.",
+ "layout": "4 panels: training on top, calibration and verification below, left-to-right",
+ "tags": [
+  "one-class-verification",
+  "forensic-features",
+  "adversarial-positives",
+  "patch-aggregation",
+  "integrity-auditing"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy",
+  "photo/real data"
+ ],
+ "description": "A four-part pipeline diagram. The top band, Enrollment Phase – Training, runs left to right. A blue cube labeled G_cert produces an astronaut-cat image, which is patchified into a grid and labeled 0. The patches feed a Forensic Acceptance Region Estimation network drawn as a constrained-conv frontend plus CNN blocks. Below it, two purple-labeled rows show where the positives come from. Adversarial positives are patches pushed across the boundary by PGD attacks and labeled 1. Contradiction positives are image-level perturbations: blur, noise, JPEG and resize. The bottom left, Enrollment Phase – Calibration, scores patches with the pre-trained FARE, then uses a top-k heatmap to set threshold τ_α. The bottom right, Verification Phase, compares a certified image with a swapped-in one from a yellow '?' cube. Red-boxed patches mark anomalies. The outputs are a green 'Certified' and a red 'Suspicious'.",
+ "caption": "FARE. Enrollment: using only images from the certified generator, we train a patch verifier in a forensic feature space. Training uses certified patches as negatives and two certified-derived positive sources: (i) near-boundary adversarial positives and (ii) contradiction positives from contractviolating perturbations (then re-tiled into patches). We then calibrate an image-level threshold at target FPR using the same patch tiling and top-k aggregation. Verification: tile the queried image into patches, score anomalies, aggregate via top-k mean, and accept/reject via Eq. (1).",
+ "caption_source": "pdf",
+ "abstract": "Modern AI image generators are increasingly deployed as opaque APIs, where customers can query the deployed service, but cannot inspect model weights or architecture. This creates a practical challenge: a provider may pass governance certification with one generator and later silently switch to a cheaper and lower-quality one for deployment, compromising public trust or even safety in high-stakes domains. We study integrity auditing at deployment time and propose FARE (Forensic Acceptance Region Estimation). A certified generator is enrolled by training FARE on images sampled from that generator. After deployment, FARE can determine whether a generated image is consistent with the enrolled generator---using only that image. FARE's features are based on image generator-specific artifacts that have been proposed for forensic applications. FARE amplifies these features during training by finding hard samples that tighten the acceptance region and increase sensitivity to subtle changes in the certified generator. Across generator swaps, including substitutions with similar model versions and model variants, FARE is effective at detecting swaps, consistently outperforming existing baselines at strict operating points, and remains effective under the exact-model and decision-only attacks evaluated in this work.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=biz1Z9lOtc",
+  "arxiv": "https://arxiv.org/abs/2609.30982",
+  "pdf": "https://arxiv.org/pdf/2609.30982",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/151260",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-5483.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-5483.webp",
+ "figure_page": 3,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.93
+}

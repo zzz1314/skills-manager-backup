@@ -1,0 +1,51 @@
+{
+ "id": "iclr26-1834",
+ "title": "SonicMoE: Accelerating MoE with IO and Tile-aware Optimizations",
+ "authors": [
+  "Wentao Guo",
+  "Mayank Mishra",
+  "Xinle Cheng",
+  "Ion Stoica",
+  "Tri Dao"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": null,
+ "role": "teaser-result",
+ "role2": null,
+ "claim": "Our method keeps memory constant as granularity grows and approaches the hardware throughput upper bound, beating all baselines.",
+ "layout": "3 line-plot panels in a row; shared x-axis, dotted upper-bound line",
+ "tags": [
+  "efficiency",
+  "memory-footprint",
+  "throughput",
+  "gpu-kernels",
+  "mixture-of-experts"
+ ],
+ "style": [
+  "plot",
+  "colorful",
+  "minimal"
+ ],
+ "description": "Three side-by-side line charts that share an x-axis of expert granularity (d/n), running from 4096/2048 to 4096/256. The left panel plots peak activation memory in GiB. The SonicMoE line (blue circles) stays flat at about 2.5 GiB. The ScatterMoE (orange squares) and MoMoE (red triangles) lines climb to about 6.5 GiB. The middle and right panels plot forward-pass throughput in TFLOPS on H100 and B300 GPUs. In both, the blue SonicMoE line sits well above the orange and red baselines. It stays close to a dotted gray upper-bound curve. The same three-color legend appears in each panel. The eye goes first to the blue line, which is flat in the first panel and highest in the other two.",
+ "caption": "SonicMoE’s per-layer activation memory footprint (left) stays constant even when expert granularity (d/n where d is the embedding dimension and n is the expert intermediate dimension) increases, and is 20%-159% more memory-efficient than other baselines. SonicMoE’s forward computation throughput reaches an average of 88% of the upper bound (cuBLAS BMM + activation + cuBLAS BMM + aggregation) on both H100 (mid) and B300 (right) GPUs. Note that the cuBLAS upper bound baseline does not include the router computation. Here we use a 30B MoE configuration with microbatch size of 32768 tokens for both H100 and B300 GPUs, and we vary the activated experts / total number of experts as 2/32, 4/64, 8/128, and 16/256 from left to right.",
+ "caption_source": "pdf",
+ "abstract": "Mixture of Experts (MoE) models have emerged as the de facto architecture for scaling up language models without significantly increasing the computational cost. Recent MoE models demonstrate a clear trend towards high expert granularity (smaller expert intermediate dimension) and higher sparsity (constant number of activated experts with a higher number of total experts), which improve model quality per FLOP. However, fine-grained MoEs suffer from increased activation memory footprint and reduced hardware efficiency due to higher IO costs, while sparser MoEs suffer from wasted computations due to padding in Grouped GEMM kernels. In response, we propose a memory-efficient algorithm to compute the forward and backward passes of MoEs with minimal activation caching for the backward pass. We also design GPU kernels that overlap memory IO with computation, benefiting all MoE architectures. Finally, we propose a novel \"token rounding\" method that minimizes the wasted compute due to padding in Grouped GEMM kernels. As a result, our method SonicMoE reduces activation memory by 45% and achieves a 1.86x compute throughput improvement on Hopper GPUs compared to ScatterMoE's BF16 MoE kernel for a fine-grained 7B MoE. Concretely, SonicMoE on 64 H100s achieves a training throughput of 213 billion tokens per day, comparable to ScatterMoE's 225 billion tokens per day on 96 H100s for a 7B MoE model training with FSDP-2 using the lm-engine codebase. On Blackwell GPUs, SonicMoE also achieves a 25% and 15% relative speedup on the forward and backward pass respectively compared to a highly optimized DeepGEMM baseline on OLMoE-sized 7B MoE models. Under high MoE sparsity settings, our tile-aware token rounding algorithm yields an additional 1.16x speedup on kernel execution time compared to vanilla top-K routing while maintaining similar downstream performance on Hopper GPUs. We open-source all our kernels.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=KzTJ1raEgB",
+  "arxiv": "https://arxiv.org/abs/2512.14080",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/6ed5bf446f59e2c6646d23058c86424b-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/6ed5bf446f59e2c6646d23058c86424b-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10010074",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by-sa/4.0/",
+ "img": "cc-by-sa",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/iclr26-1834.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/iclr26-1834.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.9
+}

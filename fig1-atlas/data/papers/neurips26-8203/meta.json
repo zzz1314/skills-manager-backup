@@ -1,0 +1,52 @@
+{
+ "id": "neurips26-8203",
+ "title": "Duality Models: An Embarrassingly Simple One-step Generation Paradigm",
+ "authors": [
+  "PENG SUN",
+  "Xinyi Shang",
+  "Zhenglin Cheng",
+  "deyuan liu",
+  "Tao Lin",
+  "Zhiqiang Shen"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": null,
+ "role": "prior-vs-ours",
+ "role2": "pipeline",
+ "claim": "Prior models use one input for one output, either velocity or flow-map; ours predicts both from one input with dual heads.",
+ "layout": "2 stacked panels, left-to-right flow, red/blue single branch vs purple dual branch",
+ "tags": [
+  "one-step-generation",
+  "flow-map",
+  "dual-head",
+  "prior-vs-ours",
+  "efficiency"
+ ],
+ "style": [
+  "colorful",
+  "minimal",
+  "math-heavy"
+ ],
+ "description": "Two horizontal panels separated by a gray rule. The top panel, 'Previous single-branch paradigm', shows two input boxes: red 'Noisy Data & Time (x_t, t, r=t)' and blue '(x_t, t, r=0)', joined by 'or'. Red and blue arrows feed a gray Network (F_θ, e.g., DiT) containing a Backbone and a single Head. The head outputs either a red Velocity (v-loss, multi-step) box or a blue Flow-map (u-loss, few-step) box, again joined by 'or'. The bottom panel, 'Proposed dual-branch paradigm', has one large purple input box (x_t, t) feeding a Backbone. The backbone splits through purple arrows into a v-Head and a u-Head, which output the red Velocity and blue Flow-map boxes joined by 'and (&)'. The eye goes first to the colored boxes and the 'or' versus 'and' contrast.",
+ "caption": "Schematic comparison. (Top) Existing one-step models (Geng et al., 2025; Cheng et al., 2025) adopt a “one input, one output” scheme, predicting either velocity vt or flow-map ut conditioned on r. (Bottom) DUMO employs a “one input, dual output” design to simultaneously predict vt and ut from xt. This incurs negligible overhead (< 0.5%, e.g., +3M on a 675M DiT) by adding only an output head while preserving the backbone.",
+ "caption_source": "pdf",
+ "abstract": "Consistency-based generative models like Shortcut and MeanFlow achieve impressive results via a target-aware design for solving the Probability Flow ODE (PF-ODE). Typically, such methods introduce a target time $r$ alongside the current time $t$ to modulate outputs between a local multi-step derivative ($r = t$) and a global few-step integral ($r = 0$). However, the conventional \"one input, one output\" paradigm enforces a partition of the training budget, often allocating a significant portion (e.g., 75% in MeanFlow) solely to the multi-step objective for stability. This separation forces a trade-off: allocating sufficient samples to the multi-step objective leaves the few-step generation undertrained, which harms convergence and limits scalability. To this end, we propose Duality Models (DuMo) via a \"one input, dual output\" paradigm. Using a shared backbone with dual heads, DuMo simultaneously predicts velocity $v_t$ and flow-map $u_t$ from a single input $x_t$. This applies geometric constraints from the multi-step objective to every sample, bounding the few-step estimation without separating training objectives, thereby significantly improving stability and efficiency. On ImageNet 256 $\\times$ 256, a 679M Diffusion Transformer with SD-VAE achieves a state-of-the-art (SOTA) FID of 1.79 in just 2 steps. Code is available at: https://github.com/LINs-lab/DuMo",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=udpOHslgqs",
+  "arxiv": "https://arxiv.org/abs/2602.17682",
+  "pdf": "https://arxiv.org/pdf/2602.17682",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/148859",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-8203.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-8203.webp",
+ "figure_page": 0,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.9
+}

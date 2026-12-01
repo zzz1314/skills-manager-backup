@@ -1,0 +1,51 @@
+{
+ "id": "neurips26-8219",
+ "title": "MIRA: Mutual Information guided calibration for Reliable Test-Time Adaptation",
+ "authors": [
+  "Hyeongyu Kim",
+  "Mingyeong Jang",
+  "Youngjun Song",
+  "GeonHui Han",
+  "Dosik Hwang"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Robustness",
+ "role": "pipeline",
+ "role2": "analysis-finding",
+ "claim": "Reusing cached features, probing perturbed classifiers across scales and selecting a stable scale yields reliability weights for safer entropy-based adaptation.",
+ "layout": "2 panels; (a) left-to-right pipeline with feedback loop, (b) stacked plots at right",
+ "tags": [
+  "test-time-adaptation",
+  "perturbation-probing",
+  "mutual-information",
+  "calibration",
+  "uncertainty-weighting"
+ ],
+ "style": [
+  "colorful",
+  "plot",
+  "icon-heavy"
+ ],
+ "description": "Panel (a) is a wide left-to-right pipeline. A target batch of toucan photos passes through a gray backbone stack (f1…fL) into a feature cache. Gaussian noise samples feed three columns of classifier probes, one per scale in a grid (σ1, σℓ, σL). The columns are blue, green (highlighted as selected) and orange. Each column shows W boxes, bar charts of predictions, and MI, agreement and eligibility check rows. A green feedback path leads from fresh MC samples at σ* to the loss L = w·(HE+EH), with dashed gradient arrows back to the backbone. Panel (b) is a dashed box at the top right. It has a plot of accuracy, confidence and ECE against perturbation scale on snow severity 5, a schematic plot of MI and agreement curves with thresholds, and eligibility bars. A green shaded band marks the selected σ*.",
+ "caption": "MIRA overview. (a) Cached features support Gaussian classifier probes with shared noise across candidate radii. At the selected σ∗, fresh Monte Carlo samples supply detached MI–confidence weights and a stochastic entropy update through one backward pass. (b) Fixed-scale annotations report measured results; MI/agreement curves and eligibility bars schematically illustrate radius selection. HE and EH denote entropy of the mean prediction and mean predictive entropy.",
+ "caption_source": "pdf",
+ "abstract": "Test-time adaptation (TTA) updates a deployed model using only unlabeled target data, but standard entropy-based methods often rely on deterministic confidence and can reinforce overconfident errors under distribution shift. We propose MIRA, Mutual Information guided calibration for Reliable Test-Time Adaptation, a source-free online adaptation method that uses lightweight last-layer Gaussian perturbations to probe prediction reliability. For each target batch, MIRA reuses a single feature extraction pass and samples perturbed classifiers around the source classifier, forming an efficient local predictive distribution. Rather than fitting a Bayesian posterior, MIRA treats the perturbation scale as a local probing radius and selects a batch-specific scale using mutual information (MI) and prediction agreement. The resulting perturbation-sensitivity signal identifies predictions that are confident and locally stable under classifier perturbations, while suppressing brittle predictions with high stochastic disagreement. MIRA then performs adaptation with an MI-confidence weighted entropy loss, which down-weights perturbation-sensitive or low-confidence samples before they drive entropy minimization. This weighted loss reduces the influence of brittle predictions that can otherwise cause harmful adaptation under distribution shift. The method requires no source data, retraining, model ensembles, or offline posterior fitting, and can be applied as a plug-and-play modification to entropy-minimization TTA. Experiments on distribution-shift benchmarks show improvements in accuracy, calibration, and negative log-likelihood, suggesting that mutual-information-guided perturbation probing and weighted adaptation yield more robust online TTA than deterministic confidence.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=ujUYtJK5LG",
+  "arxiv": "https://arxiv.org/abs/2611.02003",
+  "pdf": "https://arxiv.org/pdf/2611.02003",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/148843",
+  "code": "https://hyeongyu-kim.github.io/mira/"
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 2,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.8
+}

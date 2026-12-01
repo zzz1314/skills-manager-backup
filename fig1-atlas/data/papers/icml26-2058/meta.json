@@ -1,0 +1,63 @@
+{
+ "id": "icml26-2058",
+ "title": "V1: Unifying Generation and Self-Verification for Parallel Reasoners",
+ "authors": [
+  "Harman Singh",
+  "Xiuyu Li",
+  "Kusha Sareen",
+  "Monishwaran Maheswaran",
+  "Sijun Tan",
+  "Xiaoxia (Shirley) Wu",
+  "Junxiong Wang",
+  "Alpay Ariyak",
+  "Qingyang Wu",
+  "Samir Khaki",
+  "Rishabh Tiwari",
+  "Long (Tony) Lian",
+  "Yucheng Lu",
+  "Boyi Li",
+  "Alane Suhr",
+  "Ben Athiwaratkun",
+  "Kurt Keutzer"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Large Language Models",
+ "role": "analysis-finding",
+ "role2": "teaser-result",
+ "claim": "Pairwise verification beats pointwise scoring, while recursive aggregation steadily erodes solution diversity as loops increase.",
+ "layout": "3 panels left-to-right: bar chart then two line plots",
+ "tags": [
+  "self-verification",
+  "pairwise-ranking",
+  "test-time-scaling",
+  "diversity-collapse",
+  "empirical-trend"
+ ],
+ "style": [
+  "plot",
+  "colorful",
+  "minimal"
+ ],
+ "description": "Three side-by-side matplotlib-style plots. The left panel is a grouped bar chart titled 'Self-Verification Ranking Accuracy'. It compares Pointwise (orange) and Pairwise (green) top-1 ranking accuracy for Qwen3-4B-Instruct and GPT-OSS-20B. Green labels mark the pairwise gains, +4.7% and +6.1%. The middle and right panels are line plots titled 'RSA Performance' for GPT-OSS-20B and Qwen3-4B-Instruct. They plot Pass@N (N=8) against RSA loop, 0 to 9, for LiveCodeBench-v5 (blue circles) and v6 (purple squares). Both curves trend downward, which shows diversity collapse. The eye goes first to the green bars in the left panel, then to the declining lines.",
+ "caption": "(Left) Pairwise self-verification (using V1-Infer, §4) outperforms pointwise self-verification in self-verification measured on problems which have both correct and incorrect solutions in their parallel generations (Results with GPT-OSS-20B on LiveCodeBench-V6 prompts). (Middle and Right) Recursive self-aggregation on LiveCodeBench benchmarks shows declining Pass@N (diversity collapse) for both GPT- OSS-20B and Qwen3-4B-Instruct. See §3 for more details.",
+ "caption_source": "pdf",
+ "abstract": "Test-time scaling for complex reasoning tasks shows that leveraging inference-time compute, by methods such as independently sampling and aggregating multiple solutions, results in significantly better task outcomes. However, a critical bottleneck is verification: sampling is only effective if correct solutions can be reliably identified among candidates. While existing approaches typically evaluate candidates independently via scalar scoring, we demonstrate that models are substantially stronger at pairwise self-verification. Leveraging this insight, we introduce $V_1$, a framework that unifies generation and verification through efficient pairwise ranking. $V_1$ comprises two components: $V_1$-Infer, an uncertainty-guided algorithm using a tournament-based ranking that dynamically allocates self-verification compute to candidate pairs whose relative correctness is most uncertain; and $V_1$-PairRL, an RL framework that jointly trains a single model as both generator and pairwise self-verifier, ensuring the verifier adapts to the generator's evolving distribution. On code generation (LiveCodeBench, CodeContests, SWE-Bench) and math reasoning (AIME, HMMT) benchmarks, $V_1$-Infer improves Pass@1 by up to $10%$ over pointwise verification and outperforms recent test-time scaling methods while being significantly more efficient. Furthermore, $V_1$-PairRL achieves $7$--$9%$ test-time scaling gains over standard RL and pointwise joint training, and improves base Pass@1 by up to 8.7% over standard RL in a code-generation setting.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=JOy3UmERXS",
+  "arxiv": "https://arxiv.org/abs/2603.04304",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/singh26b/singh26b.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/singh26b.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/64825",
+  "code": "https://harmandotpy.github.io/v1-verification/"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/icml26-2058.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/icml26-2058.webp",
+ "figure_page": 2,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.6
+}

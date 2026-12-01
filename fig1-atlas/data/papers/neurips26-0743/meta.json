@@ -1,0 +1,49 @@
+{
+ "id": "neurips26-0743",
+ "title": "PISG: Constraint-Aligned Signal Amplification for Diffusion-Based Combinatorial Optimization",
+ "authors": [
+  "Yuming Zhang",
+  "Xianchen Zhou",
+  "Hongxia Wang"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Optimization->Discrete Optimization",
+ "role": "analysis-finding",
+ "role2": "problem-setup",
+ "claim": "Prediction quality before decoding determines how often the decoder skips candidates, and so determines final solution quality.",
+ "layout": "2 panels: 2x3 graph grid left, stacked bar charts right",
+ "tags": [
+  "constraint-alignment",
+  "diffusion-solver",
+  "combinatorial-optimization",
+  "decoder-skips",
+  "test-time-guidance"
+ ],
+ "style": [
+  "colorful",
+  "plot",
+  "icon-heavy"
+ ],
+ "description": "Panel (a) is a 2x3 grid of schematic 10-node TSP graphs. Columns are Normal (baseline), Perturbed, and Guided (PISG), with cost shown under each title: 3.412, 4.435 and 3.109. The top row shows greedy decoding. The bottom row shows top-N edge selection. Edges are colored by predicted probability, from green (low) to blue (high), using a colorbar at the bottom. Red nodes mark degree-constraint violations. The Perturbed column has several violations. The Normal column has a few. The Guided column has none. Panel (b) has two stacked bar charts with orange (Perturbed), gray (Normal) and green (Guided) bars. The top chart shows total skips and tour length across TSP-50 to TSP-1000, on a log axis. The bottom chart shows MIS probability separation and independent-set size. Titles read 'Fewer Skips → Shorter Tour' and 'Higher Sep. → Larger IS'.",
+ "caption": "Prediction quality governs decoder skips and final solution quality. (a) Schematic 10-node TSP (synthetic, not solver output). Top row: greedy tours are always feasible, but lower prediction quality leads to costlier tours (3.109 < 3.412 < 4.435). Bottom row: top-N selected edges. Normal already concentrates predictions on degree-compatible edges; weakening edge gating (Perturbed) visibly increases violations; Guided further reduces them to zero (no red nodes). (b) Quantitative evidence across four TSP scales and MIS: fewer decoder skips correspond to shorter tours and larger independent sets, confirming that prediction quality before decoding governs final solution quality. See Appendix D.1.",
+ "caption_source": "pdf",
+ "abstract": "Diffusion-based solvers have become a prominent approach to neural combinatorial optimization. At inference time, they assign each decision variable a prediction score. A greedy decoder ranks candidates by these scores and checks hard constraints to ensure feasibility. Top-ranked candidates should be both promising and jointly feasible, making prediction-constraint alignment critical. When this alignment is weak, greedy decoding skips constraint-violating candidates and falls back to lower-ranked alternatives, degrading solution quality. Existing test-time methods improve search, sampling, or decoding, but do not directly strengthen this alignment before decoding. We observe that trained denoisers already carry constraint-aligned structural signals. Building on this observation, we propose Perturbed Instance-Structure Guidance (PISG), a training-free method that amplifies these signals at test time. At each denoising step, PISG constructs a structure-degraded prediction and extrapolates the unperturbed prediction away from it. The resulting guided prediction improves candidate rankings before constrained decoding. Signal analysis shows that this guidance concentrates on constraint-critical variables rather than uniformly rescaling scores. Under greedy decoding and without downstream refinement, PISG improves all 16 TSP solver-scale pairs across DIFUSCO, T2T, FastT2T, and StruDiCO, and all four MIS-ER solvers, with MIS-ER solved-cost gains up to +4.8%. The gains persist on most large-scale settings after 2-opt, and a preliminary study extends PISG to a Transformer-based solver. These results identify prediction-constraint alignment as an effective test-time enhancement direction for diffusion-based combinatorial optimization. Code is available at https://github.com/Ming-321/PISG.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=5G4RbpOCB8",
+  "arxiv": "https://arxiv.org/abs/2611.19768",
+  "pdf": "https://arxiv.org/pdf/2611.19768",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/155482",
+  "code": null
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.6
+}

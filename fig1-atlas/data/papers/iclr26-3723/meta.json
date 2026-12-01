@@ -1,0 +1,53 @@
+{
+ "id": "iclr26-3723",
+ "title": "Sparsity Forcing: Reinforcing Token Sparsity of MLLMs",
+ "authors": [
+  "Feng Chen",
+  "YEFEI HE",
+  "Lequan Lin",
+  "Jing Liu",
+  "Chenhui Gou",
+  "Bohan Zhuang",
+  "Qi Wu"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": null,
+ "role": "pipeline",
+ "role2": null,
+ "claim": "Rollouts under different sparsity budgets are scored by joint efficiency-accuracy rewards, then compared within a group to train the policy.",
+ "layout": "Single row, left-to-right; stacked colored groups per stage, dashed KL feedback loop on top",
+ "tags": [
+  "reinforcement-learning",
+  "sparse-attention",
+  "group-relative-advantage",
+  "post-training",
+  "efficiency-accuracy-tradeoff"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy",
+  "photo/real data"
+ ],
+ "description": "A wide left-to-right flow diagram of an RL post-training loop. On the left, an input box shows a question (\"What is the number of people in the car?\") above a beach-buggy photo. Below it is a box of attention retention thresholds p1…pN, color-coded cream, blue and green. Both feed a gray 'Qwen2-VL+ZipVL' policy model marked with a flame (trained). Its outputs form a vertical group of outputs and token ratios (o_i, τ_i), colored by threshold. A branch goes to a snowflake-marked frozen 'Qwen2-VL' reference model. Yellow hexagons for 'Reward Function' and 'Advantage Computation' lead to the reward column r1…rN and the advantage column A1…AN. A dashed KL line loops back to the policy model. A legend at the bottom explains the flame and snowflake icons.",
+ "caption": "Overview of the proposed Sparsity Forcing. We use an MLLM with sparse attention as a policy model, e.g., Qwen2-VL+ZipVL, and the original model with standard causal attention as the reference model. The sampling group is to explore the minimum token ratio required to maintain the current answer under different attention score retention thresholds p.",
+ "caption_source": "pdf",
+ "abstract": "Sparse attention mechanisms aim to reduce computational overhead with minimal accuracy loss by selectively processing salient tokens. Despite their effectiveness, most methods merely exploit a model's inherent sparsity and thus plateau at moderate budgets (about 50\\% token reduction), with little headroom to push budget lower without hurting accuracy. Other approaches attempt to enforce sparsity through trainable sparse attention or sharpness-inducing regularizers, but these either fix rigid patterns that ignore input and layer dynamics, or optimize proxy objectives without direct control over token budgets. In this paper, we explicitly reinforce token sparsity in well-posed multimodal large language models (MLLMs) through a simple RL-based post-training framework named \\textit{Sparsity Forcing}. Our method explores the efficiency-accuracy trade-off by running multiple rollouts with different token budgets, where both efficiency (token reduction ratio) and performance (answer correctness) are formulated as joint rewards. By contrasting rollouts within each group, the more efficient and correct answer is rewarded while less efficient or incorrect ones are penalized, thereby turning token saving into an end-to-end, inference-consistent optimization objective. Across thirteen image and video benchmarks, Sparsity Forcing raises token reduction ratio on Qwen2-VL/Qwen2.5-VL from 20\\% to 75\\% with minimal accuracy decline, significantly reducing long-context inference memory by up to 3$\\times$ while speeding up decoding by up to 3.3$\\times$.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=gxNTP2eER3",
+  "arxiv": "https://arxiv.org/abs/2504.18579",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/fc034d186280f55370b6aca7a3285a65-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/fc034d186280f55370b6aca7a3285a65-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10008099",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/iclr26-3723.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/iclr26-3723.webp",
+ "figure_page": 2,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.93
+}

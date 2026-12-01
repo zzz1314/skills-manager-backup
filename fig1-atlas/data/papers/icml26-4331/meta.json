@@ -1,0 +1,52 @@
+{
+ "id": "icml26-4331",
+ "title": "Breaking the Factorization Barrier in Diffusion Language Models",
+ "authors": [
+  "Ian Li",
+  "Zilei Shao",
+  "Benjie Wang",
+  "Rose Yu",
+  "Guy Van den Broeck",
+  "Anji Liu"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Probabilistic Methods->Everything Else",
+ "role": "prior-vs-ours",
+ "role2": "concept",
+ "claim": "Sequential decoding is slow and one-step factorized decoding is incoherent; adding a tractable inference layer gives coherent joint predictions in one step.",
+ "layout": "2 panels: perplexity plot left, three stacked pipeline rows right, toy example",
+ "tags": [
+  "parallel-decoding",
+  "factorization-assumption",
+  "diffusion-language-model",
+  "joint-distribution",
+  "efficiency-vs-quality"
+ ],
+ "style": [
+  "plot",
+  "colorful",
+  "text-heavy"
+ ],
+ "description": "The figure has two halves. The left half is a line plot of perplexity against percent of masked tokens. It has three curves: a sequential baseline (navy triangles), a one-step baseline (orange circles), and the proposed method (red squares, dashed). The area between the sequential and one-step curves is shaded and labeled 'Misspecification Gap' with an arrow pointing at it. The right half is headed by the toy context 'He is from <MASK> <MASK>'. It stacks three rows: (a) sequential generation, in two steps with a dLLM, sampling and updating context; (b) one-step generation, where independent token probability tables produce combined pairs, with green check marks and red crosses; (c) CoDD, which multiplies the dLLM factorized output by a 'tractable probabilistic inference layer' in a cloud-shaped box to get a corrected joint. Colored probability cells and check/cross icons draw the eye first.",
+ "caption": "Motivation and Intuition of CoDD. Left: Illustration of the misspecification gap. The plot reports the perplexity of LLaDA (Nie et al., 2025) on the MathInstruct validation set across varying mask ratios. Curve (a) Sequential generation represents the ideal baseline (i.e., the true joint distribution learned by the model). When restricted to (b) One-step generation, the independence assumption causes significant performance degradation. The shaded region highlights this loss of perplexity, defined as the misspecification gap Lgap. (c) CoDD significantly bridges this gap while retaining the efficiency of one-step prediction. Right: Conceptual comparison on “He is from <MASK> <MASK>”. (a) Sequential generation accurately resolves dependencies but sacrifices speed. (b) One-step generation predicts in parallel but assumes independence, leading to incoherent mixtures like “San York”. (c) CoDD overcomes this by modulating predictions with a tractable probabilistic inference layer, recovering valid joint distributions (e.g., “San Diego”) in a single parallel step.",
+ "caption_source": "pdf",
+ "abstract": "Diffusion language models theoretically allow for efficient parallel generation but are practically hindered by the ``factorization barrier'': the assumption that simultaneously predicted tokens are independent. This limitation forces a trade-off: models must either sacrifice speed by resolving dependencies sequentially or suffer from incoherence due to factorization. We argue that this barrier arises not from limited backbone expressivity, but from a structural misspecification: models are restricted to fully factorized outputs because explicitly parameterizing a joint distribution would require the Transformer to output a prohibitively large number of parameters. We propose Coupled Discrete Diffusion (CoDD), a hybrid framework that breaks this barrier by replacing the fully-factorized output distribution with a lightweight, tractable probabilistic inference layer. This formulation yields a distribution family that is significantly more expressive than standard factorized priors, enabling the modeling of complex joint dependencies, yet remains compact enough to avoid the prohibitive parameter explosion associated with full joint modeling. Empirically, CoDD seamlessly enhances diverse diffusion language model architectures with negligible overhead, matching the reasoning performance of computationally intensive Reinforcement Learning baselines at a fraction of the training cost. Furthermore, it prevents performance collapse in few-step generation, enabling high-quality outputs at significantly reduced latencies. Code available at: https://github.com/liuanji/CoDD.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=euv8IoKFbh",
+  "arxiv": "https://arxiv.org/abs/2603.00045",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/li26fd/li26fd.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/li26fd.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/62624",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/icml26-4331.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/icml26-4331.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.6
+}

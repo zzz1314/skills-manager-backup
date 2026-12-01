@@ -1,0 +1,57 @@
+{
+ "id": "neurips26-4856",
+ "title": "The Mirage of Optimizing Training Policies: Monotonic Inference Policies as the Real Objective for LLM Reinforcement Learning",
+ "authors": [
+  "Jing Liang",
+  "Hongyao Tang",
+  "Yi Ma",
+  "Yancheng He",
+  "Weixun Wang",
+  "Xiaoyang Li",
+  "Wenbo Su",
+  "Jinyi Liu",
+  "YAN ZHENG",
+  "Jianye Hao",
+  "Bo Zheng"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Reinforcement Learning->Everything Else",
+ "role": "prior-vs-ours",
+ "role2": "pipeline",
+ "claim": "Standard training accepts updates on a training-side objective that may not improve the deployed policy; adding inference-side validation guarantees monotonic improvement.",
+ "layout": "4 stacked horizontal bands, top-to-bottom, flowcharts left-to-right, math decomposition in middle",
+ "tags": [
+  "objective-misalignment",
+  "off-policy",
+  "validation-gating",
+  "policy-optimization",
+  "rollback"
+ ],
+ "style": [
+  "math-heavy",
+  "colorful",
+  "text-heavy"
+ ],
+ "description": "Four stacked rounded bands run top to bottom. The blue top band, 'Canonical RL: Optimizing the Training Policy', is a flow: training-side update, then sync, then 'no inference-side validation', then a dashed box with two outcomes. The beneficial outcome is green with a rising chart and ΔJ(μ)>0. The risky outcome is red with a falling chart and ΔJ(μ)<0. A thin white band states objective misalignment: a training-side improvement does not imply an inference-side improvement. An orange band, 'MIPI', splits the inference-policy improvement into three labeled terms: post-update inference gap, training-side update and pre-update inference gap. The bottom orange band, 'MIPU', is a two-step pipeline of sampler-referenced update, sync, and gap-aware acceptance. It ends in a diamond decision that leads to a green 'Accept' box or a red 'Rollback' box. Blue symbols mark training policy π and red symbols mark inference policy μ.",
+ "caption": "Monotonic Inference Policy Update (MIPU) resolves the Objective Misalignment issue of LLM RL. Canonical LLM RL accepts synchronized updates by a training-side objective, which does not necessarily imply improvement of the inference policy. Here, π and µ denote the training policy and inference policy respectively, c is a tolerance parameter accounting for proxy noise. To address this mismatch, we propose a new principle as monotonic improvement on the inference-policy trajectory (the MIPI principle). MIPU realizes this principle with two steps: Step 1 optimizes Terms 2 ⃝+ 3 ⃝, while Step 2 estimates and validates Term 1 ⃝, jointly covering all three terms in the MIPI decomposition.",
+ "caption_source": "pdf",
+ "abstract": "Reinforcement learning (RL) has gained growing attention in large language model (LLM) post-training, yet RL training remains fragile and can suffer from instability or collapse. One vital cause is training-inference mismatch: LLM adopts separate inference and training engines for generation efficiency and training precision, which in practice exhibits inconsistent probabilities for the same trajectories on training and inference sides, even with synchronized model parameters. This naturally induces a special type of off-policyness ever existing and poisoning the training. Prior works have made various efforts in addressing the off-policyness to stabilize the training policies under the mismatch. In this paper, we point out the objective misalignment neglected by existing works that an effective update to the policy in the training engine not necessarily ensures the improvement of the inference policy, i.e., the one used in deployment. To this end, we propose a new policy optimization objective for LLM RL, named Monotonic Inference Policy Improvement (MIPI). Following this principle, we introduce Monotonic Inference Policy Update (MIPU), a two-step LLM RL framework that constructs sampler-referenced candidate updates and selectively accepts synchronized candidates using an inference-side gap proxy. Experiments conducted on two model scales under high mismatch show that MIPU improves average reasoning performance and training stability.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=XZFFNg98QZ",
+  "arxiv": "https://arxiv.org/abs/2606.29526",
+  "pdf": "https://arxiv.org/pdf/2606.29526",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/151835",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-4856.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-4856.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.6
+}

@@ -1,0 +1,51 @@
+{
+ "id": "neurips26-8797",
+ "title": "Entropy Distribution as a Fingerprint for Hallucinations in Generative Models",
+ "authors": [
+  "Mattia Jacopo Villani",
+  "Pranav Deshpande",
+  "Akshay Seshadri",
+  "Romina Yalovetzky",
+  "Niraj Kumar"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Social Aspects->Trustworthy Machine Learning",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "A single forward pass yields token entropies whose mean and tail statistics are calibrated and combined into a hypothesis test.",
+ "layout": "Single flow diagram, top-to-bottom with left-to-right start, dashed calibration branch",
+ "tags": [
+  "single-pass",
+  "black-box",
+  "hypothesis-testing",
+  "calibration",
+  "uncertainty-estimation"
+ ],
+ "style": [
+  "colorful",
+  "math-heavy",
+  "icon-heavy"
+ ],
+ "description": "A flow diagram of the CES method. The top row runs left to right: input x_in goes into an LLM box, which outputs token distributions p^(1..m), then into an Entropy box. A small bar chart of per-token entropy h over t sits at the top right. The entropy box splits into two branches, mean h-bar and max h_max. These feed a blue 'Mean signal' box and a yellow 'Max signal' box, each applying the calibrated CDF F0-hat. A dashed purple 'Calibration' box (Oracle → F0-hat) branches off the LLM via 'cal. data' and feeds F0-hat to both signal boxes. Both signals merge into a pink CES box, a geometric mean formula. Below it, a green box reads 'Reject H0 if CES > c_alpha' and leads to red ✗ Hallucination / green ✓ Faithful. A small H0/H1 hypothesis box sits at the right. Pastel box fills, coloured arrows and annotations such as 'distributional shift' and 'tail anomaly'.",
+ "caption": "Calibrated Entropy Score (CES) hallucination detection. A single forward pass produces token distributions p(t), from which entropies h(t) are computed. Two summary statistics (the mean entropy ¯h and the maximum entropy hmax) are mapped through the calibrated CDF bF0 and combined via a geometric mean. The reference CDF, bF0, is estimated offline from an oracle-labeled calibration set (dashed path; Algorithm 1).",
+ "caption_source": "pdf",
+ "abstract": "Large Language Models (LLMs) often generate factually incorrect outputs, commonly termed hallucinations, that undermine trust and limit deployment in high-stakes settings. Existing hallucination detection methods typically require multiple forward passes, or access to model internals. In this work, we provide theoretical background and empirical evidence that the distribution of token-level entropies, beyond the mean captured by perplexity or length-normalised entropy, serves as a fingerprint of hallucination, with distributional shape and tail behaviour carrying independent signal. We formalize hallucination detection as a statistical hypothesis test and propose the Calibrated Entropy Score (CES), a lightweight algorithm requiring only a single forward pass and black-box access to token logits. CES combines the mean signal with the maximum signal of the generated entropy through a calibrated reference CDF, producing scores that are directly comparable across models and tasks. We establish finite-sample calibration guarantees via a novel random-length Dvoretzky--Kiefer--Wolfowitz inequality, and also prove that CES detects hallucinations with probability converging to one exponentially fast in the generation length. Across eight QA benchmarks and ten generator models spanning open-source and API access models, CES achieves the highest detection performance among all single-pass black-box methods while providing formal error guarantees that existing heuristics lack. Remarkably, CES is statistically indistinguishable from multi-sample methods that require far greater computational cost, closing the gap between lightweight and expensive detection and making it suitable for real-time, large-scale deployment.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=yeXKhJ9iy3",
+  "arxiv": "https://arxiv.org/abs/2605.28264",
+  "pdf": "https://arxiv.org/pdf/2605.28264",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/148328",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-8797.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-8797.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.93
+}

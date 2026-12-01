@@ -1,0 +1,55 @@
+{
+ "id": "neurips26-8339",
+ "title": "Efficient Adjoint Matching for Fine-tuning Diffusion Models",
+ "authors": [
+  "Jeongwoo Shin",
+  "Dongsoo Shin",
+  "Yuchen Zhu",
+  "Wei Guo",
+  "Yongxin Chen",
+  "Joonseok Lee",
+  "Jaewoong Choi",
+  "Jaemoo Choi"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "spotlight",
+ "track": "main",
+ "topic": "Computer Vision->Image and Video Generation",
+ "role": "prior-vs-ours",
+ "role2": "pipeline",
+ "claim": "Prior method needs long stochastic simulation plus sequential backward adjoint simulation; ours uses few-step deterministic sampling and closed-form evaluation instead.",
+ "layout": "2 panels side-by-side, noise-to-image left-to-right, jagged SDE path versus sparse ODE path",
+ "tags": [
+  "adjoint-matching",
+  "diffusion-fine-tuning",
+  "efficiency",
+  "closed-form",
+  "reward-fine-tuning"
+ ],
+ "style": [
+  "minimal",
+  "math-heavy",
+  "colorful",
+  "photo/real data"
+ ],
+ "description": "Two side-by-side panels compare Adjoint Matching (left) and Efficient Adjoint Matching (right, labeled Ours). Each panel shows a gray noise square (X0 ~ N(0,I)) on the left and a polar bear photo in purple flowers (X1 ~ p1^u) on the right. In the left panel a dense, jagged blue line zigzags between them, with a dotted green line running backward alongside it, representing SDE simulation and backward adjoint simulation. In the right panel a short, nearly straight blue ODE path leads to the image, and several dotted green arrows fan out from the endpoint back toward earlier times, showing closed-form adjoint evaluation. Blue and green text annotations with math (X_t ~ p^u, q_t kernel, a(t; X_t)) name each step. Bold titles sit below each panel. The eye goes first to the contrast between the chaotic zigzag and the clean fan.",
+ "caption": "Comparison of Efficient Adjoint Matching (EAM) with Adjoint Matching (AM). (Left) AM relies on a stochastic SDE solver to construct each training trajectory and a sequential backward simulation to obtain the adjoint state along that trajectory. (Right) EAM eliminates both: intermediate states Xt are obtained by first simulating the endpoint X1 with a few-step ODE and then sampling Xt from the original noising kernel qt(·|X1), while the adjoint state is given by a single closed-form evaluation, removing the backward simulation entirely.",
+ "caption_source": "pdf",
+ "abstract": "Reward fine-tuning has become a common approach for aligning pretrained diffusion and flow models with human preferences in text-to-image generation. Among reward-gradient-based methods, Adjoint Matching (AM) provides a principled formulation by casting reward fine-tuning as a stochastic optimal control (SOC) problem. However, AM inevitably requires a substantial computational cost: it requires (i) stochastic simulation of full generative trajectories under memoryless dynamics, resulting in a large number of function evaluations, and (ii) backward ODE simulation of the adjoint state along each sampled trajectory. In this work, we observe that both bottlenecks are closely tied to the non-trivial base drift inherited from the pretrained model. Motivated by this observation, we propose Efficient Adjoint Matching (EAM), which substantially improves training efficiency by reformulating the SOC problem with a linear base drift and a correspondingly modified terminal cost. This reformulation removes both sources of inefficiency; it enables training-time sampling with a few-step deterministic ODE solver and yields a closed-form adjoint solution that eliminates backward adjoint simulation. On standard text-to-image reward fine-tuning benchmarks, EAM converges up to 4x faster than AM and matches or surpasses it across various metrics including PickScore, ImageReward, HPSv2.1, CLIPScore and Aesthetics.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=vSHTrySbQc",
+  "arxiv": "https://arxiv.org/abs/2605.11480",
+  "pdf": "https://arxiv.org/pdf/2605.11480",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/148733",
+  "code": "https://github.com/swswss/EAM"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-8339.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-8339.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.9
+}

@@ -1,0 +1,52 @@
+{
+ "id": "neurips26-5757",
+ "title": "PhaseLoRA: Control-Regime-Conditioned Low-Rank Adaptation for Continuous-Action Vision-Language-Action Policies",
+ "authors": [
+  "Yufei Guo",
+  "Yinan Wu",
+  "Haoran Duan",
+  "guiguang ding",
+  "Jungong Han"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "oral",
+ "track": "main",
+ "topic": null,
+ "role": "concept",
+ "role2": "pipeline",
+ "claim": "Control demands vary across phases of a single trajectory, so adaptation should be conditioned on continuous phase descriptors, not kept static.",
+ "layout": "Single panel, time axis left-to-right, stacked signal curves above formula",
+ "tags": [
+  "phase-conditioning",
+  "parameter-efficient-fine-tuning",
+  "low-rank-adaptation",
+  "robot-manipulation",
+  "temporal-modulation"
+ ],
+ "style": [
+  "colorful",
+  "plot",
+  "photo/real data",
+  "math-heavy"
+ ],
+ "description": "A horizontal timeline runs left to right across four colored phase columns labeled Approach, Grasp, Transport and Place. Each column holds a simulated robot-arm image, with time stamps t=t1 to t4 below. Underneath are two stacked curve plots sharing the time axis, with dashed vertical lines marking phase boundaries. The blue curve P (fine-control tendency) rises during grasp, drops during transport, and rises again at placement. The orange curve E (event/boundary intensity) is mostly flat with sharp spikes near phase transitions. A rounded box at the bottom gives the formula B(P,E)=B0+P·BP+E·BE+PE·BPE, with terms colored to match the curves (blue, orange, purple). The eye lands first on the phase images, then the curves.",
+ "caption": "Motivation for within-trajectory control-regime conditioning. A single manipulation rollout can traverse different control regimes, including approach, grasp, transport, and precise placement. We summarize these variations with two continuous descriptors: fine-control tendency P and event/boundary intensity E. PhaseLoRA uses these descriptors to modulate the LoRA left factor, B(P, E) = B0 + P ·BP + E·BE + PE·BP E, so the effective low-rank update can vary across control steps instead of remaining static throughout the rollout.",
+ "caption_source": "pdf",
+ "abstract": "Parameter-efficient fine-tuning (PEFT) is a natural way to adapt pretrained vision-language-action (VLA) policies, but most adapter designs apply temporally static updates throughout a control rollout, overlooking the phase-dependent nature of continuous-action manipulation. Such policies traverse distinct regimes, including approach, contact transition, grasping, transport, and placement, each requiring different adaptation behaviors. We propose \\textbf{PhaseLoRA}, a lightweight LoRA parameterization that conditions adaptation at each action-chunk prediction step using two weakly supervised descriptors: fine-control tendency and event/boundary intensity. PhaseLoRA modulates the LoRA left factor in the action expert, allowing the effective low-rank update direction to vary over time while keeping the backbone largely frozen. On LIBERO, PhaseLoRA improves average success rate by 12.2 points over a matched-parameter high-rank LoRA baseline and outperforms stronger LoRA variants. Ablations show that random temporal modulation and scalar gating do not reproduce the performance of the full model, while update-direction analyses reveal structured temporal variation associated with the predicted control descriptors. These results establish within-trajectory conditioning as an effective lightweight PEFT axis for continuous-action VLA policies.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=dZhUeQa53U",
+  "arxiv": "https://arxiv.org/abs/2608.15285",
+  "pdf": "https://arxiv.org/pdf/2608.15285",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/oral/151018",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-5757.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-5757.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.55
+}

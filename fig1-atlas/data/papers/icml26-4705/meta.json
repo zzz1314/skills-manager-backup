@@ -1,0 +1,57 @@
+{
+ "id": "icml26-4705",
+ "title": "The Efficiency Gap in Byte Modeling",
+ "authors": [
+  "Celine Lee",
+  "Jing Nathan Yan",
+  "Chen Liang",
+  "Jiaxin Shi",
+  "Yin Zhang",
+  "Jeremiah Zhe Liu",
+  "Pengcheng Yin",
+  "Fernando Pereira",
+  "Ed Chi",
+  "Derek Cheng",
+  "Alexander Rush",
+  "Ruoxi Wang"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "General Machine Learning->Scalable Algorithms",
+ "role": "analysis-finding",
+ "role2": "teaser-result",
+ "claim": "Removing structural priors costs more under one training objective: byte-level overhead shrinks with scale for sequential models but persists for masked diffusion.",
+ "layout": "2x2 grid of line plots, rows objective, columns tokenizer, shared legend on top",
+ "tags": [
+  "scaling-laws",
+  "isoflops",
+  "byte-level",
+  "masked-diffusion",
+  "compute-matched"
+ ],
+ "style": [
+  "plot",
+  "colorful"
+ ],
+ "description": "A 2x2 grid of line plots on log-scaled parameter count (x-axis, in millions) against bits-per-byte (y-axis). Rows are autoregressive (top) and masked diffusion (bottom). Columns are BPE tokenizer (left) and byte tokenizer (right). A shared legend across the top maps six training-compute budgets, F=6e18 to 2e21, to a purple-to-yellow viridis palette. Each budget is a solid line with dots for the trained models. A dashed parabola fit sits over each line and marks the efficiency frontier. Curves show a U shape, with the optimum moving to larger models as compute grows. The byte panels have much larger y-ranges, up to about 2 for AR and 3.5 for MDM. The MDM Byte panel has the steepest, noisiest upswings. The eye goes first to the steep purple curves in the right-hand panels.",
+ "caption": "IsoFLOPs curves are shown for autoregressive (AR, top) and masked diffusion (MDM, bottom) objectives with BPE (left) and byte (right) tokenizers. We evaluate models from 48M to 1.2B non-embedding parameters using Bits-per-Byte (BPB) as a unified metric. Each curve represents a fixed training compute budget ranging from F = 6 × 1018 to F = 2 × 1021 FLOPs, with dotted parabolas approximating the efficiency frontier for each budget. While the transition from BPE to raw bytes shifts the BPB higher for both objectives, AR byte models converge toward BPE counterparts at scale, whereas MDM byte models exhibit a persistent performance offset.",
+ "caption_source": "pdf",
+ "abstract": "Modern language models have historically relied on two dominant design choices: subword tokenization and autoregressive (AR) ordering. These design decisions bake in priors that dictate a model's learning. Recently, two alternative paradigms have challenged this: byte-level modeling, which bypasses static statistically-derived token vocabularies, and masked diffusion modeling (MDM), which conducts parallel, non-sequential generation. Their intersection represents a fully end-to-end modality-agnostic generative prototype; however, removing these structural priors incurs a significant computational cost. In this work, we investigate this cost through a compute-matched scaling study. Our results reveal that the performance penalty of byte modeling is not uniform; across scale, the scaling overhead of byte modeling is worse for MDM than for AR. We hypothesize that this disparity stems from context fragility: while AR's stable causal history allows models to naturally rediscover subword patterns, the MDM objective destroys the local contiguity required to efficiently resolve semantics from raw bytes. Our findings from controlled permutation experiments suggest that future modality-agnostic designs must incorporate alternative structural biases to maintain viable scaling trajectories in the byte regime.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=iD5JNtPwGA",
+  "arxiv": "https://arxiv.org/abs/2605.12928",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/lee26bh/lee26bh.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/lee26bh.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/62261",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/icml26-4705.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/icml26-4705.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.85
+}

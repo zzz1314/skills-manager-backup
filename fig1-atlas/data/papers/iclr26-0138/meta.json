@@ -1,0 +1,53 @@
+{
+ "id": "iclr26-0138",
+ "title": "LaSeR: Reinforcement Learning with Last-Token Self-Rewarding",
+ "authors": [
+  "Wenkai Yang",
+  "Weijie Liu",
+  "Ruobing Xie",
+  "Yiju Guo",
+  "Lulu Wu",
+  "Saiyong Yang",
+  "Yankai Lin"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Everything Else",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "A lightweight extra loss aligns a token-level self-score with verifier rewards, yielding a usable reward signal for both training and testing.",
+ "layout": "2 panels, left-to-right; training stage large, testing stage right, legend inset",
+ "tags": [
+  "self-rewarding",
+  "reinforcement-learning",
+  "auxiliary-loss",
+  "verifier-reward",
+  "inference-time-scaling"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy",
+  "math-heavy"
+ ],
+ "description": "Two dashed-border panels. The large left panel, labeled Training Stage, runs left to right. A Prompt feeds a Rollout block, which produces several response rows. Each row is a string of small blue token boxes ending in an <eos> token plus a pink dashed <spe> special-token box. A bracket applies '− c_ref × β_v' to the <spe> log-probs, giving a column of orange self-rewarding scores r_s. Beside it sits a column of verifier rewards r_v, shown as green check marks and red crosses. Below each column are advantage lists A_s and A_v. An arrow labeled (r_s − r_v)² and an arrow labeled (1−τ)A_v + τA_s both point into a tall orange RL block. A legend inset at lower left explains the icons. The right panel, Testing Stage, is green-tinted. A Prompt fans out to three sampled responses. Each ends in <eos> and <spe> and gets a score (0.88, 0.19, 0.72), which maps to a check or cross.",
+ "caption": "The full illustration of our method LaSeR. During training, our approach augments the standard RLVR process with an additional MSE loss between the verifier-based rewards (rv) and the last-token self-rewarding scores (rs), where rs is the difference between the policy model’s next-token log-probabilities of a pre-specified special token at the final response token and a pre-calculated constant cre f , scaled by the KL coefficient βv. The optimized self-rewarding scores can serve as auxiliary reward signals in both training and testing stages to enhance model performance.",
+ "caption_source": "pdf",
+ "abstract": "Reinforcement Learning with Verifiable Rewards (RLVR) has recently emerged as a core paradigm for enhancing the reasoning capabilities of Large Language Models (LLMs). To address the lack of verification signals at test time, prior studies incorporate the training of model's self-verification capability into the standard RLVR process, thereby unifying reasoning and verification capabilities within a single LLM. However, previous practice requires the LLM to sequentially generate solutions and self-verifications using two separate prompt templates, which significantly reduces efficiency. In this work, we theoretically reveal that the closed-form solution to the RL objective of self-verification can be reduced to a remarkably simple form: the true reasoning reward of a solution is equal to its last-token self-rewarding score, which is computed as the difference between the policy model's next-token log-probability assigned to any pre-specified token at the solution's last token and a pre-calculated constant, scaled by the KL coefficient. Based on this insight, we propose LaSeR (Reinforcement Learning with Last-Token Self-Rewarding), an algorithm that simply augments the original RLVR loss with a MSE loss that aligns the last-token self-rewarding scores with verifier-based reasoning rewards, jointly optimizing the reasoning and self-rewarding capabilities of LLMs. The optimized self-rewarding scores can be utilized in both training and testing to enhance model performance. Notably, our algorithm derives these scores from the predicted next-token probability distribution of the last token immediately after generation, incurring only the minimal extra cost of one additional token inference. Experiments show that our method not only improves the model's reasoning performance but also equips it with remarkable self-rewarding capability, thereby boosting its inference-time scaling performance.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=1OhgEmix20",
+  "arxiv": "https://arxiv.org/abs/2510.14943",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/e711dbcd6fb91da02c6d0599ec633c80-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/e711dbcd6fb91da02c6d0599ec633c80-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10011834",
+  "code": "https://github.com/RUCBM/LaSeR"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/iclr26-0138.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/iclr26-0138.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.9
+}

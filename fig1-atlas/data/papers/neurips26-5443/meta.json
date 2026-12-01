@@ -1,0 +1,53 @@
+{
+ "id": "neurips26-5443",
+ "title": "AlloGen: Conformation-Selective Binder Design with Differential State Scoring",
+ "authors": [
+  "Hanqun Cao",
+  "Aastha Pal",
+  "Sumi Kimura",
+  "Yesol Kim",
+  "Jingjie Zhang",
+  "Pheng-Ann Heng",
+  "Pranam Chatterjee"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Applications->Chemistry and Drug Discovery",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "A frozen generator proposes candidates, and a scorer compares each across two states to select the most state-selective one.",
+ "layout": "Single wide panel, left-to-right, curved arrows from two inputs, formula boxes",
+ "tags": [
+  "best-of-k-reranking",
+  "frozen-generator",
+  "selectivity-scoring",
+  "contrastive",
+  "protein-design"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy",
+  "math-heavy"
+ ],
+ "description": "A single wide pipeline diagram reads left to right. At far left, two 3D protein renderings are stacked: a red holo receptor and a blue apo receptor, linked by up and down arrows. A straight arrow labeled 'condition on X¹' leads to a pink 'Binder Generator' box marked Frozen. From there an arrow points to a column of red oval sequence candidates (SM..AA, MR..ML and others). Two large curved gray arrows, labeled X¹ and X⁰, sweep from the receptors toward the scorer. The scorer is a 'Q_θ scorer, SE(3)-invariant GNN' box above a small neural-network icon. A downward arrow leads to the pink selectivity margin equation S_θ = Q(X¹,Y) − Q(X⁰,Y). An upward arrow ends at a 'Top-ranked binder, Ŷ = arg max S_θ' box. A small octopus mascot sits near the lower right. Colors are red and blue for states, with light pink boxes and blue text.",
+ "caption": "AlloGen pipeline. (Left) We use two receptor conformations: the goal state X1 (holo, red) and the undesired state X0 (apo, blue). (Centre) A frozen pretrained generator produces K binder backbone candidates conditioned on X1. (Right) We score each candidate in both conformational frames with Qθ and select the top candidate ˆY by the selectivity gap ∆Q = Qθ(X1, Y )−Qθ(X0, Y ) through best-of-K reranking. DockQ regression followed by contrastive fine-tuning trains Qθ independently of the backbone generator, enabling reuse across generators without retraining.",
+ "caption_source": "pdf",
+ "abstract": "Protein binder design commonly optimizes compatibility with a single receptor conformation, leaving preference over alternative functional states unresolved. To address this gap, we introduce AlloGen, a modular method that decouples backbone generation from state-selectivity scoring. We train its SE(3)-invariant interface graph transformer, $Q_Î¸$, through interface-quality regression followed by paired conformational discrimination. By comparing scores across states, we rerank candidates and guide frozen backbone generators without retraining. On a benchmark of 65 targets spanning 15 protein families, $Q_Î¸$ achieved a mean Spearman correlation of $0.520$ on eight held-out targets. All 15 evaluated generator-guidance combinations achieved positive predicted selectivity averaged over these targets, and RFdiffusion with Langevin refinement reached $\\bar{S}_{\\mathrm{cons}}=0.677$ on calmodulin (CaM). To test the predicted preference experimentally, we measured binding by bio-layer interferometry. Five designed peptides bound holo CaM, with the strongest measured $K_D$ of 46.6 nM, and none showed detectable apo CaM binding under the tested conditions. Together, these results support computational prioritization of conformation-selective binders.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=bTUx4Fn7Ul",
+  "arxiv": "https://arxiv.org/abs/2606.05474",
+  "pdf": "https://arxiv.org/pdf/2606.05474",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/151299",
+  "code": "https://huggingface.co/ChatterjeeLab/AlloGen"
+ },
+ "license": "http://creativecommons.org/licenses/by-nc-nd/4.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.93
+}

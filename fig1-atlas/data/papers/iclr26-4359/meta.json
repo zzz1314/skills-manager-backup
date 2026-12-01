@@ -1,0 +1,51 @@
+{
+ "id": "iclr26-4359",
+ "title": "Automatic Image-Level Morphological Trait Annotation for Organismal Images",
+ "authors": [
+  "Vardaan Pahuja",
+  "Samuel Stevens",
+  "Alyson East",
+  "Sydne Record",
+  "Yu Su"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Computer Vision->Vision Models & Multimodal",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "A modular chain of frozen feature extractor, sparse autoencoder, localization and multimodal LLM turns unlabeled images into trait annotations automatically.",
+ "layout": "Multi-stage loop-like flow: top-left down, bottom-left right, up, then top-right and down to outputs",
+ "tags": [
+  "sparse-autoencoder",
+  "automatic-annotation",
+  "vision-language-model",
+  "interpretability",
+  "dataset-construction"
+ ],
+ "style": [
+  "colorful",
+  "photo/real data",
+  "icon-heavy"
+ ],
+ "description": "A boxed flow diagram on a white background shows how specimen images become text trait labels. Unlabeled insect photos at top-left feed down into a teal ViT block. Its output, a stack of teal patch activation vectors, feeds a dark red SAE block. The SAE produces heatmap-overlaid insect images labeled patch-level activations. These pass up into a red Pipeline block, which sends rejected items left to an orange Filtered Traits box with a trash icon. The Pipeline's other output goes up to images with red bounding boxes over monosemantic features. Those images flow right to Prompt, then down to a teal Multimodal LLM block. A long arrow leads to three bottom cards, each pairing an insect photo with a quoted trait description such as wing, antennae or thorax. Teal marks pretrained models and red marks the proposed modules. The eye goes first to the colored blocks and the heatmap photos.",
+ "caption": "Given an input specimen image, we first compute dense visual representations using an off-the-shelf backbone (e.g., DINOv2). These features are passed through a pre-trained sparse autoencoder (SAE), which identifies high-activation latent units corresponding to semantically meaningful regions (Algorithm 1). We extract the spatial masks associated with these activations and overlay them on the original image to localize trait-relevant boxes. Finally, a multimodal language model (MLLM) is prompted with the annotated image to generate fine-grained morphological trait descriptions. This results in a large-scale, automatically labeled image-level trait dataset.",
+ "caption_source": "pdf",
+ "abstract": "Morphological traits are physical characteristics of biological organisms that provide vital clues on how organisms interact with their environment. Yet extracting these traits remains a slow, expert-driven process, limiting their use in large-scale ecological studies. A major bottleneck is the absence of high-quality datasets linking biological images to trait-level annotations. In this work, we demonstrate that sparse autoencoders trained on foundation-model features yield monosemantic, spatially grounded neurons that consistently activate on meaningful morphological parts. Leveraging this property, we introduce a trait annotation pipeline that localizes salient regions and uses vision-language prompting to generate interpretable trait descriptions. Using this approach, we construct Bioscan-Traits, a dataset of 80K trait annotations spanning 19K insect images from BIOSCAN-5M. Human evaluation confirms the biological plausibility of the generated morphological descriptions. We assess design sensitivity through a comprehensive ablation study, systematically varying key design choices and measuring their impact on the quality of the resulting trait descriptions. By annotating traits with a modular pipeline rather than prohibitively expensive manual efforts, we offer a scalable way to inject biologically meaningful supervision into foundation models, enable large-scale morphological analyses, and bridge the gap between ecological relevance and machine-learning practicality.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=oFRbiaib5Q",
+  "arxiv": "https://arxiv.org/abs/2604.01619",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/c43b2989b1ba055aa713a4abbe4a8b05-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/c43b2989b1ba055aa713a4abbe4a8b05-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10007433",
+  "code": "https://osu-nlp-group.github.io/sae-trait-annotation/"
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.95
+}

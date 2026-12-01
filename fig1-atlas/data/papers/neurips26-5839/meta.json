@@ -1,0 +1,50 @@
+{
+ "id": "neurips26-5839",
+ "title": "Frozen Memory Is Not Enough: Rethinking External Memory as Extraction",
+ "authors": [
+  "Mingyuan Li",
+  "xu wang",
+  "Xu Wang",
+  "Shaoxiong Ji"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Generative Models and Autoencoders",
+ "role": "pipeline",
+ "role2": "overview-framework",
+ "claim": "A memory trained on one model can be frozen and reused by another, with only a lightweight target-side reader trained.",
+ "layout": "2 phases, 5 panels, left-to-right, red arrow linking frozen table to reader",
+ "tags": [
+  "frozen-memory",
+  "cross-model-transfer",
+  "reader-adaptation",
+  "tokenizer-agnostic",
+  "external-memory"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy",
+  "text-heavy"
+ ],
+ "description": "A wide two-phase diagram. A blue banner marks Phase 1, source-side memory training. A purple banner marks Phase 2, target-side reader adaptation. Phase 1 starts with a blue column: corpus, frozen source model, Engram training, and a learned, frozen Engram table. Next come green panels for tokenizer-agnostic addressing. Raw tokens are canonicalized and n-gram hashed into memory indices. An example shows three tokenizers mapping 'The Cafe is open' to the same canonical word units and the same hash slots. A red panel holds the frozen Engram memory table, with heads and slots and snowflake icons. A long red arrow carries lookups per head into Phase 2. There, a frozen target model feeds a trainable purple reader with key and value projections and a context-aware gate. A plus node produces the augmented hidden state. A right column shows the single-layer multi-branch reader variants and the multi-layer variant. Snowflake icons mark frozen parts, and dashed boxes mark trainable parts.",
+ "caption": "Overview of the cross-model memory transfer. A memory table trained with source model A is frozen and attached to target model B. Canonicalization keeps the address space fixed across tokenizers, and only the target-side reader (including multi-head and multi-layer variants) is trained. This setup operationalizes whether external memory remains reusable outside its source backbone.",
+ "caption_source": "pdf",
+ "abstract": "Methods for improving knowledge use in large language models typically fall into two regimes. Non-parametric retrieval offers flexible access to external knowledge, but adds retrieval latency, context overhead, and only shallow integration with the backbone. Parametric adaptation is efficient at inference time, but entangles knowledge with model weights and can be hard to update, audit, or transfer. Engram-style hashed memory occupies a middle regime: it stores learned information in an external, addressable table, yet consumes that table through a small learned reader. This raises a basic question: when such a memory is moved across backbones, what matters more, the frozen memory itself or the target-side reader? We study this question through cross-model frozen-memory extraction, in which a memory trained on a source model is frozen and attached to a different target model, with only a lightweight reader trained. Ablations show that learned memory content and correct addressing both matter, while the amount of usable signal depends on how well the reader is aligned to the target model. In downstream question answering tasks, a dual-layer, four-branch reader nearly closes the gap between same-model and cross-model reuse, achieving an average score of 38.8 under our controlled evaluation protocol. Moreover, when the provider reader is directly compatible with the target interface, the frozen artifact can provide substantial utility without target-side training, while optional reader adaptation yields further improvement. These results suggest that Engram can serve as a reusable external knowledge artifact, provided that the target has access to a compatible reader interface; target-side adaptation can further improve alignment when direct reader reuse is insufficient.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=e7xyZQCjBR",
+  "arxiv": "https://arxiv.org/abs/2608.17050",
+  "pdf": "https://arxiv.org/pdf/2608.17050",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/150946",
+  "code": "https://www.olaresearch.org/XMemTransfer/"
+ },
+ "license": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+ "img": "cc-by-nc-sa",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-5839.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-5839.webp",
+ "figure_page": 3,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.85
+}

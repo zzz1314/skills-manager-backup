@@ -1,0 +1,61 @@
+{
+ "id": "neurips26-6231",
+ "title": "AgentRobustBench: A Sim-to-Real Benchmark and Domain-Randomized RL Recipe for Tool-Use Agents",
+ "authors": [
+  "Xiaolin Zhou",
+  "Aojie Yuan",
+  "Zheng Luo",
+  "Zipeng Ling",
+  "Xixiao Pan",
+  "Yicheng Gao",
+  "Haiyue Zhang",
+  "Jiate Li",
+  "Shuli Jiang",
+  "Prince Z Wang",
+  "Zixuan Zhu",
+  "Jinbo Liu",
+  "Ryan Rossi",
+  "Hua Wei",
+  "Xiyang Hu"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "Evaluations_and_Datasets_Track",
+ "topic": "Reinforcement Learning->Deep RL",
+ "role": "overview-framework",
+ "role2": "problem-setup",
+ "claim": "Real-world failures in a decision loop can be organized into four categories, each tied to a distinct component of the underlying process.",
+ "layout": "4 stacked colored bands between side Agent and Environment bars, arrows per band",
+ "tags": [
+  "benchmark",
+  "taxonomy",
+  "robustness",
+  "perturbations",
+  "tool-use"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy",
+  "text-heavy"
+ ],
+ "description": "A tall rectangle with a blue vertical 'Agent' bar on the left and a cream 'Environment' bar on the right. Between them are four horizontally stacked, color-coded panels, each with a title tab: Observation (light blue), Action (green), Reward (purple) and Transition (teal). Thick black arrows on the sides show information flowing between agent and environment. Each panel holds concrete examples with gear icons for tools and red text for the corrupted parts. Observation shows a user icon with a typo bubble, a paraphrase bubble and a tool-description rewrite. Action shows same-name distractors with wrong arguments and a similar-tool pair. Reward shows tool names paired with latency values. Transition shows a tool call that fails with an error, then a retry that succeeds. The eye lands on the four colored titles first.",
+ "caption": "The tool-use POMDP and the four perturbation categories that define AgentRobustBench. Information flows between the Agent (left) and the Environment (right) through four perturbation channels arranged top-to-bottom. Observation perturbations corrupt what the agent reads from the environment (typos in the user query, paraphrases of the query, paraphrases of tool or parameter descriptions). Action perturbations contaminate the available action space (a same-name distractor that swaps argument names, or a redundant similar tool). Reward perturbations corrupt the metadata that disambiguates among similarly-named tools (misleading naming, neutral naming, or an abbreviated ground-truth name). Transition perturbations inject a transient runtime error (Timeout, AuthErr, 5xxErr, RateLim, Malform, SchemD) after the model’s first tool call, forcing a retry. Type-level details are in Table 1; production grounding for each type is in §4.2.",
+ "caption_source": "pdf",
+ "abstract": "Tool-use language agents are evaluated on benchmarks that assume clean inputs, unambiguous tool registries, and reliable APIs. Real deployments violate all these assumptions: user typos propagate into hallucinated tool names, a misconfigured request timeout can stall an agent indefinitely, and duplicate tool names across servers can freeze an SDK. We study these failures as a sim-to-real gap in the tool-use partially observable Markov decision process (POMDP), where deployment noise enters through the observation, action space, reward-relevant metadata, or transition dynamics. We introduce AgentRobustBench, a benchmark with 22 perturbation types organized by these four POMDP components, each grounded in a verified GitHub issue or documented tool-calling failure. Across 21 models from 1.5B to 32B parameters (including the closed-source o4-mini), the robustness profile is sharply uneven: observation perturbations reduce accuracy by less than 5%, while reward-relevant and transition perturbations reduce accuracy by roughly 40% and 30%, respectively; scale alone does not close these gaps. We then propose ToolRL-DR, a domain-randomization reinforcement learning (RL) recipe that trains a tool-use agent on perturbation-augmented trajectories spanning the three statically encodable POMDP components. On a 3B backbone, ToolRL-DR-Full retains roughly three-quarters of clean accuracy and reaches an aggregate perturbed accuracy comparable to open-source 14B function-calling baselines while substantially narrowing the gap to o4-mini. It closes approximately 27% of the Transition gap despite never seeing transition perturbations in training, suggesting that RL on adversarial static tool-use inputs induces a more persistent retry policy that transfers to unseen runtime failures. Code, dataset, checkpoints, and leaderboard are accessible through our GitHub repository.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=gsyvQACB3x",
+  "arxiv": "https://arxiv.org/abs/2605.11928",
+  "pdf": "https://arxiv.org/pdf/2605.11928",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/139169",
+  "code": "https://github.com/WillChow66/AgentRobustBench.git"
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 2,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.7
+}

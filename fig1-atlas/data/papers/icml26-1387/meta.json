@@ -1,0 +1,50 @@
+{
+ "id": "icml26-1387",
+ "title": "Least-Loaded Expert Parallelism: Load Balancing An Imbalanced Mixture-of-Experts",
+ "authors": [
+  "Xuan-Phi Nguyen",
+  "Shrey Pandit",
+  "Austin Xu",
+  "Caiming Xiong",
+  "Shafiq Joty"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Large Language Models",
+ "role": "teaser-result",
+ "role2": "analysis-finding",
+ "claim": "Under skewed load, the standard baseline degrades sharply in speed and memory, while ours stays stable and faster across scales.",
+ "layout": "3 bar-chart panels, left-to-right, shared color legend, hatched bars mark baseline",
+ "tags": [
+  "load-balancing",
+  "mixture-of-experts",
+  "speedup",
+  "memory-efficiency",
+  "parallelism"
+ ],
+ "style": [
+  "plot",
+  "colorful"
+ ],
+ "description": "Three side-by-side grouped bar charts share one legend along the bottom. Panel (a) plots speedup of the proposed method over the baseline for five imbalance levels (balanced, 30%, 50%, 80%, 95%), grouped by 16, 4 and 1 imbalanced experts. Bars rise from 1x to about 4.9x, and numeric labels sit above them. Panel (b) plots peak memory in GB for the same groups. Hatched baseline bars climb to about 40 GB, while solid bars for the proposed method stay low and flat near 8 GB. Panel (c) plots full-model throughput for two model sizes at EP world sizes 8, 16 and 32. Hatched baseline bars sit next to solid bars, with speedup labels up to 2.2x. Colors encode imbalance level or model size. The eye goes first to the tall red and orange bars.",
+ "caption": "LLEP vs. standard expert parallelism (EP). (a) & (b) show the speedup and peak memory usage per GPU of an MoE layer (128 experts, 4 active experts, hidden size of 2048) under perfectly balanced case and various imbalance scenarios: 30%, 50%, 80%, or 95% of tokens concentrated into 16, 4, 1 imbalanced experts. LLEP is faster than EP by 5× under extreme imbalance scenarios, while keeping memory usage stable and avoiding out-of-memory risk. (c) Realistic full-model throughput: up to 2.2× for gpt-oss-20b and 1.9× for gpt-oss-120b.",
+ "caption_source": "pdf",
+ "abstract": "Mixture-of-Experts (MoE) models are typically pre-trained with explicit load-balancing constraints to ensure statistically balanced expert routing. Despite this, we observe that even well-trained MoE models exhibit significantly imbalanced routing. This behavior is arguably natural-and even desirable - as imbalanced routing allows models to concentrate domain-specific knowledge within a subset of experts. Expert parallelism (EP) is designed to scale MoE models by distributing experts across multiple devices, but with a less-discussed assumption of balanced routing. Under extreme imbalance, EP can funnel a disproportionate number of tokens to a small number of experts, leading to compute- and memory-bound failures on overloaded devices during post-training or inference, where explicit load balancing is often inapplicable. We propose Least-Loaded Expert Parallelism (LLEP), a novel EP algorithm that dynamically reroutes excess tokens and associated expert parameters from overloaded devices to underutilized ones. This ensures that all devices complete their workloads within the minimum collective latency while respecting memory constraints. Across different model scales, LLEP achieves up to 5x speedup and 4x reduction in peak memory usage compared to standard EP. This enables faster and higher-throughput post-training and inference, with ~1.9x faster for gpt-oss-120b. We support our method with extensive theoretical analysis and comprehensive empirical evaluations, including ablation studies. These results illuminate key trade-offs and enable a principled framework for hardware-specific hyper-parameter tuning to achieve optimal performance.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=DFi6hHce5t",
+  "arxiv": "https://arxiv.org/abs/2601.17111",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/nguyen26m/nguyen26m.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/nguyen26m.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/65476",
+  "code": "https://github.com/SalesforceAIResearch/LeastLoadedEP"
+ },
+ "license": "http://creativecommons.org/licenses/by-sa/4.0/",
+ "img": "cc-by-sa",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/icml26-1387.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/icml26-1387.webp",
+ "figure_page": 0,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.85
+}

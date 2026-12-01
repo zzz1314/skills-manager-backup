@@ -1,0 +1,50 @@
+{
+ "id": "neurips26-6949",
+ "title": "RECIPE: Procedural Planning via Grounding in Instructional Video",
+ "authors": [
+  "Luigi Seminara",
+  "Antonino Furnari",
+  "Lorenzo Torresani"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Computer Vision->Vision Models & Multimodal",
+ "role": "pipeline",
+ "role2": "overview-framework",
+ "claim": "Noisy corpora are cheap verifiers: score generated plans by grounding in them and turn that score into an RL reward.",
+ "layout": "4 panels (A-D), A/B left, C/D right, arrows flow into reward",
+ "tags": [
+  "reinforcement-learning",
+  "grounding",
+  "verifier-reward",
+  "weak-supervision",
+  "video-planning"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy",
+  "text-heavy",
+  "math-heavy"
+ ],
+ "description": "A four-panel figure with grey rounded boxes labelled A to D. Panel A, Problem Setup, shows a goal string, a video filmstrip of a person repairing a car engine, a purple Model trapezoid, and a numbered list of natural-language steps. Panel B, Dual-Input Configuration, has a blue Socratic lane (frozen VLM, textual history, LLM planner) and a green Video lane (VLM planner reading video tokens). Both lanes feed Multiple Rollouts and two candidate plan sheets. Panel C, Grounding-as-Verification, shows embedding grids, Stage 1 monotonic retrieval against a HowTo100M thumbnail mosaic, a retrieved subset, and Stage 2 high-fidelity scoring. Panel D, Reward Design, shows relative-progress formulas, a clipping plot, and R_base terms that feed the GRPO loss. Colored squares link scores to formulas.",
+ "caption": "Overview of RECIPE. (A) The planner predicts a sequence of natural-language steps given a partial video and a goal. (B) Two input configurations of the same planner: a Socratic pipeline that first turns the video into a textual history, and a Video pipeline that reads video tokens directly. (C) Generated plans are scored against a noisy instructional-video corpus (HowTo100M) by a two-stage text alignment, treating the corpus as a verifier rather than a label source. (D) The reward credits the policy only for the alignment improvement the continuation adds beyond the history alone.",
+ "caption_source": "pdf",
+ "abstract": "Visual planning asks a model to generate the remaining steps of a procedure in natural language given a partial video context and a goal. Progress on this task is bottlenecked by annotation: clean labeled datasets are small, domain-narrow, and encode a single execution trajectory per example, even though many valid orderings exist. Large-scale instructional video corpora offer orders of magnitude more procedural content, but supervised fine-tuning on pseudo-labels from their noisy ASR narrations propagates segmentation and alignment errors and stays single-trajectory. We identify a key asymmetry: extracting clean step labels from noisy video is hard, but verifying whether a generated step sequence is temporally grounded in ASR transcripts is cheap and scales to millions of videos via precomputed text embeddings. We exploit this asymmetry in RECIPE, which uses grounding quality as a reward for GRPO, turning the noisy corpus into a verifier rather than a label source. The framework applies uniformly to two planner input configurations (Socratic, with a textual history extracted by a frozen VLM, and Video, consuming video tokens directly) and to annotated and weakly supervised regimes. We evaluate on 7 procedural benchmarks using a reference-based LLM-as-judge protocol scoring plans across 6 procedural criteria. RECIPE-RL improves over the base checkpoint at all scales (0.5B, 3B, 7B) and every benchmark, with macro-accuracy gains of +7 to +8 points in-domain and up to +16 points zero-shot. It outperforms supervised fine-tuning on both annotated and pseudo-labeled plans (the latter degrades the base) and remains robust without human annotations. Used as the proposal stage of a prior propose-assess-search planner, it improves over the strongest zero-shot baseline at every horizon on Visual Planning for Assistance, and on COIN it preserves the generation diversity that SFT collapses.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=lpkQB5Oy5S",
+  "arxiv": "https://arxiv.org/abs/2605.19976",
+  "pdf": "https://arxiv.org/pdf/2605.19976",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/149970",
+  "code": "https://farsightlab.github.io/RECIPE/"
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.8
+}

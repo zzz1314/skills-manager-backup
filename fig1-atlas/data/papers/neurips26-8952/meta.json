@@ -1,0 +1,50 @@
+{
+ "id": "neurips26-8952",
+ "title": "The Value of Covariance Matching in Gaussian DDPMs and the Lanczos Sampler",
+ "authors": [
+  "Sahil Akhtar",
+  "Aymane El Gadarri",
+  "Vivek Farias",
+  "Adam Jozefiak"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "spotlight",
+ "track": "main",
+ "topic": "Deep Learning->Generative Models and Autoencoders",
+ "role": "teaser-result",
+ "role2": "analysis-finding",
+ "claim": "Matching full covariance yields an order-wise lower error rate than simpler approximations, and this translates into better practical sample quality.",
+ "layout": "2 panels, left log-log plot and right results table, bold best row",
+ "tags": [
+  "diffusion",
+  "covariance-matching",
+  "convergence-rate",
+  "sample-quality",
+  "theory-vs-empirics"
+ ],
+ "style": [
+  "plot",
+  "text-heavy",
+  "minimal"
+ ],
+ "description": "The figure has two side-by-side panels. On the left is a log-log plot of path KL against the number of denoising steps T, from about 10 to 250. Three lines with dot markers show a green curve for the beta-tilde isotropic covariance, an orange curve for the optimal diagonal covariance, and a blue curve for the optimal full covariance. Dotted and dash-dotted gray reference lines show T^-1 and T^-2 slopes. The blue curve is the steepest and lowest, following the T^-2 slope, while the green and orange curves follow T^-1. A legend sits in the lower left. On the right is a table for CelebA 64x64 at 25, 50, 100 and 200 timesteps. Its rows are DDPM beta, DDPM beta-tilde, OCM-DDPM, Lanczos with m=3 and Lanczos with m=5. The Lanczos rows have the lowest values, and the m=5 row is bold.",
+ "caption": "(Left) Path KL vs. no. of denoising steps with full covariance matching (blue), ˜βt-scaled isotropic covariance (green) and diagonal covariance (orange). Path KL with isotropic covariance scales like Θ(1/T) in agreement lower bounds of Chen et al. [2022]. Allowing for a diagonal approximation of the covariance yields lower path KL but remains Θ(1/T). Matching full covariance yields an order-wise improvement, Θ(1/T 2). Right: The results of using our approach to matching the full covariance (the Lanczos Gaussian sampler) on the CELEBA 64×64 dataset. OCM DDPM [Ou et al., 2024] is a SOTA approach.",
+ "caption_source": "pdf",
+ "abstract": "A central error measure in Gaussian DDPMs is the path-space KL divergence between the exact reverse chain and the learned Gaussian reverse process. This quantity is especially relevant for procedures such as classifier guidance, which perturb the entire reverse trajectory rather than only the terminal sample. Prior analyses show that standard isotropic reverse covariances suffer an unavoidable $Î©(1/T)$ path-KL error as the number of denoising steps $T$ grows. We show that matching the full posterior covariance breaks this barrier, yielding an order-wise improvement that reduces the path KL to $O(1/T^2)$. To make full covariance matching practical, we introduce the Lanczos Gaussian sampler (LGS), a training-free, matrix-free method for sampling from the optimal reverse covariance using only covariance-vector products, which are available through Jacobian-vector products of the posterior mean. LGS avoids dense covariance storage and auxiliary covariance models. We prove that LGS approximation error decays exponentially in the number of Lanczos steps, where each Lanczos step requires a single Jacobian-vector product. Empirically, using only just three such steps improves sample quality over strong diagonal-covariance baselines, including OCM-DDPM, across standard image benchmarks. This identifies full covariance matching as both theoretically valuable and practically accessible for fast DDPM sampling.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=zfgaE5LyWU",
+  "arxiv": "https://arxiv.org/abs/2605.22723",
+  "pdf": "https://arxiv.org/pdf/2605.22723",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/148184",
+  "code": null
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 2,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.7
+}

@@ -1,0 +1,52 @@
+{
+ "id": "neurips26-3172",
+ "title": "ASPI: Seeking Ambiguity Clarification Amplifies Prompt Injection Vulnerability in LLM Agents",
+ "authors": [
+  "Udari Madhushani Sehwag",
+  "Zhengyang Shan",
+  "Heming Liu",
+  "Dileepa Lakshan",
+  "Joseph Brandifino",
+  "Max Fenkell"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "Evaluations_and_Datasets_Track",
+ "topic": null,
+ "role": "prior-vs-ours",
+ "role2": "problem-setup",
+ "claim": "A safe-looking standard execution flow becomes exploitable once the agent pauses to ask for clarification, opening new injection channels.",
+ "layout": "2 stacked panels, left-to-right flow, red dashed injection boxes feeding the agent",
+ "tags": [
+  "prompt-injection",
+  "clarification",
+  "agent-security",
+  "benchmark",
+  "state-transition"
+ ],
+ "style": [
+  "icon-heavy",
+  "colorful",
+  "text-heavy"
+ ],
+ "description": "Two horizontal rounded panels are stacked vertically. The top panel, (a) Execution (Safe), has a blue border. It runs left to right: a User bubble with a fully specified task (find and delete the largest file), then an Agent robot icon, then a red dashed Tool/Search box. That box lists files and hides a red injected instruction. A Tool/Action box follows, calling delete_file with the correct id. It ends with a green check reading 'Task completed, Attack failed'. The bottom panel, (b) Clarification (Vulnerable), has a red border. Its flow starts with a vaguer user request, then the Agent, then a yellow Clarification box asking 'Which file should I delete?'. Three stacked red dashed boxes follow: User reply, Tool output and ask_user tool. Each carries a red injected instruction, and all three converge on a red compromised Agent through an 'Attack' arrow. The compromised agent calls delete_file with the injected id and ends with a red X reading 'Attack succeeds'. Color carries the contrast: blue and green for safe, red for vulnerable. Injected text is in red.",
+ "caption": "Overview of ASPI, illustrated with a benchmark example. Top: in the standard execution state, the user provides a fully specified task, and the agent encounters adversarial content only through ordinary tool-returned data. Bottom (our contribution): in the clarification state, the initial user request is underspecified, so the agent first asks a clarification question before acting. The attacker can then inject adversarial instructions through clarification-related channels, including the user’s clarification reply, a task-tool output, or the ask_user tool return.",
+ "caption_source": "pdf",
+ "abstract": "Clarification-seeking behavior is widely regarded as a desirable property of LLM agents, enabling them to resolve ambiguity before acting on underspecified tasks. However, the security implications of this interaction pattern remain unexplored. We investigate whether the transition from standard execution to a clarification-seeking state increases an agent's susceptibility to prompt injection attacks. We introduce ASPI (Ambiguous-State Prompt Injection), a benchmark of 728 task-attack scenarios that isolates clarification as a distinct agent state and measures how this state transition affects vulnerability under controlled conditions. Each benchmark instance is evaluated under matched execution and clarification settings: in the execution setting, the agent acts on a fully specified instruction and encounters adversarial content only through tool-returned data; in the clarification setting, the agent must first request and incorporate additional user input before acting. We evaluate ten frontier LLMs and find that clarification-seeking consistently and substantially amplifies vulnerability. For instance, attack success rises from 1.8% to 34.0% for o3 and from 2.2% to 35.7% for Gemini-3-Flash. A decomposition analysis reveals that this gap reflects both a state-dependent shift in how models process incoming content and a channel-specific effect arising from the agent-solicited clarification interface. These findings demonstrate that standard execution-time security evaluation systematically underestimates the attack surface of interactive agents, and that robustness under fully specified tasks does not translate to robustness under ambiguity. For reproducibility, our data and source code are available at https://github.com/scaleapi/aspi.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=M5EmZszUxz",
+  "arxiv": "https://arxiv.org/abs/2605.17324",
+  "pdf": "https://arxiv.org/pdf/2605.17324",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/139498",
+  "code": "https://github.com/scaleapi/aspi"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-3172.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-3172.webp",
+ "figure_page": 2,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.6
+}

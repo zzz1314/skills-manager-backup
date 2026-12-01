@@ -1,0 +1,54 @@
+{
+ "id": "neurips26-6202",
+ "title": "KV-PRM: Efficient Process Reward Modeling via KV-Cache Transfer for Multi-Agent Test-Time Scaling",
+ "authors": [
+  "Peng Kuang",
+  "Haibo Jin",
+  "Xiaoyu Han",
+  "Yanli Wang",
+  "Xiaopeng Yuan",
+  "Ye Yu",
+  "Kaidi Xu",
+  "Haohan Wang"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Reinforcement Learning->Multi-agent",
+ "role": "prior-vs-ours",
+ "role2": "pipeline",
+ "claim": "The baseline re-encodes the whole input at quadratic cost; ours reuses the existing cache and scores with one token at linear cost.",
+ "layout": "3 panels: generator left, ours top-right, baseline bottom-right; dashed red reuse arrows",
+ "tags": [
+  "cache-reuse",
+  "reward-model",
+  "efficiency",
+  "complexity-reduction",
+  "transformer-architecture"
+ ],
+ "style": [
+  "icon-heavy",
+  "colorful",
+  "math-heavy"
+ ],
+ "description": "The figure shows transformer-layer diagrams in three parts. On the left is the agent's generator stack: tokens pass through a compute-QKV block, an attention layer and a feed-forward layer, and the figure draws KV cache pairs as dashed boxes of grey and orange circles. At top right is KV-PRM. It takes the agent's KV cache through a dashed red arrow labelled 'Agent KV Reuse' and adds a single green/blue <Verify> token. Attention fans in from that one token to produce a Score, and the cost is labelled O(dL) in red. At bottom right is Text-PRM, which re-encodes the full text. It draws dense attention across every token and labels the cost O(dL²) in red. A legend at the bottom left explains the colors for agent and PRM caches and embeddings. The eye goes first to the red cost labels and the dashed arrows.",
+ "caption": "Text-PRM re-encodes the full trajectory for each scoring call at O(dL2) FLOPs. KV-PRM reuses the KV cache from generation and scores with a single verify token at O(dL) FLOPs, a reduction of L×, which is three orders of magnitude for typical MAS trajectories.",
+ "caption_source": "pdf",
+ "abstract": "Process Reward Models (PRMs) have been proven to be highly effective in guiding test-time scaling (TTS) methods, which significantly boost the capabilities of LLM-based multi-agent systems. However, existing PRMs are text-based: they re-encode the entire trajectory text from scratch. In long multi-agent rollouts, the scoring cost, growing quadratically with respect to sequence length L, creates a severe computational bottleneck, severely limiting PRMs' application in long-context scenarios. To resolve this, we introduce KV-PRM, a highly efficient process reward model that eliminates the heavy text re-encoding by directly reading the KV cache produced naturally during the LLM's generation phase. By processing a single \"verify token\" against the pre-existing KV cache, KV-PRM reduces the scoring cost from O(L^2) to O(L). We formally prove that the KV cache contains strictly greater information capacity than text, and is more efficient for downstream reward modeling. Empirically, across the MATH, GSM8K, and AIME benchmarks, KV-PRM matches or strictly outperforms text-PRMs under various TTS methods such as Beam Search, MCTS, and Weighted Voting, with up to a 5,000x reduction in scoring FLOPs, a 37x reduction in latency, and a 34x reduction in per-sequence memory footprint compared to text-based PRMs.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=gdMVW6Iny8",
+  "arxiv": "https://arxiv.org/abs/2607.09153",
+  "pdf": "https://arxiv.org/pdf/2607.09153",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/150635",
+  "code": "https://krumperisok.github.io/KV-PRM/"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-6202.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-6202.webp",
+ "figure_page": 4,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.7
+}

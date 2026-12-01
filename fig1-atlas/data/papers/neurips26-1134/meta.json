@@ -1,0 +1,56 @@
+{
+ "id": "neurips26-1134",
+ "title": "EfficientRollout: System-Aware Self-Speculative Decoding for RL Rollouts",
+ "authors": [
+  "Minseo Kim",
+  "Minjae Lee",
+  "Seunghyuk Oh",
+  "Kevin Galim",
+  "Donghoon Kim",
+  "Coleman Hooper",
+  "Harman Singh",
+  "Amir Gholami",
+  "HYUNG IL KOO",
+  "Wonjun Kang"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Reinforcement Learning->Everything Else",
+ "role": "pipeline",
+ "role2": "overview-framework",
+ "claim": "A rollout system couples a refreshed self-drafter, a regime-aware toggle, and adaptive draft-length control to speed up decoding.",
+ "layout": "3 panels left-to-right; flow diagram, heatmap plot, then decision flowchart",
+ "tags": [
+  "speculative-decoding",
+  "reinforcement-learning",
+  "system-aware",
+  "adaptive-control",
+  "efficiency"
+ ],
+ "style": [
+  "colorful",
+  "plot",
+  "icon-heavy"
+ ],
+ "description": "A three-panel figure with a heading on each panel. Panel (a), 'Target-induced self-drafter', is a loop diagram. A red Policy box feeds weight quantization into a pink Drafter box. Both feed a dashed 'Rollout Generation' region. That region shows orange AR blocks early in decoding, an 'AR→SD' switch, and green Self-SD blocks in the late tail. The region leads to Reward+Advantage and then Policy Update, and a return arrow goes back to Policy. Panel (b) is a heatmap of active batch against sequence length. Red/orange marks the AR-beneficial region and green marks the SD-beneficial region. A dashed red toggle boundary and a 'Toggle SD on' callout sit on the plot. A colorbar shows predicted speedup. Panel (c) is a vertical flowchart. Current-step τ goes to an adaptive γ policy, which branches into high τ (γ up, green) or low τ (γ down, red). Both branches end at the next-step draft length γ.",
+ "caption": "Overview of EfficientRollout. EfficientRollout bridges the gap between SD for fixed-model serving and RL rollout decoding through three coordinated components: (a) per-step self-drafter refresh to track the evolving policy, (b) regime-aware toggling from AR to SD under tail-heavy rollout dynamics (see Fig. 7), and (c) adaptive draft length γ control based on observed block efficiency τ.",
+ "caption_source": "pdf",
+ "abstract": "Reinforcement learning (RL) has become a representative post-training paradigm for large language models (LLMs), enabling strong reasoning and agentic capabilities. However, rollout generation remains a dominant latency bottleneck because autoregressive (AR) sampling decodes responses sequentially and a small number of long-tailed generations often determine completion time. Speculative decoding (SD) is a well-established technique for serving fixed LLMs that reduces latency by rapidly drafting tokens and accepting them through parallel verification while preserving the target-model distribution. However, its practical speedups do not directly carry over to RL rollouts: (i) the evolving target policy makes any fixed drafter increasingly mismatched with the policy's output distribution; and (ii) active batch sizes shrink throughout rollout decoding, shifting decoding from compute-bound to memory-bound regimes where parallel verification can exploit underutilized compute. Therefore, accelerating RL rollouts requires both a drafter that remains effective under long, high-temperature generations from an evolving policy and system-aware use of SD that avoids compute-bound regimes. We present EfficientRollout, a system-aware self-SD framework designed to address this gap for RL rollouts. EfficientRollout induces a quantized drafter from the target model (i.e. self-speculative decoding), keeping it coupled to the evolving policy without separate drafter pretraining or online adaptation. It further coordinates a system-aware SD toggle policy with acceptance-aware draft-length adaptation, enabling speculation only in beneficial regimes while matching the drafting budget to evolving drafter quality. EfficientRollout reduces rollout and end-to-end latency by up to 24.2% and 15.6%, respectively, over an accelerated AR rollout baseline, while preserving final model quality.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=82Gs00xK62",
+  "arxiv": "https://arxiv.org/abs/2606.18967",
+  "pdf": "https://arxiv.org/pdf/2606.18967",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/155143",
+  "code": "https://github.com/furiosa-ai/EfficientRollout"
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.6
+}

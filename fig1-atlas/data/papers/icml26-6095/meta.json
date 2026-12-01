@@ -1,0 +1,51 @@
+{
+ "id": "icml26-6095",
+ "title": "RL with Learnable Textual Feedback: A Bilevel Approach",
+ "authors": [
+  "Utsav Singh",
+  "Sidhaarth Murali",
+  "Souradip Chakraborty",
+  "Amrit Singh Bedi"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Large Language Models",
+ "role": "teaser-result",
+ "role2": "analysis-finding",
+ "claim": "Learning the feedback signal jointly with the policy beats fixed feedback and plain RL, converging faster and reaching higher accuracy.",
+ "layout": "2 panels, left training curves and right bar chart, shaded phase regions",
+ "tags": [
+  "learnable-feedback",
+  "bilevel-optimization",
+  "sample-efficiency",
+  "actor-critic",
+  "headline-result"
+ ],
+ "style": [
+  "plot",
+  "colorful"
+ ],
+ "description": "Two plots side by side. The left panel is a line chart of training accuracy against training steps. It has three curves: GRPO in purple circles, GRPO with fixed feedback in green dashed squares, and GRPO with learnable feedback in bold green diamonds. The background is split into a pink 'Zero Reward Phase' and a green 'Convergence Phase'. An arrow marks where feedback training begins. Double-headed arrows label the 'Trained-Feedback Advantage Margin' and the 'Fixed-Feedback Advantage Margin'. The right panel is a bar chart of accuracy (%) with a legend. The visible bars are the untrained actor (26.2%, pink), the RL-trained actor (36.6%, gray) and RL with an auxiliary critic (39.6%, lavender). The Bi-NAC bar is cut off at the right edge. The eye goes first to the steep bold green curve.",
+ "caption": "Trained, aligned feedback yields faster convergence and higher reasoning accuracy. (Left) Vanilla GRPO on MBPP with LLaMA-3.2-1B exhibits a zero-reward phase (∼600 steps) where advantage collapse stalls learning. Fixed feedback (critiques from a frozen LLM not optimized for task reward) yields only marginal gains (≈0.1), replacing it with learnable feedback, where the critic is optimized for the actor’s downstream reward, yields a larger improvement (≈0.4). (Right) On MATH-500, an untrained actor reaches 26.2%, and vanilla RL reaches 36.6%; fixed feedback adds little (39.6%), but our Bi-NAC, which jointly trains actor and critic via a bilevel objective, reaches 46.6% (+7% over fixed feedback). Takeaway: feedback quality drives sample efficiency; aligning critic and actor through bilevel optimization leads to superior gains over static feedback-based methods.",
+ "caption_source": "pdf",
+ "abstract": "Reinforcement learning with verifiable rewards can improve LLM reasoning, but learning remains sample-inefficient when terminal rewards are sparse. This has motivated a growing line of work on RL with textual feedback, where a critic model generates natural language feedback to guide a reasoning model (the actor), augmenting scalar rewards with richer learning signals. However, existing methods typically treat feedback as fixed or auxiliary, which misses a key property: feedback should not merely be correct, but should improve the policy (actor model) when provided in context. This motivates a paradigm of learnable textual feedback for RL. Yet the learnability and usefulness of feedback depend on the policy's ability to learn from it, making RL with learnable feedback an inherently bilevel problem. We formalize this coupling as a Stackelberg bilevel program and derive Bilevel Natural Language Actor-Critic (Bi-NAC), which jointly trains a critic to generate reward-improving feedback and an actor to exploit it. Across MATH-500, MBPP, and GPQA, Bi-NAC improves sample and parameter efficiency over RL and fixed-critic baselines: our 2B model outperforms the 3B GRPO baseline, achieving 46.6% versus 41.4% on MATH-500, while our 6B model surpasses the 7B GRPO baseline, achieving 49.3% versus 43.6% on GPQA.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=vNElL7pIoH",
+  "arxiv": "https://arxiv.org/abs/2605.24547",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/singh26c/singh26c.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/singh26c.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/60911",
+  "code": "https://utsavz.github.io/bilevel-textual-feedback/"
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 0,
+ "qc_flags": [
+  "bad-crop"
+ ],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.7
+}

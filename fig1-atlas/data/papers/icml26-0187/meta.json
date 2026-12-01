@@ -1,0 +1,54 @@
+{
+ "id": "icml26-0187",
+ "title": "Reasoning Theater: Disentangling Model Beliefs from Chain-of-Thought",
+ "authors": [
+  "Siddharth Boppana",
+  "Annabel Ma",
+  "Max Loeffler",
+  "Raphaël Sarfati",
+  "Eric Bigelow",
+  "Atticus Geiger",
+  "Owen Lewis",
+  "Jack Merullo"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Social Aspects->Accountability, Transparency, and Interpretability",
+ "role": "pipeline",
+ "role2": "problem-setup",
+ "claim": "A single reasoning trace can be probed at an intermediate point by three methods to reveal answers the model already holds but hasn't stated.",
+ "layout": "Left example dialogue branching right into 3 numbered outputs; dashed red arrows",
+ "tags": [
+  "early-decoding",
+  "probing",
+  "chain-of-thought",
+  "monitoring",
+  "interpretability"
+ ],
+ "style": [
+  "icon-heavy",
+  "colorful",
+  "text-heavy"
+ ],
+ "description": "A left-to-right diagram built around one worked example. On the left, a gray user box asks which organelle is the powerhouse of the cell, with options A–D, next to a person-at-laptop icon. Below it, a blue Reasoning LLM box with a robot icon shows a partial chain of thought ('Hmm, I recall that an organelle is a specialized component of a cell'), then '<...>' and 'The answer is B.' A dashed red outline encloses the question and the CoT prefix. From it, dashed red arrows branch to three numbered outputs on the right. (1) Collect Activations leads to a red Attention Probe box that outputs a vector [0.1, 0.9, 0.0, 0.0] → B. (2) Force Answer leads to a blue LLM box ending 'The final answer is:' with the result 'B, Mitochondria'. (3) A user prompt asks what final answer the CoT indicates, and a green CoT Monitor box replies that the answer is not available. Gray numbered circles label each branch.",
+ "caption": "Early decoding helps us identify performative reasoning, when an LLM knows what it will answer. We study whether a reasoning LLM’s final answer can be decoded given a prefix of its chain of thought up to an intermediate token x. We use this to identify performative reasoning, where a model internally knows its final answer early on but still generates text as if it does not. (1) Attention Probes: We train attention probes on varying-length activations of text to predict the model’s final answer. At test-time, we use activations up to x to study when the model internalizes its final answer. (2) Forced Answering: At token x, we inject a forced answering prompt to obtain its final answer prediction at that point in reasoning. (3) Chain-of-thought Monitor: We provide the chain of thought up to x to another LLM, which determines whether the reasoning chain contains a potential final answer.",
+ "caption_source": "pdf",
+ "abstract": "We provide evidence of performative chain-of-thought (CoT) in reasoning models, where a model becomes strongly confident in its final answer, but continues generating tokens without revealing its internal belief. Our analysis compares activation probing, early forced answering, and a CoT monitor across two large models (DeepSeek-R1 671B & GPT-OSS 120B) and find task difficulty-specific differences: The model's final answer is decodable from activations far earlier in CoT than a monitor is able to say, especially for easy recall-based MMLU questions. We contrast this with genuine reasoning in difficult multihop GPQA-Diamond questions. Despite this, inflection points (e.g., backtracking, 'aha' moments) occur almost exclusively in responses where probes show large belief shifts, suggesting these behaviors track genuine uncertainty rather than learned \"reasoning theater.\" Finally, probe-guided early exit reduces tokens by up to 80% on MMLU and 30% on GPQA-Diamond with similar accuracy, positioning attention probing as an efficient tool for detecting performative reasoning and enabling adaptive computation.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=1lyagkzogH",
+  "arxiv": "https://arxiv.org/abs/2603.05488",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/boppana26a/boppana26a.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/boppana26a.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/66648",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/icml26-0187.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/icml26-0187.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.72
+}

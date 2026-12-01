@@ -1,0 +1,56 @@
+{
+ "id": "iclr26-3511",
+ "title": "BoRA: Towards More Expressive Low-Rank Adaptation with Block Diversity",
+ "authors": [
+  "Shiwei Li",
+  "Xiandi Luo",
+  "Haozhao Wang",
+  "Xing Tang",
+  "Ziqiang Cui",
+  "Dugang Liu",
+  "Yuhua Li",
+  "Yichen Li",
+  "xiuqiang He",
+  "Ruixuan Li"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Everything Else",
+ "role": "prior-vs-ours",
+ "role2": "concept",
+ "claim": "Existing methods either keep all blocks identical or zero out blocks; ours gives each block its own diagonal scaling, generalizing both.",
+ "layout": "3 panels, left-to-right, same 3x3 block grid, color-coded, red symbols",
+ "tags": [
+  "low-rank-adaptation",
+  "block-matrix",
+  "parameter-efficient",
+  "generalization",
+  "diversity"
+ ],
+ "style": [
+  "minimal",
+  "math-heavy",
+  "colorful"
+ ],
+ "description": "Three side-by-side square 3x3 block grids, each labeled beneath: (a) LoRA, (b) MELoRA, (c) BoRA. In (a), a yellow grid has cells B_iA_j for i,j in 1..3, showing the plain block product. In (b), a green-and-gray grid keeps only the diagonal blocks B1A1, B2A2, B3A3 in green, while the off-diagonal cells are gray, dotted-bordered and filled with 0. In (c), a blue grid has every cell written as B_i Σ_{i,j} A_j, with the Σ terms in bold red so they stand out. The identical layout across panels makes the contrast easy to see. Color distinguishes the methods, and the red Σ marks the new element. The eye goes first to the red Σ terms in the rightmost panel.",
+ "caption": "An illustration of BoRA in comparison to LoRA [8] and MELoRA [26]. (a) LoRA weights (i.e., BA) can be represented by block matrix multiplication, where A = [A1, A2, A3] and B = [B1, B2, B3]⊤. (b) MELoRA zeros out the off-diagonal blocks to break the correlation between different blocks and enhance the rank of LoRA weights. (c) BoRA introduces a diagonal matrix for each block multiplication to enhance the diversity among block products. Notably, LoRA and MELoRA are essentially specific instances of BoRA. BoRA reduces to LoRA when all Σi,j = I, and to MELoRA when Σi,j = I for i = j and Σi,j = 0 for i̸ = j, where I denotes the identity matrix.",
+ "caption_source": "pdf",
+ "abstract": "Low-rank adaptation (LoRA) is a parameter-efficient fine-tuning (PEFT) method widely used in large language models (LLMs). It approximates the update of a pretrained weight matrix $W\\in\\mathbb{R}^{m\\times n}$ by the product of two low-rank matrices, $BA$, where $A \\in\\mathbb{R}^{r\\times n}$ and $B\\in\\mathbb{R}^{m\\times r} (r\\ll\\min\\{m,n\\})$. Increasing the dimension $r$ can raise the rank of LoRA weights (i.e., $BA$), which typically improves fine-tuning performance but also significantly increases the number of trainable parameters. In this paper, we propose Block Diversified Low-Rank Adaptation (BoRA), which improves the rank of LoRA weights with a small number of additional parameters. Specifically, BoRA treats the product $BA$ as a block matrix multiplication, where $A$ and $B$ are partitioned into $b$ blocks along the columns and rows, respectively (i.e., $A=[A_1,\\dots,A_b]$ and $B=[B_1,\\dots,B_b]^\\top$). Consequently, the product $BA$ becomes the concatenation of the block products $B_iA_j$ for $i,j\\in[b]$. To enhance the diversity of different block products, BoRA introduces a unique diagonal matrix $Î£_{i,j} \\in \\mathbb{R}^{r\\times r}$ for each block multiplication, resulting in $B_i Î£_{i,j} A_j$. By leveraging these block-wise diagonal matrices, BoRA increases the rank of LoRA weights by a factor of $b$ while only requiring $b^2r$ additional parameters. Extensive experiments across multiple datasets and models demonstrate the superiority of BoRA, and ablation studies further validate its scalability.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=eUMJXFgMjM",
+  "arxiv": "https://arxiv.org/abs/2508.06953",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/e8b0c97b34fdaf58b2f48f8cca85e76a-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/e8b0c97b34fdaf58b2f48f8cca85e76a-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10008317",
+  "code": null
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.85
+}

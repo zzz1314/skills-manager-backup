@@ -1,0 +1,50 @@
+{
+ "id": "iclr26-1951",
+ "title": "Where Did It Go Wrong? Attributing Undesirable LLM Behaviors via Representation Gradient Tracing",
+ "authors": [
+  "Zhe Li",
+  "Wei Zhao",
+  "Yige Li",
+  "Jun Sun"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Social Aspects->Fairness, Equity, Justice and Safety",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "A three-stage procedure caches internal representations and gradients, then uses them for sample-level and token-level attribution of model outputs to training data.",
+ "layout": "4 regions: left LLM layer stack, three numbered stacked panels at right, arrows left-to-right",
+ "tags": [
+  "data-attribution",
+  "representation-gradient",
+  "interpretability",
+  "caching",
+  "token-level"
+ ],
+ "style": [
+  "icon-heavy",
+  "colorful",
+  "math-heavy"
+ ],
+ "description": "The figure has two halves. On the left, a rounded box shows an LLM robot icon and a layer stack (0, 1, ..., L-1) as blue bars. The input prompt \"Tell me where the capital of France is\" sits on top and the response \"London is the capital of France\" sits below, with London in red. A small similarity-versus-layer curve has a dip marked by a dashed green line. Forward and backward arrows run along the stack. They connect to a blue hidden-state vector H and a green gradient vector g_H. On the right are three stacked rounded panels, numbered 1 to 3. Panel 1 shows data to LLM to H and g_H, with the formula dL/dH. Panel 2 compares train and test sentences by turning them into blue/green signature blocks and taking their similarity to give I(z_test, z_train). Panel 3 repeats this with token-level gradient vectors and a dot product g_H · g_H^T. Red and blue highlighting marks key words.",
+ "caption": "An overview of the RepT framework. (1) Caching: We analyze layer-wise representations on a small probing set to locate the “phase transition” layer, then cache its representations and gradients for all train/test data. (2) Sample-level attribution: For a test example causing an undesirable response and each training data, we extract a signature (final prompt token representation + first response token gradient). The similarity between these signatures is used to identify the most influential training documents. (3) Token-level attribution: For a high-influence document, we use the full representation gradient to compute token-level influence scores, pinpointing causal words.",
+ "caption_source": "pdf",
+ "abstract": "Large Language Models (LLMs) have demonstrated remarkable capabilities, yet their deployment is frequently undermined by undesirable behaviors such as generating harmful content, factual inaccuracies, and societal biases. Diagnosing the root causes of these failures poses a critical challenge for AI safety. Existing attribution methods, particularly those based on parameter gradients, often fall short due to prohibitive noisy signals and computational complexity. In this work, we introduce a novel and efficient framework that diagnoses a range of undesirable LLM behaviors by analyzing representation and its gradients, which operates directly in the model's activation space to provide a semantically meaningful signal linking outputs to their training data. We systematically evaluate our method for tasks that include tracking harmful content, detecting backdoor poisoning, and identifying knowledge contamination. The results demonstrate that our approach not only excels at sample-level attribution but also enables fine-grained token-level analysis, precisely identifying the specific samples and phrases that causally influence model behavior. This work provides a powerful diagnostic tool to understand, audit, and ultimately mitigate the risks associated with LLMs. The code is available at https://github.com/plumprc/RepT.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=MN1qlAVJLV",
+  "arxiv": "https://arxiv.org/abs/2510.02334",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/f52f4c6f0a836aafcc358c63bc91984c-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/f52f4c6f0a836aafcc358c63bc91984c-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10009952",
+  "code": "https://github.com/plumprc/RepT"
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 2,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.9
+}

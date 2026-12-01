@@ -1,0 +1,49 @@
+{
+ "id": "neurips26-3410",
+ "title": "SEED: Self-Speculative Decoding via Implicit Encoder–Decoder",
+ "authors": [
+  "Hankun Lin",
+  "Patrick Pynadath",
+  "Ruqi Zhang"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Applications->Language, Speech and Dialog",
+ "role": "prior-vs-ours",
+ "role2": "pipeline",
+ "claim": "Prior drafting methods either discard deep representations or pay a full forward pass per draft; ours reuses cached deep states cheaply.",
+ "layout": "3 side-by-side panels, bottom-to-top layer stacks, throughput bar beneath",
+ "tags": [
+  "self-speculative-decoding",
+  "early-exit",
+  "multi-token-prediction",
+  "kv-cache-reuse",
+  "inference-efficiency"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy",
+  "text-heavy"
+ ],
+ "description": "Three side-by-side panels compare drafting schemes: Early-Exit Drafting (left, beige), SEED Drafting (center, green-tinted), and MTP-Style Drafting (right, beige). Each shows a vertical stack of transformer layers (1 to 28) drawn as boxes with small blue KV Cache and Query blocks. Pink boxes mark layers used in drafting and white boxes mark unused layers. Black arrows run from verified-token squares at the bottom up through the layers to yellow draft-token squares. Red dashed boxes and red text flag the flaws: 'Wasted Deep Representations' on the left and 'Costly Forward Pass' on the right. SEED skips from layer 1 straight to layers 27 and 28. A bottom banner lists decoding throughput: 47.0 tokens/s (red), 91.8 (green) and 59.1 (red). A legend sits at the bottom right.",
+ "caption": "Overview of SEED. SEED partitions a 28-layer model into a 26-layer encoder and a 2-layer decoder. During drafting, the decoder generates drafts by cross-attending to the deep contextual KV cache produced during the previous verification step, avoiding repeatedly invoking the costly encoder. This design contrasts with two existing self-speculative decoding paradigms: early-exit drafting (instantiated using LayerSkip [12]) discards the deep representations from later layers, sacrificing draft quality, while multi-token prediction (instantiated using Apple MTP [33]) preserves draft quality by maintaining full representational depth but still requires a full forward pass at every drafting step. On GSM8K with draft length 4, SEED achieves substantially higher decoding throughput than early-exit drafting (∼2.0×) and MTP (∼1.6×).",
+ "caption_source": "pdf",
+ "abstract": "Self-speculative decoding accelerates large language model (LLM) inference by drafting tokens from the target model itself, but faces a sharp tradeoff between the quality and cost of the draft. Early-exit methods produce drafts cheaply by terminating computation at intermediate layers, but forgo the deeper representations that later layers provide and thus suffer in draft quality. Multi-token prediction preserves draft quality by emitting from the model's final hidden states, but pays for a full forward pass to produce those states at every drafting step. We propose self-speculative encoder-decoder (SEED), a self-speculative method that obtains high-quality drafts cheaply by reusing the deep contextual representations already computed during verification. We reinterpret the standard decoder-only transformer as an implicit encoder-decoder: the first layers (encoder) build deep contextual representations, and the last few layers (decoder) emit tokens from them. Encoding and verification are merged into a single step: verification is performed by the full encoder-decoder, and the contextual representations of the verified prefix are cached for reuse during drafting. Drafting is therefore very fast: between verifications, the lightweight decoder drafts multiple tokens autoregressively, each conditioned on the cached representations and on preceding drafts. Experiments across multiple benchmarks show that SEED achieves up to 2.7$\\times$ average speedup on 4B-scale models, outperforming both early-exit and MTP-style self-speculative baselines and running 28% faster than the state-of-the-art EAGLE-3, while preserving or even improving the generation quality of standard autoregressive fine-tuning. Code is available at https://github.com/lhk2004/SEED.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=NnLRTrv3cO",
+  "arxiv": "https://arxiv.org/abs/2609.36590",
+  "pdf": "https://arxiv.org/pdf/2609.36590",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/153117",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-3410.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-3410.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.9
+}

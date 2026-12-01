@@ -1,0 +1,50 @@
+{
+ "id": "icml26-6405",
+ "title": "VectorWorld: Efficient Streaming World Model via Diffusion Flow on Vector Graphs",
+ "authors": [
+  "Chaokang Jiang",
+  "Desen Zhou",
+  "Jiuming Liu",
+  "Li Sun"
+ ],
+ "venue": "ICML 2026",
+ "tier": "spotlight",
+ "track": "main",
+ "topic": "Deep Learning->Generative Models and Autoencoders",
+ "role": "prior-vs-ours",
+ "role2": "pipeline",
+ "claim": "Prior pipelines suffer cold-start, inefficiency and error accumulation; ours is a closed-loop streaming engine that outpaints the world indefinitely.",
+ "layout": "Top prior-work banner, below a four-module closed cycle, bottom rolling strip",
+ "tags": [
+  "closed-loop",
+  "outpainting",
+  "world-model",
+  "prior-comparison",
+  "streaming-generation"
+ ],
+ "style": [
+  "icon-heavy",
+  "colorful",
+  "text-heavy"
+ ],
+ "description": "The figure has two stacked regions. The top, outlined in yellow, is labeled Prior Work. It has two small flow diagrams. The left one runs from Input through Patch tokens to Autoregressive motion/agents. The right one runs from Input through Encoder, DiT latent diffusion and Decoder to Output. Italic drawbacks sit beside each: explicit map-agent priors, high inference cost, error accumulation, cold start, implicit modeling, medium efficiency. The bottom region, outlined in pink, is titled Our Vector World Simulation Engine. It holds four rounded panels in a cycle joined by circular arrows: 0) Ego Planner with cars and state notation, 1) Initial Scene Generation with map tiles going from noise to a clean map, 2) Scene Outpainting with an Edge-Gated Relational DiT and a diffusion model, and 3) NPC Behavior with ΔSim. A wide strip at the bottom shows a long road map divided by red lines, labeled Rolling Outpainting. The eye goes first to the colorful map visuals and the cycle.",
+ "caption": "Comparison with Prior Works. Unlike prior pipelines that degrade in closed loop due to accumulated drift (autoregressive rollout) or history-free cold-start initialization, VectorWorldsupports kilometer-scale closed-loop simulation via streaming outpainting in our experiments. The engine operates in a closed loop: 0) An Ego Planner drives within the scene; 1) Initial Scene Generation creates the base tile; 2) Scene Outpainting dynamically extends the map frontier using edge-gated relational DiT; and 3) NPC Behavior (∆Sim) ensures reactive interactions. This mechanism enables consistent, kilometer-scale driving simulation by progressively outpainting the world ahead.",
+ "caption_source": "pdf",
+ "abstract": "Closed-loop evaluation of autonomous-driving policies requires interactive simulation beyond log replay. However, existing generative world models often degrade in closed loop due to (i) history-free initialization that mismatches policy inputs, (ii) multi-step sampling latency that violates real-time budgets, and (iii) compounding kinematic infeasibility over long horizons. We propose VectorWorld, a streaming world model that incrementally generates ego-centric $64 \\mathrm{m}\\times 64\\mathrm{m}$ lane--agent vector-graph tiles during rollout. VectorWorld aligns initialization with history-conditioned policies by producing a policy-compatible interaction state via a motion-aware gated VAE. It enables real-time outpainting via solver-free one-step masked completion with an edge-gated relational DiT trained with interval-conditioned MeanFlow and JVP-based large-step supervision. To stabilize long-horizon rollouts, we introduce $Î$Sim, a physics-aligned non-ego (NPC) policy with hybrid discrete--continuous actions and differentiable kinematic logit shaping. On Waymo open motion and nuPlan, VectorWorld improves map-structure fidelity and initialization validity, and supports stable, real-time $1\\mathrm{km}+$ closed-loop rollouts (\\href{https://github.com/jiangchaokang/VectorWorld}{code}).",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=yTEEiE3YtD",
+  "arxiv": "https://arxiv.org/abs/2603.17652",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/jiang26bf/jiang26bf.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/jiang26bf.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/60617",
+  "code": "https://jiangchaokang.github.io/VectorWorld"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/icml26-6405.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/icml26-6405.webp",
+ "figure_page": 0,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.6
+}

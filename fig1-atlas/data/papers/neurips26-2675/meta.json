@@ -1,0 +1,48 @@
+{
+ "id": "neurips26-2675",
+ "title": "AdaPaD: Adaptive Parallel Deflation for PEFT with Self-Correcting Rank Discovery",
+ "authors": [
+  "Barbara Su",
+  "Fangshuo Liao",
+  "Anastasios Kyrillidis"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Algorithms",
+ "role": "analysis-finding",
+ "role2": null,
+ "claim": "Adaptive rank discovery yields a non-uniform allocation across modules, concentrating capacity in the final layer and feed-forward projections.",
+ "layout": "single heatmap grid, modules by layers, integer rank printed in each cell",
+ "tags": [
+  "heatmap",
+  "rank-allocation",
+  "adaptive-rank",
+  "lora",
+  "parameter-efficiency"
+ ],
+ "style": [
+  "plot",
+  "minimal"
+ ],
+ "description": "A single heatmap with 6 rows (attention and FFN weight modules W_q, W_k, W_v, W_o, W_f1, W_f2) and 12 columns (transformer layers 0 to 11). Each cell is colored on a white-to-dark-navy blue scale and shows its discovered rank as a bold integer from 1 to 4. A discrete colorbar labeled Rank sits on the right. Most cells are mid-blue with rank 2, and some are near-white with rank 1. The W_f1 row has a run of rank 3 cells in layers 1 to 7. The last column, layer 11, is much darker, with ranks 3 to 4 in every row. The eye goes first to that dark right-hand column. The axes are labeled Module and Transformer Layer.",
+ "caption": "Per-module rank discovered by ADAPAD on CoLA (avg = 2.0); 72 modules (6 types × 12 layers). Higher rank concentrates in the last layer and FFN intermediate projections.",
+ "caption_source": "pdf",
+ "abstract": "Fine-tuning large language models with LoRA requires choosing a rank r before training starts. Existing approaches either extract rank-1 components sequentially, freezing each component's error permanently into every subsequent residual, or optimize the full low-rank factorization jointly with guarantees that describe only the joint update, not individual rank-1 directions. We present AdaPaD (Adaptive Parallel Deflation), which trains all rank-1 components simultaneously: each worker refines its component against a deflation target built from the latest estimates of all predecessors, and as those estimates improve, the targets improve too. We call this property self-correction: deflation errors converge to zero over rounds rather than persisting as fixed residuals. On top of this backbone, AdaPaD adds advance learning (private pre-training before activation) and per-module dynamic rank discovery (importance-based growth until a shared budget is exhausted), making the rank distribution an output rather than an input. We prove that every component's error decays exponentially after a warm-up period, with a generalization bound that splits into a vanishing algorithmic term and an irreducible statistical floor. Empirically, AdaPaD is competitive with adaptive-rank LoRA baselines on GLUE with DeBERTaV3-base at matched parameter budgets, and competitive with fixed-rank LoRA on Qwen3-0.6B SQuAD/SQuAD v2 while deploying an adapter that is on average 30.7% smaller.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=IneMjsFM6P",
+  "arxiv": "https://arxiv.org/abs/2605.10741",
+  "pdf": "https://arxiv.org/pdf/2605.10741",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/153769",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-2675.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-2675.webp",
+ "figure_page": 7,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.8
+}

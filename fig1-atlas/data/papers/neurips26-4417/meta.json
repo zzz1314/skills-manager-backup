@@ -1,0 +1,50 @@
+{
+ "id": "neurips26-4417",
+ "title": "Differentiable Retrieval-Augmented Generation for Predicting Cellular Responses to Gene Perturbation",
+ "authors": [
+  "Andrea Giuseppe Di Francesco",
+  "Andrea Rubbi",
+  "Rishabh Jain",
+  "Pietro Lió"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Applications->Genetics, Cell Biology, etc",
+ "role": "prior-vs-ours",
+ "role2": "pipeline",
+ "claim": "Baselines generate or retrieve context with fixed, non-differentiable lookup; ours adds a learned, differentiable second-stage selector over retrieved candidates.",
+ "layout": "3 panels: two stacked baselines left, large method right, left-to-right flow",
+ "tags": [
+  "retrieval-augmented",
+  "differentiable-selection",
+  "gumbel-softmax",
+  "plug-in-module",
+  "two-stage-retrieval"
+ ],
+ "style": [
+  "icon-heavy",
+  "colorful",
+  "math-heavy"
+ ],
+ "description": "A wide architecture comparison figure. The left column stacks two small baseline panels: 'Generation' with a blue border, where a cell encoder and a perturbation encoder feed a sum and then a transformer generator, and 'Naïve RAG' with a red border, which adds a dotted non-differentiable semantic retrieval branch (a green database circle, a TOP3 operation, cross-attention). The larger right panel, 'PT-RAG' in magenta, is split into a first stage, semantic retrieval, and a second stage, differentiable retrieval. The second stage runs from candidate triplets through a trapezoid Scorer, a score matrix, a Gumbel-Softmax, and a binary mask, then a sum, a projector and the transformer generator. Pastel boxes use flame and ice-cube icons for trained and frozen modules. Math notation labels the embeddings. The eye goes first to the large PT-RAG panel on the right.",
+ "caption": "Comparison of architectures. Left: Generation baseline and Na¨ıve RAG (nondifferentiable retrieval, dotted lines; frozen components indicated by ice cube icon). Right: PT-RAG uses two-stage differentiable retrieval with Gumbel-Softmax selection conditioned on hctrl, hpert, and candidate embeddings hcxt",
+ "caption_source": "pdf",
+ "abstract": "Predicting transcriptional responses to genetic perturbations is fundamental to functional genomics and therapeutic discovery. Recent deep learning models have shown promise in single-cell perturbation response prediction, but they typically generate each response in isolation, without explicitly leveraging related perturbations. We introduce PT-RAG (Perturbation-aware Two-stage Retrieval-Augmented Generation), a plug-in retrieval-and-conditioning module for generative cellular perturbation response. PT-RAG augments an existing perturbation-response backbone with learned access to related perturbation contexts. The key challenge is that relevance is not fixed in this setting: functionally related genes may elicit different effects across cell types. PT-RAG addresses this with a two-stage retrieval mechanism: GenePT-based semantic retrieval first identifies K candidate perturbations, after which a differentiable Gumbel-Softmax selector adaptively selects retrieved contexts conditioned on the control cell state, the query perturbation, and each candidate perturbation. We evaluate PT-RAG on two backbones, a STATE-style generator used as a frozen random reservoir and a fully trained scGPT, across cross-cell-type and cross-perturbation generalization tasks. PT-RAG consistently improves distributional similarity and often overall predictive quality; for example, on scGPT cross-cell-type results, the 2-Wasserstein distance drops by 5.9% relative to scGPT alone. The code to reproduce our experiments is available at https://github.com/difra100/PT-RAG_NIPS.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=UbCFFQ9TmZ",
+  "arxiv": "https://arxiv.org/abs/2603.07233",
+  "pdf": "https://arxiv.org/pdf/2603.07233",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/152229",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-4417.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-4417.webp",
+ "figure_page": 2,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.62
+}

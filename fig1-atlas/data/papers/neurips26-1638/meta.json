@@ -1,0 +1,52 @@
+{
+ "id": "neurips26-1638",
+ "title": "ROCKET: Rapid Optimization via Calibration-guided Knapsack-Enhanced Truncation for Efficient Model Compression",
+ "authors": [
+  "Ammar Ali",
+  "Baher Mohammad",
+  "Denis Makhov",
+  "Dmitriy Shopkhoev",
+  "Magauiya Zhussip",
+  "Stamatios Lefkimmiatis"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Optimization",
+ "role": "pipeline",
+ "role2": "overview-framework",
+ "claim": "Global compression budget is allocated across layers by a shortest-path search, then each layer is compressed with its chosen parameters.",
+ "layout": "3 dashed regions, left-to-right, layered graph feeding EVD block and compressed layers",
+ "tags": [
+  "compression",
+  "budget-allocation",
+  "shortest-path",
+  "training-free",
+  "sparse-factorization"
+ ],
+ "style": [
+  "icon-heavy",
+  "colorful",
+  "math-heavy"
+ ],
+ "description": "A wide figure in three dashed rounded regions, read left to right. The left region, 'Budget Allocation', shows a layered directed graph. A yellow start node feeds columns of grey compression-option nodes labelled Step 1, Step 2 and Step L. Black edges connect adjacent columns, a green optimal path runs through them, and blue edges lead to a green end node. A legend box lists the node and edge types, and a second box explains the edge-to-end-node condition. The middle region, 'Passing Optimal Budget', passes the per-layer pairs {k_1, s_1} through {k_L, s_L} into an 'EVD' box. The right region, 'Compressed LLM', shows stacked blocks for layers 1 through L. Each block has a blue trapezoid dictionary D, a T(·) thresholding label and a sparse coefficient grid C with green or pink highlighted cells. The eye goes first to the graph, then to the green path.",
+ "caption": "Overview of the proposed method. Left: Budget allocation formulated as a shortest-path problem on a directed graph, where nodes represent compression options and edges encode cost (reconstruction error), solved via dynamic programming to find the best sequence of operations over the discretized candidate set. Right: The selected path determines per-layer compression parameters (rank kℓand sparsity sℓ), which are then applied to each layer via eigendecomposition followed by structured hard thresholding sparsification (T (·)) of coefficients.",
+ "caption_source": "pdf",
+ "abstract": "We present ROCKET, a training-free model compression method that achieves state-of-the-art performance in comparison with factorization, structured-sparsification and dynamic compression baselines. Operating under a global compression budget, ROCKET comprises two key innovations: First, it formulates layer-wise compression allocation as a multi-choice knapsack problem, selecting the optimal compression level for each layer to minimize total reconstruction error while adhering to a target model size. Second, it introduces a single-step sparse matrix factorization inspired by dictionary learning: using only a small calibration set, it sparsifies weight coefficients based on activation-weights sensitivity and then updates the dictionary in closed form via least squares bypassing iterative optimization, sparse coding, or backpropagation entirely. ROCKET consistently outperforms existing compression approaches across different model architectures at 20-50\\% compression rates. Notably, it retains over 90\\% of the original model's performance at 30\\% compression without any fine-tuning. Moreover, when applying a light fine-tuning phase, recovery is substantially enhanced: for instance, compressing Qwen3-14B to an 8B-parameter model and healing it with just 30 million tokens yields performance nearly on par with the original Qwen3-8B. The code for ROCKET is at github.com/mts-ai/ROCKET/tree/main.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=BiaBywmZp3",
+  "arxiv": "https://arxiv.org/abs/2602.11008",
+  "pdf": "https://arxiv.org/pdf/2602.11008",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/154690",
+  "code": null
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 2,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.85
+}

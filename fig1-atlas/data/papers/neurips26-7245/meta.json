@@ -1,0 +1,49 @@
+{
+ "id": "neurips26-7245",
+ "title": "MIRAGE: Adaptive Multimodal Gating for Whole-Brain fMRI Encoding",
+ "authors": [
+  "Abdulkadir Gokce",
+  "Badr AlKhamissi",
+  "Martin Schrimpf"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Applications->Neuroscience, Cognitive Science",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "A frozen multimodal backbone feeds learned per-modality layer-wise gating and a transformer encoder to predict brain responses end-to-end.",
+ "layout": "4 labeled stages, left-to-right, modality color-coding throughout, brain maps at right",
+ "tags": [
+  "multimodal-fusion",
+  "layer-gating",
+  "cross-attention",
+  "brain-encoding",
+  "frozen-backbone"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy",
+  "minimal"
+ ],
+ "description": "A wide four-stage pipeline with bold headers: Omni-Modal Backbone, Layer Gating, Brain Encoding, Objective. At left, stacked gray Layer L, L-1, ... Layer 1 boxes under a 'Language Module' bracket. Below them, red, blue and green token strips come from outlined Vision, Audio and Text Transcript encoders, which take film-strip, speaker and waveform icons as input. Arrows from every layer go to stacked red, green and blue Cross Attention cards, which take a small bank of colored query embeddings. The output is a time-axis column of tri-colored tokens. These feed a large purple 'Brain Encoder (Transformer)' box and a vertical 'Subject Layer'. At right, a Ground Truth cortical surface and a Prediction surface are linked by arrows to an MSE Loss. Snowflake and flame icons mark frozen and trainable parts. The eye goes first to the colored gating stack at the center.",
+ "caption": "MIRAGE architecture for predicting brain responses from naturalistic multimodal stimuli. Aligned video, audio, and text-transcript inputs are encoded by Qwen3-Omni-30B-A3B-Thinking (left, frozen), exposing the hidden states of every layer of its Language Module. Modality-specific trainable Layer Gating modules each use a small bank of learnable query embeddings in a cross-attention block to aggregate information across all L = 48 layers, producing one pooled feature vector per modality per time step, which are concatenated along the hidden dimension. The resulting time-aligned sequence, colored by source modality (vision in red, audio in blue, text in green), is passed to the Brain Encoding module: a transformer applied along the time axis, followed by a per-subject linear projection (Subject Layer) that maps to cortical parcels. Only the gating and encoding parameters are trained; the model is optimized end-to-end by minimizing the mean-squared error between predicted and measured (ground-truth) fMRI responses.",
+ "caption_source": "pdf",
+ "abstract": "Recent progress in task-optimized neural networks has established encoding models as a powerful tool for predicting brain responses to naturalistic stimuli, yet most existing approaches rely on unimodal representations. The emergence of omni-modal foundation models and rich multimodal neural datasets enables encoding models that jointly integrate visual, auditory, and linguistic information across subjects. We introduce MIRAGE, a brain encoding framework for predicting whole-brain fMRI responses to naturalistic audiovisual stimuli. MIRAGE achieves state-of-the-art performance via a native multimodal backbone and adaptive feature gating across layers. These representations are then combined with a transformer-based brain encoder and a subject-specific linear head over the cortical parcels. Controlled comparisons show that natively multimodal features consistently outperform post-hoc aggregation of independent unimodal features, across architectural levels and backbones. Beyond predictive accuracy, the learned attention weights are directly inspectable to interpret the modality-specific gating profile over the backbone, and each modality traces a distinct anatomical pattern across cortex. Together, these results propose adaptive layer-wise aggregation of natively multimodal features as a generalizable, interpretable, and accurate approach for whole-brain encoding.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=o0Kim6sdzg",
+  "arxiv": "https://arxiv.org/abs/2605.29850",
+  "pdf": "https://arxiv.org/pdf/2605.29850",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/149712",
+  "code": "https://mirage-brain.epfl.ch"
+ },
+ "license": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+ "img": "cc-by-nc-sa",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-7245.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-7245.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.93
+}

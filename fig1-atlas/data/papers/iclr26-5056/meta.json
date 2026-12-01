@@ -1,0 +1,52 @@
+{
+ "id": "iclr26-5056",
+ "title": "CARE: Towards Clinical Accountability in Multi-Modal Medical Reasoning with an Evidence-Grounded Agentic Framework",
+ "authors": [
+  "Yuexi Du",
+  "Jinglu Wang",
+  "Shujie LIU",
+  "Nicha C Dvornek",
+  "Yan Lu"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Applications->Health",
+ "role": "prior-vs-ours",
+ "role2": "teaser-result",
+ "claim": "Prior single-shot, grounding and reasoning models fail by missing or misusing evidence; our staged evidence-grounded agent reasons correctly and scores higher.",
+ "layout": "5 panels left-to-right: three red-flagged failure cases, a green success dialogue, then a scatter plot",
+ "tags": [
+  "agentic",
+  "evidence-grounding",
+  "segmentation",
+  "medical-vqa",
+  "hallucination"
+ ],
+ "style": [
+  "colorful",
+  "photo/real data",
+  "text-heavy",
+  "plot"
+ ],
+ "description": "The figure has five panels separated by dashed gray lines. Panels (a) to (c) show prior approaches on a chest X-ray question about diagnosis. Each has a speech bubble with the model's wrong answer and red highlighted errors: \"No abnormality\", \"Pneumothorax\" with an incorrect segmentation overlay, and a wrong zoom-in crop that leads to \"cardiac issue\". Red X marks and red captions name each failure: missing local detail, hallucination, and incorrect ROI. Panel (d) shows the proposed CARE-Coord as a green and blue dialogue. It has stages for medical entity proposal, entity-referring segmentation with colored lung masks, and evidence-grounded VQA. It ends in a green check mark and the correct answer, \"pulmonary infiltration\". Panel (e) is a scatter plot of average accuracy against model size. Stars for CARE are highlighted in the top left, joined by a green line, and a legend lists the baselines.",
+ "caption": "VLMs for medical reasoning. (a) Single-shot VLMs often miss local evidence. (b) Grounding VLMs do not explicitly utilize ROI in reasoning. (c) Generalist visual reasoning VLMs fail with incorrect initial focus. (d) Our agentic CARE-Coord performs grounded evidence-based reasoning and expert discussion, improving accountability. (e) Comparison of average medical VQA accuracy vs. model size. Models with unknown size appear in the rightmost panel. works (Fan et al., 2025; Zhang et al., 2023a; Qi et al., 2024) interleave external image manipulations, e.g., zoom-in, crop, OCR, between grounding and reasoning to supply regions of interest (ROIs) to the chain of thought. However, these methods couple perception and reasoning inside a single generalist model. This coupling demands high-quality paired ROI-grounding and VQA supervision data and often costly multi-turn reinforcement learning (RL) to stabilize tool use (Yang et al., 2025a; Zheng et al., 2025). Both tasks can degrade when such data are scarce. Compared with specialist visual grounding models (Liu et al., 2023; Ren et al., 2024), VLM-based grounding frequently misses tiny but clinically salient findings, weakening downstream reasoning. Moreover, chaining all steps inside one model amplifies error propagation: early grounding errors bias subsequent reasoning and yield confident hallucinations, as illustrated in Fig. 1 (c). These limitations motivate an agentic framework that coordinates well-trained specialist tools and feeds grounded evidence back into reasoning.",
+ "caption_source": "pdf",
+ "abstract": "Large visual language models (VLMs) have shown strong multi-modal medical reasoning ability, but most operate as end-to-end black boxes, diverging from clinicians' evidence-based, staged workflows and hindering clinical accountability. Complementarily, expert visual grounding models can accurately localize regions of interest (ROIs), providing explicit, reliable evidence that improves both reasoning accuracy and trust. In this paper, we introduce CARE, advancing Clinical Accountability in multi-modal medical Reasoning with an Evidence-grounded agentic framework. Unlike existing approaches that couple grounding and reasoning within a single generalist model, CARE decomposes the task into coordinated sub-modules to reduce shortcut learning and hallucination: a compact VLM proposes relevant medical entities; an expert entity-referring segmentation model produces pixel-level ROI evidence; and a grounded VLM reasons over the full image augmented by ROI hints. The VLMs are optimized with reinforcement learning with verifiable rewards to align answers with supporting evidence. Furthermore, a VLM coordinator plans tool invocation and reviews evidence-answer consistency, providing agentic control and final verification. Evaluated on standard medical VQA benchmarks, our CARE-Flow (coordinator-free) improves average accuracy by 10.9% over the same size (10B) state-of-the-art (SOTA). With dynamic planning and answer review, our CARE-Coord yields a further gain, outperforming the heavily pre-trained SOTA by 5.2%. Our experiments demonstrate that an agentic framework that emulates clinical workflows, incorporating decoupled specialized models and explicit evidence, yields more accurate and accountable medical AI. Project page: https://xypb.github.io/CARE-Project-Page/",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=whRAOJiyHM",
+  "arxiv": "https://arxiv.org/abs/2603.01607",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/11fc8c98b46d4cbdfe8157267228f7d7-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/11fc8c98b46d4cbdfe8157267228f7d7-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10006707",
+  "code": "https://xypb.github.io/CARE-Project-Page/"
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.6
+}

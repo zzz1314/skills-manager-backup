@@ -1,0 +1,54 @@
+{
+ "id": "iclr26-2591",
+ "title": "QVLA: Not All Channels Are Equal in Vision-Language-Action Model's Quantization",
+ "authors": [
+  "Yuhao Xu",
+  "Yantai Yang",
+  "Zhenyang Fan",
+  "Yufan Liu",
+  "Yuming Li",
+  "Bing Li",
+  "Zhipeng Zhang"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Applications->Robotics",
+ "role": "analysis-finding",
+ "role2": null,
+ "claim": "Sensitivity to compression is highly uneven, differing across modules and varying far more across individual channels, so uniform precision is suboptimal and fine-grained allocation is needed.",
+ "layout": "2 panels side by side: left grouped bar chart per module, right dense line plot over channel index; log y-axes, captions beneath each panel",
+ "tags": [
+  "quantization",
+  "sensitivity-analysis",
+  "heterogeneity",
+  "channel-wise",
+  "mixed-precision",
+  "motivation",
+  "model-compression"
+ ],
+ "style": [
+  "plot",
+  "colorful"
+ ],
+ "description": "Two plots side by side with log-scale y-axes labeled 'Action error'. Panel (a) is a grouped bar chart over four modules: Vision encoder, Projector, Language module and Action head. Each module has a blue bar for 4-bit quantization and a green bar for 8-bit quantization, with the numeric error written above each bar at an angle. The projector and action head bars are visibly taller. Panel (b) is a wide, dense line plot of error against the aggregated global channel index, from 0 to about 1.9 million. Four translucent series (0-bit gray, 2-bit purple, 4-bit blue, 8-bit green) fill the plot with spiky bands that span many orders of magnitude. Colored italic module names are placed along the top, and gray vertical bands mark module boundaries. Captions '(a) Quantization Results Across Modules' and '(b) Quantization Results Across Channels' sit below.",
+ "caption": "Quantitative analysis of quantization sensitivity in VLA models. (a) Per-module analysis shows that the projector and action head are significantly more sensitive to quantization. (b) Per-channel analysis demonstrates highly heterogeneous sensitivity within modules. These findings collectively motivate our adaptive precision, channel-level quantization approach.",
+ "caption_source": "latex",
+ "abstract": "The advent of Vision-Language-Action (VLA) models represents a significant leap for embodied intelligence, yet their immense computational demands critically hinder deployment on resource-constrained robotic platforms. Intuitively, low-bit quantization is a prevalent and preferred technique for large-scale model compression. However, we find that a systematic analysis of VLA model's quantization is fundamentally lacking. We argue that naively applying uniform-bit quantization from Large Language Models (LLMs) to robotics is flawed, as these methods prioritize passive data fidelity while ignoring how minor action deviations compound into catastrophic task failures. To bridge this gap, we introduce QVLA, the first action-centric quantization framework specifically designed for embodied control. In a sharp departure from the rigid, uniform-bit quantization of LLM-based methods, QVLA introduces a highly granular, channel-wise bit allocation strategy. Its core mechanism is to directly measure the final action-space sensitivity when quantizing each individual channel to various bit-widths. This process yields a precise, per-channel importance metric that guides a global optimization, which elegantly unifies quantization and pruning (0-bit) into a single, cohesive framework. Extensive evaluations on different baselines demonstrate the superiority of our approach. In the LIBERO, the quantization version of OpenVLA-OFT with our method requires only 29.2% of the original model's VRAM while maintaining 98.9% of its original performance and achieving a 1.49x speedup. This translates to a 22.6% performance improvement over the LLM-derived method SmoothQuant. Our work establishes a new, principled foundation for compressing VLA models in robotics, paving the way for deploying powerful, large-scale models on real-world hardware. Code will be released.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=TpL2nXanru",
+  "arxiv": "https://arxiv.org/abs/2602.03782",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/fa064215307efaad75bebc7a2e3194a4-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/fa064215307efaad75bebc7a2e3194a4-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10009282",
+  "code": "https://github.com/AutoLab-SAI-SJTU/QVLA"
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 3,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.9
+}

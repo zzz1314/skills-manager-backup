@@ -1,0 +1,52 @@
+{
+ "id": "iclr26-2633",
+ "title": "Sample More to Think Less: Group Filtered Policy Optimization for Concise Reasoning",
+ "authors": [
+  "Vaishnavi Shrivastava",
+  "Ahmed H Awadallah",
+  "Vidhisha Balachandran",
+  "Shivam Garg",
+  "Harkirat Behl",
+  "Dimitris Papailiopoulos"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": null,
+ "role": "teaser-result",
+ "role2": "prior-vs-ours",
+ "claim": "A small modification to a standard policy-gradient objective, selecting top-ranked samples, curbs the length inflation of the baseline during training.",
+ "layout": "2 panels: stacked equation boxes left, training-curve plot right; red highlights changes",
+ "tags": [
+  "rl-training",
+  "reasoning",
+  "efficiency",
+  "length-control",
+  "rejection-sampling"
+ ],
+ "style": [
+  "math-heavy",
+  "plot",
+  "minimal"
+ ],
+ "description": "The left side has two rounded boxes stacked vertically. The top box is titled GRPO. It shows the advantage formula, which is the reward minus the group mean divided by the group standard deviation. Below that is the clipped surrogate loss. The bottom box is titled GFPO and repeats the same formulas. The new terms are in red: a REJECTIONSAMPLE step that picks a subset S of size k by some metric, a mask m_i that zeroes out the advantage of rejected samples, and statistics computed only over the retained responses. The red text shows the reader where GFPO differs from GRPO. The right side is a line chart of average response length against training step, from 0 to 100. The blue GRPO curve climbs steeply to about 14,500 tokens. The purple Adaptive Difficulty GFPO curve rises to about 9,000. The red Token Efficiency GFPO curve stays near 5,000 to 6,000. The eye goes first to the red equation terms, then to the diverging curves.",
+ "caption": "Left: GFPO introduces simple yet powerful modifications to GRPO: sample more responses during training (↑G), rank them by a target attribute (e.g., length, token efficiency), and learn only from the top-k—setting the advantages of the rest to zero. This selective learning functions as implicit reward shaping, steering the policy toward desired behaviors. Right: When optimizing for length or token efficiency, GFPO curbs GRPO’s length inflation—letting the model think less at inference-time by sampling more at trainingtime—while maintaining its core reasoning capabilities.",
+ "caption_source": "pdf",
+ "abstract": "Large language models trained with reinforcement learning with verifiable rewards tend to trade accuracy for length--inflating response lengths to achieve gains in accuracy. While longer answers may be warranted for harder problems, many tokens are merely \"filler\": repetitive, verbose text that makes no real progress. We introduce GFPO (Group Filtered Policy Optimization), which curbs this length explosion by sampling larger groups per problem during training and filtering responses to train on based on two key metrics: (1) response length and (2) token efficiency: reward per token ratio. By sampling more at training time, we teach models to think less at inference time. On the Phi-4-reasoning model, GFPO cuts GRPO's length inflation by 46-71% across challenging STEM and coding benchmarks (AIME 24/25, GPQA, Omni-MATH, LiveCodeBench) while maintaining accuracy. Optimizing for reward per token further increases reductions in length inflation to 71-85%. We also propose Adaptive Difficulty GFPO, which dynamically allocates more training resources to harder problems based on real-time difficulty estimates, improving the balance between computational efficiency and accuracy especially on difficult questions. GFPO demonstrates that increased training-time compute directly translates to reduced test-time compute--a simple yet effective trade-off for efficient reasoning.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=UKOqoULbZS",
+  "arxiv": "https://arxiv.org/abs/2508.09726",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/a00ef870c140f09263ba2288855be50b-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/a00ef870c140f09263ba2288855be50b-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10009238",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/iclr26-2633.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/iclr26-2633.webp",
+ "figure_page": 0,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.5
+}

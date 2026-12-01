@@ -1,0 +1,52 @@
+{
+ "id": "neurips26-3083",
+ "title": "VideoMLA: Low-Rank Latent KV Cache for Minute-Scale Autoregressive Video Diffusion",
+ "authors": [
+  "Hidir Yesiltepe",
+  "Jiazhen Hu",
+  "Tuna Han Salih Meral",
+  "Adil K Akan",
+  "Kaan Oktay",
+  "Hoda Eldardiry",
+  "Pinar Yanardag"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Computer Vision->Image and Video Generation",
+ "role": "analysis-finding",
+ "role2": null,
+ "claim": "Pretrained attention weights are far from low-rank, so a spectral low-rank assumption cannot explain why latent compression works.",
+ "layout": "3 panels in a row, left-to-right, red dashed latent-dimension line shared",
+ "tags": [
+  "spectral-analysis",
+  "low-rank",
+  "kv-cache",
+  "negative-result",
+  "effective-rank"
+ ],
+ "style": [
+  "plot",
+  "minimal"
+ ],
+ "description": "A single-row figure with three line plots that share a red dashed marker for the latent dimension d_c = 192. Panel (a) is a log-log plot of normalized singular values against rank for each layer. Thin green-to-purple lines show individual layers and a bold black line shows the median. The spectrum decays slowly and the red line sits well before the drop. Panel (b) plots cumulative spectral energy against rank. It has a red dot at d_c marking the median energy of 0.458, an annotation arrow, and gray dotted threshold lines at τ = 0.90, 0.95 and 0.99. Panel (c) plots effective rank against layer index, with three blue series for the τ values, all between roughly 750 and 1400. The red dashed line at 192 lies far below them. The eye goes first to the red markers against the curves.",
+ "caption": "Pretrained video diffusion attention is not low-rank, unlike in language models. Singular value analysis of [WK; WV ] ∈R3072×1536 across the 30 transformer blocks of Wan2.1- T2V-1.3B. At dc = 192, the median layer captures only Emed = 0.458 of the spectral energy, and the 99%-energy effective rank exceeds 1300 in every layer.",
+ "caption_source": "pdf",
+ "abstract": "Long-rollout causal video diffusion has converged on a fixed-size sliding-window KV cache, with recent progress innovating within this layout by changing which tokens occupy the window or how their positions are encoded. The per-head KV layout itself, a dominant contributor to streaming memory and latency, has been mostly left unchanged. In this paper, we present the first study of Multi-Head Latent Attention (MLA) in video diffusion. VideoMLA replaces per-head keys and values with a shared low-rank content latent and a shared decoupled 3D-RoPE positional key, reducing per-token KV memory by 92.7% at every cached layer. We further investigate why MLA succeeds in video diffusion even though the spectral assumption often used to motivate it in language models does not hold: pretrained video attention is not low-rank, with 99%-energy effective rank far above any practical latent dimension. VideoMLA retains quality at compression ratios where direct spectral approximation would predict large reconstruction error. We show that the MLA bottleneck, rather than the pretrained spectrum, determines the effective rank: both spectral and random initialization occupy nearly the full rank budget from initialization, and training preserves this budget while adapting within it. On VBench, VideoMLA matches short-horizon streaming video diffusion baselines, achieves the best overall score at long horizons among evaluated methods, and improves throughput by 1.23x on a single B200.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=LWMSPE1KSY",
+  "arxiv": "https://arxiv.org/abs/2605.30351",
+  "pdf": "https://arxiv.org/pdf/2605.30351",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/153411",
+  "code": "https://videomla.github.io/"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-3083.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-3083.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.9
+}

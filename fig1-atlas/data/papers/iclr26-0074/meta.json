@@ -1,0 +1,58 @@
+{
+ "id": "iclr26-0074",
+ "title": "Cartridges: Lightweight and general-purpose long context representations via self-study",
+ "authors": [
+  "Sabri Eyuboglu",
+  "Ryan Ehrlich",
+  "Simran Arora",
+  "Neel Guha",
+  "Dylan Zinsley",
+  "Emily Liu",
+  "Atri Rudra",
+  "James Y Zou",
+  "Azalia Mirhoseini",
+  "Christopher Re"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": null,
+ "role": "prior-vs-ours",
+ "role2": "problem-setup",
+ "claim": "Placing a whole corpus in context supports general queries but is memory-hungry; a trained compact cache keeps generality with far less memory.",
+ "layout": "3 panels left-to-right: problem, in-context baseline, ours; checkmarks and metrics",
+ "tags": [
+  "kv-cache",
+  "context-distillation",
+  "memory-efficiency",
+  "long-context",
+  "amortized-cost"
+ ],
+ "style": [
+  "icon-heavy",
+  "colorful",
+  "text-heavy"
+ ],
+ "description": "A three-panel horizontal figure. The left panel, 'Problem Setting', shows a stack of document pages labeled 'Document Corpus' beside three emoji-decorated chat bubbles of different user queries: summarize, write a rock song, and a financial margin question. The caption below says users send many messages grounded in a single large corpus. The middle panel, 'In-context learning', shows the documents going through a 'Prefill' box into an orange KV Cache of k[i] and v[i] blocks. It is marked with a check for supporting general queries and a cross for high GPU memory use. Below it, an LLM + KV Cache box maps a query to an answer. The right panel, 'Cartridges', mirrors this layout in blue. A 'Self-study' box with synthetic chat bubbles feeds a smaller Cartridge of z_k and z_v blocks, with two checks and the figures '38.6x less memory' and '26.4x higher throughput'. Orange versus blue colors guide the comparison.",
+ "caption": "Producing CARTRIDGES via self-study. For a given document corpus, we train a CARTRIDGE by distilling the corpus into a parameterized KV cache through a process we call SELF-STUDY. At inference time, this CARTRIDGE can be loaded into an LLM, which can then be used to answer diverse queries about the corpus, simulating in-context analysis of the corpus while requiring substantially less memory.",
+ "caption_source": "pdf",
+ "abstract": "Large language models are often used to answer queries grounded in large text corpora (e.g. codebases, legal documents, or chat histories) by placing the entire corpus in the context window and leveraging in-context learning (ICL). Although current models support contexts of 100K-1M tokens, this setup is costly to serve because the memory consumption of the KV cache scales with input length. We explore an alternative: training a smaller KV cache offline on each corpus. At inference time, we load this trained KV cache, which we call a Cartridge, and decode a response. Critically, the cost of training a Cartridge can be amortized across all the queries referencing the same corpus. However, we find that the naive approach of training the Cartridge with next-token prediction on the corpus is not competitive with ICL. Instead, we propose self-study, a training recipe in which we generate synthetic conversations about the corpus and train the Cartridge with a context-distillation objective. We find that Cartridges trained with self-study replicate the functionality of ICL, while being significantly cheaper to serve. On challenging long-context benchmarks, Cartridges trained with self-study match ICL performance while using 38.6x less memory and enabling 26.4x higher throughput. Self-study also extends the model's effective context length (e.g. from 128k to 484k tokens on MTOB) and surprisingly, leads to Cartridges that can be composed at inference time without retraining.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=0k5w8O0SNg",
+  "arxiv": "https://arxiv.org/abs/2506.06266",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/4681359a7b1e94571598ad1adda35e6e-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/4681359a7b1e94571598ad1adda35e6e-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10011902",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/iclr26-0074.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/iclr26-0074.webp",
+ "figure_page": 1,
+ "qc_flags": [
+  "bad-crop"
+ ],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.6
+}

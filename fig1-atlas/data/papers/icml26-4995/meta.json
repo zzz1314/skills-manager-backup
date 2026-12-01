@@ -1,0 +1,63 @@
+{
+ "id": "icml26-4995",
+ "title": "OGPO: Sample Efficient Full-Finetuning of Generative Control Policies",
+ "authors": [
+  "Sarvesh Patil",
+  "Mitsuhiko Nakamoto",
+  "Manan Agarwal",
+  "Shashwat Saxena",
+  "Jesse Zhang",
+  "Giri Anantharaman",
+  "Cleah Winston",
+  "Chaoyi Pan",
+  "Douglas Chen",
+  "Nai-Chieh Huang",
+  "Zeynep Temel",
+  "Oliver Kroemer",
+  "Sergey Levine",
+  "Abhishek Gupta",
+  "Hongkai Dai",
+  "Paarth Shah",
+  "Max Simchowitz"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Reinforcement Learning->Deep RL",
+ "role": "teaser-result",
+ "role2": "prior-vs-ours",
+ "claim": "Severing the denoising process from the environment MDP and optimizing a critic as terminal reward gives far better sample efficiency while keeping useful action variance.",
+ "layout": "3 panels, left-to-right: MDP diagram, learning-curve plot, paired heatmaps",
+ "tags": [
+  "policy-finetuning",
+  "sample-efficiency",
+  "diffusion-policy",
+  "off-policy-critic",
+  "robot-learning"
+ ],
+ "style": [
+  "plot",
+  "colorful",
+  "icon-heavy"
+ ],
+ "description": "Three-part wide figure. Left: a rounded box labelled t = t holds a chain of blue state nodes (s_t with a_{t,K} down to a_{t,1}) linked to pink action nodes (a_{t,K} ... a_{t,0}). This depicts the denoising MDP at a single environment step. The last action feeds a green reward node R_t. A tall red arrow marks Q(s_t, a_{t,0}) as the terminal reward. Middle: a line plot titled transport-mh-low_dim, with success rate against steps up to 1e6. Three red OGPO variants climb toward 1.0, well above the lower curves for OFPO++, FQL, EXPO, DSRL, QC and DPPO. A legend sits below the plot. Right: two UMAP heatmaps. The BC actions panel shows a compact green cluster. The OGPO actions panel shows red points stretched along a yellow high-critic ridge, with a dark arrow for the critic gradient. A colorbar and legend sit beneath.",
+ "caption": "OGPO enables sample-efficient full-policy finetuning of generative control policies. Left: A generative control policy (GCP) represents action generation as a sequential computation, constituting a denoising MDP at each environment step. Whereas prior work [Ren et al., 2024], embeds the denoising MDP into the environment to form a bi-level MDP, OGPO severs this connection, and instead maximizes an off-policy critic as a terminal reward via PPO-style optimization over the denoising trajectories. Middle: We show that OGPOsubstantially improves sample efficiency on challenging manipulation tasks like ROBOMIMIC TRANSPORT compared to prior GCP finetuning methods, even with limited hyperparameter tuning. Right: Despite its sample efficiency, OGPO preserves non-trivial variance in the action distribution, preserving the capacity for exploration. As show, action variance is “squeezed” to be perpendicular to critic gradients during the middle of the training runs. The critic is insensitive to variance in these actions, so action variation does not conflict with high performance.",
+ "caption_source": "pdf",
+ "abstract": "Generative control policies (GCPs), such as diffusion- and flow-based control policies, have emerged as effective parameterizations for robot learning. This work introduces Off-policy Generative Policy Optimization (OGPO), a sample-efficient algorithm for finetuning GCPs that maintains off-policy critic networks to maximize data reuse and propagate policy gradients through the full generative process of the policy via a modified PPO objective, using critics as the terminal reward. OGPO achieves state-of-the-art performance on manipulation tasks spanning multi-task settings, high-precision insertion, and dexterous control. To our knowledge, it is also the only method that can fine-tune poorly-initialized behavior cloning policies to near full task-success with no expert data in the online replay buffer, and does so with few task-specific hyperparameter tuning. Through extensive empirical investigations, we demonstrate that OGPO drastically outperforms methods alternatives on policy steering and learning residual corrections, and identify the key mechanisms behind its performance. We further introduce practical stabilization tricks, including success-buffer regularization, two-sided conservative advantages, and Q-variance reduction, to mitigate critic over-exploitation across state- and pixel-based settings. Beyond proposing OGPO, we conduct a systematic empirical study of GCP finetuning, identifying the stabilizing mechanisms and failure modes that govern successful off-policy full-policy improvement.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=l1WWnr0ObL",
+  "arxiv": "https://arxiv.org/abs/2605.03065",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/patil26a/patil26a.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/patil26a.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/61981",
+  "code": "https://github.com/simchowitzlabpublic/OGPO_public"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/icml26-4995.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/icml26-4995.webp",
+ "figure_page": 0,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.5
+}

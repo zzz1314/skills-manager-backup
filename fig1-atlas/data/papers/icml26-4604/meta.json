@@ -1,0 +1,60 @@
+{
+ "id": "icml26-4604",
+ "title": "BPDQ: Bit-Plane Decomposition Quantization on a Variable Grid for Large Language Models",
+ "authors": [
+  "Junyu Chen",
+  "Jungang Li",
+  "Jing Xiong",
+  "Wenjie Wang",
+  "Qingyao Yang",
+  "He Xiao",
+  "Zhen Li",
+  "Taiqiang Wu",
+  "Mengzhao Chen",
+  "Zhen Peng",
+  "Chaofan Tao",
+  "Long Shi",
+  "Hongxia Yang",
+  "Ngai Wong"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Large Language Models",
+ "role": "prior-vs-ours",
+ "role2": "teaser-result",
+ "claim": "Prior methods share a fixed grid shape across groups; ours refits a variable grid per group, enabling better low-bit results.",
+ "layout": "2 panels: left grid comparison table with per-group rows, right radar chart",
+ "tags": [
+  "quantization",
+  "variable-grid",
+  "low-bit",
+  "llm-compression",
+  "fixed-vs-adaptive"
+ ],
+ "style": [
+  "math-heavy",
+  "plot",
+  "minimal"
+ ],
+ "description": "The figure has two panels. The left panel, titled 'Feasible Quantization Grid', is a table-like diagram with three columns: Fixed Uniform, Fixed Non-Uniform, and Variable Grid (BPDQ), with the BPDQ column in bold italics. Two rows, Group A and Group B, show each grid as a formula (s·{0,1,2,3}, s·{a0..a3}, {0,c1,c2,c1+c2}). Gray strips beneath give numeric examples and small interval bars. Arrows between the groups show that the fixed grids only rescale (s→s′) and keep their shape. The BPDQ column refits (c1,c2) to (c1′,c2′), so the level spacing changes. The right panel is a radar chart over GSM8K, MATH500, ARC-C, BoolQ, HellaS and MMLU. It compares 2-bit Qwen2.5-72B quantized with GPTQ, AWQ and BPDQ against the 16-bit model. The BPDQ lines sit close to the 16-bit line, while AWQ and GPTQ fall inside it.",
+ "caption": "(a) Fixed grids (Uniform/Non-Uniform) enforce shape invariance, where the relative spacing of quantization levels is shared across groups (scaled by s). BPDQ breaks this limitation by constructing a variable grid per group using bit-plane coefficients (c1, c2), expanding the feasible set. (b) Performance comparison of 2-bit quantized Qwen2.5-72B.",
+ "caption_source": "pdf",
+ "abstract": "Large language model inference is often bounded by memory footprint and bandwidth in resource-constrained deployments, making quantization fundamental to efficient serving. While post-training quantization (PTQ) maintains high fidelity at 4-bit, it deteriorates at 2-3 bits. In essence, existing methods enforce a shape-invariant quantization grid (e.g., the fixed uniform intervals of UINT2) for each group, severely restricting the feasible set for error minimization. To address this, we propose Bit-Plane Decomposition Quantization (BPDQ), which constructs a variable quantization grid via bit-planes and scalar coefficients, and iteratively refines them using second-order information while progressively compensating for quantization errors to minimize output discrepancy. In the 2-bit regime, BPDQ enables serving Qwen2.5-72B on a single RTX 3090 with 83.85\\% GSM8K accuracy (vs. 90.83\\% at 16-bit). Moreover, we theoretically show that the variable grid expands the feasible set, and that the quantization process consistently aligns with the optimization objective in Hessian-induced geometry. The code is available at https://github.com/KingdalfGoodman/BPDQ.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=hIFa2QxEiC",
+  "arxiv": "https://arxiv.org/abs/2602.04163",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/chen26bt/chen26bt.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/chen26bt.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/62359",
+  "code": "https://github.com/KingdalfGoodman/BPDQ"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/icml26-4604.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/icml26-4604.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.85
+}

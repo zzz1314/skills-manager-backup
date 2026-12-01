@@ -1,0 +1,53 @@
+{
+ "id": "icml26-0501",
+ "title": "Error Propagation Mechanisms and Compensation Strategies for Quantized Diffusion Models",
+ "authors": [
+  "Songwei Liu",
+  "Chao Zeng",
+  "Chenqian Yan",
+  "Xurui Peng",
+  "WANG",
+  "Fangmin Chen",
+  "Xing Mei"
+ ],
+ "venue": "ICML 2026",
+ "tier": "oral",
+ "track": "main",
+ "topic": "General Machine Learning->Hardware and Software",
+ "role": "pipeline",
+ "role2": "prior-vs-ours",
+ "claim": "Errors compound across iterative steps in the compressed model, but an online per-step correction keeps its trajectory aligned with the original.",
+ "layout": "2 panels: left three-row flow diagram, right trajectory sketch; color-coded paths",
+ "tags": [
+  "quantization",
+  "error-propagation",
+  "error-compensation",
+  "iterative-sampling",
+  "diffusion"
+ ],
+ "style": [
+  "colorful",
+  "math-heavy",
+  "icon-heavy"
+ ],
+ "description": "The left panel has three stacked rows of denoising chains. The top row is the full-precision model: gray diamonds labeled μ_θ joined by black arrows, ending in a clean raccoon image. The middle row is the quantized model: brown-red diamonds μ̃_θ ending in a noisy, corrupted image. Vertical arrows between the two rows feed a middle error row, where δ_{t+1}, δ_t and δ_{t-1} are linked by a dashed 'Error Propagation' arrow. A purple box gives the recursion δ_{t-1} = A_t δ_t + B_t ε_t. The bottom row repeats the quantized chain in green. Green dashed boxes K_t produce corrections Δ_t, which are added at ⊕ nodes. The result is a clean image again. The right panel sketches noise-to-data trajectories over a Gaussian-like density. The black path is full precision, the brown-red path drifts away, and the green path is corrected back toward the black one, with δ_t and Δ_t marked. A bottom legend defines the three line colors.",
+ "caption": "Visualization of Error Propagation and Correction in Quantized Diffusion Models. The gray path represents the iterative denoising process of the full-precision model µ, while the brown-red path represents that of the quantized model ˜µ. Affected by cumulative errors δt, its output gradually deviates from µ. The green path represents the denoising process after online correction of cumulative errors, with outputs better aligned with the full-precision model.",
+ "caption_source": "pdf",
+ "abstract": "Diffusion models have transformed image synthesis by establishing unprecedented quality and creativity benchmarks. Nevertheless, their large-scale deployment faces challenges due to computationally intensive iterative denoising processes. Although post-training quantization (PTQ) provides an effective pathway for accelerating sampling, the iterative nature of diffusion models causes stepwise quantization errors to accumulate progressively during generation, inevitably compromising output fidelity. To address this challenge, we develop a theoretical framework that mathematically formulates error propagation in Diffusion Models (DMs), deriving per-step quantization error propagation equations and establishing the first closed-form solution for cumulative error. Building on this theoretical foundation, we propose a timestep-aware cumulative error compensation scheme. Extensive experiments on multiple image datasets demonstrate that our compensation strategy effectively mitigates error propagation, significantly enhancing existing PTQ methods. Specifically, it achieves a 1.2 PSNR improvement over SVDQuant on SDXL W4A4, while incurring only an additional $<$ 0.5\\% time overhead.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=4YIY66tpvQ",
+  "arxiv": "https://arxiv.org/abs/2508.12094",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/liu26fv/liu26fv.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/liu26fv.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/66340",
+  "code": null
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.6
+}

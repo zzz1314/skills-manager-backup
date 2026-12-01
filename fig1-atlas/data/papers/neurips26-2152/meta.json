@@ -1,0 +1,52 @@
+{
+ "id": "neurips26-2152",
+ "title": "You Only Need Minimal RLVR Training: Extrapolating LLMs via Rank-1 Trajectories",
+ "authors": [
+  "Zhepei Wei",
+  "Xinyu Zhu",
+  "Wei-Lin Chen",
+  "Chengsong Huang",
+  "Jiaxin Huang",
+  "Yu Meng"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Generative Models and Autoencoders",
+ "role": "teaser-result",
+ "role2": "analysis-finding",
+ "claim": "Extrapolating from a short observed training prefix with no further training matches or exceeds the full training trajectory across models.",
+ "layout": "3 panels left-to-right, shaded extrapolation region after dashed cutoff line",
+ "tags": [
+  "extrapolation",
+  "rank-1",
+  "efficiency",
+  "training-trajectory",
+  "rlvr"
+ ],
+ "style": [
+  "plot",
+  "minimal",
+  "colorful"
+ ],
+ "description": "Three side-by-side line plots, one for each model (Qwen2.5-Math-1.5B, Qwen3-4B-Base, Qwen3-8B-Base). The x-axis is checkpoints and the y-axis is test accuracy (%). In each plot a blue solid line with square markers shows observed RLVR training, which rises steeply at first. A vertical dashed pink line marks the cutoff T_cut (75 or 100). To its right, a light pink shaded zone is labeled 'Extrapolation (no training)'. In that zone a gray dashed line shows the unobserved RLVR checkpoints and a pink solid line with circle markers shows RELEX (ours). The pink line closely tracks or reaches the gray line by the final checkpoint. A legend sits at the bottom right of each plot. The eye goes first to the steep blue rise, then to the pink and gray lines converging in the shaded area.",
+ "caption": "RELEX extrapolates checkpoints that match full RLVR performance based only on early training dynamics, without further training. RELEX estimates the rank-1 update subspace from the observed RLVR prefix (up to Tcut) and extrapolates future checkpoints at no training cost, matching or exceeding the RLVR checkpoints on the MATH test set across three models.",
+ "caption_source": "pdf",
+ "abstract": "Reinforcement learning with verifiable rewards (RLVR) has become a dominant paradigm for improving reasoning in large language models (LLMs), yet the underlying geometry of the resulting parameter trajectories remains underexplored. In this work, we demonstrate that RLVR weight trajectories are extremely low-rank and highly predictable. Specifically, we find that the majority of downstream performance gains are captured by a rank-1 approximation of the parameter deltas, where the magnitude of this projection evolves near-linearly with training steps. Motivated by this, we propose a simple and compute-efficient method RELEX (REinforcement Learning EXtrapolation), which estimates the rank-1 subspace from a short observation window and extrapolates future checkpoints via linear regression, with no learned model required. Across three models (i.e., Qwen2.5-Math-1.5B, Qwen3-4B-Base, and Qwen3-8B-Base), RELEX produces checkpoints that match or exceed RLVR performance on both in-domain and out-of-domain benchmarks, requiring as few as 15% steps of full RLVR training. Remarkably, RELEX is able to extrapolate far beyond the observation window at no training cost, predicting checkpoints up to 10-20$\\times$ beyond the observed prefix with continued improvement (e.g., observe only the first 50 steps and extrapolate to 1000 steps). Our ablation analysis confirms the minimalist sufficiency of RELEX: neither increasing the subspace rank nor employing non-linear modeling yields further gains in extrapolation. Finally, we show that RELEX's success stems from a \"denoising\" effect: by projecting updates onto the rank-1 subspace, the model discards stochastic optimization noise that would otherwise degrade performance during extrapolation. Our code is available at https://github.com/weizhepei/RELEX.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=FGnWADI4yz",
+  "arxiv": "https://arxiv.org/abs/2605.21468",
+  "pdf": "https://arxiv.org/pdf/2605.21468",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/154227",
+  "code": "https://github.com/weizhepei/RELEX"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-2152.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-2152.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.8
+}

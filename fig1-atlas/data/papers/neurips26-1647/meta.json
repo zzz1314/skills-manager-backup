@@ -1,0 +1,49 @@
+{
+ "id": "neurips26-1647",
+ "title": "From Talking Words to Sharing Thoughts: Scalable Multi-LLM Aggregation via Structured Message Passing",
+ "authors": [
+  "Niloufar Mehrabi",
+  "Sayed P Boroujeni",
+  "Abolfazl Razi"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Applications->Language, Speech and Dialog",
+ "role": "prior-vs-ours",
+ "role2": "pipeline",
+ "claim": "Prior multi-agent systems iterate over text with repeated costly calls; ours aggregates output distributions in one pass, faster and cheaper.",
+ "layout": "3 panels, left-to-right: prior, ours, benefits; circular loops versus graph",
+ "tags": [
+  "multi-agent",
+  "ensemble",
+  "belief-propagation",
+  "efficiency",
+  "factor-graph"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy",
+  "text-heavy"
+ ],
+ "description": "A three-panel figure with a different background color for each panel. The left panel, in a red and grey palette, shows the current text-based ensemble. An input query feeds LLM A (creator), LLM B (critic) and LLM C (refiner), connected by looping arrows labeled critique, reprompt and regenerate. Gears, a stopwatch and warning icons mark high cost and latency, and the loop ends in a final answer. The middle panel, in blue and green, shows the proposed method. A query goes to N LLMs, each producing a softmax bar chart. A regime classifier gauge then routes the case either down a fast path to output fusion or to a factor graph of variable nodes and check nodes. The right green panel, titled benefits and key results, shows a big 0 for additional LLM calls, a latency curve comparison and a bar chart showing 97% token savings.",
+ "caption": "Overview of the proposed logit-level multi-LLM ensemble framework. Left: Existing text-based multi-agent systems rely on iterative natural-language communication, requiring repeated LLM calls and causing high token usage, latency, and noisy reasoning propagation. Middle: Our framework replaces text exchange with semantic-layer collaboration at the output logit level. Each LLM performs one forward pass to produce a softmax distribution over K candidates. Consensus cases follow fast-path fusion, while disagreement cases activate a factor graph where variable nodes represent model beliefs and check nodes enforce calibration, domain, and agreement constraints through adaptive asymmetric belief propagation. Right: This design eliminates additional LLM calls during refinement, enabling sub-millisecond aggregation, lower latency, and over 97% token reduction while matching or outperforming text-based multi-agent baselines.",
+ "caption_source": "pdf",
+ "abstract": "The emergence of specialized, domain-tuned Large Language Models (LLMs) has demonstrated that smaller models can achieve expert-level performance in specific tasks, while struggling in out-of-domain settings. Current ensemble methods to combine their complementary expertise primarily rely on iterative re-prompting or cross-model refinement. These approaches suffer from high computational costs and latency because they require repeated LLM inference calls. Furthermore, naive aggregation often leads to anchor corruption, in which noise propagated from weaker models degrades the performance of the most accurate expert. To address these challenges, we propose a framework that integrates model predictions at the semantic layer using a bipartite factor graph. In this architecture, individual LLMs are represented as variable nodes, while a set of check nodes assess their consistency based on diverse epistemic criteria. We develop a message-passing protocol inspired by error-recovery systems to resolve disagreements iteratively. Furthermore, we introduce an asymmetric damping mechanism that protects high-reliability anchor nodes from being overridden by the ensemble majority. Unlike existing methods, our approach operates on output distributions and requires no additional LLM calls during the refinement phase. Evaluating on four benchmarks, including MMLU, MMLU-Pro, GPQA, and MedMCQA, our method demonstrates a 97% reduction in token usage and up to a 6X decrease in API calls, reducing inference time from several minutes to mere milliseconds while consistently outperforming leading multi-agent baselines. These results suggest that graph-based belief propagation is a robust, high-speed, and scalable alternative to the current multi-agent LLM systems. The full pipeline and code will be made public.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=BmE5XhMLO5",
+  "arxiv": "https://arxiv.org/abs/2606.00405",
+  "pdf": "https://arxiv.org/pdf/2606.00405",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/154681",
+  "code": null
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.8
+}

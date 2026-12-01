@@ -1,0 +1,56 @@
+{
+ "id": "iclr26-0750",
+ "title": "Universal Inverse Distillation for Matching Models with Real-Data Supervision (No GANs)",
+ "authors": [
+  "Nikita Kornilov",
+  "David Li",
+  "Tikhon Mavrin",
+  "Aleksei Leonov",
+  "Nikita Gushchin",
+  "Evgeny Burnaev",
+  "Iaroslav Koshelev",
+  "Aleksandr Korotin"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "oral",
+ "track": "main",
+ "topic": "Deep Learning->Generative Models and Autoencoders",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "A one-step generator is distilled from a frozen teacher by min-max optimization of a loss that mixes real and generated data without a discriminator.",
+ "layout": "Single wide panel, left-to-right data flow; generator and noise inputs at left, parallel green fake-model and blue teacher branches, loss boxes merging into a subtraction node at right; legend at bottom-left",
+ "tags": [
+  "distillation",
+  "one-step-generation",
+  "flow-matching",
+  "diffusion",
+  "min-max-optimization",
+  "real-data",
+  "teacher-student"
+ ],
+ "style": [
+  "colorful",
+  "math-heavy",
+  "photo/real data"
+ ],
+ "description": "A wide left-to-right pipeline diagram. At far left, a noise image z passes through a red encoder-decoder-shaped generator G_theta, producing a dog image. This image and a separate real dog photo are each interpolated, with dashed lines from a noise sample x_T, into noisy images. The noisy images feed two parallel networks: a green fake model f at the top and a blue frozen teacher f* at the bottom. Their outputs go into large rounded green and blue boxes. Each box has image-based loss terms: blurry predictions minus real or generated dog images, weighted by beta/alpha and (1-beta)/(1-alpha), squared, scaled by alpha or (1-alpha), and summed. The two losses meet at a minus node that gives the final R-UID loss in a red box. A legend at left shows color roles: teacher (snowflake), generator (flame), and fake model (flame). The eye goes first to the colorful dog images and the green and blue loss boxes.",
+ "caption": "Pipeline of our RealUID distillation framework (\\S [ref]) with the direct incorporation of real data $p^*_0$ adjusted by parameters $\\alpha, \\beta \\in (0,1]$. The figure depicts flow matching models predicting denoised samples. It distills a costly frozen teacher model $f^*$ (blue) into a one-step generator $G_\\theta$ (red) upon min-max optimization of $\\mathcal{L}^{\\alpha, \\beta}_{R-UID}(f, p_0^\\theta)$ loss over fake model $f$ (green) and generator distribution $p_0^\\theta$ with parameters $\\theta$. It updates the fake model several times per one generator update for stability. Algorithm's pseudocode is located in Appendix [ref].",
+ "caption_source": "latex",
+ "abstract": "While achieving exceptional generative quality, modern diffusion, flow, and other matching models suffer from slow inference, as they require many steps of iterative generation. Recent distillation methods address this problem by training efficient one-step generators under the guidance of a pre-trained teacher model. However, these methods are often constrained to only one specific framework, e.g., only to diffusion or only to flow models. Furthermore, these methods are originally data-free, and to benefit from the usage of real data, it is required to use an additional complex adversarial training with an extra discriminator model. In this paper, we present RealUID, a universal distillation framework for all matching models that seamlessly incorporates real data into the distillation procedure without GANs. Our RealUID approach offers a simple theoretical foundation that covers previous distillation methods for Flow Matching and Diffusion models, and can be also extended to their modifications, such as Bridge Matching and Stochastic Interpolants. The code can be found in https://github.com/David-cripto/RealUID.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=8NuN5UzXLC",
+  "arxiv": "https://arxiv.org/abs/2509.22459",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/6ef5b62827e9640cec61f8484b39c0ea-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/6ef5b62827e9640cec61f8484b39c0ea-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10011203",
+  "code": "https://github.com/David-cripto/RealUID"
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 6,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.93
+}

@@ -1,0 +1,53 @@
+{
+ "id": "neurips26-7850",
+ "title": "Decoupling Direction and Magnitude: Language-Steered Flow Matching for Super-Resolution in the Dark",
+ "authors": [
+  "Jiaxin Gao",
+  "Ziyu Yue",
+  "Yaohua Liu",
+  "Danchen Cui",
+  "Zhihui Zhao",
+  "Zhixun Su"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Computer Vision->Vision Models & Multimodal",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "A two-stage system combines language-derived direction and learned spatial magnitude so a single flow step restores spatially heterogeneous degradations.",
+ "layout": "2 stacked panels, left-to-right flow, dashed skip arrows linking stages, legend inset",
+ "tags": [
+  "one-step",
+  "flow-matching",
+  "text-conditioning",
+  "spatially-adaptive",
+  "restoration"
+ ],
+ "style": [
+  "icon-heavy",
+  "colorful",
+  "math-heavy",
+  "photo/real data"
+ ],
+ "description": "A wide two-row pipeline diagram. The top block, 'Direction Steering', starts with a dark low-light input image on the left. It branches into (1.1) a dashed box of low-light statistics with icons, a condition-construction box with a continuous descriptor and discrete labels, a text prompt bubble, and a frozen SD3 text encoder that outputs a language embedding. Branch (1.2) shows grayscale and heat-map thumbnails (luminance, darkness, contrast, noise, color cast, illumination) feeding a trainable token encoder that outputs visual tokens. A Concat block fuses them into H_d. A blue inset at the top right lists train and infer condition sources. The bottom block, 'One-Step Flow Restoration', runs left to right: VAE encoder, latent, SD3 flow transformer with LoRA, velocity, a spatial update-strength field with a heat map, the one-step update equation, restored latent, VAE decoder, and the restored output photo. Snowflake and flame icons mark frozen and trainable modules. Pastel panels with colored borders and loss boxes appear throughout.",
+ "caption": "Pipeline of DeLang-SR. Degradation language and visual tokens form Hd to steer the SD3 velocity direction, while the continuous descriptor and local evidence predict Mϕ(y, δ) to control spatial update magnitude. During inference, (δ, ℓd) are estimated by Vtest(y) without GT, and the restored image is obtained by a single direction-steered and magnitude-controlled flow update.",
+ "caption_source": "pdf",
+ "abstract": "Image super-resolution in the dark is fundamentally challenged by extreme spatial heterogeneity: severely underexposed and noisy regions demand aggressive generative enhancement to reconstruct missing details, while relatively well-exposed areas require conservative updates to prevent hallucinated textures. Standard diffusion and flow-matching models, however, rely on globally uniform integration trajectories, making them sub-optimal for such spatially varying degradations. In this paper, we propose DeLang-SR (Degradation-Language steered Super-Resolution), a one-step flow-matching framework that explicitly decouples the restoration direction and magnitude. Rather than treating low-light corruption as arbitrary latent features, DeLang-SR translates measurable physical statistics into structured degradation language, harnessing the semantic prior of pretrained text-to-image models. The degradation-language intent, complemented by image-specific visual tokens, steers the velocity field (direction) toward restoration-relevant manifolds. Simultaneously, a continuous spatial update-strength field acts as a locally varying Euler step-size field (magnitude), applying stronger integration steps in heavily degraded shadows while enforcing conservative updates in reliable regions. Experiments on paired and real dark images, together with ablations and diagnostic analyses, show that DeLang-SR provides an effective and interpretable one-step route to super-resolution in the dark. Code and pretrained models are available at https://github.com/moriyaya/DeLang-SR.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=sMFrrQ0Yyf",
+  "arxiv": "https://arxiv.org/abs/2611.10485",
+  "pdf": "https://arxiv.org/pdf/2611.10485",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/149168",
+  "code": "https://github.com/moriyaya/DeLang-SR"
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 3,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.97
+}

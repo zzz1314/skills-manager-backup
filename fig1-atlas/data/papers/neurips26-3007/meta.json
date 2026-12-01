@@ -1,0 +1,51 @@
+{
+ "id": "neurips26-3007",
+ "title": "Autoregressive Diffusion World Models for Off-Policy Evaluation of LLM Agents",
+ "authors": [
+  "Kaixuan Liu",
+  "GUOJUN XIONG",
+  "Weinan Zhang",
+  "Shengpu Tang"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Reinforcement Learning->Everything Else",
+ "role": "prior-vs-ours",
+ "role2": "pipeline",
+ "claim": "Direct execution is costly and standard model-based simulators suffer shift and compounding error; our policy-guided diffusion model fixes both.",
+ "layout": "3 panels, left-to-right, color-coded backgrounds (blue/red/green), plots under the middle panel",
+ "tags": [
+  "off-policy-evaluation",
+  "world-model",
+  "diffusion",
+  "policy-guidance",
+  "distribution-shift"
+ ],
+ "style": [
+  "icon-heavy",
+  "colorful",
+  "math-heavy",
+  "plot"
+ ],
+ "description": "A wide three-panel figure with a different pastel background for each panel. The left panel, blue, is titled On-Policy Evaluation. It shows a cycle: an AI robot icon sends an action to a globe labeled Real Environment, which returns an observation to a rollout document, and the context loops back to the agent. The middle panel, red, is titled Traditional Off-Policy Evaluation. An offline dataset icon trains a neural-net simulator, and the agent icon feeds rollouts into it. Braces label Distribution Shift and Compounding Error. Beneath them are two small plots: behavior and target policy Gaussians, and estimated rollouts diverging from a true-state curve. The right panel, green, is titled ADWM Solution. Orange Soft Tokens and purple Policy Guidance arrows run between the agent and the world model. Dashed boxes hold the loss formulas, and a denoising noise-to-signal strip sits below them. The eye goes first to the bold panel titles and the large colored arrows.",
+ "caption": "Comparison of evaluation paradigms for LLM agents. (Left) On-policy evaluation requires executing the agent in the real environment, which is expensive and potentially unsafe. (Middle) Traditional off-policy evaluation learns a model-based simulator from offline data, but suffers from two fundamental issues: distribution shift between the behavior and target policies, and compounding error accumulated over multi-step rollouts. (Right) Our ADWM addresses both issues simultaneously. Policy guidance injects πe into every denoising step to alleviate distribution shift, while the diffusion prior combined with action-aware denoising alleviates compounding error.",
+ "caption_source": "pdf",
+ "abstract": "Evaluating large language model (LLM) agents in multi-turn interactive environments is expensive and risky, as it requires online environment interaction. We propose ADWM (Autoregressive Diffusion World Model), an evaluation framework that estimates the performance of a new LLM agent policy purely from pre-collected trajectories. The core idea is to learn a latent diffusion world model that simulates how the environment responds to the evaluation policy, without ever executing it in the real environment. Existing diffusion-based OPE methods guide full trajectories in a single pass by jointly diffusing states and actions, an assumption that breaks down for LLM agents whose actions are discrete text that must be sampled from the policy after observing the environment. Unlike autoregressive world models that suffer from compounding errors, ADWM models each transition as an independent denoising process, enabling reliable step-by-step rollouts where the world model and agent alternate in causal order. Crucially, the LLM agent under evaluation directly guides the diffusion generation at each step via a policy-conditioned score function, ensuring that simulated trajectories accurately reflect its decision-making patterns. Empirically, ADWM achieves accurate value estimates and evaluation reliability across diverse multi-turn agent tasks, demonstrating its promise as a practical framework for offline LLM agent evaluation.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=L3A07XNiPc",
+  "arxiv": "https://arxiv.org/abs/2606.05558",
+  "pdf": "https://arxiv.org/pdf/2606.05558",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/153481",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-3007.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-3007.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.85
+}

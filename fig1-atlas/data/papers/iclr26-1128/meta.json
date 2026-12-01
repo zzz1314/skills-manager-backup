@@ -1,0 +1,51 @@
+{
+ "id": "iclr26-1128",
+ "title": "Deconstructing Positional Information: From Attention Logits to Training Biases",
+ "authors": [
+  "Zihan Gu",
+  "Ruoyu Chen",
+  "Han Zhang",
+  "Hua Zhang",
+  "Yue Hu"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": null,
+ "role": "concept",
+ "role2": "analysis-finding",
+ "claim": "Two families of positional encoding differ in how they inject Toeplitz structure into attention logits, yielding distinct learning and aggregation behaviors.",
+ "layout": "2 halves: left derivation flowchart top-down, right two plots; colored curved arrows link them",
+ "tags": [
+  "positional-encoding",
+  "attention-logits",
+  "multiplicative-vs-additive",
+  "theory-to-empirics",
+  "transformers"
+ ],
+ "style": [
+  "math-heavy",
+  "plot",
+  "colorful"
+ ],
+ "description": "The left half is a top-down schematic. A hidden state x_i = c_i + p_i, with the content term circled in red and the position term in green, passes through W_Q and W_K projections. This yields q^c, q^p, k^c, k^p, which feed an Attention Logit Matrix and then a box titled 'Two Modes of PE'. The box holds two equations. Relative PE (gray) is a sum of G terms plus a Toeplitz bias B. RoPE (pink) is the same G terms combined with a Toeplitz kernel G_e through a Hadamard product. Curved gray and pink arrows run from these terms to the right half. The right half has two line plots. 'Generalization Gap' shows accuracy against epoch, with RoPE well above ALiBi and Relative PE. 'Deposit Pattern' shows accuracy against head, with a sharp dip at one highlighted 'deposit' head.",
+ "caption": "Schematic Overview. (Left) Each token is viewed as xi = ci + pi. After the WQ, WK projections, their interactions form the four inner-product terms of the logit matrix. The framework unifies PE methods by how they introduce Toeplitz (translation-invariant) structure: additive PEs (Absolute, T5, ALiBi) contribute a Toeplitz bias B or a Toeplitz Gqp,kp; RoPE applies a relativeposition Toeplitz kernel Ge multiplicatively through a Hadamard product. (Right) These two modes produce distinct behaviors: RoPE’s multiplicative coupling gives faster learning and smaller generalization gaps, yet concentrates shallow-layer positional information into a “deposit head”.",
+ "caption_source": "pdf",
+ "abstract": "Positional encodings enable Transformers to incorporate sequential information, yet their theoretical understanding remains limited to two properties: distance attenuation and translation invariance. Because natural language lacks purely positional data, the interplay between positional and semantic information is still underexplored. We address this gap by deconstructing the attention-logit computation and providing a structured analysis of positional encodings, categorizing them into additive and multiplicative forms. The differing properties of these forms lead to distinct mechanisms for capturing positional information. To probe this difference, we design a synthetic task that explicitly requires strong integration of positional and semantic cues. As predicted, multiplicative encodings achieve a clear performance advantage on this task. Moreover, our evaluation reveals a hidden training bias: an information aggregation effect in shallow layers that we term the single-head deposit pattern. Through ablation studies and theoretical analysis, we proved that this phenomenon is inherent in multiplicative encodings. These findings deepen the understanding of positional encodings and call for further study of their training dynamics.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=D0u0glT060",
+  "arxiv": "https://arxiv.org/abs/2505.13027",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/dcbc5a5705565452057a8df872595d5c-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/dcbc5a5705565452057a8df872595d5c-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10010808",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/iclr26-1128.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/iclr26-1128.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.5
+}

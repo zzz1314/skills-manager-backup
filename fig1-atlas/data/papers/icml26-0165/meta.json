@@ -1,0 +1,61 @@
+{
+ "id": "icml26-0165",
+ "title": "ArenaRL: Scaling RL for Open-Ended Agents via Tournament-based Relative Ranking",
+ "authors": [
+  "Qiang Zhang",
+  "Boli Chen",
+  "Fanrui Zhang",
+  "Ruixue Ding",
+  "Shihang Wang",
+  "Qiuchen Wang",
+  "Yinfeng Huang",
+  "Haonan Zhang",
+  "Rongxiang Zhu",
+  "Xin Li",
+  "Houquan zhou",
+  "Pengjun Xie",
+  "Kaipeng Zhang",
+  "Jingren Zhou",
+  "Jiawei Liu"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Large Language Models",
+ "role": "problem-setup",
+ "role2": "teaser-result",
+ "claim": "Pointwise reward scoring is too noisy to separate trajectories in a group, yet relative ranking yields clearly better performance across benchmarks.",
+ "layout": "2 panels: (a) left-to-right flow into stacked bar charts with SNR formula, (b) radar chart",
+ "tags": [
+  "reward-model",
+  "pointwise-scoring",
+  "noise",
+  "signal-to-noise",
+  "reinforcement-learning"
+ ],
+ "style": [
+  "plot",
+  "colorful",
+  "text-heavy"
+ ],
+ "description": "Panel (a) shows a left-to-right diagnostic flow. A User Query (plan a three-day Beijing trip) feeds a Policy Model, which produces trajectories τ1..τN. These go to an LLM Judge (gavel icon) that gives pointwise rewards. One arrow goes to a gray 'Intra-group Reward Signal' bar chart. Its bars sit at 0.8–0.9, labelled low group variance (σ≈0.03). A second arrow, 're-evaluate N rounds', goes to a cream 'N-round Noise Statistics' bar chart with error bars, labelled scoring noise σ≈0.02. Below is the formula SNR ≈ 0.03/0.02, marked 'Too Low to Optimize'. Panel (b) is a 9-axis radar chart comparing SFT, GRPO, GSPO and ArenaRL on benchmarks such as Travel and LongBench. The red ArenaRL polygon encloses the others. The eye goes first to the bar charts and the red radar polygon.",
+ "caption": "(a) Illustration of discriminative collapse in pointwise evaluation: We analyse the rewards of trajectory groups generated for a query example during RL training through two evaluation settings. First, the intra-group reward signal represents the pointwise rewards assigned to each trajectory within the group during a single-round evaluation. And the intra-group variance, denoted as σgroup, quantifies the degree of variation among different trajectories. Secondly, the N-round noise statistic present the average reward and corresponding scoring noise band for each trajectory across N independent evaluation repetitions, from which the noise variance σnoise is estimated. Observations reveal that the evaluation noise variance σnoise is substantial, comparable to the intragroup variance σgroup. This results in an extremely low signal-to-noise ratio (SNR), causing genuine advantages to be obscured by noise and hindering effective reinforcement learning optimization. (b) ArenaRL Performance: By shifting from pointwise scalar scoring to tournament-based relative ranking, ArenaRL significantly outperforms baselines (SFT, GRPO, GSPO) across diverse openended benchmarks.",
+ "caption_source": "pdf",
+ "abstract": "Reinforcement learning has substantially improved the performance of LLM agents on tasks with verifiable outcomes, but it still struggles on open-ended agent tasks with vast solution spaces (e.g., complex travel planning). Due to the absence of objective ground-truth for these tasks, current RL algorithms largely rely on reward models that assign scalar scores to individual responses. We contend that such pointwise scoring suffers from an inherent discrimination collapse: the reward model struggles to distinguish subtle advantages among different trajectories, resulting in scores within a group being compressed into a narrow range. Consequently, the effective reward signal becomes dominated by noise from the reward model, leading to optimization stagnation. To address this, we propose ArenaRL, a reinforcement learning paradigm that shifts from pointwise scalar scoring to intra-group relative ranking. ArenaRL introduces a process-aware pairwise evaluation mechanism, employing multi-level rubrics to assign fine-grained relative scores to trajectories. Additionally, we construct an intra-group adversarial arena and devise a tournament-based ranking scheme to obtain stable advantage signals. Empirical results confirm that the built seeded single-elimination scheme achieves nearly equivalent advantage estimation accuracy to full pairwise comparisons with O(N^2) complexity, while operating with only O(N) complexity, striking an optimal balance between efficiency and precision. Furthermore, to address the lack of full-cycle benchmarks for open-ended agents, we build Open-Travel and Open-DeepResearch, two high-quality benchmarks featuring a comprehensive pipeline covering SFT, RL training, and multi-dimensional evaluation. Extensive experiments show that ArenaRL substantially outperforms standard RL baselines, enabling LLM agents to generate more robust solutions for complex real-world tasks.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=1XUCkpEknR",
+  "arxiv": "https://arxiv.org/abs/2601.06487",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/zhang26r/zhang26r.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/zhang26r.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/66670",
+  "code": "https://github.com/Alibaba-NLP/qqr"
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.6
+}

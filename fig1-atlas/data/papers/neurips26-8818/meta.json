@@ -1,0 +1,53 @@
+{
+ "id": "neurips26-8818",
+ "title": "Velocity-Space 3D Asset Editing",
+ "authors": [
+  "Hao Liu",
+  "yuxuan lin",
+  "jingfeng Guo",
+  "Ruihang Chu",
+  "junjie wang",
+  "Ruotong Li",
+  "Yujiu Yang"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Computer Vision->Everything Else",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "A staged, training-free pipeline combines per-step anchoring, edit amplification, and token-wise preservation to edit a local region while keeping identity.",
+ "layout": "Single wide panel, loops left-to-right then right-to-left; colored module boxes, rendered assets",
+ "tags": [
+  "training-free",
+  "staged-pipeline",
+  "local-editing",
+  "velocity-field",
+  "3d-generation"
+ ],
+ "style": [
+  "colorful",
+  "3d-render",
+  "icon-heavy"
+ ],
+ "description": "A wide flow diagram on a white background. The bottom row runs left to right: a pink Kirby-like Source Asset is rendered into a Source Image/Condition. A 2D edit, \"Add a closed umbrella\", turns it into the Target Image/Condition. The row ends at the Edited Asset, which holds the umbrella. An upward arrow labeled Voxelize leads to a gray Source Voxel at top left. The top row passes through a blue RASI box and an orange PMG box. Each box has stacked token columns and a Nmax loop, and they output cached φ_t and x_tgt. Arrows then lead to a decoded Edited Voxel. A rounded TAR box at right holds a heat-map \"Slat Keep Map\", blue for preserve and red for edit. Arrows from the TAR box lead back to the Edited Asset. Text labels give the source and target conditions.",
+ "caption": "Overview of the VS3D pipeline. The source 3D asset is rendered to obtain a source image, which is edited in 2D to produce the target condition image. Stage 1 operates on the dense occupancy latent: RASI (§3.2) optimises a per-step ϕt to suppress v∆on non-edited regions, and PMG (§3.3) amplifies the edit signal via subsample extrapolation. Stages 2–3 handle sparse geometry and material SLATs: TAR (§3.4) computes a token-wise pkeep map (blue = preserve, red = edit) and injects source residuals accordingly to produce the final edited asset.",
+ "caption_source": "pdf",
+ "abstract": "Local 3D asset editing requires modifying a target region while preserving the rest. Existing methods enforce locality through mechanisms external to the generator, such as manual 3D masks, post-hoc voxel merging, or 2D multi-view lifting. None intervene where the corruption originates: inside the ODE sampler. For faithful local editing, a rectified-flow generator's velocity field should be strong over the target region while vanishing on preserved content. Yet a single velocity field can hardly satisfy both requirements, leading to three problems: (i) identity leakage that keeps the edit signal non-zero on preserved regions; (ii) no dedicated edit-amplification channel, so strengthening the edit perturbs identity; and (iii) identity drag at the geometry and material stages, where a global condition pulls every token toward the target. We propose VS3D (Velocity-Space 3D Asset editing), an inversion-free, training-free, and mask-free framework that derives edit and preserve signals by comparing the frozen model's source- and target-conditioned responses and realizes this principle through three stage-specific modules. Reconstruction-Anchored Source Injection (RASI) absorbs identity leakage by turning the unconditional embedding into a per-step, asset-specific anchor calibrated through source reconstruction. Partial-Mean Guidance (PMG) amplifies the edit signal by contrasting high- and low-quality subsample estimates of the velocity difference, active only where a consistent edit exists. Twin-Agreement Residual Injection (TAR) lets the sampler decide token by token what to preserve at the geometry and material stages. Experiments on diverse 3D assets show that VS3D outperforms state-of-the-art native-3D and 2D-lifted editors, demonstrating the effectiveness of velocity-space editing for training-free 3D asset editing. Code is publicly available at https://github.com/LHaoooo/VS3D.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=yoa8hWDC5H",
+  "arxiv": "https://arxiv.org/abs/2605.07385",
+  "pdf": "https://arxiv.org/pdf/2605.07385",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/148308",
+  "code": null
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 3,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.93
+}

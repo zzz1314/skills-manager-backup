@@ -1,0 +1,51 @@
+{
+ "id": "neurips26-5600",
+ "title": "Frequency Domain Reservoir Computing",
+ "authors": [
+  "Klaus Schertler",
+  "Xiomara Runge",
+  "Andrea Ceni",
+  "David Kappel",
+  "Claudio Gallicchio"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Applications->Time Series",
+ "role": "pipeline",
+ "role2": "teaser-result",
+ "claim": "Operating natively in a transformed domain turns dense recurrent updates into cheap element-wise ops, giving large speedups over standard pipelines.",
+ "layout": "3 columns left-to-right; method row on top, baseline row below, scaling plots between",
+ "tags": [
+  "frequency-domain",
+  "reservoir-computing",
+  "efficiency",
+  "recurrent-models",
+  "scaling"
+ ],
+ "style": [
+  "math-heavy",
+  "plot",
+  "colorful"
+ ],
+ "description": "The figure is split into three color-coded vertical panels: blue Input Embedding, green Recurrent Update and orange Reservoir Readout. Each panel has a FRESCO block diagram along the top. It shows boxes for the input x_t, weight matrices and states, with element-wise product symbols and matrix dimensions in gray. The matching standard ESN diagram runs along the bottom, with dense matrix products. The center of each panel holds a log-log plot of time against input size Nx, with a secondary reservoir-size axis N. In these plots the orange FRESCO line is compared with gray dotted ESN lines, including a sparse ESN in the middle panel. Complexity labels such as O(N) and O(N^2) sit beside line-marker legends. Small annotations include 'out of memory', '1% non-zeros', 'dimensional zero-padding' and 'packed frequency-domain readout'. The eye goes first to the colored panel headings and the orange FRESCO row.",
+ "caption": "FRESCO (top row) accelerates ESNs by operating natively in the frequency domain while actively bypassing standard FFT bottlenecks. In the frequency domain, dense matrix operations mathematically collapse into fast element-wise products (⊙), lowering end-to-end computational costs compared to dense and sparse standard ESNs (bottom row). Left: The introduced dimensional zero-padding minimizes input embedding overhead. Center: The recurrent state updates are directly executed via element-wise products, and non-linearities ˆΦ are applied in the frequency domain. Right: To match standard readout speeds, the novel packed frequency-domain readout computes yt directly from a memory-contiguous, non-redundant state, entirely avoiding inverse FFTs. Together, these mechanisms yield highly favorable time and memory scaling with increasing input size Nx and reservoir size N (central plots: synthetic scaling benchmarks where N is varied as an independent variable and N = 256Nx; see Appendix A for details). Notation (see Appendix D.2 for a comprehensive list): complex (ˆ·), real (unaccented), vectors (bold lowercase), matrices (bold uppercase). Bias/leaking terms are omitted.",
+ "caption_source": "pdf",
+ "abstract": "While the quadratic sequence-length bottleneck of transformers has fueled a resurgence in recurrent models, effectively capturing complex dynamics requires architectures that balance efficient training with highly expressive latent states. Echo State Networks (ESNs) offer a compelling approach by utilizing fixed recurrent weights to circumvent backpropagation through time, enabling a closed-form training solution. However, achieving the expressivity needed for complex tasks demands large reservoirs, exposing an $\\mathcal{O}(N^2)$ state-update bottleneck that prevents ESNs from matching the scale of contemporary recurrent models. To address this limitation, we introduce Frequency Domain Reservoir Computing (FRESCO), an ESN architecture operating entirely in the frequency domain while avoiding domain-shift overheads to achieve $\\mathcal{O}(N)$ complexity for dense, non-linear updates via structured circulant recurrence. By employing a novel dimensional zero-padding input embedding, a packed frequency-domain readout, and a natively applied frequency-domain non-linearity, FRESCO drastically reduces computational costs and energy consumption of training and inference. Furthermore, FRESCO achieves competitive predictive performance on memory benchmarks, sequential classification, and multivariate long-horizon forecasting, offering a scalable and energy-efficient path forward for dense recurrent architectures.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=cZ5lAACl8V",
+  "arxiv": "https://arxiv.org/abs/2606.24969",
+  "pdf": "https://arxiv.org/pdf/2606.24969",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/151162",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-5600.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-5600.webp",
+ "figure_page": 2,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.8
+}

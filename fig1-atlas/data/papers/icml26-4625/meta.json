@@ -1,0 +1,50 @@
+{
+ "id": "icml26-4625",
+ "title": "Is Code Better Than Language for Algorithmic Reasoning?",
+ "authors": [
+  "Terry Tong",
+  "Yu Feng",
+  "Surbhi Goel",
+  "Dan Roth"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "General Machine Learning->Methodology",
+ "role": "prior-vs-ours",
+ "role2": "pipeline",
+ "claim": "Prior work compares only end-to-end language reasoning against solver execution, confounding representation and execution; an intermediate route isolates each factor.",
+ "layout": "3 stacked rows, left-to-right columns, color-coded routes with curved easy/hard arrows",
+ "tags": [
+  "ablation-design",
+  "tool-use",
+  "code-execution",
+  "confound-isolation",
+  "reasoning"
+ ],
+ "style": [
+  "minimal",
+  "colorful",
+  "text-heavy"
+ ],
+ "description": "A grid with three horizontal rows, labeled Route 1, Route 2 and Route 3. Four column headers sit above: Input, Trace generation, Execution and Output. Each row flows left to right through rounded boxes joined by gray arrows. All three rows start with the same gray 'NL prompt' box. Route 1 is blue: the LLM writes an NL reasoning trace, then an LLM forward pass reads it. Route 2 is orange: the LLM writes a code trace, then an LLM forward pass simulates the code in natural language. Route 3 is green: it reuses the Route 2 code trace, shown by a green down arrow, and runs it in a deterministic Python runtime. Every row ends in a black-outlined 'Answer' box. On the left, curved arrows are labeled 'easy' (green) and 'hard' (red). They link Route 1 to Route 2 and Route 2 to Route 3, and the red arrow also spans Route 1 to Route 3. Color-coded boxes draw the eye first.",
+ "caption": "Three-Route Framework. We decompose algorithmic reasoning into: (1) Translation into NL or code, and (2) Execution via LLM or solver. This yields three routes: Route 1 (Direct NL), Route 2 (Code + NL simulation), Route 3 (Code + Solver Execution). Prior work compares only Route 1 vs. Route 3, confounding translation and execution. Our Route 2 isolates these factors. reasoning (Route 1) on logicand algorithmic-style complex reasoning tasks (Lyu et al., 2023; Pan et al., 2023). It is unclear whether these gains come from the structured code representation, the reliability of an external executor, or both. A direct comparison is ill-posed because the routes learn different objects: natural-language traces versus solverexecutable programs. Without a common intermediate route, performance gaps conflate representation and execution. This paper presents a systematic three-route framework (Figure 1 and Section 2) that makes the comparison tractable. We decouple the pipeline into trace generation (e.g. Chain of Thought (Wei et al., 2022)) and execution (see Section 2.2), instantiated by controlled prompts in Figure 2. Route 2 fixes the executor class while changing the representation through code generation followed by LLM simulation. Route 3 reuses the same code trace and delegates execution to Python. Empirically, the framework yields Route 1 (NL + NL reasoning) ≈Route 2 (code + NL simulation) < Route 3 (code + Python execution) (Section 3.2). On the 40 task benchmark, the accuracies are 17.21%, 17.37%, and 48.84%, respectively. The paired Route 2–Route 1 gap is +0.15pp with 95% cluster-bootstrap CI [−0.30, +0.61]pp. Route 3 exceeds Route 2 by +31.47pp with CI [+29.20, +33.71]pp (Figures 3 and 4). To test representation, we hold the LLM executor fixed and vary only the trace. Theory shows that code is risk noninferior when natural language adds nuisance variation. The nuisance assumption seems to align with our intuition that a problem solution can be expressed in more ways in natural language than in code. A reconstruction experiment empirically demonstrates that code-derived NL traces also recover native-NL performance (Section 4.3 and Figure 5). Thus, code retains decision-relevant information, and representa-",
+ "caption_source": "pdf",
+ "abstract": "For tool-augmented language models, comparing natural-language reasoning with code-execution pipelines is difficult because the comparison changes both the intermediate representation and the execution mechanism. We separate these factors with an intermediate intervention: the model expresses its reasoning as executable code, and the language model simulates that code in context to produce an answer. On a 40-task verifiable algorithmic benchmark, deterministic code execution outperforms natural-language reasoning by +31.6pp. We observe that the intermediate intervention is not meaningfully different from natural-language reasoning (+0.15pp). These results suggest that, in our evaluated setting, changing the intermediate representation alone does not explain the tool-use advantage, providing evidence for the performance gains requiring reliable external execution. We formalize this intuition with a simple statistical decision-theoretic model that characterizes when execution dominates end-to-end risk in our disentangled trace-generation/execution regime. We validate our theory using a reconstruction intervention that leverages a proxy language model to infer natural-language reasoning traces from code representations, recovering performance comparable to the original natural-language reasoning pipeline. All experiments are at https://github.com/TerryTong-Git/ToolProj.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=hUjo1XbeXc",
+  "arxiv": "https://arxiv.org/abs/2606.15589",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/tong26d/tong26d.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/tong26d.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/62340",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/icml26-4625.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/icml26-4625.webp",
+ "figure_page": 0,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.5
+}

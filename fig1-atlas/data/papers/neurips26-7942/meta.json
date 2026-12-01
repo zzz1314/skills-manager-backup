@@ -1,0 +1,55 @@
+{
+ "id": "neurips26-7942",
+ "title": "PhyMotion: Structured 3D Motion Reward for Physics-Grounded Human Video Generation",
+ "authors": [
+  "Yidong Huang",
+  "Zun Wang",
+  "Han Lin",
+  "Dong-Ki Kim",
+  "Shayegan Omidshafiei",
+  "Jaehong Yoon",
+  "Jaemin Cho",
+  "Yue Zhang",
+  "Mohit Bansal"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Computer Vision->Image and Video Generation",
+ "role": "prior-vs-ours",
+ "role2": "pipeline",
+ "claim": "Existing 2D-perceptual rewards give high scores to implausible motion; grounding recovered 3D motion in physics yields decomposed, faithful scores that improve generation.",
+ "layout": "3 stacked panels: baseline strip, (a) prior vs (b) ours side-by-side, (c) pipeline",
+ "tags": [
+  "reward-modeling",
+  "physics-simulation",
+  "prior-vs-ours",
+  "rl-post-training",
+  "video-generation"
+ ],
+ "style": [
+  "photo/real data",
+  "colorful",
+  "icon-heavy"
+ ],
+ "description": "The top strip shows a baseline generated yoga video as six frames under the prompt 'A person is stretching on a yoga mat.' The middle row has two panels. Left panel (a), tinted pink, shows existing rewards in implicit 2D visual space: two frames feed a vision encoder that branches into VLM, general reward and classifier boxes. Each gives a high score (0.78, 0.85, 1.0), and a red X marks 'High score on physically impossible motions'. Right panel (b) shows the PhyMotion reward in three steps. Step 1 is blue SMPL meshes overlaid on frames. Step 2 is a physics-simulator render with colored body trails, annotated 'Abrupt joint acceleration', 'Excessive contact impulse' and 'Floating body'. Step 3 is three color-coded score pills (kinematic, dynamic, contact) with green checkmarks. The bottom panel (c) is a left-to-right RL loop (prompt, video generator, candidate videos, 3D reconstruction, simulator, rewards, our video) with a policy-optimization feedback arrow. Below it is a row of improved yoga frames with checkmarked captions.",
+ "caption": "Overview of PhyMotion. Existing metrics operate in 2D pixel space (VLMs [Liu et al., 2025b], frame-level classifiers [Zheng et al., 2025]), producing misleading scores that are structurally blind to articulated motion. We recover SMPL meshes from generated videos and place them in a physics simulator, yielding decomposed, physically-grounded motion scores. The structured reward drives RL-based post-training (bottom), consistently improving human motion quality.",
+ "caption_source": "pdf",
+ "abstract": "Generating realistic human motion is a central yet unsolved challenge in video generation. While reinforcement learning (RL)-based post-training has driven recent gains in general video quality, extending it to human motion remains bottlenecked by a reward signal that cannot reliably score motion realism. Existing video rewards primarily rely on 2D perceptual signals, without explicitly modeling the 3D body state, contact, and dynamics underlying articulated human motion, and often assign high scores to videos with floating bodies or physically implausible movements. To address this, we propose PhyMotion, a structured, fine-grained motion reward that grounds recovered 3D human trajectories in a physics simulator and evaluates motion quality along multiple dimensions of physical feasibility. Concretely, we recover SMPL body meshes from generated videos, retarget them onto a humanoid in the MuJoCo physics simulator, and evaluate the resulting motion along three axes: kinematic plausibility, contact and balance consistency, and dynamic feasibility. Each component provides a continuous and interpretable signal tied to a specific aspect of motion quality, allowing the reward to capture which aspects of motion are physically correct or violated. Experiments show that PhyMotion achieves stronger correlation with human judgments than existing reward formulations. These gains carry over to RL-based post-training, where optimizing PhyMotion leads to larger and more consistent improvements than optimizing existing rewards, improving motion realism across both autoregressive and bidirectional video generators under both automatic metrics and blind human evaluation (+68 Elo gain). Ablations show that the three axes provide complementary supervision signals, while the reward preserves overall video generation quality with only modest training overhead.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=szjzOlLpZL",
+  "arxiv": "https://arxiv.org/abs/2605.14269",
+  "pdf": "https://arxiv.org/pdf/2605.14269",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/149085",
+  "code": "https://owenh-unc.github.io/"
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.6
+}

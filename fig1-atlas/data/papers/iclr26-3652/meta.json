@@ -1,0 +1,56 @@
+{
+ "id": "iclr26-3652",
+ "title": "Diffusion Language Model Knows the Answer Before It Decodes",
+ "authors": [
+  "Pengxiang Li",
+  "Yefan Zhou",
+  "Dilxat Muhtar",
+  "Lu Yin",
+  "Shilin Yan",
+  "Li Shen",
+  "Yi Liang",
+  "Soroush Vosoughi",
+  "Shiwei Liu"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "oral",
+ "track": "main",
+ "topic": "Deep Learning->Generative Models and Autoencoders",
+ "role": "analysis-finding",
+ "role2": null,
+ "claim": "Correct answers emerge in the model's internal predictions well before decoding finishes, and a suffix prompt makes this early convergence much stronger.",
+ "layout": "2x2 grid of histograms, rows by remasking strategy and columns by suffix prompt, with dashed threshold lines and callout boxes on each panel",
+ "tags": [
+  "early-convergence",
+  "histogram",
+  "diffusion-language-model",
+  "decoding-efficiency",
+  "empirical-observation",
+  "ablation",
+  "remasking"
+ ],
+ "style": [
+  "plot",
+  "colorful"
+ ],
+ "description": "Four histogram panels in a 2x2 grid. Each plots the number of samples against the step, as a percentage of total decoding steps, at which the correct answer first emerges. The bars are blue and shade from light to dark as the percentage increases. A red dashed vertical line marks 25% of steps and an orange dash-dot line marks 50%. Each panel has red and orange rounded callout boxes with curved arrows pointing at the lines. They give the share of samples that are correct by each threshold, for example 7.9% and 24.2% in panel (a), and 97.3% at 50% in panel (d). The left column has no suffix prompt and the right column has one. The top row uses low-confidence remasking and the bottom row uses random remasking. Panel (a) is skewed toward late emergence. The other panels are heavily concentrated near zero. The eye goes first to the colored callouts and the tall left-hand bars.",
+ "caption": "Distribution of early correct answer detection during decoding process.. Histograms show when correct answers first emerge during diffusion decoding, measured as percentage of total decoding steps, using LLaDA 8B on GSM8K. Red and orange dashed lines indicate 50% and 70% completion thresholds, with corresponding statistics showing substantial early convergence. Suffix prompting (b,d) dramatically accelerates convergence compared to standard prompting (a,c). This early convergence pattern demonstrates that correct answer tokens stabilize as top-1 candidates well before full decoding.",
+ "caption_source": "latex",
+ "abstract": "Diffusion language models (DLMs) have recently emerged as an alternative to autoregressive approaches, offering parallel sequence generation and flexible token orders. However, their inference remains slower than that of autoregressive models, primarily due to the cost of bidirectional attention and the large number of refinement steps required for high quality outputs. In this work, we highlight and leverage an overlooked property of DLMs early answer convergence: in many cases, the correct answer can be internally identified by half steps before the final decoding step, both under semi-autoregressive and random remasking schedules. For example, on GSM8K and MMLU, up to 97% and 99% of instances, respectively, can be decoded correctly using only half of the refinement steps. Building on this observation, we introduce Prophet, a training-free fast decoding paradigm that enables early commit decoding. Specifically, Prophet dynamically decides whether to continue refinement or to go \"all-in\" (i.e., decode all remaining tokens in one step), using the confidence gap between the top-2 prediction candidates as the criterion. It integrates seamlessly into existing DLM implementations, incurs negligible overhead, and requires no additional training. Empirical evaluations of LLaDA-8B and Dream-7B across multiple tasks show that Prophet reduces the number of decoding steps by up to 3.4x while preserving high generation quality. These results recast DLM decoding as a problem of when to stop sampling, and demonstrate that early decode convergence provides a simple yet powerful mechanism for accelerating DLM inference, complementary to existing speedup techniques. Our code is publicly available at https://github.com/pixeli99/Prophet.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=g88nt4ieTG",
+  "arxiv": "https://arxiv.org/abs/2508.19982",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/daadbff4d4ea884ca3d9d389a1dfc61c-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/daadbff4d4ea884ca3d9d389a1dfc61c-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10008174",
+  "code": "https://github.com/pixeli99/Prophet"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/iclr26-3652.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/iclr26-3652.webp",
+ "figure_page": 4,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.85
+}

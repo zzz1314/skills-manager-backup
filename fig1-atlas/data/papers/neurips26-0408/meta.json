@@ -1,0 +1,48 @@
+{
+ "id": "neurips26-0408",
+ "title": "DiRotQ: Rotation-Aware Quantization for 4-bit Diffusion Transformers",
+ "authors": [
+  "Sayeh Sharify",
+  "Mahsa Salmani",
+  "Hesham Mostafa"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Computer Vision->Image and Video Generation",
+ "role": "analysis-finding",
+ "role2": "teaser-result",
+ "claim": "Raw activations have extreme channel outliers; projecting onto a principal subspace and then rotating progressively flattens them, making low-bit quantization feasible.",
+ "layout": "Top row of two box plots, bottom row of five 3D surfaces with zoom links",
+ "tags": [
+  "quantization",
+  "outliers",
+  "pca-rotation",
+  "activation-distribution",
+  "low-bit"
+ ],
+ "style": [
+  "plot",
+  "colorful"
+ ],
+ "description": "The figure has two rows. The top row, panel (a), shows two box-plot series of absolute activation against 20 denoising timesteps, for channel 239 on the left and channel 364 on the right. Both start with large spread and many outliers at early timesteps and shrink toward zero later. The bottom row has five 3D surface plots of max absolute activation over channel or PC index and timestep. (b) Original: tall red outlier ridges, labelled max/med = 83x. (c) PCA (all): red outliers are isolated, and the rest is a flat blue surface. (d) PCA 4-bit zoomed: a blue surface labelled 16x. (e) PCA+Rot. (all): red ridge with a flat green surface. (f) PCA+Rot. 4-bit zoomed: a green surface labelled 2x. Dashed ellipses and lines link each zoomed panel to its parent. Colors encode subspace: red for 16-bit, blue for PCA 4-bit, green for rotated 4-bit.",
+ "caption": "PixArt-Σ [7] Block 2, self-attention input activation distributions across 20 denoising timesteps. (a) Temporal variance for channels 239 and 364. (b) Original activations show severe channel-wise variance with large outliers (max/median = 83×). (c, d) PCA isolates outliers in a 16-bit subspace (red), reducing the max-to-median ratio in the remaining 4-bit channels (blue) to 16×. (e, f) Rotation further equalizes the 4-bit subspace (green), bringing this ratio down to 2×.",
+ "caption_source": "pdf",
+ "abstract": "Diffusion Transformers (DiTs) achieve state-of-the-art image generation quality but incur substantial memory and computational costs at inference. While aggressive Post-Training Quantization (PTQ) to 4-bit precision offers significant efficiency gains, it typically results in severe quality degradation. Existing approaches, including smoothing-based methods, mixed-precision schemes, rotation techniques, and low-rank residual methods, partially mitigate this issue but still leave a noticeable gap to FP16/BF16 performance. In this work, we introduce DiRotQ, a W4A4 PTQ framework that mitigates this degradation through rotation-aware activation quantization. DiRotQ identifies a low-rank subspace capturing dominant activation variance via Principal Component Analysis (PCA), preserving coefficients in this subspace at higher precision while quantizing the remaining components to 4-bit. Activations are rotated into the PCA basis at inference time using calibration-derived orthogonal transformations, while the inverse rotation is fused into the layer weights offline. Combined with GPTQ-based weight quantization, DiRotQ achieves an FID of 15.9 and PSNR of 19.1 dB on PixArt over the MJHQ-30K dataset, outperforming the prior state-of-the-art SVDQuant (FID 18.9, PSNR 17.6) under the same INT W4A4 setting. Beyond standard metrics, we introduce a VLM-as-a-Judge evaluation protocol for diffusion model quantization, the first such evaluation in this setting, providing a more holistic assessment of perceptual quality and prompt alignment under aggressive compression. On the systems side, our Triton-based custom kernel enables efficient end-to-end inference, reducing memory usage of the 12B FLUX.1-dev model by 2.1x and achieving a 2.3x speedup over BF16 on an RTX 4090. On the RTX PRO 6000 with Blackwell architecture, DiRotQ achieves a 2.0x speedup and memory reduction over BF16 using NVFP4.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=2vvKmRgMuy",
+  "arxiv": "https://arxiv.org/abs/2605.16732",
+  "pdf": "https://arxiv.org/pdf/2605.16732",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/155781",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+ "img": "cc-by-nc-sa",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-0408.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-0408.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.6
+}

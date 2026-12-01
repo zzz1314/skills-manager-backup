@@ -1,0 +1,53 @@
+{
+ "id": "iclr26-3993",
+ "title": "Mitigating Mismatch within Reference-based Preference Optimization",
+ "authors": [
+  "Suqin Yuan",
+  "Xingrui Yu",
+  "Jiyang Zheng",
+  "Lei Feng",
+  "Dadong Wang",
+  "Ivor Tsang",
+  "Tongliang Liu"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Robustness",
+ "role": "prior-vs-ours",
+ "role2": "concept",
+ "claim": "Prior objectives either over-attenuate the learning signal on pessimistic cases or discard the reference; ours conditionally keeps the reference, combining both strengths.",
+ "layout": "3 panels left-to-right, heatmaps with shared axes, formula titles, labeled dots",
+ "tags": [
+  "preference-optimization",
+  "gradient-weighting",
+  "reference-policy",
+  "heatmap",
+  "conditional-modification"
+ ],
+ "style": [
+  "plot",
+  "colorful",
+  "math-heavy"
+ ],
+ "description": "Three side-by-side heatmaps share the same axes: policy margin Δθ on the x-axis and reference margin Δref on the y-axis, both from -50 to 50. Each has a colorbar from 0 to 1 running blue (low) to orange (high), and the weight formula as its title. Panel (a), DPO, shows a diagonal gradient. Panel (b), the reference-free method, shows vertical bands that depend only on Δθ. Panel (c), HyPO (Ours), looks like DPO in the upper half but like the reference-free vertical bands in the lower half, with a visible kink at Δref = 0. A red dot at (20, 40) and a blue dot at (-20, -40) are annotated with their weights. DPO gives the blue dot w=0.27, while the reference-free method and HyPO give it 0.73. The eye goes first to the colorful heatmaps and the dots, then to the differing weights.",
+ "caption": "Per-example gradient weight heatmaps. The weight, plotted over the policy margin ∆θ (x-axis) and the reference margin ∆ref (y-axis), indicates training signal strength. DPO’s reliance on the relative margin leads to premature satisfaction: on pessimistic examples (blue dot, ∆ref < 0), the signal is heavily attenuated even though the policy is still wrong in absolute terms. Reference-free methods provide a strong signal but discard the reference entirely. HyPO mitigates this by mirroring the reference-free behavior on pessimistic examples to ensure a strong signal, while reverting to DPO on optimistic examples (red dot) to maintain proximity to the reference policy.",
+ "caption_source": "pdf",
+ "abstract": "Direct Preference Optimization (DPO) has become the de facto standard for offline preference alignment of large language models, but its reliance on a reference policy introduces a critical tension. DPO weighs each update relative to a reference, which stabilizes the training by regularizing the updates within a trusted region. This reliance becomes problematic for pessimistic pairs, where the reference model prefers the rejected response. For these pairs, DPO prematurely attenuates the gradient as soon as the policy margin ($Î_Î¸$) merely beats the reference margin ($Î_{\\mathrm{ref}}$) even if the policy is still wrong ($Î_Î¸<0$). We name this failure premature satisfaction, which is a concrete form of the training-inference mismatch. Reference-free objectives remove this mismatch by optimizing the absolute margin, but at the cost of discarding the stabilizing signal of the reference. We mitigate this tension with Hybrid-DPO (HyPO), a drop-in modification to DPO that applies reference conditionally: HyPO behaves exactly like DPO when the reference is optimistic or neutral, and it treats the reference as neutral when it is pessimistic by replacing $Î_Î¸-Î_{\\mathrm{ref}}$ with $Î_Î¸-\\max\\{0,Î_{\\mathrm{ref}}\\}$. This one-line change strictly strengthens per-example learning signals on pessimistic pairs while preserving DPO's objective form and computational cost. By conditionally debiasing the pessimistic reference signal, HyPO mitigates premature satisfaction; empirically, across preference alignment, HyPO improves inference-aligned metrics and achieves higher pairwise win rates. Our results provide evidence that direct preference alignment could be enhanced by conditionally debiasing the reference signal, rather than discarding it.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=k79Un1LSXy",
+  "arxiv": "https://arxiv.org/abs/2602.11902",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/cd062f8003e38f55dcb93df55b2683d6-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/cd062f8003e38f55dcb93df55b2683d6-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10007822",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by-sa/4.0/",
+ "img": "cc-by-sa",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/iclr26-3993.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/iclr26-3993.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.8
+}

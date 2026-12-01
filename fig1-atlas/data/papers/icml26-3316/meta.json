@@ -1,0 +1,49 @@
+{
+ "id": "icml26-3316",
+ "title": "Anatomy of Massive Activations and Attention Sinks",
+ "authors": [
+  "Shangwen Sun",
+  "Alfredo Canziani",
+  "Yann LeCun",
+  "Jiachen Zhu"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Attention Mechanisms",
+ "role": "analysis-finding",
+ "role2": null,
+ "claim": "Massive activations are injected by early blocks, persist nearly unchanged across most of the network depth, and are neutralized by late blocks, in both models.",
+ "layout": "2x2 line-plot grid, one column per model, shared block-index axis",
+ "tags": [
+  "massive-activations",
+  "depth-profile",
+  "residual-stream",
+  "transformer-internals",
+  "empirical-observation"
+ ],
+ "style": [
+  "plot",
+  "minimal"
+ ],
+ "description": "Four line plots in a 2x2 grid. The left column is Llama 2 7B and the right column is Qwen3 8B. The top row shows post-residual magnitudes and the bottom row shows block outputs. The x-axis is block index (up to 64 for Llama, 72 for Qwen) and the y-axis is magnitude. Each panel has three lines with triangle and square markers in red, gray and blue, for the top-3 channels. A shared legend below separates self-attention blocks from feed-forward blocks. In the top row, the red line jumps from near zero to a high plateau, about 3000 for Llama and 10000 for Qwen. It stays flat for most of the depth and drops at the last few blocks. In the bottom row, sharp isolated spikes appear at an early block and again near the end. The eye goes first to the red plateau and the early spike.",
+ "caption": "Top-3 channel magnitudes across depth in Llama 2 7B and Qwen3 8B (post-residuals vs. block outputs). In both models, early blocks inject massive activations that persist through most of the network before being neutralized by late blocks.",
+ "caption_source": "pdf",
+ "abstract": "We study two recurring phenomena in Transformer language models: massive activations, in which a small number of tokens exhibit extreme outliers in a few channels, and attention sinks, in which certain tokens attract disproportionate attention mass regardless of semantic relevance. Prior work observes that these phenomena frequently co-occur and often involve the same tokens, but their functional roles and causal relationships remain unclear. Through systematic experiments, we show that the co-occurrence is largely an architectural artifact of modern Transformer design, and that the two phenomena serve related but distinct functions. Massive activations operate globally: they induce near-constant hidden representations that persist across layers, effectively functioning as implicit parameters of the model. Attention sinks operate locally: they modulate attention outputs across heads and bias individual heads toward short-range dependencies. We identify the pre-norm configuration as the key choice that enables the co-occurrence and show that ablating it causes the two phenomena to decouple.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=VUiMZBfHBe",
+  "arxiv": "https://arxiv.org/abs/2603.05498",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/sun26d/sun26d.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/sun26d.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/63610",
+  "code": "https://github.com/savinasun/SpikeSparseSink"
+ },
+ "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+ "img": "cc0",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/icml26-3316.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/icml26-3316.webp",
+ "figure_page": 3,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.9
+}

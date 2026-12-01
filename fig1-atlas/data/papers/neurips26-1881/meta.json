@@ -1,0 +1,56 @@
+{
+ "id": "neurips26-1881",
+ "title": "On the Efficiency of Structured Pruning in Small Language Model Pretraining",
+ "authors": [
+  "Yixiao Li",
+  "Xianzhi Du",
+  "AJAY JAISWAL",
+  "Tao Lei",
+  "Tuo Zhao",
+  "Chong Wang",
+  "Jianyu Wang"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Everything Else",
+ "role": "analysis-finding",
+ "role2": null,
+ "claim": "Final model quality depends non-monotonically on when pruning starts, with an intermediate pruning point giving the best result across pretraining budgets.",
+ "layout": "1 line plot, 3 series, legend top-left, shared axes",
+ "tags": [
+  "pruning-schedule",
+  "u-shaped-trend",
+  "ablation",
+  "efficiency",
+  "language-model"
+ ],
+ "style": [
+  "plot",
+  "minimal",
+  "colorful"
+ ],
+ "description": "A single line chart. The x-axis is Pruning Step Proportion, running from roughly 20% to 90%. The y-axis is PPL on OpenWebText, from about 9.27 to 9.35. A legend box at the top left names three series: blue circles for 50% steps for pretraining, red triangles for 30%, and orange stars for 15%. The blue line is flat near 9.30, falls to a minimum of about 9.28 at roughly 70%, then jumps sharply to about 9.35 at 90%. The orange line starts near 9.30 at about 40%, dips to 9.28 at about 60%, then rises to about 9.31 at about 95%. The red line is a flat segment at 9.28 between about 30% and 70%. Faint dashed gridlines mark the y ticks. The eye goes first to the steep blue spike at the right edge. The large serif labels suggest the plot was cropped from a multi-panel figure.",
+ "caption": "Naive pipeline: 1T for enlarged model training and 1T for pruned model recovery, each with separate learning rate decay. Integrated pipeline: single learning rate schedule matching target-size model training, pruning started at 1T. Left: Perplexity on OpenWebText of 300M model trained with multiple training token budgets from 0.25T to 2T. The integrated pipeline is 2x as token efficient as the naive pipeline. Right: Training loss curves for enlarge-and-prune pipelines. Training 300M models with 2T total token budget.",
+ "caption_source": "latex",
+ "abstract": "Companies that deploy generative language models on edge devices often need to train small models from scratch due to legal, data-governance, or product-customization requirements. An alternative approach is to train an enlarged model and compress it to the target size via structured pruning, but this advantage becomes unclear once the cost of pretraining the enlarged model is included. We introduce the enlarge-and-prune framework to study this question under full-cost accounting, and show that conventional enlarge-and-prune pipelines -- which train the enlarged model, prune it, and recover in separate stages -- do not consistently outperform direct small-model training under the same total token budget. To overcome this limitation, we propose IDEA Prune, an integrated enlarge-and-prune pipeline that unifies enlarged model pretraining, iterative structured pruning, and recovery under a single cosine annealing learning rate schedule. In controlled experiments compressing 2.8B models to 1.3B with up to 2T tokens on the same dataset, IDEA Prune consistently outperforms conventional pipelines and modestly improves overall performance relative to the scratch baseline, improving MMLU accuracy to 46.4%, compared with 31.4-33.4% for conventional pipelines. These advantages are preserved after downstream supervised fine-tuning, where IDEA Prune matches or outperforms all baselines of the same size on instruction following, math reasoning, and code generation. Our analysis further reveals that intermediate checkpoints provide more favorable pruning starting points than fully converged ones, and that an enlargement factor of approximately 2.6x yields the best pruned models in the tested regime.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=DMQt7OrYIm",
+  "arxiv": "https://arxiv.org/abs/2503.05920",
+  "pdf": "https://arxiv.org/pdf/2503.05920",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/154468",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by-nc-nd/4.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 7,
+ "qc_flags": [
+  "tiny-crop",
+  "bad-crop"
+ ],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.5
+}

@@ -1,0 +1,48 @@
+{
+ "id": "neurips26-2137",
+ "title": "GAE Falls Short in Imperfect-Information Self-Play Reinforcement Learning",
+ "authors": [
+  "Zhiyuan Fan",
+  "Gabriele Farina"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": null,
+ "role": "prior-vs-ours",
+ "role2": "concept",
+ "claim": "Standard advantage estimators gain variance from sampling future actions under stochastic policies; replacing state values with action values removes it.",
+ "layout": "3 panels left-to-right, game trees on top, equations below",
+ "tags": [
+  "variance-reduction",
+  "advantage-estimation",
+  "game-tree",
+  "imperfect-information",
+  "reinforcement-learning"
+ ],
+ "style": [
+  "math-heavy",
+  "colorful",
+  "minimal"
+ ],
+ "description": "Three side-by-side panels, each with a small game tree for matching pennies and worked equations underneath. Left panel, \"GAE for Deterministic Policy\", has blue nodes and dashed arrows for unused branches, and ends in \"Low Variance\". Middle panel, \"GAE for Stochastic Policy\", has pink nodes. The two second-player nodes h and t are enclosed in a rounded box to show an information set, and the outcome edges are labeled \"Mixed\". Its TD error comes out as -1, giving an advantage estimate of -1, and it ends in \"High Variance\". Right panel, \"Q-boosting for Stochastic Policy\", has the same tree with purple nodes, and bold Q terms replace V in the equations. Its estimate comes out as 0 and it ends in \"Low Variance\". Each panel shows the ground truth A = 0. Bold red-free emphasis falls on the key differing values, such as -1 and the Q terms.",
+ "caption": "We compare GAE and Q-boosting in the matching-pennies game, where the first player receives a reward of +1 if their action matches the second player’s and −1 otherwise. With perfect information, the second player’s policy is deterministic, and GAE exhibits low variance. However, under imperfect information, the equilibrium policy of the second player mixes uniformly between playing h and t. The action value of taking any action at state h generally differs from the state value V (h). As a result, GAE inherits variance from sampling future actions at state h, leading to high-variance advantage estimates even with an exact critic. In contrast, Q-boosting replaces the state value with the action value, eliminating variance due to action sampling and producing a low-variance estimator. The discount factor is γ = 1 and trace parameter is λ = 1 for clarity.",
+ "caption_source": "pdf",
+ "abstract": "Competitive multi-agent reinforcement learning in imperfect-information games requires agents to act under partial observability and against adversarial opponents, necessitating stochastic policies. While self-play reinforcement learning with Proximal Policy Optimization (PPO) has achieved strong empirical success, its standard advantage estimator, generalized advantage estimation, suffers from additional variance due to the sampling of stochastic future actions. This variance is amplified in equilibrium self-play because of the stochastic nature of the equilibrium policy and persists even when the critic is exact. We address this bottleneck by introducing $Q$-boosting, a variance-reduced advantage estimator based on a centralized action-value critic, and propose Variance-Reduced Policy Optimization (VRPO), incorporating this new estimator. The algorithm replaces sampled multi-step backups with a multi-step Expected SARSA$(Î»)$ trace, computing policy expectations at each step to average out action-sampling noise, while retaining PPO's clipped objective and on-policy actor updates. Empirically, VRPO achieves strong performance in various games: In mid-sized games where exploitability is computable, VRPO lowers the exact exploitability by more than 15% compared to tuned baselines. In Dou Dizhu, it sets a new state of the art over PerfectDou. In Heads-Up No-Limit Texas Hold'em, it posts a positive win rate against Slumbot without any blueprint raise sizes, search, or subgame solving at test time.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=FCbPPpvjv6",
+  "arxiv": "https://arxiv.org/abs/2605.19235",
+  "pdf": "https://arxiv.org/pdf/2605.19235",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/154242",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-2137.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-2137.webp",
+ "figure_page": 4,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.6
+}

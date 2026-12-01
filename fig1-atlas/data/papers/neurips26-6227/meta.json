@@ -1,0 +1,50 @@
+{
+ "id": "neurips26-6227",
+ "title": "COSAC: Counterfactual Credit Assignment in Sequential Cooperative Teams",
+ "authors": [
+  "Shripad Deshmukh",
+  "Jayakumar Subramanian",
+  "Raghavendra Addanki",
+  "Nikos Vlassis"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Reinforcement Learning->Multi-agent",
+ "role": "pipeline",
+ "role2": "problem-setup",
+ "claim": "Credit for a shared team reward can be split per agent in three steps, using one regression and policy rollouts, with no critic.",
+ "layout": "Top setting strip, three numbered step panels below, left-to-right with arrows",
+ "tags": [
+  "credit-assignment",
+  "critic-free",
+  "counterfactual",
+  "multi-agent",
+  "sequential-decomposition"
+ ],
+ "style": [
+  "colorful",
+  "math-heavy",
+  "icon-heavy"
+ ],
+ "description": "A rounded gray container holds two layers. The top strip, labeled SETTING, shows a chain of agent boxes from input x: Agent 1 (a1), Agent 2 (a2 | a1), a red-highlighted focal Agent k, and Agent K. The chain ends in a green box for the one team reward R(a1..aK). Braces below mark the realized prefix a<k and the suffix a>k, and the caption says the reward must be credited to K agents. Below are three white step cards joined by arrows. Step 1, 'Fit an additive reward model', shows a blue one-hot design matrix, a reward column, and a bar chart of per-agent coefficients, with the equation f̂(a) = Σ φ̂_j(a_j) ≈ E[R|a]. Step 2, 'Draw fictitious continuations', shows a trajectory of blue nodes that branches into dashed fictitious draws, with the focal action in dark red. Step 3, 'Per-agent advantage', gives Â_k = D_k + I_k, defines the direct and indirect effects, and ends with a pink 'update π_k, then agent k+1' pill. Blue, dark red and green carry the color coding.",
+ "caption": "Overview of COSAC. A sequential team produces one shared reward. From the same rollout batch, COSAC fits an additive reward model and samples continuations from the current policies to compare the focal agent's action with counterfactual alternatives. It assigns that agent credit for both its direct contribution and its effect on downstream agents, then updates the team from the first agent to the last in the sequence. This gives each agent a learning signal without training a critic or making additional reward calls.",
+ "caption_source": "latex",
+ "abstract": "In cooperative teams where agents act in a fixed order and share a single team-level reward (multi-agent language systems, sequential robotic tasks), per-agent credit assignment is under-determined. Critic-based approaches scale poorly as the number of agents grows owing to the costly maintenance of joint/factored critic(s), whereas the existing critic-free alternatives have other issues: common credit across agents that couples every agent's signal to teammate noise, importance-sampling corrections for upstream-update staleness that incur variance exponential in team size, or per-agent counterfactual replay that isolates each agent's effect at the price of extra environment or reward calls. We propose COSAC, a critic-free policy gradient framework for sequential cooperative teams. COSAC fits an additive per-agent decomposition of the team reward by a single ridge regression on the rollout batch (giving each agent a learning signal decoupled from teammate noise), and computes each agent's counterfactual advantage from fictitious continuations of the current policy (policy forward passes that replace both importance-sampling reweighting and per-agent environment replay, at no extra environment or reward cost). The estimator instantiates the Sequential Aristocrat Utility (SeqAU), our extension of Wolpert and Tumer's (2001) aristocrat utility to sequential teams. We derive bias and conditional variance bounds for SeqAU credits: the direct-effect bound has no explicit team-size factor, while the indirect effect's reward-noise bound scales with the number of downstream agents. Sequential bandits test the analysis across team sizes up to K=16. In sequential multi-agent LLM fine-tuning, COSAC reduces training regret by 17% on consensus-based science reasoning relative to the best critic-free multi-agent baseline and by 61% on Python coding relative to MA-GRPO.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=gs2iunr5fs",
+  "arxiv": "https://arxiv.org/abs/2604.17693",
+  "pdf": "https://arxiv.org/pdf/2604.17693",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/150611",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-6227.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-6227.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.85
+}

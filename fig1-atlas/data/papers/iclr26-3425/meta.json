@@ -1,0 +1,53 @@
+{
+ "id": "iclr26-3425",
+ "title": "In-Place Test-Time Training",
+ "authors": [
+  "Guhao Feng",
+  "Shengjie Luo",
+  "Kai Hua",
+  "Ge Zhang",
+  "Wenhao Huang",
+  "Di He",
+  "Tianle Cai"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "oral",
+ "track": "main",
+ "topic": null,
+ "role": "pipeline",
+ "role2": null,
+ "claim": "A module processes input in chunks sequentially, applying current fast weights to produce output and then updating them causally from the same chunk.",
+ "layout": "1 panel, left-to-right flow, dotted boxes group Attention, MLP, Apply and Update stages",
+ "tags": [
+  "test-time-training",
+  "fast-weights",
+  "chunk-wise-update",
+  "drop-in-module",
+  "causal-adaptation"
+ ],
+ "style": [
+  "icon-heavy",
+  "colorful",
+  "math-heavy"
+ ],
+ "description": "A single wide block diagram reads left to right. A vertical red arrow on the far left is labeled 'Generating Direction'. Beside it, an input embedding column feeds a red 'Attention' block with a residual skip connection and a plus node. The output goes into a large dotted region titled 'MLP with In-Place TTT'. Inside, a teal 'Gated Linear Layer' produces an orange column that is split into chunks. Each chunk passes through a slate W_down box. A dotted 'Apply' region shows W_down^(i) producing a light-blue output. W_down^(i-1) and W_down^(i+1) sit above and below as neighboring versions. A dotted 'Update' region holds a yellow column, a loss box L(O[i], V[i]), a ΔW^(i) box and a 'Conv1D & Projection' box. An arrow carries the weight update to the next W_down. A residual path ends at a plus node on the right. The eye goes first to the colorful central chunk-and-weights column.",
+ "caption": "The overall framework of our In-Place Test-Time Training. The module operates sequentially on input chunks. For each chunk, the current fast weights are first applied to the intermediate activations Z to produce the output. Then, these weights are updated using the activations Z and a value V derived from the token embeddings. This \"apply-then-update\" cycle allows the model to dynamically adapt to incoming context in a strictly causal manner.",
+ "caption_source": "pdf",
+ "abstract": "The static ``train then deploy\" paradigm fundamentally limits Large Language Models (LLMs) from dynamically adapting their weights in response to continuous streams of new information inherent in real-world tasks. Test-Time Training (TTT) offers a compelling alternative by updating a subset of model parameters (fast weights) at inference time, yet its potential in the current LLM ecosystem is hindered by critical barriers including architectural incompatibility, computational inefficiency and misaligned fast weight objectives for language modeling. In this work, we introduce In-Place Test-Time Training (In-Place TTT), a framework that seamlessly endows LLMs with Test-Time Training ability. In-Place TTT treats the final projection matrix of the ubiquitous MLP blocks as its adaptable fast weights, enabling a ``drop-in\" enhancement for LLMs without costly retraining from scratch. Furthermore, we replace TTT's generic reconstruction objective with a tailored, theoretically-grounded objective explicitly aligned with the Next-Token-Prediction task governing autoregressive language modeling. This principled objective, combined with an efficient chunk-wise update mechanism, results in a highly scalable algorithm compatible with context parallelism. Extensive experiments validate our framework's effectiveness: as an in-place enhancement, it enables a 4B-parameter model to achieve superior performance on tasks with contexts up to 128k, and when pretrained from scratch, it consistently outperforms competitive TTT-related approaches. Ablation study results further provide deeper insights on our design choices. Collectively, our results establish In-Place TTT as a promising step towards a paradigm of continual learning in LLMs.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=dTWfCLSoyl",
+  "arxiv": "https://arxiv.org/abs/2604.06169",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/ba6f5879d7f382241316f7dda7e6b8ac-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/ba6f5879d7f382241316f7dda7e6b8ac-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10008404",
+  "code": null
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 5,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.93
+}

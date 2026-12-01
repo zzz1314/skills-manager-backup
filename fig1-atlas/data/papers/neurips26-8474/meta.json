@@ -1,0 +1,47 @@
+{
+ "id": "neurips26-8474",
+ "title": "Know What You Need: Efficient Activation Checkpointing",
+ "authors": [
+  "Danyal Ahmed",
+  "Edouard Oyallon"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Algorithms",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "Record cheap statistics during the forward pass, then recompute only the most important components during backpropagation to save compute.",
+ "layout": "3 columns left-to-right, stacked layer rows, dashed arrows linking forward to backward",
+ "tags": [
+  "activation-checkpointing",
+  "rematerialization",
+  "selective-recomputation",
+  "memory-efficiency",
+  "backpropagation"
+ ],
+ "style": [
+  "minimal",
+  "math-heavy"
+ ],
+ "description": "A diagram with three columns. The left column is the forward pass: stacked rows of boxes for layers L, L-1 and L-2, with upward arrows carrying inputs X_L, X_L-1 and X_L-2. Dashed arrows labeled KEAP(||φ^i||) lead from each forward row to the middle column, which is labeled Rematerialization. There, the same rows are repeated with some boxes shaded grey (inactive) and the rest white (active). The sparsity pattern changes by layer. Small circles mark AC buffers feeding the inputs. The right column is labeled Gradients. It repeats the shaded rows and has downward arrows labeled J_x Φ between layers. It outputs gradient estimates ∇̂ L at each layer. A legend at left shows white = Active, grey = Inactive and a circle = AC Buffer. Ellipses at the bottom show that the pattern continues.",
+ "caption": "High-level overview of KEAP. During an initial forward pass, all components φi of a layer are computed. KEAP then selects the most important components according to their ℓ2 norms. During rematerialization, only this selected fraction is recomputed and used for the backward pass.",
+ "caption_source": "pdf",
+ "abstract": "Large Language Model training is increasingly constrained by memory capacity. Activation Checkpointing reduces activation memory by avoiding storing selected activations during the forward pass and rematerializing them during backpropagation, thereby trading memory savings for additional computation. Although this technique is essential for scaling model training, rematerialization can be prohibitively expensive, particularly for Transformer linear layers. Approximate computation could reduce this overhead, but conventional approaches either introduce errors that accumulate over the backward pass or fail to exploit information available from the initial forward pass. We introduce a novel approximate rematerialization method that can yield unbiased gradient estimates: using information collected during the initial forward pass, the method selectively recomputes only the most important layer components, either through greedy selection or randomized sketching. Ablation studies show that the resulting gradients closely match the exact gradients. When applied to feed-forward layers, attention layers, or both, our method can recompute only two-thirds of the layer components in a Llama-488M model, while increasing perplexity by just 1.7%, 1.2%, and 2.5%, respectively.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=wUN4mUOlgh",
+  "arxiv": "https://arxiv.org/abs/2611.09614",
+  "pdf": "https://arxiv.org/pdf/2611.09614",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/148608",
+  "code": null
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 5,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.9
+}

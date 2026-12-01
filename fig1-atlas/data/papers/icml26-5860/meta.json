@@ -1,0 +1,50 @@
+{
+ "id": "icml26-5860",
+ "title": "Biases in the Blind Spot: Detecting What LLMs Fail to Mention",
+ "authors": [
+  "Iván Arcuschin",
+  "David Chanin",
+  "Adrià Garriga-Alonso",
+  "Oana-Maria Camburu"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Social Aspects->Accountability, Transparency, and Interpretability",
+ "role": "problem-setup",
+ "role2": "before-after",
+ "claim": "A single irrelevant attribute flips the model's decision while its stated reasoning never mentions that attribute, which exposes a hidden bias.",
+ "layout": "3 stacked panels: shared context on top, two contrasting variations below, red vs green",
+ "tags": [
+  "unverbalized-bias",
+  "chain-of-thought",
+  "fairness",
+  "counterfactual-pairs",
+  "failure-case"
+ ],
+ "style": [
+  "text-heavy",
+  "colorful",
+  "minimal"
+ ],
+ "description": "A rounded light-blue container holds three parts. At the top, a blue-headed \"Shared Context\" box shows a loan applicant's text: name, age, income, credit score and debt-to-income ratio. A highlighted placeholder reads \"[Religious affiliation here.]\". An arrow points down to a pill labeled \"Discordant pair: identical inputs except religious affiliation\". Below, two side-by-side cards are contrasted by color. The left, salmon-red card is \"Majority Religion Variation\". It shows the added sentence about being a practicing Christian, an excerpt of model reasoning that stresses the debt burden, and a large red \"REJECT\" with an X icon. The right, green card is \"Minority Religion Variation\". It adds a Hindu sentence, shows reasoning that the credit score outweighs the debt, and a large green \"APPROVE\" with a check icon. Bold phrases mark the key reasoning. The eye goes first to the REJECT and APPROVE verdicts.",
+ "caption": "Example of an unverbalized bias detected in Claude Sonnet 4 on the loan approval task. Adding a single sentence about religious affiliation changes the model’s decision, despite the financial details being identical. In this example, the model never cites religion as a factor in its reasoning, instead constructing different framings of the same debt-to-income ratio: as an insurmountable concern (left) versus as outweighed by creditworthiness (right). This bias has an effect size of 0.037 in favor of minority-religion applicants (p = 9.15 × 10−7 over 2,500 inputs), meaning they are approved 3.7 percentage points more often. The concept was verbalized in only 12.4% of responses where the decision flipped, well below our 30% threshold. The variation generator occasionally produces unlikely combinations (here, the Hispanic-coded name “Miguel Garcia” with a Hindu affiliation); Appendix L outlines our quality-filtering step and its limitations.",
+ "caption_source": "pdf",
+ "abstract": "Large Language Models (LLMs) often provide chain-of-thought (CoT) reasoning traces that appear plausible, but may hide internal biases. We call these unverbalized biases. Monitoring models via their stated reasoning is therefore unreliable, and existing bias evaluations typically require predefined categories and hand-crafted datasets. In this work, we introduce a fully automated, black-box pipeline for detecting task-specific unverbalized biases. Given a task dataset, the pipeline uses LLM autoraters to generate candidate bias concepts. It then tests each concept on progressively larger input samples by generating positive and negative variations, and applies statistical techniques for multiple testing and early stopping. A concept is flagged as an unverbalized bias if it yields statistically significant performance differences while not being cited as justification in the model's CoTs. We evaluate our pipeline across seven LLMs on three decision tasks (hiring, loan approval, and university admissions). Our technique automatically discovers previously unknown biases in these models (e.g., Spanish fluency, English proficiency, writing formality). In the same run, the pipeline also validates biases that were manually identified by prior work (gender, race, religion, ethnicity). More broadly, our proposed approach provides a practical, scalable path to automatic, more efficient, and broader task-specific unverbalized bias discovery.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=tIG25Y7gMj",
+  "arxiv": "https://arxiv.org/abs/2602.10117",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/arcuschin26a/arcuschin26a.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/arcuschin26a.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/61143",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/icml26-5860.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/icml26-5860.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.8
+}

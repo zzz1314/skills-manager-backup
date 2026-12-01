@@ -1,0 +1,53 @@
+{
+ "id": "icml26-3188",
+ "title": "BandPO: Bridging Trust Regions and Ratio Clipping via Probability-Aware Bounds for LLM Reinforcement Learning",
+ "authors": [
+  "Yuan Li",
+  "Bo Wang",
+  "Yufei Gao",
+  "Yuqian Yao",
+  "Xinyuan Wang",
+  "Zhangyue Yin",
+  "Xipeng Qiu"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Large Language Models",
+ "role": "prior-vs-ours",
+ "role2": "analysis-finding",
+ "claim": "Fixed clipping bounds suppress upward updates for low-probability actions; ours projects trust regions into dynamic, probability-aware bounds that unlock them.",
+ "layout": "2 panels side-by-side: 3D surface left, 2D curves right",
+ "tags": [
+  "trust-region",
+  "clipping-bounds",
+  "reinforcement-learning",
+  "dynamic-bounds",
+  "exploration"
+ ],
+ "style": [
+  "plot",
+  "colorful",
+  "math-heavy"
+ ],
+ "description": "Two plots sit side by side. Panel (a) is a 3D surface plot with axes π_old, π_new and ratio π_new/π_old, running from 0 to 10. Colored regions mark where the two clipping schemes agree or disagree. Purple means both allow an update, blue means BandPO allows and DAPO clips, green means DAPO allows and BandPO clips, and gray means both clip. A large blue sliver stands out at low π_old, where the ratio is high. Panel (b) is a 2D line plot of probability variation against π_old(a|s), spanning -1 to 1. A dotted black theoretical simplex triangle bounds the plot. Dash-dot curves for BandPO under KL, TV and χ² divergences form lens shapes. Fixed DAPO bounds and DCPO bounds appear as dashed and dotted lines. A legend lists each method with its upper and lower bound notation.",
+ "caption": "Comparison of clipping bounds between BandPO and baselines. (a) Comparison of ratio clipping regions: BandPO vs. DAPO. While DAPO enforces fixed asymmetric bounds (𝜖+ = 0.28, 𝜖−= 0.2), BandPO projects a KL- induced trust region (𝛿= 0.1) into dynamic bounds. The blue region highlights the expanded margin for low-probability, positive-advantage actions, effectively preventing premature saturation and preserving critical exploration gradients. (b) Comparison of the Bounds of Probability Variation. We visualize the bounds of variation derived from the Theoretical Simplex, DAPO, DCPO, and BandPO (ours). The symbols ¯𝑟and 𝑟denote the upper and lower clipping boundaries, respectively. Parameters are fixed at 𝜖+ = 0.28, 𝜖−= 0.2, and 𝛿= 0.1. BandPO strictly adheres to physical simplex constraints while unlocking significant upward variation for low-probability actions.",
+ "caption_source": "pdf",
+ "abstract": "Proximal constraints are fundamental to the stability of the Large Language Model reinforcement learning. While the canonical clipping mechanism in PPO serves as an efficient surrogate for trust regions, we identify a critical bottleneck: fixed bounds strictly constrain the upward update margin of low-probability actions, disproportionately suppressing high-advantage tail strategies and inducing rapid entropy collapse. To address this, we introduce Band-constrained Policy Optimization (BandPO). BandPO replaces canonical clipping with Band, a unified theoretical operator that projects trust regions defined by f-divergences into dynamic, probability-aware clipping intervals. Theoretical analysis confirms that Band effectively resolves this exploration bottleneck. We formulate this mapping as a convex optimization problem, guaranteeing a globally optimal numerical solution while deriving closed-form solutions for specific divergences. Extensive experiments across diverse models and datasets demonstrate that BandPO consistently outperforms canonical clipping and Clip-Higher, while robustly mitigating entropy collapse.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=UBTVJLMzmE",
+  "arxiv": "https://arxiv.org/abs/2603.04918",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/li26gm/li26gm.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/li26gm.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/63735",
+  "code": null
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.8
+}

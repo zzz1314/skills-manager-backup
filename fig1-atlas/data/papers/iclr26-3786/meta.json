@@ -1,0 +1,53 @@
+{
+ "id": "iclr26-3786",
+ "title": "Nudging the Boundaries of LLM Reasoning",
+ "authors": [
+  "Justin Chen",
+  "XIANGYU PENG",
+  "Prafulla Kumar Choubey",
+  "Kung-Hsiang Huang",
+  "Jiaxin Zhang",
+  "Mohit Bansal",
+  "Chien-Sheng Wu"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Reinforcement Learning->Batch/Offline",
+ "role": "prior-vs-ours",
+ "role2": "concept",
+ "claim": "Standard RL gets zero gradient from unsolvable problems; adding a nudging hint makes them solvable and expands the model's learnable zone.",
+ "layout": "3 panels: left concept and hint taxonomy, right stacked GRPO vs ours, dashed zoom lines",
+ "tags": [
+  "hint-injection",
+  "reinforcement-learning",
+  "llm-reasoning",
+  "zero-gradient",
+  "comfort-zone"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy",
+  "minimal"
+ ],
+ "description": "The figure has three regions. At top left, a cream panel has a legend of four zones (Base Ability, Comfort, Learning, Anxiety). Next to it is a concentric-ellipse diagram called 'Boundaries of Learning', with a white core, a gray comfort zone, a light-blue learning zone and a dark-blue anxiety zone. Dashed lines zoom from the ellipses into two stacked panels on the right. The top panel is pink and shows GRPO: a hard question goes to a robot, branches into rollouts that all end in red crosses with reward 0, and the robot is left confused. It states ∇J = 0. The bottom panel is green and shows NuRL (Ours): a hint document 'nudges' the robot, one rollout ends in a green check with reward 1, and the robot has a lightbulb. It states ∇J ≠ 0. A purple strip at bottom left lists hint sources (self, teacher) and hint types (answer, explanation, partial steps, abstract cue).",
+ "caption": "GRPO yields substantial gains, but the improvements largely stem from extending the model’s ability within its comfort zone, i.e., if the model fails to solve a hard problem after numerous attempts, it is unable to learn from that problem. In NuRL, we address this by exploring various forms of hints (abstract cues, partial steps, explanations, or even the gold answer), which can be self-generated or teacher-generated. Both selfand teacher-generated abstract cues can expand the model’s comfort zone, effectively transforming previously unsolvable problems into solvable ones.",
+ "caption_source": "pdf",
+ "abstract": "Current online reinforcement learning (RL) algorithms like GRPO share a key limitation in LLM reasoning: they cannot learn from problems that are \"unsolvable\" to the model. In other words, they can only improve performance on problems where the model is capable of exploring the correct answer. Consequently, the model's \"upper limit\" remains unchanged after RL training, even though the likelihood of solving easier, solvable problems may increase. These hard samples cannot contribute to training, as no rollouts yield rewards and thus no gradients are produced. To unlock learning from these hard samples, we propose NuRL, a \"nudging\" method that aims to push the upper bound of LLM reasoning using self-generated hints, i.e., abstract cues that help reduce the problem difficulty for the model. Given a question and its gold answer, the model generates a CoT and then produces a hint containing the core knowledge needed to solve the problem. During training, we generate G rollouts from the base policy and use the pass rate to decide whether the hint should be injected. For hard samples with a 0% pass rate, we inject the hint and regenerate a new batch of trajectories. This yields two benefits: (1) the hint boosts pass rates (from 0% to non-zero), thereby introducing training signals for previously unsolvable samples, and (2) the hints are self-generated, avoiding distributional shift and do not rely on external models. NuRL achieves consistent improvements across 6 benchmarks and 3 models, while remaining complementary to test-time scaling. Notably, NuRL can raise the model's upper limit, whereas GRPO leaves pass@1024 unchanged from the base model. Furthermore, we present a systematic study of what makes an effective hint and when hints are most useful. Interestingly, the best hints are abstract and high-level, and are most beneficial when applied necessarily and after GRPO has converged.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=hfNnQHkTtv",
+  "arxiv": "https://arxiv.org/abs/2509.25666",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/336229145e702cfdd4f26cf16438e7b8-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/336229145e702cfdd4f26cf16438e7b8-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10008034",
+  "code": null
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.6
+}

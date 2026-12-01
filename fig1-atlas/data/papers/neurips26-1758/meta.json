@@ -1,0 +1,52 @@
+{
+ "id": "neurips26-1758",
+ "title": "Structured Kernel Surrogate Models for Multimodal Attribution",
+ "authors": [
+  "Ziniu Zhang",
+  "Zhenshuo Zhang",
+  "Jianglin Lu",
+  "Ruoxuan Xiong",
+  "Yun Fu",
+  "Hongyang Zhang"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Social Aspects->Accountability, Transparency and Interpretability",
+ "role": "pipeline",
+ "role2": "teaser-result",
+ "claim": "A structured compositional kernel surrogate turns binary selection masks into per-item attribution scores that separate informative inputs from background ones.",
+ "layout": "2 columns: left stacked method steps top-to-bottom, right image galleries; color-coded mask grid",
+ "tags": [
+  "kernel-surrogate",
+  "attribution",
+  "multimodal",
+  "data-selection",
+  "compositional-kernel"
+ ],
+ "style": [
+  "math-heavy",
+  "colorful",
+  "photo/real data"
+ ],
+ "description": "The left panel, titled 'Structured Kernel Surrogate Modeling', walks through the method from top to bottom. It starts with an input box: n samples with M modalities and a binary mask S. Below that is a grid of colored squares. Blue marks image, orange marks tabular and white marks excluded. Rows show masks S and S' over columns 1–4. Dashed purple and green boxes mark the k2 and k1 kernel comparisons. Next is a boxed formula for the structured kernel K(S,S'), a product of k1 and k2 terms. At the bottom, a 'Fit: Kernel Ridge Regression' box leads by an arrow to an 'Output: Attribution' box with the influence score formula. The right panel has two stacked galleries of satellite images. The top gallery shows images selected by attribution, which contain roads and intersections. The bottom gallery shows excluded images, which are mostly vegetation and background.",
+ "caption": "Overview of our proposed approach. We design a structured compositional kernel by multiplying both sample-level and modality-level RBF kernel similarity scores, given by k1 and k2 (with bandwidth parameters γ1 and γ2, respectively). Then, we fit a surrogate model mapping the selection states to their loss outcomes using kernel ridge regression on N pairs of randomly sampled selections and their corresponding loss outcomes (after fitting a model). Lastly, we estimate the influence score of one sample-modality pair (m, j) under a binary mask Sm,j by subtracting the test losses under S−(j,m) and S+(j,m), which retain and remove this modality in the sample, with all other entries of S fixed. A positive score indicates that removing this pair (m, j) is detrimental. On the right, we give examples of satellite images retained and excluded based on their influence scores. Our approach correctly identifies the road segments from the top panel, where accident scenes often occur, and estimates a higher influence score for these segments compared to the background images from the bottom panel.",
+ "caption_source": "pdf",
+ "abstract": "We study the problem of cross-sample modality attribution, which involves measuring how one modality in one sample affects the learning outcome in other multimodal samples. This problem is crucial in a multimodal system because a data modality (such as a text description) may be redundant for one sample (a self-explanatory image), but the same data modality would otherwise be uniquely informative for another sample, or informative when combined with other modalities. Prior work focuses on influence estimation at the level of one sample, and it remains an open question how one should capture the interactions across both samples and modalities. To capture scenarios like the above, we propose structured kernel surrogate models, which are surrogate mappings from both samples and modalities to the prediction outcome when they are trained together. We design an algorithm, SKS, which applies kernel ridge regression with a structured, compositional kernel on the selection states of individual samples and modalities. Specifically, the kernel function multiplies kernel-based similarity scores between every pair of data modalities for one sample and a pair of two samples. Additionally, we design a gradient-based estimation algorithm to efficiently estimate the structured kernel surrogate model. We evaluate our approach on two multimodal benchmarks, spanning a range of data modalities including satellite images, road networks, text, audio, and tabular data. We find that SKS achieves $57.8$% higher correlation with the true prediction outcomes than existing methods. In downstream data selection, SKS improves the average accuracy by $1.93$% over baselines. Models with data selected by SKS have lower Hessian traces, indicating a flatter loss surface. Using SKS to select satellite images identifies road segments, where accident scenes commonly occur, as opposed to background images.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=CWGFOa2GfB",
+  "arxiv": "https://arxiv.org/abs/2611.13198",
+  "pdf": "https://arxiv.org/pdf/2611.13198",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/154581",
+  "code": "https://github.com/VirtuosoResearch/Multimodal-attribution-code"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-1758.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-1758.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.72
+}

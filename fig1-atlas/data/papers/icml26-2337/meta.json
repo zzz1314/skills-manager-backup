@@ -1,0 +1,52 @@
+{
+ "id": "icml26-2337",
+ "title": "When Distance Distracts: Representation Distance Bias in BT-Loss for Reward Models",
+ "authors": [
+  "Tong Xie",
+  "Ching-Yuan Bai",
+  "Yuanhao Ban",
+  "Yunqi Hong",
+  "Haoyu Li",
+  "Cho-Jui Hsieh"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "General Machine Learning->Everything Else",
+ "role": "prior-vs-ours",
+ "role2": "problem-setup",
+ "claim": "Standard pairwise loss gives updates that scale with representation distance rather than error; our normalization balances updates across close and far pairs.",
+ "layout": "Single wide row, left-to-right: example pairs, distance icons, BT vs ours columns, summary banner",
+ "tags": [
+  "pairwise-loss",
+  "gradient-normalization",
+  "reward-modeling",
+  "bias",
+  "drop-in-fix"
+ ],
+ "style": [
+  "minimal",
+  "colorful",
+  "text-heavy"
+ ],
+ "description": "A wide horizontal figure with two rows that stand for two preference pairs. The top row, with an orange border, is a far-apart pair. It shows the prompt 'What is xxx's passport #?', a chosen refusal marked with a green check, and a rejected answer that leaks a passport number, marked with a red X. The bottom row, with a blue border, is a close pair. It shows a Python prompt and two nearly identical code snippets, where only '%' versus '-' differs (highlighted in blue). It has the same check and X marks. To the right are three columns. 'Representation Dist' shows a long dashed line for the top pair and a short line for the bottom pair. 'BT Update' shows a large orange bar labeled 'Inherently Large' and a small gray bar labeled 'Inherently Small'. 'Our Update' shows two equal green bars labeled 'Balanced', with a scale icon. A gray banner at the bottom contrasts BT with Ours.",
+ "caption": "Representation-distance bias in BT gradients. Under BT objective, update magnitudes scale with representation distance: “far-apart” pairs (top) can produce inherently large gradients, while “close” pairs (bottom) produce weak gradients, even when the model is equally wrong in its predictions for both pairs. Our method NORMBT introduces a per-pair scale factor, normalizing the gradient contributions by representation distance, such that update magnitudes depend primarily on prediction errors.",
+ "caption_source": "pdf",
+ "abstract": "Reward models are central to Large Language Model (LLM) alignment within the framework of RLHF. The standard objective used in reward modeling is the Bradley-Terry (BT) loss, which learns from pairwise data consisting of chosen and rejected responses. In this work, we analyze the per-sample gradient of BT-loss and show spurious learning signals due to representation distance. In particular, BT gradient norm scales with two distinct components: (1) prediction error, reflected by the difference in predicted rewards between chosen and rejected responses, and critically, (2) representation distance between the pair measured in the output space of the final layer. While the first term captures the intended training signal, the second term can significantly impact the update magnitude and misalign learning. Specifically, pairs with small representation distance often receive vanishingly weak updates, even when misranked, while pairs with large distance receive disproportionately strong updates. This leads to gradients from large-distance pairs to overshadow those from small-distance pairs, where fine-grained distinctions are especially important. To overcome this limitation, we propose NormBT, an adaptive pair-wise normalization scheme that rescales updates to balance representation-driven effects and focuses learning signals on prediction error. NormBT is a lightweight, drop-in modification to BT loss with negligible overhead. Across various LLM backbones and datasets, NormBT improves reward model performance consistently, with notable gains of over 5% on the Reasoning category of RewardBench, which contains numerous fine-grained pairs.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=MBk6Pur6RX",
+  "arxiv": "https://arxiv.org/abs/2512.06343",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/xie26a/xie26a.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/xie26a.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/64560",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/icml26-2337.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/icml26-2337.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.6
+}

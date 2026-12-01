@@ -1,0 +1,50 @@
+{
+ "id": "icml26-0271",
+ "title": "FedRot-LoRA: Mitigating Rotational Misalignment in Federated LoRA",
+ "authors": [
+  "Haoran Zhang",
+  "Dongjun Kim",
+  "Seohyeon Cha",
+  "Haris Vikalo"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "General Machine Learning->Scalable Algorithms",
+ "role": "prior-vs-ours",
+ "role2": "pipeline",
+ "claim": "Naively averaging misaligned factors makes client updates interfere; rotating them into a shared subspace first makes them agree.",
+ "layout": "2 rows by 4 panels, left-to-right, down-arrow labeled Rotational Alignment between rows",
+ "tags": [
+  "federated-learning",
+  "lora",
+  "alignment",
+  "aggregation",
+  "rotation-invariance"
+ ],
+ "style": [
+  "minimal",
+  "colorful",
+  "math-heavy"
+ ],
+ "description": "The figure has two rows. Each row shows three rounded client panels, then a gray arrow to an aggregated panel. Each panel is a 2-D coordinate frame with a blue arrow for A_i and a red arrow for B_i. Top row, labeled Naive Aggregation: the client arrows point in scattered directions. The aggregated panel shows faded copies in all directions and a short averaged arrow, with formulas B̄ = 1/N ΣB_i and Ā = 1/N ΣA_i beneath. A large down arrow labeled Rotational Alignment links the rows. Bottom row: the same clients get rotation arrows R_1, R_2 and R_3 and a dashed diagonal axis, and their arrows line up. The FedRot-LoRA panel shows tightly clustered arrows and a strong averaged result. Its formulas are B̄ = 1/N ΣB_iR_i and Ā = 1/N ΣR_iᵀA_i. Red and blue color-coding carries the eye through the figure.",
+ "caption": "Overview of rotational alignment in FedRot-LoRA. Top: Naive aggregation averages unaligned LoRA factors (Ai, Bi), causing destructive interference due to cross-client subspace mismatch. Bottom: FedRot-LoRA applies client-specific rotations Ri to align local updates prior to aggregation. This preserves the semantic update while reducing subspace misalignment, leading to lower aggregation error and more stable training behavior.",
+ "caption_source": "pdf",
+ "abstract": "Federated LoRA provides a communication-efficient mechanism for fine-tuning large language models on decentralized data. In practice, however, a discrepancy between the factor-wise averaging used to preserve low rank and the mathematically correct aggregation of local updates can cause significant aggregation error and unstable training. We argue that a major source of this problem is rotational misalignment, arising from the rotational invariance of low-rank factorizations -- semantically equivalent updates can be represented in different latent subspaces across clients since $(B_i R_i)(R_i^\\top A_i) = B_i A_i$. When such misaligned factors are averaged directly, they interfere destructively and degrade the global update. To address this issue, we propose FedRot-LoRA, a federated LoRA framework that aligns client updates via orthogonal transformations prior to aggregation. This alignment preserves the semantic update while reducing cross-client subspace mismatch, without increasing communication cost or restricting model expressivity. We provide a convergence analysis that examines the aggregation error induced by factor-wise averaging and shows how rotational alignment yields a tighter upper bound on this error. Extensive experiments on natural language understanding and generative tasks demonstrate that FedRot-LoRA consistently outperforms existing federated LoRA baselines across a range of heterogeneity levels and LoRA ranks.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=2X8Qi3VdjA",
+  "arxiv": "https://arxiv.org/abs/2602.23638",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/zhang26cc/zhang26cc.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/zhang26cc.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/66566",
+  "code": "https://github.com/haoran-zh/FedRot-LoRA"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/icml26-0271.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/icml26-0271.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.7
+}

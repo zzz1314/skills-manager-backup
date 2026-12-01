@@ -1,0 +1,59 @@
+{
+ "id": "neurips26-4713",
+ "title": "Flash-KMeans: Fast and Memory-Efficient Exact K-Means",
+ "authors": [
+  "Shuo Yang",
+  "Haocheng Xi",
+  "Yilong Zhao",
+  "Muyang Li",
+  "Xiaoze Fan",
+  "Jintao Zhang",
+  "Han Cai",
+  "Yujun Lin",
+  "Xiuyu Li",
+  "Kurt Keutzer",
+  "Song Han",
+  "Chenfeng Xu",
+  "Ion Stoica"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": null,
+ "role": "pipeline",
+ "role2": "teaser-result",
+ "claim": "A fused streaming kernel avoids materializing the large intermediate matrix, cutting the dominant time cost versus the standard implementation.",
+ "layout": "2 panels: left pipeline diagram, right stacked-bar time breakdown",
+ "tags": [
+  "kernel-fusion",
+  "io-aware",
+  "gpu-efficiency",
+  "clustering",
+  "speedup"
+ ],
+ "style": [
+  "colorful",
+  "plot",
+  "minimal"
+ ],
+ "description": "Two panels. Panel (a), \"FlashAssign's Pipeline\", is a block diagram. A tall pink data matrix X (N×D) feeds a red row block X_i into an orange compute tile. A blue centroid matrix C (K×D) at the top supplies a blue block C_j into the same tile. Inside a dashed \"Loop Over Centroids\" region, the tile goes through argmin and a \"Compare and Update\" step. That step writes to green \"Local Min Dist\" and \"Local Min Index\" boxes. The index box feeds a green \"Token Assignment\" column on the right. Dashed boxes show the next loop iteration. Panel (b), \"Time Proportion\", is a stacked bar chart of time in ms. \"Fast Pytorch Kmeans\" is a tall bar of about 27 ms, mostly distance, argmin and aggregation. \"Flash-Kmeans\" is a tiny bar of about 3 ms. Pastel pink/purple and green colors mark the stages.",
+ "caption": "Overview of flash-kmeans and Performance Breakdown. (a) Inspired by IO-aware attention mechanisms, FlashAssign streams data blocks from HBM to SRAM, fusing distance computation with an online argmin operator to completely bypass the materialization of the massive N × K distance matrix. (b) Compared to standard k- means implementations, flash-kmeans drastically compresses both the assignment IO bottleneck and the update synchronization bottleneck.",
+ "caption_source": "pdf",
+ "abstract": "$k$-means has historically been positioned primarily as an offline processing primitive, typically used for dataset organization or embedding preprocessing rather than as a first-class component in online systems. In this work, we revisit this classical algorithm under the lens of modern AI system design and enable $k$-means as an online primitive. We point out that existing GPU implementations of $k$-means remain fundamentally bottlenecked by low-level system constraints rather than theoretical algorithmic complexity. Specifically, the assignment stage suffers from a severe IO bottleneck due to the massive explicit materialization of the $N \\times K$ distance matrix in High Bandwidth Memory (HBM). Simultaneously, the centroid update stage is heavily penalized by hardware-level atomic write contention caused by irregular, scatter-style token aggregations. To bridge this performance gap, we propose flash-kmeans, an IO-aware and contention-free $k$-means implementation for modern GPU workloads. Flash-kmeans introduces two core kernel-level innovations: (1) FlashAssign, which fuses distance computation with an online argmin to completely bypass intermediate memory materialization; (2) sort-inverse update, which explicitly constructs an inverse mapping to transform high-contention atomic scatters into high-bandwidth, segment-level localized reductions. Furthermore, we integrate algorithm-system co-designs, including chunked-stream overlap and cache-aware compile heuristics, to ensure practical deployability. Extensive evaluations on NVIDIA H200 GPUs demonstrate that flash-kmeans achieves up to 17.9$\\times$ end-to-end speedup over best baselines, while outperforming industry-standard libraries like cuML and FAISS by 33$\\times$ and over 200$\\times$, respectively. Our code is open-sourced at https://github.com/svg-project/flash-kmeans.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=WVswOFOoe5",
+  "arxiv": "https://arxiv.org/abs/2603.09229",
+  "pdf": "https://arxiv.org/pdf/2603.09229",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/151963",
+  "code": null
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.6
+}

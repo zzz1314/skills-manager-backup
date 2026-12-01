@@ -1,0 +1,49 @@
+{
+ "id": "neurips26-5672",
+ "title": "DictLLM: Post-training Compression of Large Language Model with Dictionary Kernels",
+ "authors": [
+  "Jinho Park",
+  "Se Young Chun",
+  "Mingoo Seok"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "General Machine Learning->Representation Learning",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "A compression method decomposes into four sequential steps (factorize, prune, refit, quantize) that together shrink weights via a shared dictionary.",
+ "layout": "4 panels, left-to-right, numbered headers, formula captions beneath each",
+ "tags": [
+  "post-training-compression",
+  "dictionary-learning",
+  "sparsification",
+  "quantization",
+  "multi-stage-pipeline"
+ ],
+ "style": [
+  "colorful",
+  "math-heavy",
+  "icon-heavy"
+ ],
+ "description": "Four numbered panels run left to right, separated by dashed lines. Each has a bold title, a tinted rounded box with matrix-grid graphics, and a short caption below. Panel 1 (blue) shows weight matrices W¹…Wⁿ as sparse blue grids. A brace links them to a green shared dictionary D^g and orange coefficient rows C¹…Cⁿ. Its caption is the least-squares objective. Panel 2 (orange) shows a coefficient matrix C^ℓ. A Prune arrow leads to a sparser version with white zeroed cells. Panel 3 (green) shows D^g with an Update arrow to a refit dictionary. Panel 4 (gray) shows the dictionary and coefficients before and after quantization, with NVFP4 and FP8 microscale labels. Green is for dictionaries and orange for coefficients throughout.",
+ "caption": "DictLLM: Dictionary-based compression method. DictLLM resolves the weight memory bottleneck by compressing transformer weights into a shareable dictionary. It compounds four compression steps. ➊The first step factorizes input-scaled weight matrices of grouped layers into a shared dictionary and layer-specific coefficients. ➋We then prune the layer-specific coefficients using a dictionary-aware Hessian. ➌We refit the shared dictionary to the resulting sparse coefficients. ➍We quantize both the dictionary and the coefficients into NVFP4 using input statistics for the dictionary and dictionary-aware Hessians for the coefficients. The resulting compressed representation enables efficient projections by transferring a small set of shared dictionaries.",
+ "caption_source": "pdf",
+ "abstract": "Efficient deployment of large language models (LLMs) on mobile devices requires balancing performance with compute and memory constraints. Post-training compression is an effective approach to managing this trade-off, while requiring much less computation than in-training counterparts. We propose DictLLM, a dictionary-based compression scheme in which weight matrices within grouped layers are decomposed into a shared dictionary and layer-specific sparse coefficients, directly obtained from a pre-trained model without further training. Specifically, we cast DictLLM as a four-step post-training optimization. First, we obtain shared dictionaries via singular value decomposition (SVD) of input-scaled weight matrices, amortizing rank across grouped layers; second, we sparsify the layer-specific coefficients to the target compression ratio using a dictionary-aware Hessian; and third, we refine the dictionaries given the resulting sparse coefficients. Finally, we aggressively quantize both components using factor-specific Hessian information: input covariance for the dictionaries and the dictionary-aware Hessian for the coefficients. The resulting representation reduces memory footprint by storing a single shared dictionary per layer group, along with sparse layer-specific coefficients. On language modeling and zero-shot reasoning benchmarks, DictLLM consistently outperforms existing post-training low-rank compression methods and pushes the Pareto frontier between model size and performance. DictLLM compresses the original LLaMA-7B model by 5.1x with only a 2.9-point increase in WikiText-2 perplexity, achieving a 3.6x higher compression ratio than the state-of-the-art low-rank method.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=d0p33Top6I",
+  "arxiv": "https://arxiv.org/abs/2611.08082",
+  "pdf": "https://arxiv.org/pdf/2611.08082",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/151096",
+  "code": "https://jp4327.github.io/dictllm/"
+ },
+ "license": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+ "img": "cc-by-nc-sa",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-5672.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-5672.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.95
+}

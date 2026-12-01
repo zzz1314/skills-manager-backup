@@ -1,0 +1,57 @@
+{
+ "id": "iclr26-2703",
+ "title": "Light-X: Generative 4D Video Rendering with Camera and Illumination Control",
+ "authors": [
+  "Tianqi Liu",
+  "Zhaoxi Chen",
+  "Zihao Huang",
+  "Shaocong Xu",
+  "Saining Zhang",
+  "Chongjie Ye",
+  "Bohan Li",
+  "Zhiguo Cao",
+  "Wei Li",
+  "Hao Zhao",
+  "Ziwei Liu"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Computer Vision->Image and Video Generation",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "A staged pipeline separates geometry cues from illumination cues, projecting both along a user-chosen trajectory into a conditional video diffusion backbone.",
+ "layout": "3 columns, left-to-right; point-cloud panels feed stacked cues, then DiT and decoder",
+ "tags": [
+  "video-generation",
+  "diffusion-transformer",
+  "disentanglement",
+  "point-cloud",
+  "relighting"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy",
+  "photo/real data"
+ ],
+ "description": "A left-to-right pipeline diagram with three regions. On the far left, two tinted panels show a relit point cloud (warm orange) and a dynamic point cloud (cool blue). Each is a rendered 3D portrait of a woman in a bedroom, with camera-trajectory icons beneath. Arrows lead to the middle column. This column stacks the sparse relit video, the renders and masks (black and white mask frames) and the input video. The right panel is the main architecture. Each cue goes through a VAE encoder and a patchify block into tokens. A Q-Former produces illumination tokens that feed attention (K/V) into alternating Light-DiT blocks (dark maroon) and Ref-DiT and DiT blocks (salmon). A VAE decoder then outputs four novel-view relit frames. A legend marks channel concatenation and inherited versus added blocks. The eye goes first to the portrait photos and the colored block stack.",
+ "caption": "Overview of Light-X. Given an input video V s, we first relight one frame with (Zhang et al., 2025b), conditioned on a lighting text prompt, to obtain a sparse relit video ˆV s. We then estimate depths to construct a dynamic point cloud P from V s and a relit point cloud ˆP from ˆV s. Both point clouds are projected along a user-specified camera trajectory, producing geometry-aligned renders and masks (V p, V m) and ( ˆV p, ˆV m). These six cues, together with illumination tokens extracted via a Q-Former, are fed into DiT blocks for conditional denoising. Finally, a VAE decoder reconstructs a high-fidelity video V t faithful to the target trajectory and illumination.",
+ "caption_source": "pdf",
+ "abstract": "Recent advances in illumination control extend image-based methods to video, yet still facing a trade-off between lighting fidelity and temporal consistency. Moving beyond relighting, a key step toward generative modeling of real-world scenes is the joint control of camera trajectory and illumination, since visual dynamics are inherently shaped by both geometry and lighting. To this end, we present Light-X, a video generation framework that enables controllable rendering from monocular videos with both viewpoint and illumination control. 1) We propose a disentangled design that decouples geometry and lighting signals: geometry and motion are captured via dynamic point clouds projected along user-defined camera trajectories, while illumination cues are provided by a relit frame consistently projected into the same geometry. These explicit, fine-grained cues enable effective disentanglement and guide high-quality illumination. 2) To address the lack of paired multi-view and multi-illumination videos, we introduce Light-Syn, a degradation-based pipeline with inverse-mapping that synthesizes training pairs from in-the-wild monocular footage. This strategy yields a dataset covering static, dynamic, and AI-generated scenes, ensuring robust training. Extensive experiments show that Light-X outperforms baseline methods in joint camera-illumination control and surpasses prior video relighting methods under both text- and background-conditioned settings.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=VBew6vESGL",
+  "arxiv": "https://arxiv.org/abs/2512.05115",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/dd1322ce23cbbdd9d7ebb0ad1223c27a-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/dd1322ce23cbbdd9d7ebb0ad1223c27a-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10009167",
+  "code": "https://lightx-ai.github.io/"
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 3,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.95
+}

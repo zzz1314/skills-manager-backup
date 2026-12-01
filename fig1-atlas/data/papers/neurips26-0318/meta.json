@@ -1,0 +1,52 @@
+{
+ "id": "neurips26-0318",
+ "title": "DISCOVER: Online Variance-Guided Data Discovery for Budgeted Multimodal GRPO",
+ "authors": [
+  "Peyman Gholami",
+  "Shivam Chandhok",
+  "Saber Malekmohammadi",
+  "Shayan Shams",
+  "Robert Xiao",
+  "Leonid Sigal"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Reinforcement Learning->Deep RL",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "A two-stage system pairs offline semantic seeding with an online feedback loop that routes budget-aware selections back to the policy.",
+ "layout": "Single wide panel, left-to-right with feedback loops; green offline and blue online zones",
+ "tags": [
+  "data-selection",
+  "budget-constrained",
+  "reinforcement-learning",
+  "clustering",
+  "closed-loop"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy",
+  "text-heavy"
+ ],
+ "description": "A wide horizontal flow diagram. On the left, an orange cylinder labeled Prompt Pool (I, Q) feeds a multimodal embedding model in a light green dashed box titled Offline Prompt Organization. Embeddings are K-Means clustered into colored diamond clusters (C1 green, C2 red, Ci blue), and a REPR selection column picks one representative per cluster. These flow into an orange VLM Policy funnel (π_θt), which emits GRPO rollouts and reward observations shown as check marks and red crosses. A light blue dashed box titled Online Data Discovery and Frozen Reweighting holds three rounded modules in sequence: Recency Buffer, Cosine-KNN Transfer and Utility-Scoring. The result goes to a yellow Budget Exhausted decision diamond. Yes leads to a cyan Frozen-Pool Replay box, and No leads to a purple Cluster-balanced discovery box. Thick black arrows return both back to the policy, with Selected Samples shown on the bottom return path.",
+ "caption": "DISCOVER pipeline. Offline (green, left): prompts are embedded, clustered via spherical k-means, and seeded with REPR samples. Online (blue, right): GRPO rollouts from πθt feed a recency-weighted buffer; cosine-KNN transfers sparse statistics to unobserved prompts; utility scoring (Eq. 7) ranks all candidates. The budget switch routes scores to cluster-balanced discovery (Eq. 8), which admits new prompts until budget B is exhausted, after which frozen-pool replay (Eq. 9) reweights the existing pool. Both modes return prompts to the policy.",
+ "caption_source": "pdf",
+ "abstract": "Recent advances in reinforcement learning have made verifiable rewards a central post-training paradigm for improving multimodal reasoning. However, methods such as GRPO remain data- and compute-inefficient, spending rollout and annotation budget on prompts that provide little learning signal. We propose DISCOVER, an online data-discovery framework for budgeted multimodal GRPO that enables vision-language models to dynamically identify prompts that are most useful for the current policy. DISCOVER first organizes the multimodal sample pool into semantic clusters and queries a small set of density-diverse representative samples to obtain initial reward observations. During training, it estimates the utility of unannotated samples by transferring sparse reward feedback from queried samples. Since sample utility changes as the policy evolves, DISCOVER dynamically updates these estimates with recency-weighted rollout observations. It then selects only high-utility prompts for annotation using a policy-conditioned score that accounts for reward variance and difficulty. Once the discovery budget is exhausted, DISCOVER continues with utility-based replay. Experiments on ViRL39K and VLAA-Thinking with Qwen3-VL-2B show that DISCOVER substantially improves multimodal mathematical reasoning under a strict 10% unique-sample budget, outperforming budget-matched random selection, hard-example sampling, full-pool GRPO under the same training-step budget, and online selection baselines. Ablations further validate the importance of semantic coverage, online reward transfer, and stable discovery cadence, establishing DISCOVER as a practical framework for data-efficient multimodal RL post-training.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=2MTnzpkl7i",
+  "arxiv": "https://arxiv.org/abs/2611.11145",
+  "pdf": "https://arxiv.org/pdf/2611.11145",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/155862",
+  "code": "https://peymoon.github.io/discover/"
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 3,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.95
+}

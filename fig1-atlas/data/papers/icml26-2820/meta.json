@@ -1,0 +1,48 @@
+{
+ "id": "icml26-2820",
+ "title": "Attention Sinks in Diffusion Transformers: A Causal Analysis",
+ "authors": [
+  "FANGZHENG WU",
+  "Brian Summa"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Other Representation Learning",
+ "role": "analysis-finding",
+ "role2": "pipeline",
+ "claim": "Removing dynamically identified dominant-attention tokens leaves semantic alignment intact but still shifts perceptual appearance, unlike the stable anchors seen in autoregressive models.",
+ "layout": "3 panels left-to-right, colored rounded borders, per-timestep stacked transformer rows in middle",
+ "tags": [
+  "causal-intervention",
+  "attention-sinks",
+  "training-free",
+  "dissociation",
+  "diffusion-transformers"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy",
+  "photo/real data"
+ ],
+ "description": "Three rounded panels with colored borders read left to right. Panel (a), teal and green-tinted, shows a bipartite token graph for autoregressive LMs. Four white source nodes link to four yellow target nodes with gray arrows. Thick black arrows converge on the bottom red node, labeled 'Dominant Attention'. Panel (b), beige, shows three stacked 'Transformer' boxes, one per timestep (t0→t1, t1→t2, t2→t3). Each has five token ovals below it, and a different one is red in each row. The last row crosses out its red token, labeled 'Sink removed'. Panel (c), orange, is titled 'Our finding'. It has a green check for preserved semantic alignment (CLIP-T / ImageReward / HPS) and an orange approximate sign for perceptual shifts (LPIPS / FID shift). Below these, baseline and sink-removed images of a blue pizza with a yellow baseball glove sit side by side.",
+ "caption": "Attention sinks in diffusion transformers. (a) In autoregressive LMs, attention sinks often act as stable anchors that attract dominant attention mass. (b) In diffusion transformers, dominant recipients vary across denoising timesteps; we perform a causal test by dynamically identifying sink tokens per step and suppressing them during inference. (c) Sink suppression preserves semantic alignment and preference scores (CLIP-T / ImageReward / HPS-v2), yet can induce perceptual and distributional shifts relative to baseline outputs (LPIPS / FIDshift), consistent with moving samples within the model’s output manifold.",
+ "caption_source": "pdf",
+ "abstract": "Attention sinks -- tokens that receive disproportionate attention mass -- are assumed to be functionally important in autoregressive language models, but their role in diffusion transformers remains unclear. We present a causal analysis in text-to-image diffusion, dynamically identifying dominant attention recipients per timestep and suppressing them via paired, training-free interventions on the score and value paths. Across 553 GenEval prompts on Stable Diffusion~3 (with SDXL corroboration), removing these sinks does not degrade text-image alignment (CLIP-T) or preference proxies (ImageReward, HPS-v2) at $k{=}1$; only under stronger interventions ($k\\!\\geq\\!10$) does HPS-v2 exhibit a metric-dependent boundary, while CLIP-T remains robust throughout. The perceptual shifts induced by suppression are nonetheless \\emph{sink-specific} -- $\\sim\\!6\\times$ larger than equal-budget random masking -- revealing an empirical dissociation between trajectory-level perturbation and \\emph{semantic alignment} in diffusion transformers. \\footnote{Code available at https://github.com/wfz666/ICML26-attention-sink.}",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=QwE8cOtclR",
+  "arxiv": "https://arxiv.org/abs/2605.09313",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/wu26ax/wu26ax.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/wu26ax.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/64096",
+  "code": "https://github.com/wfz666/ICML26-attention-sink"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/icml26-2820.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/icml26-2820.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.5
+}

@@ -1,0 +1,51 @@
+{
+ "id": "iclr26-2249",
+ "title": "Weight Decay may matter more than µP for Learning Rate Transfer in Practice",
+ "authors": [
+  "Atli Kosson",
+  "Jeremy Welborn",
+  "Yang Liu",
+  "Martin Jaggi",
+  "Xi Chen"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Optimization->Large Scale, Parallel and Distributed",
+ "role": "analysis-finding",
+ "role2": null,
+ "claim": "Learning rate transfer across model widths only holds under one weight decay variant; the others break transfer or behave in between.",
+ "layout": "3 panels side by side, shared y-axis, shared legend below",
+ "tags": [
+  "learning-rate-transfer",
+  "weight-decay",
+  "width-scaling",
+  "empirical-study",
+  "hyperparameter-sensitivity"
+ ],
+ "style": [
+  "plot",
+  "colorful",
+  "minimal"
+ ],
+ "description": "Three line-plot panels share a y-axis, final validation loss, and an x-axis, base learning rate on a log scale. The panels are titled Independent WD, Standard WD and No Weight Decay. Each panel has five curves, one per model width from 128 to 2048. Darker lines are narrower models and lighter lines are wider ones. The panels use different hues: blue, purple and pink. Black triangles mark the minimum-loss learning rate on each curve. In the Independent WD panel the triangles line up near 10^-2, so the optimum transfers across widths. In the Standard WD panel the optimum drifts to larger learning rates as width grows. In the No Weight Decay panel the optimum also drifts, though less. A legend strip runs along the bottom.",
+ "caption": "µP specifically requires independent weight decay for good learning rate transfer when pre-training LLaMA networks with AdamW (20B tokens, width 2048 and 1B params, see Appendix F.3). Independent weight decay achieves this by counteracting µP’s update scaling later in training which is needed because the core assumptions µP’s scaling is based on quickly break down. Standard weight decay does not counteract µP’s scaling and consequently results in poor learning rate transfer on longer experiments. No weight decay behaves somewhere in-between, see Appx. B.",
+ "caption_source": "pdf",
+ "abstract": "Transferring the optimal learning rate from small to large neural networks can enable efficient training at scales where hyperparameter tuning is otherwise prohibitively expensive. To this end, the Maximal Update Parameterization (muP) proposes a learning rate scaling designed to keep the update dynamics of internal representations stable across different model widths. However, the scaling rules of muP rely on strong assumptions, particularly about the geometric alignment of a layer's inputs with both its weights and gradient updates. In this large-scale empirical investigation, we show that these assumptions hold only briefly at the start of training in the practical setups where learning rate transfer is most valuable, such as LLM training. For the remainder of training it is weight decay rather than muP that correctly stabilizes the update dynamics of internal representations across widths, facilitating learning rate transfer. This suggests muP's scaling primarily acts as a form of implicit learning rate warmup, allowing us to largely replace it with modified warmup schedules. Together these findings fundamentally challenge prevailing beliefs about learning rate transfer and can explain empirical observations such as why muP requires the independent weight decay variant for good transfer.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=PvTxIdZc1E",
+  "arxiv": "https://arxiv.org/abs/2510.19093",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/6dc63b4063c978cf195bc15178e8152a-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/6dc63b4063c978cf195bc15178e8152a-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10009637",
+  "code": null
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 0,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.8
+}

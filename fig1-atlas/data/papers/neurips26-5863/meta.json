@@ -1,0 +1,50 @@
+{
+ "id": "neurips26-5863",
+ "title": "Beyond Pairs: Your Language Model is Secretly Optimizing a Preference Graph",
+ "authors": [
+  "Ning Liu",
+  "Chuanneng Sun",
+  "Kristina L Klinkner",
+  "Shervin Malmasi"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Reinforcement Learning->Deep RL",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "A multi-stage procedure turns sampled outputs into a structured preference graph whose aggregated losses update the model.",
+ "layout": "3 columns, flows top-to-bottom then left-to-right, gray block arrows between stages",
+ "tags": [
+  "preference-optimization",
+  "graph-structured",
+  "multi-sample",
+  "alignment",
+  "pipeline"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy",
+  "minimal"
+ ],
+ "description": "A three-column pipeline with pastel rounded panels. The left column is a peach prompt box containing a hexagon math question. A gray arrow leads down to a brain icon labeled LLM, then to a peach 'Multi-rollout sampling' box with response tiles y1…yK. The middle column is green. It has an 'Equivalence class grouping' panel with grouped response tiles in classes C1…CG, and C1 has a trophy. A 'Masking' arrow leads down to a 'Preference DAG' panel with circular nodes C1–C4 and a dashed ground-truth node y^gt, joined by directed edges. The right column is a blue panel. It lists local groupwise Plackett-Luce loss rows, such as y2 > C2 > Ci > CG, each labeled with a loss ℓ. Below that, a hub icon aggregates ℓ1, ℓ2, ℓ3 and ℓi, and an arrow leads to a 'Policy update' brain icon.",
+ "caption": "GraphDPO pipeline for LLM alignment. For each prompt, the policy samples K rollouts, which are grouped into equivalence classes according to preference signals. These classes induce a DAG structure whose edges encode dominance relations between groups, with an optional groundtruth node as a global anchor. Equivalence-class masking removes intra-group comparisons so that each response is contrasted only with strictly worse groups via a local Plackett–Luce loss. The resulting losses are aggregated over the graph to update the policy while propagating the transitive structure of the input preferences.",
+ "caption_source": "pdf",
+ "abstract": "Direct Preference Optimization (DPO) aligns language models using pairwise preference comparisons, offering a simple and effective alternative to Reinforcement Learning (RL) from human feedback. However, in many practical settings, training data consists of multiple rollouts per prompt, inducing rich preference structure that pairwise DPO fails to exploit. Collapsing such data into independent pairs discards transitivity, introduces redundant or conflicting supervision, and can lead to unstable optimization. We propose Graph Direct Preference Optimization (GraphDPO), a structured generalization of DPO that operates over directed acyclic preference graphs induced by rollout rankings. GraphDPO encodes dominance relations as edges and optimizes a graph-structured Plackett--Luce-inspired objective that aggregates supervision over dominated neighborhoods, propagating the transitive structure of the input preferences while recovering standard DPO as a special case. GraphDPO naturally handles tied and incomparable responses through an equivalence-class construction: responses with identical preference signals form graph layers, incomparable responses share a layer without an edge, and absent edges contribute zero loss, preventing the spurious gradients that strict total-order objectives incur. Under this layered construction, GraphDPO maintains linear per-prompt complexity via efficient log-sum-exp aggregation. We further incorporate optional ground-truth anchoring by inserting verified solutions as dominant nodes and applying an annealed schedule that stabilizes early training while gradually relaxing oracle supervision. Experiments on reasoning and program synthesis tasks demonstrate superior performance, suggesting that graph-structured preference modeling is a scalable and robust alternative to pairwise and listwise alignment objectives.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=eIAc9sNGjK",
+  "arxiv": "https://arxiv.org/abs/2605.08037",
+  "pdf": "https://arxiv.org/pdf/2605.08037",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/150929",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-5863.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-5863.webp",
+ "figure_page": 3,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.96
+}

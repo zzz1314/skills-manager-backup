@@ -1,0 +1,50 @@
+{
+ "id": "icml26-2568",
+ "title": "Lookahead Unmasking Elicits Reliable Decoding in Diffusion Language Models",
+ "authors": [
+  "Sanghyun Lee",
+  "Seungryong Kim",
+  "Jongho Park",
+  "Dongmin Park"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Large Language Models",
+ "role": "prior-vs-ours",
+ "role2": "pipeline",
+ "claim": "Greedy decoding commits to locally confident choices and cascades errors; scoring candidate paths with a verifier recovers the correct output.",
+ "layout": "2 panels, top-to-bottom time axis, dashed divider, red vs blue boxes",
+ "tags": [
+  "lookahead",
+  "path-selection",
+  "verifier",
+  "error-propagation",
+  "test-time-compute"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy",
+  "minimal"
+ ],
+ "description": "The figure splits into two halves by a vertical dashed line, with a time arrow on the far left running from t=T down to t=0. The left half, labeled Greedy, shows three stacked token rows for the sum '49+51=' with red tokens appearing one at a time. It starts with a wrong '9', then '90', then '90.', connected by red arrows. A 'Local Error' callout points at the first wrong token. The right half, labeled LookUM, starts from the masked sequence at the top and branches into four candidate paths. Each is boxed, with per-token scores and a total. Red-outlined boxes (scores 0.3 and 0.1) are marked Discard. Blue-outlined boxes (scores 1.6 and 1.0) are marked Select. Light-blue arrows lead to the final correct '100'. The eye goes first to the red errors, then to the blue selections.",
+ "caption": "Standard unmasking vs. LookUM in discrete diffusion models. During the denoising process of unmasking from timestep T to 0, greedy approaches often select the position with the highest token-level certainty which can lead to an incorrect unmasking order and result in local errors (red). In contrast LookUM generates candidate unmasking paths and leverages a verifier to select those that avoid local errors and recover the correct sequence (blue).",
+ "caption_source": "pdf",
+ "abstract": "Masked Diffusion Models (MDMs) as language models generate by iteratively unmasking tokens, yet their performance crucially depends on the inference time order of unmasking. Prevailing heuristics, such as confidence based sampling, are myopic: they optimize locally, fail to leverage extra test-time compute, and let early decoding mistakes cascade. We propose Lookahead Unmasking (LookUM), which addresses these concerns by reformulating sampling as path selection over all possible unmasking orders without the need for an external reward model. Our framework couples (i) a path generator that proposes paths by sampling from pools of unmasking sets with (ii) a verifier that computes the uncertainty of the proposed paths and performs importance sampling to subsequently select the final paths. Empirically, erroneous unmasking measurably inflates sequence level uncertainty, and our method exploits this to avoid error-prone trajectories. We validate our framework across six benchmarks, such as mathematics, planning, and coding, and demonstrate consistent performance improvements. LookUM requires only two to three paths to achieve peak performance, demonstrating remarkably efficient path selection. The consistent improvements on both LLaDA and post-trained LLaDA 1.5 are particularly striking: base LLaDA with LookUM rivals the performance of RL-tuned LLaDA 1.5, while LookUM further enhances LLaDA 1.5 itself showing that uncertainty based verification provides orthogonal benefits to reinforcement learning and underscoring the versatility of our framework. Code will be publicly released.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=OdM5JRVEiK",
+  "arxiv": "https://arxiv.org/abs/2511.05563",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/lee26ab/lee26ab.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/lee26ab.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/64337",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/icml26-2568.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/icml26-2568.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.72
+}

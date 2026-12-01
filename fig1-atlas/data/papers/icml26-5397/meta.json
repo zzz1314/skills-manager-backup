@@ -1,0 +1,51 @@
+{
+ "id": "icml26-5397",
+ "title": "Wait, Wait, Wait... Why Do Reasoning Models Loop?",
+ "authors": [
+  "Charilaos Pipis",
+  "Shivam Garg",
+  "Vasilis Kontonis",
+  "Vaishnavi Shrivastava",
+  "Akshay Krishnamurthy",
+  "Dimitris Papailiopoulos"
+ ],
+ "venue": "ICML 2026",
+ "tier": "spotlight",
+ "track": "main",
+ "topic": "Deep Learning->Large Language Models",
+ "role": "analysis-finding",
+ "role2": null,
+ "claim": "Smaller distilled students loop far more than their teacher at low temperature, and stay verbose at high temperature despite looping vanishing.",
+ "layout": "2 side-by-side line plots, shared x-axis (temperature), legend inside each panel",
+ "tags": [
+  "looping",
+  "temperature",
+  "distillation",
+  "reasoning-models",
+  "empirical-trend"
+ ],
+ "style": [
+  "plot",
+  "minimal"
+ ],
+ "description": "Two line charts side by side, both with temperature from 0.0 to 1.0 on the x-axis. The left panel plots looping fraction, with three colored lines: 1.5B in blue, 7B in orange, and QwQ-32B in green. The blue line starts near 0.3 at temperature 0 and falls steeply. The orange line starts near 0.1. The green line stays near zero. All three converge near zero by temperature 1.0. The right panel plots response length in tokens. The 1.5B line falls from about 20,800 to about 19,000. The 7B line stays flat near 16,400. The QwQ-32B line stays lowest, around 14,000 to 14,800. The legend in the right panel overlaps the blue line. The eye goes first to the steep blue decline on the left. The plots are clean, with small markers and light grid lines.",
+ "caption": "Looping and response length for OpenThinker models. Looping fraction and response length for OpenThinker3-1.5B/7B (students) and QwQ-32B (teacher), averaged over AIME 2024/2025. For each (problem, model, temperature) we sample 20 chains; a response is looping if some 30-gram appears ≥20 times. (Left) Students loop much more than the teacher at low temperature. (Right) While increasing temperature largely removes looping, the student models still produce substantially longer responses than the teacher at high temperatures.",
+ "caption_source": "pdf",
+ "abstract": "Reasoning models (e.g., DeepSeek-R1) generate long chains of thought to solve harder problems, but they often loop, repeating the same text at low temperatures or with greedy decoding. We study why this happens and what role temperature plays. With open reasoning models, we find that looping is common at low temperature. Larger models tend to loop less, and distilled students loop significantly even when their teachers rarely do. This points to mismatches between the training distribution and the learned model, which we refer to as errors in learning, as a key cause. To understand how such errors cause loops, we introduce a synthetic graph reasoning task and demonstrate two mechanisms. First, risk aversion caused by hardness of learning: when the correct progress-making action is hard to learn but an easy cyclic action is available, the model puts relatively more probability on the cyclic action and gets stuck. Second, even when there is no hardness, Transformers show an inductive bias toward temporally correlated errors, so the same few actions keep being chosen and loops appear. Higher temperature reduces looping by promoting exploration, but it does not fix the errors in learning, so generations remain much longer than necessary at high temperature; in this sense, temperature is a stopgap rather than a holistic solution. We end with a discussion of training-time interventions aimed at directly reducing errors in learning.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=oZWE7mSqlk",
+  "arxiv": "https://arxiv.org/abs/2512.12895",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/pipis26a/pipis26a.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/pipis26a.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/61597",
+  "code": null
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.8
+}

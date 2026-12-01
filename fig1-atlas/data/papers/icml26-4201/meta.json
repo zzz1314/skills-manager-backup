@@ -1,0 +1,53 @@
+{
+ "id": "icml26-4201",
+ "title": "Incremental Transformer Neural Processes",
+ "authors": [
+  "Philip Mortimer",
+  "Cristiana Diaconu",
+  "Tommy Rochussen",
+  "Bruno Mlodozeniec",
+  "Richard E Turner"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Probabilistic Methods->Everything Else",
+ "role": "analysis-finding",
+ "role2": "prior-vs-ours",
+ "claim": "Recomputing full attention at each streaming step makes total cost grow a polynomial degree faster than incremental caching, which is cheaper by a factor of N.",
+ "layout": "3 regions: top stream steps, bottom-right per-step cost, bottom-left totals; right-to-left flow",
+ "tags": [
+  "streaming",
+  "kv-caching",
+  "computational-complexity",
+  "causal-masking",
+  "efficiency"
+ ],
+ "style": [
+  "math-heavy",
+  "colorful",
+  "minimal"
+ ],
+ "description": "The figure has three sections. The top row (I) shows streaming iterations 1, 2, ..., N. Each iteration has a box of context tokens C in blue and target tokens T in red. Arrows split each box into a green Factorised branch and a gold AR branch. Each branch lists its prediction distributions and a cost such as O(1) x FP_N or O(N_t) x FP_N. Bottom right (II) compares forward-pass cost. The TNP panel shows a full blue attention grid costing O(N^2). The incTNP panel shows the upper triangle dashed and masked, with only the last row computed, costing O(N). Bottom left (III), on a grey panel, a 2x2 grid of green and gold total-cost boxes compares TNP and incTNP: O(N^3) versus O(N^2) for Factorised, and O(N_t N^3) versus O(N_t N^2) for AR. Thick arrows lead the eye from II to III.",
+ "caption": "Computational complexity analysis in the streaming setting (see theoretical analysis in Appendix F). Top: As the data stream grows (steps 1, . . . N), the model updates its context C and predicts targets T. In AR mode, the model must perform Nt forward passes (FP) at every step, amplifying the computational burden. Bottom Right: A comparison of the FP mechanics. Standard TNP must re-encode the entire context history at every step (cost O(N 2)), whereas incTNP leverages KV caching to process only the incremental update (cost O(N)). Bottom Left: The cumulative cost over a stream of length N. Because TNP recomputes the full attention matrix repeatedly, its total cost scales cubically (O(N 3)). incTNP reduces this to quadratic scaling (O(N 2)), making it the only viable option for long streams, particularly when combined with the expensive AR decoding loop.",
+ "caption_source": "pdf",
+ "abstract": "Neural Processes (NPs), and specifically Transformer Neural Processes (TNPs), have demonstrated remarkable performance across tasks ranging from spatiotemporal forecasting to tabular data modelling. However, many of these applications are inherently sequential, involving continuous data streams such as real-time sensor readings or database updates. In such settings, models should support cheap, incremental updates rather than recomputing internal representations from scratch for every new observation -- a capability existing TNP variants lack. Drawing inspiration from Large Language Models, we introduce the Incremental TNP (incTNP). By leveraging causal masking, Key-Value (KV) caching, and a data-efficient autoregressive training strategy, incTNP matches the predictive performance of standard TNPs while reducing the computational cost of updates from quadratic to linear time complexity. We empirically evaluate our model on a range of synthetic and real-world tasks, including tabular regression and temperature prediction. Our results show that, surprisingly, incTNP delivers performance comparable to -- or better than -- non-causal TNPs while unlocking orders-of-magnitude speedups for sequential inference. Finally, we assess the consistency of the model's updates -- by adapting a metric of \"implicit Bayesianness\", we show that under a one-at-a-time streaming protocol, incTNP retains a prediction rule as implicitly Bayesian as standard non-causal TNPs, demonstrating that incTNP achieves the computational benefits of causal masking without sacrificing the consistency required for streaming inference.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=diRgjfD2vu",
+  "arxiv": "https://arxiv.org/abs/2602.18955",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/mortimer26a/mortimer26a.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/mortimer26a.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/62748",
+  "code": "https://github.com/philipmortimer/incTNP-code"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/icml26-4201.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/icml26-4201.webp",
+ "figure_page": 2,
+ "qc_flags": [
+  "low-role-confidence"
+ ],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.4
+}

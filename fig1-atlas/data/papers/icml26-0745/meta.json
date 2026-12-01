@@ -1,0 +1,50 @@
+{
+ "id": "icml26-0745",
+ "title": "Untied Ulysses: Memory-Efficient Context Parallelism via Headwise Chunking",
+ "authors": [
+  "Ravi Ghadia",
+  "Maksim Abraham",
+  "Sergei Vorobyov",
+  "Max Ryabinin"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "General Machine Learning->Hardware and Software",
+ "role": "teaser-result",
+ "role2": null,
+ "claim": "Our method matches the fastest baselines in throughput while scaling to longer sequences where competing methods run out of memory.",
+ "layout": "1 panel, grouped bar chart, left-to-right, OOM labels on missing bars",
+ "tags": [
+  "context-parallelism",
+  "long-context",
+  "memory-efficiency",
+  "throughput",
+  "scaling"
+ ],
+ "style": [
+  "plot",
+  "minimal",
+  "colorful"
+ ],
+ "description": "A single grouped bar chart. The x-axis is sequence length from 1M to 5M tokens. The y-axis is throughput in tokens per second (TPS), from 0 to 500. Each group has three bars: FPDT in dark indigo, ALST in purple, and UPipe in crimson/pink, with a legend at the top right. At 1M, ALST and UPipe are about 470 and FPDT is about 380. Throughput falls steadily as sequence length grows. At 4M, ALST is replaced by a vertical 'OOM' label, while FPDT and UPipe remain. At 5M, both FPDT and ALST show 'OOM' and only UPipe has a bar, at about 100. The eye goes to the lone pink bar at 5M and to the OOM labels.",
+ "caption": "Comparison of context parallelism approaches on longsequence training for Llama3-8B using 8 × H100s. UPipe provides maximum efficiency, resulting in a longer maximum context length (5M tokens) while retaining throughput.",
+ "caption_source": "pdf",
+ "abstract": "Efficiently processing long sequences with Transformer models usually requires splitting the computations across accelerators via context parallelism. The dominant approaches in this family of methods, such as Ring Attention or DeepSpeed Ulysses, enable scaling over the context dimension but do not focus on memory efficiency, which limits the sequence lengths they can support. More advanced techniques, such as Fully Pipelined Distributed Transformer or activation offloading, can further extend the possible context length at the cost of training throughput. In this paper, we present UPipe, a simple yet effective context parallelism technique that performs fine-grained chunking at the attention head level. This technique significantly reduces the activation memory usage of self-attention, breaking the activation memory barrier and unlocking much longer context lengths. Our approach reduces intermediate tensor memory usage in the attention layer by as much as 87.5$\\%$ for 32B Transformers, while matching previous context parallelism techniques in terms of training speed. UPipe can support the context length of 5M tokens when training Llama3-8B on a single 8$\\times$H100 node, improving upon prior methods by over 25$\\%$.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=726Wto4meA",
+  "arxiv": "https://arxiv.org/abs/2602.21196",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/ghadia26a/ghadia26a.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/ghadia26a.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/66102",
+  "code": "https://ghadiaravi13.github.io/untied_ulysses/"
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 0,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.93
+}

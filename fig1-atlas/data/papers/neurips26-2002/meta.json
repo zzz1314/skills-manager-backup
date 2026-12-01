@@ -1,0 +1,51 @@
+{
+ "id": "neurips26-2002",
+ "title": "Beyond Distribution Matching: Self-Supervised Representation Forcing for Few-Step Video Generation",
+ "authors": [
+  "Junyi Chen",
+  "Haiyu Zhang",
+  "ZHOUJIE FU",
+  "Tengfei Wang",
+  "Chunchao Guo"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Computer Vision->Image and Video Generation",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "Adding an asymmetric-noise teacher-student representation alignment branch to an existing distillation objective regularizes internal features without changing the output loss.",
+ "layout": "Single row, left-to-right, student trajectory branching into two parallel student/teacher streams",
+ "tags": [
+  "distillation",
+  "self-supervised",
+  "representation-alignment",
+  "video-generation",
+  "teacher-student"
+ ],
+ "style": [
+  "colorful",
+  "photo/real data",
+  "icon-heavy"
+ ],
+ "description": "A left-to-right pipeline diagram. At far left, a blue-boxed few-step student generator feeds a dashed blue frame showing four stacked video frames of a parrot, from pure noise to clean image, labeled 'Sampled trajectory'. An arrow from the trajectory points to L_dmd at bottom left. A 'Sample 2 steps' arrow splits into two branches. The upper branch passes a masked mix of noisy and clean frames, with a small mask icon, into a blue student box. The lower branch feeds clean frames into an orange teacher box. A vertical 'ema update' arrow runs from student to teacher. Each box outputs a blue feature-grid heatmap, labeled layer s and layer t. Both grids feed L_rep at right, with a stop-gradient mark on the teacher path. The eye goes first to the parrot frames.",
+ "caption": "Overview of SF2. From the student’s denoising trajectory, the cleanest prediction drives the standard DMD loss LDMD, while two intermediate states (xt, xs) with t > s feed the SF2 branch: a spatial mask mixes them into an asymmetric, highly corrupted input for the student, while the EMA teacher sees only the cleaner xs. Hidden states from asymmetric layers are aligned via learnable projectors with a stop-gradient cosine loss Lrep. The teacher is updated by EMA and requires no external pre-trained features.",
+ "caption_source": "pdf",
+ "abstract": "Few-step distillation is essential for deploying modern video diffusion models. Among existing approaches, Distribution Matching Distillation (DMD) has emerged as a highly promising paradigm by achieving strong output-space fidelity without adversarial training, while remaining flexible across various student architectures. We observe, however, that DMD fundamentally relies on an output-space objective, lacking explicit regularization on the model's internal representations. As the distillation step count aggressively shrinks, this output-only supervision becomes insufficient, causing the distilled student to degrade in both fine-grained spatial structures and coherent temporal dynamics. To address this limitation, we introduce Self Flow Forcing (SF$^2$), which incorporates a predictive representation loss into the DMD framework without altering its output objective. By providing the student and an Exponential Moving Average (EMA) teacher with heterogeneous noise levels, we establish an information asymmetry. This formulation forces the student to predict the teacher's internal representations from a more corrupted input, effectively integrating self-supervised representation alignment into distribution matching. Extensive experiments demonstrate that SF$^2$ effectively mitigates temporal flickering and consistently improves both spatial fidelity and motion quality. Furthermore, the proposed mechanism is architecture-agnostic - seamlessly supporting both bidirectional and causal models - and requires no external feature extractors, introducing minimal computational overhead.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=E8R0wavtfd",
+  "arxiv": "https://arxiv.org/abs/2610.35594",
+  "pdf": "https://arxiv.org/pdf/2610.35594",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/154363",
+  "code": "https://sotamak1r.github.io/SF2-web/"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-2002.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-2002.webp",
+ "figure_page": 3,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.93
+}

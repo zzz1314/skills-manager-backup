@@ -1,0 +1,49 @@
+{
+ "id": "icml26-1752",
+ "title": "The Signal is in the Steps: Local Scoring for Reasoning Data Selection",
+ "authors": [
+  "Hoang Anh Just",
+  "Myeongseob Ko",
+  "Ruoxi Jia"
+ ],
+ "venue": "ICML 2026",
+ "tier": "oral",
+ "track": "main",
+ "topic": "General Machine Learning->Data",
+ "role": "analysis-finding",
+ "role2": "problem-setup",
+ "claim": "A global likelihood score ranks sources inversely to downstream performance, while a local score ranks them consistently with it.",
+ "layout": "1 dual-axis line plot, shared y-axis, two opposing colored x-axes with crossing lines",
+ "tags": [
+  "cross-teacher-reversal",
+  "likelihood-scoring",
+  "data-selection",
+  "dual-axis",
+  "distillation"
+ ],
+ "style": [
+  "plot",
+  "minimal",
+  "colorful"
+ ],
+ "description": "A single dual-axis chart titled 'Combined Correlation: Logprobs vs Performance'. The shared y-axis is average performance, running from about 0.64 to 0.72. The bottom x-axis is orange and shows GALP, from about -0.88 to -0.80. The top x-axis is blue and shows LALP, from about -0.255 to -0.220. Three teachers (R1, QWQ32, QWEN3-32B) are plotted twice, each time with a thick line and markers. The orange line with square markers is non-monotonic and ends in a steep downward slope. QWQ32 has the best performance but a low GALP, and QWEN3-32B has the worst performance but the highest GALP. The blue line with circle markers rises steadily from QWEN3-32B through R1 to QWQ32. The two thick lines form a large X in the middle of the plot, and the eye goes to that crossing first. Labels use matching colors.",
+ "caption": "Cross-teacher reversal under global likelihood. For each teacher, we plot downstream accuracy after SFT on that teacher’s dataset versus the pre-SFT student’s average GALP on the same data (scaled by 102 for readability). Across both students, higher average GALP does not imply higher downstream accuracy.",
+ "caption_source": "pdf",
+ "abstract": "Distilling long-form reasoning from teacher models into smaller students requires selecting which candidate solutions to train on. Recent work argues that one should select responses the student model assigns highest probability, i.e., favoring solutions ``natural'' to the student. However, we find that this approach works within a single teacher but fails when scaling to long reasoning traces from multiple diverse teachers. We identify a key cause: this approach scores entire solutions, but students generalize by recombining familiar reasoning steps, not by memorizing complete solutions. Full-trajectory scoring optimizes the wrong target; it rewards global fluency while the transferable signal lies in local step transitions. We propose Local Average Log Probability (LALP), which scores each reasoning step using only a small window of preceding context, measuring whether each step is justified by its immediate premises rather than whether the full response looks natural to the student. LALP enables two practical use cases: selecting the best teacher before fine-tuning and curating training data from diverse teacher pools. Across math, coding, and science reasoning tasks, LALP consistently improves accuracy when selecting the most natural solutions by a large margin.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=GcB3a6IonG",
+  "arxiv": "https://arxiv.org/abs/2510.03988",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/just26a/just26a.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/just26a.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/65123",
+  "code": null
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 3,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.85
+}

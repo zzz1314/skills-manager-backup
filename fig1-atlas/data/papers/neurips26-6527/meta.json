@@ -1,0 +1,50 @@
+{
+ "id": "neurips26-6527",
+ "title": "Distilling Sequential Computation in Transformer Language Models",
+ "authors": [
+  "Zixuan Lan",
+  "Jessica Yang",
+  "Yanhong Li",
+  "Karen Livescu",
+  "Jiawei Zhou"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Applications->Language, Speech and Dialog",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "A frozen model's token-level outputs on original inputs supervise outputs on merged inputs, training only a small attention-based merge module.",
+ "layout": "2 panels, bottom-up teacher/student rows plus right inset zoom, dashed callout",
+ "tags": [
+  "distillation",
+  "token-merging",
+  "efficiency",
+  "frozen-backbone",
+  "compression"
+ ],
+ "style": [
+  "minimal",
+  "icon-heavy"
+ ],
+ "description": "The left panel has two stacked gray bands. The top band is the teacher: eight input embeddings E1–E8 pass through a frozen (snowflake) Transformer LM, giving outputs Q1–Q8 and dark bar-chart distributions. The bottom band is the student: the same embeddings go through a frozen Transformer LM, but E2,E3 and E5,E6,E7 are first collapsed by trainable (flame) Merge Modules into single merged embeddings. This gives fewer outputs P1, P2,3, P4, P5,6,7 and P8 with lighter bar charts. Dashed boxes link teacher and student distributions, and a central 'Distillation' box marks the loss. A legend at top right explains the icons. A dashed curve leads to a right inset showing the merge module internals: linear layers, K/V, a learnable query Q, scaled dot-product attention, concat and linear layer.",
+ "caption": "Training process of the UMIM module, with token-step aligned distillation loss and merge module architecture.",
+ "caption_source": "pdf",
+ "abstract": "Transformer language models process sequences token by token in an autoregressive manner, making growing contexts increasingly expensive. Yet many adjacent token spans are highly predictable or frequently occur as stable units, suggesting that their representations may be compressible. We introduce a method for distilling sequential computation by replacing spans of input tokens with collapsed representations, computed on the fly by a lightweight merge module. This module generates a single surrogate embedding from a sequence of static token embeddings that captures the functional role of the multiple tokens, allowing pretrained models to operate on compressed inputs without architectural changes or re-training. We apply this approach during inference to compress both prompts and intermediate decoding steps, using a rollback mechanism to substitute stored multi-token KV cache entries with their single-step surrogates. Experiments across diverse models show that the merge module can be used to reduce effective sequence length by up to 40% with minimal accuracy degradation across language modeling evaluations and downstream tasks, including question answering, summarization, commonsense reasoning, and long-form mathematical reasoning. Additional lightweight adaptation of the merge module further improves the accuracy-compression trade-off in selected settings. These results demonstrate that sequential token computation in Transformers can be effectively approximated through condensed surrogate representations that approximate the original behavior without model updating.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=iqGrRkvjJU",
+  "arxiv": "https://arxiv.org/abs/2609.27233",
+  "pdf": "https://arxiv.org/pdf/2609.27233",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/150342",
+  "code": "https://umim-paper-website.zesearch.workers.dev/"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-6527.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-6527.webp",
+ "figure_page": 3,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.9
+}

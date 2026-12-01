@@ -1,0 +1,59 @@
+{
+ "id": "neurips26-7063",
+ "title": "Imagine3D-LLM: Teaching MLLMs to Imagine 3D Scenes Before Answering",
+ "authors": [
+  "Jaewoo Jung",
+  "Hyeonseo Yu",
+  "Honggyu An",
+  "Jisang Han",
+  "Mungyeom Kim",
+  "Minkyeong Jeon",
+  "Heeseong Shin",
+  "WonJun Moon",
+  "Federico Tombari",
+  "Daniel Barath",
+  "Marc Pollefeys",
+  "Seungryong Kim",
+  "Sunghwan Hong"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Computer Vision->Vision Models & Multimodal",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "Appending learnable summary tokens that decode into a compact 3D representation lets the model reconstruct the scene while answering.",
+ "layout": "Single wide panel; bottom-up through LLM, outputs branch right; loss arrows",
+ "tags": [
+  "learnable-tokens",
+  "3d-gaussian-splatting",
+  "auxiliary-reconstruction",
+  "distillation",
+  "multi-view-reasoning"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy",
+  "photo/real data"
+ ],
+ "description": "A single wide architecture diagram that reads bottom-up. At the bottom, multi-view image thumbnails feed a Vision Encoder, and a text question (\"If the bed is behind you, what is in front of you?\") feeds a Language Encoder. Between them sit highlighted blue Gaussian Summary Tokens in a bordered box. These token rows pass up through a light-blue LLM block with layers, and a Layer l is marked. At that layer, the summary token states go through a big blue arrow to a Gaussian Head. The head produces a 3D Gaussian splat render of a room, labeled Abstract Reconstruction. That render goes to a Gaussian Rasterizer, which is compared with the input views by a Reconstruction Loss. At the top, a Compact Gaussian Teacher sends arrows down for a Distillation Loss, and an LM Head outputs \"Sofa\" compared with the ground truth under LM Loss. Blue marks the new components; gray marks the standard ones.",
+ "caption": "Overall architecture of Imagine3D-LLM. Given multi-view images of a scene and a text instruction, our model appends a compact set of learnable Gaussian summary tokens between the image and text tokens. At an intermediate layer ℓ, the hidden states at the Gaussian summary token positions are decoded into a compact 3D Gaussian Splatting representation that abstractly reconstructs the scene. The model is trained jointly with a standard language modeling loss on the text output, a photometric reconstruction loss obtained by rendering the predicted Gaussians at the input viewpoints, and a distillation loss from a pretrained compact Gaussian teacher [1].",
+ "caption_source": "pdf",
+ "abstract": "Reasoning about the 3D world from multi-view images remains a fundamental challenge for Multimodal Large Language Models (MLLMs). While modern MLLMs handle single-image inputs effectively, they struggle to integrate evidence across viewpoints into a coherent 3D understanding. A growing body of work attempts to close this gap by injecting 3D awareness into MLLMs, either by boosting fine-grained pixel-level cross-view correspondence or by fusing features from 3D geometry foundation models, yet a substantial gap to human reasoning persists. In this work, we revisit human spatial reasoning, which suggests that rather than relying on fine-grained geometry cues, humans roughly identify common objects across views, infer the relative geometry between viewpoints, and assemble a coarse 3D layout of the scene. Inspired by this process, we introduce Imagine3D-LLM, an MLLM that learns to assemble a similar compact 3D representation of the scene and conditions its answer on this representation. Concretely, we append a small set of learnable summary tokens after the image tokens, decode them into a compact 3D Gaussian Splatting representation supervised by a photometric reconstruction loss, and train jointly with the standard next-token prediction objective. Notably, although only the summary tokens receive direct reconstruction supervision, this objective also induces stronger cross-frame correspondence within the LLM's underlying image features, suggesting that learning to reconstruct propagates 3D-aware signals throughout the model. As a result, Imagine3D-LLM consistently outperforms prior approaches across multiple spatial reasoning and 3D understanding benchmarks, suggesting that imagining the scene can be more effective than being told its pixel-wise geometry.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=masWIidGAx",
+  "arxiv": "https://arxiv.org/abs/2609.38177",
+  "pdf": "https://arxiv.org/pdf/2609.38177",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/149868",
+  "code": "https://cvlab-kaist.github.io/Imagine3D-LLM"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-7063.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-7063.webp",
+ "figure_page": 3,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.93
+}

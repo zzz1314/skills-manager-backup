@@ -1,0 +1,53 @@
+{
+ "id": "iclr26-2520",
+ "title": "BranchGRPO: Stable and Efficient GRPO with Structured Branching in Diffusion Models",
+ "authors": [
+  "Yuming Li",
+  "Yikai Wang",
+  "Yuying zhu",
+  "Zhongyu Zhao",
+  "Ming Lu",
+  "Qi She",
+  "Shanghang Zhang"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Computer Vision->Image and Video Generation",
+ "role": "prior-vs-ours",
+ "role2": "teaser-result",
+ "claim": "Prior sequential rollouts with only terminal rewards are slow and unstable; branching rollouts with dense backward rewards converge faster and higher.",
+ "layout": "3 panels, left-to-right: reward curve, then baseline tree beside branching tree",
+ "tags": [
+  "tree-branching",
+  "reinforcement-learning",
+  "credit-assignment",
+  "training-efficiency",
+  "diffusion-alignment"
+ ],
+ "style": [
+  "plot",
+  "colorful",
+  "minimal"
+ ],
+ "description": "The left panel is a line plot of reward against training steps (0 to 300). A green BranchGRPO curve ends highest, about 0.375. A blue DanceGRPO curve with time fraction 1.0 follows below it. A yellow DanceGRPO curve with time fraction 0.6 is unstable: it crashes off the bottom of the plot twice and recovers late. The middle panel, labeled GRPO in a rounded blue box, shows six independent vertical chains of circular nodes. They run from a single root at Step T down to Step 0. A green 'Reward' arrow appears only at the final step of the rightmost chain. The right panel, labeled BranchGRPO, shows a single trunk that splits into a tree, with leaves colored blue, orange and pale yellow. Green 'Reward' arrows point backward from the leaves to the intermediate nodes. Step labels (T, T-1, T-2, 1, 0) sit between the two tree panels. Dashed blue borders enclose each tree panel.",
+ "caption": "Comparison of BranchGRPO and DanceGRPO. Left: Reward curves during training. BranchGRPO converges substantially faster, achieving up to 2.2× speedup over DanceGRPO (time fraction = 1.0) and 1.5× speedup over DanceGRPO (time fraction = 0.6), while ultimately surpassing both baselines. The time fraction = 0.6 variant further exhibits pronounced instability. ((time fraction denotes the proportion of diffusion timesteps used during training.).) Right: Illustration of rollout structures. GRPO relies on sequential rollouts with only final rewards, whereas BranchGRPO performs branching at intermediate steps and propagates dense rewards backward, enabling more efficient and stable optimization.",
+ "caption_source": "pdf",
+ "abstract": "Recent progress in aligning image and video generative models with Group Relative Policy Optimization (GRPO) has improved human preference alignment, but existing variants remain inefficient due to sequential rollouts and large numbers of sampling steps, unreliable credit assignment: sparse terminal rewards are uniformly propagated across timesteps, failing to capture the varying criticality of decisions during denoising. In this paper, we present BranchGRPO, a method that restructures the rollout process into a branching tree, where shared prefixes amortize computation and pruning removes low-value paths and redundant depths. BranchGRPO introduces three contributions: (1) a branching scheme that amortizes rollout cost through shared prefixes while preserving exploration diversity; (2) a reward fusion and depth-wise advantage estimator that transforms sparse terminal rewards into dense step-level signals; and (3) pruning strategies that cut gradient computation but leave forward rollouts and exploration unaffected. On HPDv2.1 image alignment, BranchGRPO improves alignment scores by up to \\textbf{16\\%} over DanceGRPO, while reducing per-iteration training time by nearly \\textbf{55\\%}. A hybrid variant, BranchGRPO-Mix, further accelerates training to 4.7x faster than DanceGRPO without degrading alignment. On WanX video generation, it further achieves higher Video-Align scores with sharper and temporally consistent frames compared to DanceGRPO. Codes are available at \\href{https://fredreic1849.github.io/BranchGRPO-Webpage/}{BranchGRPO}.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=T2nP2IQasd",
+  "arxiv": "https://arxiv.org/abs/2509.06040",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/233d16f17f809981763db2f01b7f9603-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/233d16f17f809981763db2f01b7f9603-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10009356",
+  "code": null
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.6
+}

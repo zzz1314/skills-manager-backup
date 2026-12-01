@@ -1,0 +1,55 @@
+{
+ "id": "icml26-5655",
+ "title": "Faster Than Flash: Exploiting Attention Sparsity for Efficient Long-Context Decoding",
+ "authors": [
+  "Zhigeng Liu",
+  "Zhiyuan Ning",
+  "Ruixiao Li",
+  "Xiaoran Liu",
+  "Yuerong Song",
+  "Min zhang",
+  "Ziwei He",
+  "Xipeng Qiu"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Attention Mechanisms",
+ "role": "prior-vs-ours",
+ "role2": "concept",
+ "claim": "Fixed-budget selection ignores distribution shape and adaptive cumulative selection is slow; a relative threshold from the local max gets both accuracy and speed.",
+ "layout": "3 stacked rows by 2 columns, top-to-bottom, with a right-hand verdict column of checks and crosses",
+ "tags": [
+  "sparse-attention",
+  "top-delta",
+  "adaptive-selection",
+  "efficiency",
+  "long-context"
+ ],
+ "style": [
+  "colorful",
+  "minimal",
+  "plot",
+  "icon-heavy"
+ ],
+ "description": "Three stacked rows compare selection strategies on toy attention bar charts. The left column shows focused attention, with a few tall bars. The right column shows diffuse attention, with many mid-height bars. Row (a) Top-k is orange: the first k bars are solid and the rest hatched, so the diffuse case misses tall bars. Row (b) Top-p is blue: bars pass through a 'Softmax & Sort' arrow with a stopwatch icon, giving sorted bars with a bracket and the label ∑p_i = p. Row (c) Top-δ is green: a shaded band of width δ below the max bar picks out the tall bars. A right-hand column labels each row and gives Acc and TPS verdicts, red crosses against green checks. Only the green row has two checks.",
+ "caption": "Comparison of selection strategies. (a) Top-k (fixed budget) is fast but fails to adapt to distribution shape. (b) Top-p offers dynamic cardinality but introduces non-trivial overhead due to global synchronization and sorting, which breaks the streaming pipeline. (c) Top-δ (ours) uses a relative threshold δ from the local max, achieving the adaptivity of top-p with the hardware efficiency of top-k.",
+ "caption_source": "pdf",
+ "abstract": "The development of long-context Large Language Models (LLMs) is constrained by the memory bandwidth bottleneck and quadratic complexity of the attention mechanism during decoding. To overcome the inherent trade-offs between the memory overhead of metadata-based metrics and the computational inefficiency of adaptive selection strategies, we present Faster Flash Decoding (FFD), a novel hardware-algorithm co-design framework designed to break the memory wall in long-context decoding. FFD integrates the selector and computer into a fully fused kernel, replacing external metadata indices with content-aware scanning via low-bit quantization. Furthermore, we introduce the top-delta strategy, which dynamically filters blocks to achieve distribution-adaptive sparsity without global synchronization. Offering a training-free and plug-and-play solution, FFD also enables the reuse of scanning results for computation, achieving up to 11.6x kernel-level speedup and scaling to 256K context length, with 2.37x end-to-end throughput improvement. Empirical validation on RULER and LongBench confirms that FFD maintains model accuracy while delivering high-ratio sparsity, with code available at https://github.com/qluoluo/faster-flash-decoding",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=r8YhlMRUR2",
+  "arxiv": "https://arxiv.org/abs/2609.00097",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/liu26da/liu26da.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/liu26da.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/61344",
+  "code": "https://github.com/qluoluo/faster-flash-decoding"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/icml26-5655.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/icml26-5655.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.85
+}

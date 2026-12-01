@@ -1,0 +1,54 @@
+{
+ "id": "icml26-4928",
+ "title": "Mean Flow Distillation: Robust and Stable Distillation for Flow Matching Models",
+ "authors": [
+  "An Zhao",
+  "Shengyuan Zhang",
+  "Zhongjian Sun",
+  "Yixiang Zhou",
+  "Zejian Li",
+  "Ling Yang",
+  "Tianrun Chen",
+  "Lingyun Sun"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Generative Models and Autoencoders",
+ "role": "pipeline",
+ "role2": "concept",
+ "claim": "Matching averaged velocities over a time interval between a student and a teacher gives a stable, low-variance distillation signal.",
+ "layout": "1 panel, left-to-right along a time axis, teacher and student arrows mirrored above and below",
+ "tags": [
+  "distillation",
+  "flow-matching",
+  "one-step",
+  "mean-flow",
+  "training-stability"
+ ],
+ "style": [
+  "math-heavy",
+  "colorful",
+  "icon-heavy"
+ ],
+ "description": "A single wide diagram on a faint vector-field background. At the left, a glass-like sphere labeled Gaussian Noise (X0 ~ p0) feeds the student generator G_theta through a dashed arrow into a red point, X_s (step 1), at time s. From X_s, an orange arrow (Teacher Mean Flow, step 3) fans upward and a blue arrow (Student Mean Flow, step 2) fans downward to endpoints at time t. Dashed curved paths show the ODE trajectories, and the formulas for the endpoints and mean flows sit beside them. A purple double-headed spring arrow (step 4) between the endpoints is labeled with the MFD loss. At the right, glossy orange and blue spheres represent the teacher distribution Q and the student distribution P (step 5). A bottom time axis runs from 0 to 1 and marks s and t with a bracket. Numbered circles guide the reading order.",
+ "caption": "Overview of Mean Flow Distillation (MFD). (1) Sample noise X0 ∼N(0, I), generate X1 via the single-step student model Gθ, and construct intermediate state Xs through linear interpolation following Eq (2) with t replaced by s. (2) Compute the auxiliary mean flow by integrating the auxiliary model vP from Xs over interval [s, t] via ODE solver Φ following Eq (16). (3) Compute the teacher mean flow by integrating the pretrained teacher model uQ from the same Xs over [s, t] also following Eq (16). (4) Optimize the student model Gθ by matching the two mean flows, with gradients backpropagated through Xs following Eq (20). (5) Update the auxiliary model vP to track the evolving student distribution P following Eq (3). This temporal integration over [s, t] provides more robust and low-variance gradients compared to instantaneous velocity matching, enabling stable distillation with high-quality generation.",
+ "caption_source": "pdf",
+ "abstract": "Flow Matching models have demonstrated strong performance across a wide range of generative tasks. However, their reliance on ODE-based iterative sampling incurs substantial computational overhead in inference, which limits their applicability in real-time scenes. While distillation is a promising solution, existing approaches largely borrow from diffusion-based score matching, often failing to exploit the intrinsic geometric structure of flows and suffering from training instability, high variance, and degraded generation quality. In this paper, we propose Mean Flow Distillation (MFD), a novel distillation framework tailored for flow matching models. We theoretically demonstrate that MFD acts as a temporal low-pass filter, effectively suppressing the high-frequency optimization noise inherent in variational score distillation (VSD) while ensuring global trajectory consistency. We further prove the Mean Flow Matching Theorem, establishing that matching expected average velocities is sufficient for strict distribution alignment. Empirically, on challenging tasks of high-dimensional manifolds including 4D occupancy forecasting and text-to-image generation, MFD achieves state-of-the-art performance, enabling high-fidelity single-step generation.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=kOMsEkgMuz",
+  "arxiv": "https://arxiv.org/abs/2606.11155",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/zhao26bx/zhao26bx.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/zhao26bx.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/62045",
+  "code": "https://github.com/happyw1nd/MFD"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/icml26-4928.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/icml26-4928.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.8
+}

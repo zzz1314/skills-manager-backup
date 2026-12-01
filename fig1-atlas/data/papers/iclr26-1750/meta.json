@@ -1,0 +1,49 @@
+{
+ "id": "iclr26-1750",
+ "title": "Mode-conditioning unlocks superior test-time compute scaling",
+ "authors": [
+  "Chen Wu",
+  "Sachin Goyal",
+  "Aditi Raghunathan"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Applications->Language, Speech and Dialog",
+ "role": "prior-vs-ours",
+ "role2": "teaser-result",
+ "claim": "Standard training collapses to one mode so repeated samples fail together; conditioning on modes spreads compute and scales better.",
+ "layout": "Left 2x2 grid of standard vs conditioned, right line plot",
+ "tags": [
+  "mode-conditioning",
+  "diversity",
+  "test-time-scaling",
+  "parallel-sampling",
+  "efficiency"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy",
+  "plot"
+ ],
+ "description": "The left part has two rows separated by a horizontal line. The top row, 'Standard Training / Standard Inference', shows a language-model blob feeding red BFS and blue DFS tree-graph sample stacks. These produce a single blended red-blue output distribution p(y|x). At inference on a task solvable by DFS, all k samples are red BFS stacks, marked with grey X icons. The bottom row, 'Mode-conditioned Training / Inference', splits the LM into separate red BFS and blue DFS branches. Each branch has its own conditional p(y|x, mode) and gets k/2 samples. The blue branch produces a green check mark. On the right is a line plot of Pass@k against k, from 2^0 to 2^10, for Qwen2.5-7B. The orange mode-conditioning curve ends above the green mixed-teachers curve and the grey QwQ-32B curve.",
+ "caption": "Mode-conditioning for test-time scaling. Modern LLMs often collapse to a single strategy, making Pass@k scaling suboptimal: if the chosen strategy is wrong, every attempt fails. (Left) In a controlled graph task solvable by DFS or BFS, models trained on both still often commit to just one. To address this, we introduce mode-conditioning (ModC) that explicitly allocates test-time compute across modes. We study two training methods that enable this: separate models or a single model with mode-specific prefixes. (Right) 4× efficiency gains with ModC training. We apply ModC to long chain-of-thought reasoning distillation on the OpenThoughts dataset. With ModC, the model achieves the same Pass@1024 as standard training using only k = 256 samples, yielding an ∼4× improvement in inference efficiency. Moreover, ModC also improves the maximum attainable Pass@k, pushing the frontier of test-time scaling.",
+ "caption_source": "pdf",
+ "abstract": "Parallel sampling promises substantial gains in test-time scaling, but its effectiveness is sharply limited by diversity collapse, where models concentrate on a few modes and repeated samples produce the same mistakes. We propose the mode-conditioning (ModC) framework, which explicitly allocates test-time compute across reasoning modes using either specialist models or mode-specific prefixes. ModC consistently improves scaling across controlled graph-search tasks and large-scale reasoning benchmarks, spanning model families and sizes from 0.5B to 7B. On OpenThoughts, fine-tuning Qwen2.5-7B with ModC achieves a 4x efficiency gain over standard training while also improving the maximum attainable Pass@k. We further show that gradient clustering enables ModC without explicit mode labels, yielding up to 10% gains on datasets such as NuminaMath. Finally, we show that ModC improves reinforcement learning (RL) and can further boost diversity-inducing RL methods. These results demonstrate that standard training underutilizes the diversity in data, and that ModC provides a simple, effective remedy for unlocking the full benefits of diversity in test-time scaling.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=JzkdJQzPw1",
+  "arxiv": "https://arxiv.org/abs/2512.01127",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/a61aa495e3d56cf793ca4139d45bd877-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/a61aa495e3d56cf793ca4139d45bd877-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10010159",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/iclr26-1750.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/iclr26-1750.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.6
+}

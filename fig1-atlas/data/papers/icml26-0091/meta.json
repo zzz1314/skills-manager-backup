@@ -1,0 +1,49 @@
+{
+ "id": "icml26-0091",
+ "title": "StepCodeReasoner: Aligning Code Reasoning with Stepwise Execution Traces via Reinforcement Learning",
+ "authors": [
+  "Hao Wang",
+  "Lei Sha",
+  "Jie Zhang"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Reinforcement Learning->Deep RL",
+ "role": "pipeline",
+ "role2": "overview-framework",
+ "claim": "Inserting intermediate execution anchors into reasoning enables stepwise supervision, and a two-level advantage assigns credit to both trajectories and steps.",
+ "layout": "Top row of two panels, dotted divider, bottom RL trajectory grid with side legend",
+ "tags": [
+  "reinforcement-learning",
+  "credit-assignment",
+  "intermediate-supervision",
+  "code-reasoning",
+  "reward-hacking"
+ ],
+ "style": [
+  "colorful",
+  "text-heavy",
+  "icon-heavy"
+ ],
+ "description": "The figure is split by a dotted horizontal line. The top-left panel is a code editor window titled 'Input/Output Prediction' that shows a Python swapcase function. Two inserted print lines are highlighted, and a gray 'Execution-Trace Augmentation' tag points to them. The top-right panel shows the model's output for the input 'y7s6'. It has interleaved <reasoning> and <print> blocks, with yellow 'Anchor1' and 'Anchor2' tags and a purple 'Answer' tag, plus a 'Task Formation' label. The bottom half is titled 'Bi-Level GRPO'. A small code box and a 'Current policy πθ' box send arrows to three rows of colored state chains (blue, pink, yellow). The columns are Anchor1, Anchor2, Anchor3 and Answer. Green check and red warning icons mark correct and incorrect states. Dashed boxes and rank medals highlight the group-level and intra-trajectory advantages. A right-hand panel defines A_Group and A_Intra.",
+ "caption": "Overview of the StepCodeReasoner framework. The top-left illustrates Execution-Trace Augmentation, where the original Swapcase code is modified by inserting structured print statements to create observable execution anchors. The top-right shows the resulting Model Inference Process for the input \"y7s6\", where the model generates interleaved blocks of <reasoning> for logical deduction and <print> for state prediction (e.g., Anchor1 for the intermediate variable state and Anchor2 for the returned string). The lower section details the Bi-Level GRPO training paradigm, where the current policy πθ generates a group of trajectories for a single input, represented as a matrix of states si,j and final values vi. Notably, although s32 and s22 both represent correct intermediate steps, s32 exhibits a higher advantage (s32 > s22 > s12) because it belongs to a trajectory with higher subsequent rewards. The learning signal is refined through two distinct components: the Group-relative Advantage (AGroup) which contrasts the quality of different trajectories within the group to filter out noise, and the Intra-trajectory Shaping Advantage (AIntra) which propagates rewards through sequential anchors within a single path. This dual-level advantage mechanism allows for precise credit assignment at each reasoning step, ultimately optimizing the model’s ability to predict both intermediate execution states and final outputs correctly.",
+ "caption_source": "pdf",
+ "abstract": "Existing code reasoning methods primarily supervise final code outputs, ignoring intermediate states, often leading to reward hacking where correct answers are obtained through inconsistent reasoning. We propose StepCodeReasoner, a framework that introduces explicit intermediate execution-state supervision. By automatically inserting structured print-based execution-trace anchors into code, the model is trained to predict runtime states at each step, transforming code reasoning into a verifiable, stepwise execution modeling problem. Building on this execution-aware method, we introduce Bi-Level GRPO, a reinforcement learning algorithm for structured credit assignment at two levels: inter-trajectory, comparing alternative execution paths, and intra-trajectory, rewarding intermediate accuracy based on its impact on downstream correctness. Extensive experiments demonstrate that StepCodeReasoner achieves SOTA performance in code reasoning. In particular, our 7B model achieves 91.1\\% on CRUXEval and 86.5\\% on LiveCodeBench, outperforming the CodeReasoner-7B baseline (86.0\\% and 77.7\\%) and GPT-4o (85.6\\% and 75.1\\%). Furthermore, on the execution-trace benchmark REval, our model scores 82.9\\%, outperforming baseline CodeReasoner-7B (72.3\\%), its 14B counterpart (81.1\\%), and GPT-4o (77.3\\%). Additionally, our approach also improves code generation performance, demonstrating that explicit execution modeling enhances both code reasoning and code generation.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=0vTONq9Z8j",
+  "arxiv": "https://arxiv.org/abs/2605.11922",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/wang26gn/wang26gn.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/wang26gn.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/66738",
+  "code": null
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.85
+}

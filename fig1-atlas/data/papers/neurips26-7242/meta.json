@@ -1,0 +1,50 @@
+{
+ "id": "neurips26-7242",
+ "title": "The State-Prediction Separation Hypothesis",
+ "authors": [
+  "Giovanni Monea",
+  "Nathan Godey",
+  "Kianté Brantley",
+  "Yoav Artzi"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Generative Models and Autoencoders",
+ "role": "prior-vs-ours",
+ "role2": "teaser-result",
+ "claim": "Standard models use one stream for both state and prediction; separating them reaches the same loss with far fewer training tokens.",
+ "layout": "Top: 2 architecture panels side by side; bottom: full-width loss curve with annotations",
+ "tags": [
+  "architecture-separation",
+  "transformer",
+  "data-efficiency",
+  "language-modeling",
+  "scaling-efficiency"
+ ],
+ "style": [
+  "plot",
+  "colorful",
+  "icon-heavy"
+ ],
+ "description": "The top half has two side-by-side architecture diagrams. On the left is a standard Transformer. Five input tokens x1–x5 (dark navy boxes) feed a layer stack from L1 to Ln, and each position outputs a predicted next token x̂2–x̂6 (orange boxes) above. Every hidden-state block is dark navy with horizontal lines, meaning KV-cached activations. On the right is the proposed variant. Input tokens x_i alternate with light-blue prediction tokens ρ_i. The x positions are navy and cached. The ρ positions are pale dashed boxes, meaning KV-ephemeral activations. Predictions come from the ρ slots. A shared legend sits below the two diagrams. The bottom half is a line plot of pre-decay NLL against training tokens. A black Standard curve and a steeper green separation curve are compared. A vertical arrow marks ΔNLL = −0.071 at 18B tokens. A long orange horizontal arrow labeled '2.6× more token efficient' runs to the 47B-token star of the Standard curve.",
+ "caption": "Standard versus State-Prediction Separation Transformer. Top: The standard Transformer uses the same hidden states for both memory and prediction. Our variant separates these roles: input token xi time steps form a persistent state, while prediction token steps ρi produce next-token predictions. Bottom: At 1.6B parameters, State-Prediction Separation matches the validation loss of a standard Transformer trained on 47B tokens while using 2.6× fewer tokens (pre-decay). At an 18B-token pre-decay budget, it already achieves ∆NLL = −0.071 versus standard.",
+ "caption_source": "pdf",
+ "abstract": "Transformers use the same forward computation stream to both predict the next token and store useful state for future token predictions. We formulate the state-prediction separation hypothesis: disentangling the two roles yields better language modeling performance. We design a Transformer variant that uses separate computation streams to separate the two functions, and conduct pretraining experiments across various scales. Our experiments show that state-prediction separation consistently offers better data- and compute-efficiency, improving validation loss and outperforming standard Transformers by 2-3 percentage points on average on downstream tasks. We also conduct extensive empirical analysis that rules out potential confounders and demonstrates the fundamental difference in the gradients our design entails.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=nzCLgrnrNe",
+  "arxiv": "https://arxiv.org/abs/2607.01218",
+  "pdf": "https://arxiv.org/pdf/2607.01218",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/149714",
+  "code": null
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 0,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.6
+}

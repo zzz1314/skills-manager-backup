@@ -1,0 +1,53 @@
+{
+ "id": "iclr26-2917",
+ "title": "Parallel Sampling from Masked Diffusion Models via Conditional Independence Testing",
+ "authors": [
+  "Iskander Azangulov",
+  "Teodora Pandeva",
+  "Niranjani Prasad",
+  "Javier Zazo",
+  "Sushrut Karmalkar"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Generative Models and Autoencoders",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "Recursive partitioning into anchor and test token sets, checked with conditional independence tests, lets a sampler unmask many dependent tokens in parallel in few rounds.",
+ "layout": "3 panels, left to right: binary partition tree, a row-per-step token table read top to bottom, and distribution insets with arrows into the table",
+ "tags": [
+  "parallel-sampling",
+  "masked-diffusion",
+  "conditional-independence",
+  "recursive-partitioning",
+  "discrete-generation",
+  "efficiency",
+  "text-generation"
+ ],
+ "style": [
+  "colorful",
+  "text-heavy",
+  "plot"
+ ],
+ "description": "The figure has three parts. On the left, a binary tree shows recursive partitioning of token indices [1,2,3,4] into halves, then into single tokens. Green boxes mark the anchor sets. The center is the main element: a stack of token rows for the sentence 'The recipe [MASK] you to [MASK] [MASK] [MASK]'. Row labels run down the left side: Input, Sample candidates, Compute confidence, Apply mask, Test, and Output. Circled numbers 1–4 give each token's confidence rank. Tokens are coloured red for masked or rejected, blue for sampled candidates, and green for anchors. Check marks and an x show whether each test passed. On the right, three orange insets show bar charts of predicted token distributions, conditioned on different anchor sets. Arrows link these insets to the tokens being tested. The eye goes first to the colourful token grid. The final output keeps 'requires', 'the' and 'mince' and re-masks 'egg'.",
+ "caption": "Illustration of one iteration of PUNT on 4 masked tokens, which consists of log2 4 = 2 tests. Left: A binary tree representing the recursive partitioning. Each level corresponds to a single parallel test in the iterative algorithm. Right: In each round, confidence-ordered tokens (circled numbers) are partitioned into “anchor” (green) and “test” sets. Test tokens that are dependent on the anchor set are rejected (red), while independent ones (blue) are kept.",
+ "caption_source": "pdf",
+ "abstract": "Masked diffusion models (MDMs) offer a compelling alternative to autoregressive models (ARMs) for discrete text generation because they enable parallel token sampling, rather than sequential, left-to-right generation. This means potentially much faster inference. However, effective parallel sampling faces two competing requirements: (i) simultaneously updated tokens must be conditionally independent, and (ii) updates should prioritise high-confidence predictions. These goals conflict because high-confidence predictions often cluster and depend on each other, opportunities for parallel updates. We present PUNT, a model-agnostic sampler that reconciles this trade-off. Our method identifies token dependencies and removes lower-confidence tokens from conflicting groups. This produces sets of indices for unmasking that satisfy both independence and confidence criteria. Our approach ensures improved parallel unmasking through approximate conditional independence testing. Our experiments show that PUNT delivers a superior trade-off between accuracy and compute when compared to other strong training-free baselines, especially for generation of longer sequences. On the IFEval benchmark, it achieves up to 16\\% higher accuracy over baseline methods, including sequential generation (one-by-one). These gains hold across different values of hyperparameters, mitigating the need for brittle hyperparameter tuning. Moreover, we observe that PUNT induces an emergent hierarchical generation strategy, where the model first establishes high-level paragraph structure before local refinement, suggesting a planning-like generation process that contributes to strong alignment performance.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=XjcHRIu0iF",
+  "arxiv": "https://arxiv.org/abs/2510.21961",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/e389b15166cf98966ba058965a8c17e3-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/e389b15166cf98966ba058965a8c17e3-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10008944",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/iclr26-2917.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/iclr26-2917.webp",
+ "figure_page": 4,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.9
+}

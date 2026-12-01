@@ -1,0 +1,50 @@
+{
+ "id": "neurips26-7542",
+ "title": "FASTER: Value-Guided Sampling for Fast RL",
+ "authors": [
+  "Perry Dong",
+  "Alexander Swerdlow",
+  "Dorsa Sadigh",
+  "Chelsea Finn"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Reinforcement Learning->Deep RL",
+ "role": "pipeline",
+ "role2": "teaser-result",
+ "claim": "Learning a critic that filters candidates early in generation matches best-of-N quality with far less compute.",
+ "layout": "2 panels, left diagram flows left-to-right, right plot with annotated gap arrow",
+ "tags": [
+  "test-time-scaling",
+  "best-of-n",
+  "value-guided",
+  "diffusion-policy",
+  "compute-efficiency"
+ ],
+ "style": [
+  "colorful",
+  "plot",
+  "minimal"
+ ],
+ "description": "Two panels split by a vertical line. The left panel, on a pale peach rounded background, is titled 'Inference and Training'. It shows a pipeline: a stack of noise samples ε1…εN feeds through a 'filter' into an orange boxed denoise critic Q_dn. The filtered noise goes through a faded 'denoise' block (ε_i* to a_i*, xT steps) and then becomes an action. The state and action pair (s,a) goes up to a gray Q_a box. An orange arrow from Q_a feeds back to Q_dn, labeled 'denoise critic loss'. The right panel is a line plot of average task success against training compute, as a percent of the baseline's FLOPs. An orange FASTER curve with a shaded band rises well above the gray dashed EXPO baseline. A double-headed arrow marks '3.1× fewer FLOPs' at 90% success. Orange highlights ours throughout.",
+ "caption": "Left: Overview of FASTER. Instead of denoising all N candidates and selecting the best action post-hoc (best-of- N), FASTER learns a denoise critic Qdn that scores action samples during denoising, often directly on the initial noise itself. Right: Performance of FASTER compared with baseline averaged across tasks for π0.5. The FLOPs are normalized on the x-axis against the amount of FLOPs needed for the baseline to converge.",
+ "caption_source": "pdf",
+ "abstract": "Some of the most performant reinforcement learning algorithms today can be prohibitively expensive as they use test-time scaling methods such as sampling multiple action candidates and selecting the best one. In this work, we propose FASTER, a method for getting the benefits of sampling-based test-time scaling of diffusion-based policies without the computational cost by tracing the performance gain of action samples back to earlier in the denoising process. Our key insight is that we can model the denoising of multiple action candidates and selecting the best one as a Markov Decision Process (MDP) where the goal is to progressively filter action candidates before denoising is complete. With this MDP, we can learn a policy and value function in the denoising space that predicts the downstream value of action candidates in the denoising process and filters them while maximizing returns. The result is a method that is lightweight and can be plugged into existing generative RL algorithms. Across challenging long-horizon manipulation tasks in online and batch-online RL, FASTER consistently improves the underlying policies and achieves the best overall performance among the compared methods. Applied to a pretrained VLA, FASTER achieves the same performance while substantially reducing training and inference compute requirements. Code is available at https://github.com/alexanderswerdlow/faster .",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=q3wZBBqRAC",
+  "arxiv": "https://arxiv.org/abs/2604.19730",
+  "pdf": "https://arxiv.org/pdf/2604.19730",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/149442",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-7542.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-7542.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.7
+}

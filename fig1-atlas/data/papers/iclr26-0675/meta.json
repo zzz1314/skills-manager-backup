@@ -1,0 +1,54 @@
+{
+ "id": "iclr26-0675",
+ "title": "Attributing Response to Context: A Jensen–Shannon Divergence Driven Mechanistic Study of Context Attribution in Retrieval-Augmented Generation",
+ "authors": [
+  "Ruizhe Li",
+  "CHEN CHEN",
+  "Yuchen Hu",
+  "Yanjun Gao",
+  "Xi Wang",
+  "Emine Yilmaz"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Social Aspects->Accountability, Transparency and Interpretability",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "Measure how much each context segment shifts the response distribution by ablating it and scoring divergence, then reuse the same score on internal model components.",
+ "layout": "5 labeled panels (a-e); left half stacks context ablation, LLM inference and JSD ranking top to bottom, right half shows layer-wise transformer diagrams feeding a ranking box, with a legend at the bottom",
+ "tags": [
+  "context-attribution",
+  "ablation",
+  "jensen-shannon-divergence",
+  "rag",
+  "mechanistic-interpretability",
+  "attention-heads",
+  "training-free"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy",
+  "text-heavy"
+ ],
+ "description": "The figure is split by a vertical dashed line. The left half shows panels (a)–(c). Panel (a) shows a grey context box (a Wikipedia-style passage about a shipbuilding company) plus a query, which goes into a Qwen .generate() box. Panel (b) repeats the context three times with one sentence blocked out by a green rectangle each time, and each copy goes into a Qwen .infer() box. These feed into a generated response line. Panel (c) shows stacked, colored probability-distribution histograms, a JSD score step, and a ranking of the top context sentences. The right half, headed 'Applying JSD-based metric to internal components of RAGs', is panel (d). It shows two columns of stacked transformer layers, one for full context and one for the ablated context. Purple and green attention-head and MLP icons connect through curved arrows to the labels 'JSD for Attention Heads' and 'JSD for MLP'. Panel (e) lists the ranked top attention heads and MLPs. A legend sits at the bottom.",
+ "caption": "This framework demonstrates how our ARC-JSD works: (a) a RAG LLM PLM(·) first generates response R conditioned on full context C and query Q input; (b) By ablating single context sentence once a time, we can calculate probability distribution of the same response R conditioned on the ablated context CABLATE(ci) and query Q; (c) We further calculate JSD scores about probability distribution of the same response R conditioned on full context and ablated context, and locate the most relevant context sentence supporting R with the highest JSD score. Then, we apply JSD-based metric to internal components of RAGs: (d) For each attention head or MLP output at each layer, we calculate probability distribution of the same response R conditioned on the same query Q with full context C and ablated context CABLATE(ctop-1) by removing top relevant context sentence based on § 4.1; (e) We can further locate top-N relevant attention heads or MLPs which contribute the context attribution by ranking the collected JSD scores with a descending order.",
+ "caption_source": "pdf",
+ "abstract": "Retrieval-Augmented Generation (RAG) leverages large language models (LLMs) combined with external contexts to enhance the accuracy and reliability of generated responses. However, reliably attributing generated content to specific context segments, context attribution, remains challenging due to the computationally intensive nature of current methods, which often require extensive fine-tuning or human annotation. In this work, we introduce a novel Jensen-Shannon Divergence driven method to Attribute Response to Context (ARC-JSD), enabling efficient and accurate identification of essential context sentences without additional fine-tuning, gradient-calculation or surrogate modelling. Evaluations on a wide range of RAG benchmarks, such as TyDi QA, Hotpot QA, and Musique, using instruction-tuned LLMs in different scales demonstrate superior accuracy and significant computational efficiency improvements compared to the previous surrogate-based method. Furthermore, our mechanistic analysis reveals specific attention heads and multilayer perceptron (MLP) layers responsible for context attribution, providing valuable insights into the internal workings of RAG models and how they affect RAG behaviours. Our code is available at https://github.com/ruizheliUOA/ARC_JSD.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=7bHjHAOXH9",
+  "arxiv": "https://arxiv.org/abs/2505.16415",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/ed67dff7cb96e7e86c4d91c0d5db49bb-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/ed67dff7cb96e7e86c4d91c0d5db49bb-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10011284",
+  "code": "https://github.com/ruizheliUOA/ARC_JSD"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/iclr26-0675.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/iclr26-0675.webp",
+ "figure_page": 2,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.9
+}

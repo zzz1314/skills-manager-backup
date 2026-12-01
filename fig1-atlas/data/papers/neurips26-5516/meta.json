@@ -1,0 +1,47 @@
+{
+ "id": "neurips26-5516",
+ "title": "MissPath-FM: Flow Matching with Structured Priors for Partially Observed Time Series",
+ "authors": [
+  "Genpei Zhang"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Generative Models and Autoencoders",
+ "role": "pipeline",
+ "role2": "prior-vs-ours",
+ "claim": "Redesigning the source prior, probability path, and velocity learning in sequence concentrates generative transport on uncertain entries rather than known ones.",
+ "layout": "3 green module boxes left-to-right, input and output ends, loss at bottom",
+ "tags": [
+  "flow-matching",
+  "structured-prior",
+  "time-series",
+  "imputation",
+  "pipeline"
+ ],
+ "style": [
+  "colorful",
+  "math-heavy",
+  "icon-heavy"
+ ],
+ "description": "A multi-stage diagram of the method. On the left, an Input block shows a T=48 by D grid of blue and orange cells next to a black-and-white mask grid, with c = (x^obs, m, δ). Arrows lead to three rounded green modules. Module (1) Structured Source Prior shows two small time-series sketches with confidence bands, an interpolation prior and a GP posterior prior, each with its z0 distribution formula. Module (2) Missingness-Aware Path plots a blue observed curve (s=2) rising above a red missing line (s=1), with the α(t;s) formula. Module (3) Learned Velocity Field compares two arrow grids, a dense Gaussian-prior baseline and a sparse structured-prior grid where only the missing entries have arrows. An ODE integration arrow leads to the Completed Time Series output. A training objective equation runs along the bottom.",
+ "caption": "Overview of MissPath-FM. (1) A structured source prior initializes z0 close to the observed signal. (2) A missingness-aware path (sobs > smiss) locks in observed entries early. (3) A contextconditioned Transformer predicts the velocity; at inference, z0 is integrated with 20 Euler steps and observed entries are restored.",
+ "caption_source": "pdf",
+ "abstract": "Flow matching has emerged as a powerful alternative to diffusion models for generative modeling, but standard conditional flow matching is fundamentally misaligned with partially observed time series: starting from an uninformed Gaussian source forces the model to transport even already-observed entries from noise to the target, wasting capacity on trivially known regions. We propose MissPath-FM, a partial-observation-aware flow matching framework that redesigns the source prior and probability path for incomplete time series. MissPath-FM employs structured source priors (interpolation priors and Gaussian process posterior priors) to initialize the flow close to the observed signal, paired with a missingness-aware smooth path that allocates transport asymmetrically between observed and missing regions. We evaluate systematically across four datasets, four missingness mechanisms (MCAR, block, MNAR, irregular), two missing ratios, and three sequence lengths (T in {24, 48, 96}), totaling 48 settings against eight baselines. MissPath-FM wins 29 of 32 settings at T=48 and 45 of 48 overall (93.8%). Our ablations reveal a regime-dependent design hierarchy in which no single component suffices: under random missingness the source prior yields a large initial gain, but under structured block missingness it can fail entirely and the learned flow becomes indispensable; the missingness-aware path contributes a further 12%-26% across all regimes. Mechanistically, structured priors shorten observed-region transport by up to 15x, concentrating the velocity field on genuinely uncertain entries. Project page: https://zgp110.github.io/misspath-fm/",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=buaI29jMAk",
+  "arxiv": "https://arxiv.org/abs/2610.17715",
+  "pdf": "https://arxiv.org/pdf/2610.17715",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/151234",
+  "code": "https://zgp110.github.io/misspath-fm/"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-5516.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-5516.webp",
+ "figure_page": 2,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.9
+}

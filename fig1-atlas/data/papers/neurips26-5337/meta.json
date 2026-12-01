@@ -1,0 +1,48 @@
+{
+ "id": "neurips26-5337",
+ "title": "MoTo: Mixture of Tokenizers Towards Fair Multilingual Language Modeling",
+ "authors": [
+  "Gül Sena Altıntaş",
+  "Colin Raffel"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "spotlight",
+ "track": "main",
+ "topic": "Applications->Language, Speech and Dialog",
+ "role": "pipeline",
+ "role2": "overview-framework",
+ "claim": "Modular per-language tokenizers merge into one shared vocabulary, and a language-ID router selects the tokenizer for each input.",
+ "layout": "2 panels, left vocabulary construction, right top-to-bottom pipeline, purple routing highlight",
+ "tags": [
+  "modular-tokenization",
+  "multilingual",
+  "vocabulary-merging",
+  "routing",
+  "language-modeling"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy",
+  "text-heavy"
+ ],
+ "description": "The figure has two panels separated by a vertical line. The left panel, titled Cross-Lingual Superset Vocabulary Construction, stacks three rounded boxes: English (purple), Chinese (red) and Turkish (teal). Each box shows how the words 'peace', 'barış' and '和平' are split into color-coded token chips. Native words are single tokens. Non-native words break into fragments or grey byte tokens such as 0xE5. Grey arrows run from the chips into a grey Superset V_S box on the right of the panel, where shared tokens are merged into one entry. The right panel, titled Mixture-of-Tokenizers Pipeline, is a vertical flow. An English input goes to Lang ID, which routes to English, Turkish, ... or Chinese. The selected path is a bold purple arrow and the inactive paths are faint. The flow continues through SS embedding, a dark Transformer (LLaMA 3.2) block and SS unembedding. It routes again and ends at next-token prediction.",
+ "caption": "Left: Superset Vocabulary construction. Language-specific subword tokenizers are trained on their corresponding corpus. Words native to that language tend to be represented with fewer tokens, while non-native words fall back to coarser subwords or byte-level tokens. The superset vocabulary VS is constructed by taking the union of all tokenizer vocabularies, assigning shared tokens a single global index, with |VS| ≤P",
+ "caption_source": "pdf",
+ "abstract": "Large language models rely on a single tokenizer that is chosen at training time and fixed thereafter. Most tokenizers are trained on English-dominant corpora, making them under-serve morphologically rich and non-Latin-script languages, where they can produce fragmented representations, longer sequence lengths, and reduced information density during training. We propose Mixture of Tokenizers MoTo, a modular tokenization framework that trains dedicated per-language BPE tokenizers and composes them into a unified superset vocabulary, where tokens shared across languages are deduplicated into a common ID space. Each tokenizer maintains its own normalization policy, pre-tokenization rules, and vocabulary budget. Despite allocating significantly fewer entries to English, MoTo retains English performance while delivering consistent gains across 18 out of 21 typologically diverse languages spanning six scripts, with improvements most pronounced on morphologically complex and non-Latin-script languages that are systematically underserved by English-dominant tokenizer design. Our results suggest that modular subword tokenization is a practical and extensible alternative to monolithic tokenization for multilingual parity.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=avjeUhPuC6",
+  "arxiv": "https://arxiv.org/abs/2611.11027",
+  "pdf": "https://arxiv.org/pdf/2611.11027",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/151404",
+  "code": "https://gsaltintas.github.io/moto"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-5337.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-5337.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.8
+}

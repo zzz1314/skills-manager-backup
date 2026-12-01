@@ -1,0 +1,52 @@
+{
+ "id": "icml26-4950",
+ "title": "NanoSpec: Accelerating Speculative Decoding using Minimalist In-Context Vocabularies",
+ "authors": [
+  "Zhiyang Chen",
+  "Daliang Xu",
+  "Yinyuan Zhang",
+  "Chenghua Wang",
+  "Mengwei Xu",
+  "Yun Ma"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Large Language Models",
+ "role": "analysis-finding",
+ "role2": "teaser-result",
+ "claim": "Static pruning leaves a gap between ideal and achieved speed because coverage collapses at small sizes; a dynamic minimal set closes it.",
+ "layout": "2 panels, side by side; dual-axis plot left, multi-line coverage plot right with stars",
+ "tags": [
+  "vocabulary-pruning",
+  "speculative-decoding",
+  "motivation-analysis",
+  "efficiency",
+  "dynamic-selection"
+ ],
+ "style": [
+  "plot",
+  "colorful",
+  "minimal"
+ ],
+ "description": "Two line-plot panels share the x-axis, draft vocabulary size, from 512 to 32768. Panel (a) plots end-to-end speed in tokens/s. A grey oracle-speed line stays high at about 370. A green actual-speed line climbs steeply from 216 to 346.5 as vocabulary grows. Shading marks the performance gap between the two lines. Light blue bars on a secondary axis show accept length. A purple NanoSpec star sits near the oracle line at 365.1. Panel (b) shows ground-truth coverage in percent for seven domains (Conv., Summ., Math, Code, MT, QA, RAG) as dashed pastel lines that rise slowly with vocabulary size. A cluster of NanoSpec stars at about 3k reaches 73–97% coverage, well above the dashed lines. The eye goes first to the purple stars and the gap between the grey and green lines.",
+ "caption": "Motivation analysis using Llama-3.1-8B. (a) The untapped potential in static vocabulary pruning. While theoretical acceleration exists for smaller vocabularies (oracle speed), actual speed drops rapidly due to reduced draft acceptance rates. Our target is to bridge this gap. (b) Vocabulary coverage analysis across diverse domains. Static method (dashed lines) requires large vocabularies for high coverage. Our approach (NanoSpec, stars) achieves superior coverage with minimalist dynamic vocabulary (maximum of 3k tokens).",
+ "caption_source": "pdf",
+ "abstract": "The massive vocabulary sizes of large language models, often exceeding 100k tokens, impose a computational bottleneck on the final linear projection layer during speculative decoding. Existing vocabulary pruning solutions rely on static or coarsely-grained sub-vocabularies that necessitate large active sizes ($\\sim$30k) to maintain draft quality. We propose NanoSpec, a novel training-free approach that breaks this trade-off by dynamically constructing a minimalist, context-aware active vocabulary for each generation step. Leveraging the inherent temporal locality of language generation, NanoSpec achieves high coverage while slashing the average vocabulary size by over $40\\times$ (to $<$3k tokens) without requiring any auxiliary trained parameters. To realize the theoretical benefits of such high sparsity on modern hardware, we introduce a system-algorithm co-design that overcomes the inefficiencies of sparse memory access through asynchronous gathering and GPU-resident state management. As a complementary plug-and-play module, NanoSpec cuts draft time by an average of 51.6\\%, delivering a $1.17$-$1.29\\times$ end-to-end speedup over the state-of-the-art speculative decoding methods EAGLE-2 and EAGLE-3 across 7 tasks and outperforming complex training-based pruning baselines.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=karVCJgZDo",
+  "arxiv": "https://arxiv.org/abs/2605.26444",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/chen26fm/chen26fm.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/chen26fm.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/62025",
+  "code": null
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 2,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.6
+}

@@ -1,0 +1,50 @@
+{
+ "id": "icml26-0109",
+ "title": "LUCID: Attention with Preconditioned Representations",
+ "authors": [
+  "Sai Surya Duvvuri",
+  "Nirmal Patel",
+  "Nilesh Gupta",
+  "Inderjit Dhillon"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Attention Mechanisms",
+ "role": "prior-vs-ours",
+ "role2": "pipeline",
+ "claim": "Standard softmax attention suffers from entropy tradeoffs and correlated-key noise; a key-decorrelating preconditioner sharpens retrieval at no extra complexity.",
+ "layout": "3 dashed panels: large top challenge panel, bottom-left fix, bottom-right formula",
+ "tags": [
+  "attention",
+  "preconditioning",
+  "long-context",
+  "failure-mode",
+  "retrieval"
+ ],
+ "style": [
+  "plot",
+  "math-heavy",
+  "colorful"
+ ],
+ "description": "Three dashed-outline panels. The top panel, 'Challenges with Softmax', has a vertical Entropy axis. Three bar-chart rows run from high entropy (uniform gray bars, representation collapse) through a green dashed 'operating zone' (a blue needle bar among gray noise) to low entropy (one tall blue bar with pink bars that receive vanishing gradients). On the right, a line plot shows condition number κ rising with sequence length from 512 to 16K. The bottom-left panel, 'Preconditioning helps retrieval', shows noisy attention bars becoming sharp needle bars after the preconditioner P, with the RKHS feature-map matrix formula for P above an arrow. The bottom-right panel, 'Applying Preconditioner', shows block-matrix diagrams: a red softmax attention block times a purple exp preconditioner block, inverted and multiplied by V. Colors are blue for needles, gray for irrelevant tokens, red and purple for the causal mask.",
+ "caption": "Top: Challenges with softmax attention. The attention entropy must lie in a narrow operating zone—high entropy leads to uniform aggregation and representation collapse, while low entropy causes vanishing gradients. Even within this zone, correlated keys create attention noise that hinders retrieval of relevant tokens (needles) from irrelevant context. The condition number κ(tril(exp(KK⊤))) grows with sequence length, indicating increasing key correlation. Bottom: LUCID addresses this by constructing a preconditioner P = (M ◦exp(KK⊤))−1 that decorrelates keys in RKHS, sharpening attention on relevant tokens. The resulting attention mechanism (right) combines standard attention weights with the preconditioner using causal masking. The P −1V computation is performed efficiently via torch.linalg.solve_triangular (cuBLAS TRSM kernel), exploiting the lower-triangular structure of P..",
+ "caption_source": "pdf",
+ "abstract": "Softmax-based dot-product attention is a cornerstone of Transformer architectures, enabling remarkable capabilities such as in-context learning. However, as context lengths increase, a fundamental limitation of the softmax function emerges: it tends to diffuse probability mass to irrelevant tokens degrading performance in long-sequence scenarios. Furthermore, attempts to sharpen focus by lowering softmax temperature hinder learnability due to vanishing gradients. We introduce LUCID Attention, an architectural modification that applies a preconditioner to the attention probabilities. This preconditioner, derived from exponentiated key-key similarities, minimizes overlap between the keys in a Reproducing Kernel Hilbert Space, thus allowing the query to focus on important keys among large number of keys accurately with same computational complexity as standard attention. Additionally, LUCID's preconditioning-based approach to retrieval bypasses the need for low temperature and the learnability problems associated with it. We validate our approach by training ~1 billion parameter language models evaluated on up to 128K tokens. Our results demonstrate significant gains on long-context retrieval tasks, specifically retrieval tasks from BABILong, RULER, SCROLLS and LongBench. For instance, LUCID achieves up to 18% improvement in BABILong and 14% improvement in RULER multi-needle performance compared to standard attention.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=10ePjaPxvc",
+  "arxiv": "https://arxiv.org/abs/2602.10410",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/duvvuri26a/duvvuri26a.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/duvvuri26a.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/66721",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/icml26-0109.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/icml26-0109.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.5
+}

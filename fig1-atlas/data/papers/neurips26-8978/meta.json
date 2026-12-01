@@ -1,0 +1,48 @@
+{
+ "id": "neurips26-8978",
+ "title": "RABBiT: Rapidly adaptive BOLD foundation model via brain-tuning for accurate zero-shot and few-shot prediction of speech-elicited responses in the brain",
+ "authors": [
+  "Omer Moussa",
+  "Mariya Toneva"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Applications->Neuroscience, Cognitive Science",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "A query-based cross-attention encoder maps speech features to per-region latents, decoded as shared plus individual-specific components and trained against measured responses.",
+ "layout": "2 stacked panels: (a) attention detail left-to-right, (b) full pipeline with decomposition inset",
+ "tags": [
+  "cross-attention",
+  "foundation-model",
+  "parameter-efficient-tuning",
+  "shared-vs-individual",
+  "encoder-architecture"
+ ],
+ "style": [
+  "icon-heavy",
+  "math-heavy",
+  "colorful"
+ ],
+ "description": "Panel (a) zooms into a cross-attention block. ROI queries (A1, STG/STS, IFG, Angular, vis-higher) are stacked at upper left. Audio goes through a dark Speech Model to a row of token boxes x1...xT, and positional encoding is added to them. The tokens feed W_Q, W_K and W_V projection circles inside a dashed box. Equations show q = W_Q q, scaled dot-product, softmax, attention weights shown as a purple heatmap strip, and z_i = Σ α v. Output per-ROI latents z1...zn are stacked at right, with matching colors. Panel (b) is a left-to-right pipeline: audio, a frozen Speech Model with LoRA, tokens per TR, a Temporal Brain Transformer, then per-ROI latents. Below, an SID inset multiplies shared and idiosyncratic coefficients by brain templates, adds the two parts, and compares the predicted brain with the measured brain through an MSE plus correlation loss. Color-coded boxes in blue, red and purple mark the components.",
+ "caption": "RABBiT architecture. (a) The cross-attention readout: learnable ROI queries attend to speech output tokens with temporally positioned keys, producing regional latents zi that feed into prediction heads. (b) Training pipeline: Audio is encoded by a speech model into a temporal token sequence; the cross-attention transformer routes those tokens to ROI latents; the per-ROI latent passes through our SID decomposition (learnable shared + per-subject idiosyncratic components) to form the predicted fMRI response; the loss is applied between predicted and measured fMRI (the whole pipeline has ∼12.9M trainable parameters total).",
+ "caption_source": "pdf",
+ "abstract": "Language understanding in the brain is context-dependent, varying across experimental stimuli and individuals, which makes it difficult to build computational models that generalize across both. This calls for a foundation model of language-evoked brain activity that can capture shared structure while adapting efficiently to new participants and inputs. We introduce RABBiT (Rapidly Adaptive BOLD foundation model via BraIn-Tuning), a compact audio-to-fMRI encoder designed for accurate zero- and few-shot prediction. A comprehensive evaluation on 324 participants across multiple unseen fMRI datasets shows that RABBiT enables accurate zero-shot prediction of fMRI responses to natural speech across auditory and language-selective regions, surpassing the SOTA foundation model for fMRI and predictions based on group averages. With as little as 10 minutes of participant-specific data, RABBiT further improves performance via parameter-efficient tuning, substantially outperforming per-participant linear models. RABBiT's performance is driven by two key innovations: (1) learned region-specific attention, and (2) a decomposition of brain responses into shared and subject-specific components, combined with a brain-tuned speech backbone. In addition to supporting strong predictive accuracy, the structured, region-specific representations that RABBiT learns enable interpretability. By eliminating the need for extensive per-participant data and model fitting, RABBiT enables scalable population-level analyses of language in the human brain. We make the code available at https://github.com/bridge-ai-neuro/rabbit.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=zqBwrok09Z",
+  "arxiv": "https://arxiv.org/abs/2607.05171",
+  "pdf": "https://arxiv.org/pdf/2607.05171",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/148160",
+  "code": "https://bridge-ai-neuro.github.io/rabbit/"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-8978.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-8978.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.93
+}

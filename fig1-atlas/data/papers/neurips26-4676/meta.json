@@ -1,0 +1,51 @@
+{
+ "id": "neurips26-4676",
+ "title": "On Reparameterizing the Score Function",
+ "authors": [
+  "Mohammad Hossein Amani",
+  "Leonardo Bocchieri",
+  "Maxime Peyrard",
+  "Clement Hongler",
+  "Robert West"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Reinforcement Learning->Everything Else",
+ "role": "analysis-finding",
+ "role2": "teaser-result",
+ "claim": "The variance-reduction benefit of the corrected estimator grows with horizon and temperature, while the baseline's variance grows and the corrected one stays flat.",
+ "layout": "3 line-plot panels, left-to-right, shared horizon x-axis, shaded confidence bands",
+ "tags": [
+  "variance-reduction",
+  "control-variate",
+  "policy-gradient",
+  "scaling-with-horizon",
+  "diagnostics"
+ ],
+ "style": [
+  "plot",
+  "colorful",
+  "minimal"
+ ],
+ "description": "Three side-by-side line plots share the x-axis, horizon N, from about 3 to 20. The left panel, 'OHR variance reduction', plots variance reduction ratio for temperatures 1.0 (blue circles), 2.0 (green squares) and 3.0 (red triangles). All three curves rise with N, and the highest temperature rises most, to about 5.4. Shaded bands show uncertainty, and a dotted line marks a ratio of 1. The center panel, 'Gradient variance (τ=3.0)', plots Tr(Var) for PG (blue), which climbs from about 1.9 to 3.0, and for OHR (green), which stays flat near 0.5. The right panel, 'Correction diagnostics', shows alpha-star (purple) flat near 1.1 and the cosine between the PG gradient and the correction (orange, dashed) fluctuating between -0.5 and -0.9. The eye goes first to the red rising curve on the left.",
+ "caption": "Embedding-based HR (V = 8, de = 16). Left: variance reduction ratio grows with horizon N and temperature τ. Center: PG variance (blue) grows with N while OHR variance (green) remains flat. Right: α∗",
+ "caption_source": "pdf",
+ "abstract": "Policy gradients for autoregressive sequence models differentiate each token's log-probability while holding the conditioning history fixed. This discards information about how earlier decisions shape later conditional distributions, creating a credit-assignment bottleneck when rewards are sparse. We introduce History-Reparameterized (HR) policy gradients, which replace the frozen prefix in the score function with a differentiable reparameterized or relaxed history, allowing gradients of downstream log-probabilities to propagate backward through the generated trajectory. The resulting history-pathwise term is generally biased when added directly, so we derive Optimal HR (OHR), a centered control-variate estimator with a closed-form coefficient that minimizes the trace of the gradient variance at the population level. The variance reduction is governed by temporal structure in the policy dynamics: random or weakly structured policies provide little benefit, while policies with learned sequential dependencies yield informative history-pathwise corrections. For discrete tokens, the choice of relaxation is crucial: embedding-level relaxation yields substantial variance reduction that grows with horizon, whereas straight-through Gumbel-Softmax yields essentially none in our diagnostics. We validate the method on a Gaussian linear Markov model, a sparse-reward T-maze with a recurrent policy, and an autoregressive Transformer model for small Traveling Salesman Problem (TSP) instances.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=WGc94WFesu",
+  "arxiv": "https://arxiv.org/abs/2610.24188",
+  "pdf": "https://arxiv.org/pdf/2610.24188",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/151999",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+ "img": "cc-by-nc-sa",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-4676.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-4676.webp",
+ "figure_page": 7,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.7
+}

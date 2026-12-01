@@ -1,0 +1,50 @@
+{
+ "id": "iclr26-0212",
+ "title": "Fantastic Pretraining Optimizers and Where to Find Them",
+ "authors": [
+  "Kaiyue Wen",
+  "David Hall",
+  "Tengyu Ma",
+  "Percy Liang"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": null,
+ "role": "analysis-finding",
+ "role2": "teaser-result",
+ "claim": "Baselines are under-tuned and fixed hyperparameters mislead; reported speedups shrink with scale, while matrix-based methods consistently beat scalar-based ones.",
+ "layout": "2x2 grid of line plots, each with a callout box",
+ "tags": [
+  "optimizers",
+  "benchmarking",
+  "hyperparameter-tuning",
+  "scaling",
+  "speedup-decay"
+ ],
+ "style": [
+  "plot",
+  "colorful",
+  "minimal"
+ ],
+ "description": "A 2x2 grid of matplotlib line plots, each with a boxed text callout stating its takeaway. Top left plots loss against step for 130M models. A brown under-tuned AdamW curve ends at 10000 steps, while the tuned AdamW, Nesterov AdamW and Mars curves reach the same loss at about 5000 steps. A horizontal black arrow between them is labelled 'Tuning LR of AdamW leads to 2x speedup'. Top right plots loss against weight decay for Lion (green) and AdamW (red). A star and arrow mark the Lion optimum at wd≈0.6, far from AdamW's optimum near 0.1. Bottom left plots speedup relative to AdamW against model size from 130M to 1.2B. Muon and Soap fall from about 1.4 to 1.1, NAdamW stays lower, and AdamW is a flat dashed line at 1.0. Bottom right plots loss against Chinchilla ratio (1 to 8) for 520M models, with solid matrix-based curves below dashed scalar-based ones. Colored lines and the callouts draw the eye first.",
+ "caption": "Top Left: The commonly used AdamW baseline for optimizer design is under-tuned. Up to a 2× speedup is achievable by tuning a single hyperparameter (learning rate) in the GPT-3 recipe Brown et al. [2020] for a 100M model (adopted in Liu et al. [2024a], Wen et al. [2024], Yuan et al. [2025], Liang et al. [2025], Wang et al. [2025]), highlighting the importance of proper hyperparameter optimization. Top Right: Fixing hyperparameters across optimizers does not guarantee fair comparison. Shared hyperparameters such as learning rate and weight decay are commonly set to a constant in previous studies. However, even conceptually similar optimizers may correspond to very different optimal hyperparameters. Bottom Left: Speedup decays with model size. While some optimizers show high (1.3-1.4×) speedup over AdamW on models under 1B parameters, the speedup decays with model size to only 1.1× for 1.2B parameters. Bottom Right: Matrix-based optimizers consistently outperform scalar-based optimizers. The loss curves for three scalar-based optimizers (AdamW, Nesterov AdamW, Mars) and three matrix-based optimizers (Kron, Soap, Muon) trained with different Chinchilla ratios of data are shown. Matrix-based optimizers achieve a consistent speedup over scalar-based optimizers. Furthermore, the three matrix-based optimizers converge to a similar loss in an overtrained setting.",
+ "caption_source": "pdf",
+ "abstract": "AdamW has long been the dominant optimizer in language model pretraining, despite numerous claims that alternative optimizers offer 1.4 to 2x speedup. We posit that two methodological shortcomings have obscured fair comparisons and hindered practical adoption: (i) unequal hyperparameter tuning and (ii) limited or misleading evaluation setups. To address these two issues, we conduct a systematic study of ten deep learning optimizers across four model scales (0.1B-1.2B parameters) and data-to-model ratios (1-8x the Chinchilla optimum). We find that fair and informative comparisons require rigorous hyperparameter tuning and evaluations across a range of model scales and data-to-model ratios, performed at the end of training. First, optimal hyperparameters for one optimizer may be suboptimal for another, making blind hyperparameter transfer unfair. Second, the actual speedup of many proposed optimizers over well-tuned baselines is lower than claimed and decreases with model size to only 1.1x for 1.2B parameter models. Thirdly, comparing intermediate checkpoints before reaching the target training budgets can be misleading, as rankings between two optimizers can flip during training due to learning rate decay. Through our thorough investigation, we find that all the fastest optimizers such as Muon and Soap, use matrices as preconditioners -- multiplying gradients with matrices rather than entry-wise scalars. However, the speedup of matrix-based optimizers is inversely proportional to model scale, decreasing from 1.4x over AdamW for 0.1B parameter models to merely 1.1x for 1.2B parameter models.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=2J51qUZ0iG",
+  "arxiv": "https://arxiv.org/abs/2509.02046",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/ea4f0a6ad7088c9b93f22d74c0c9e8c2-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/ea4f0a6ad7088c9b93f22d74c0c9e8c2-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10011758",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/iclr26-0212.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/iclr26-0212.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.8
+}

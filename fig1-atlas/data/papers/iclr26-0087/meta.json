@@ -1,0 +1,52 @@
+{
+ "id": "iclr26-0087",
+ "title": "Draft-based Approximate Inference for LLMs",
+ "authors": [
+  "Kevin Galim",
+  "Ethan Ewer",
+  "Wonjun Kang",
+  "Minjae Lee",
+  "Hyung Koo",
+  "Kangwook Lee"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Attention Mechanisms",
+ "role": "prior-vs-ours",
+ "role2": "teaser-result",
+ "claim": "Prior methods estimate importance from inputs alone; adding approximate lookahead from a small draft model approaches oracle accuracy and beats baselines.",
+ "layout": "2 panels, left diagram then right line plot, dashed arrows linking colored boxes",
+ "tags": [
+  "lookahead",
+  "draft-model",
+  "kv-cache-compression",
+  "efficiency",
+  "importance-estimation"
+ ],
+ "style": [
+  "colorful",
+  "plot",
+  "minimal"
+ ],
+ "description": "Panel (a) is a block diagram of the proposed framework. An input token strip feeds a Target Model, which produces an output strip. Three colored boxes mark ways to estimate input importance, shown as a grayscale strip. A pink 'Current approach' box uses the inputs. A blue 'Oracle' box uses the true outputs. A teal 'Ours' box contains a Draft Model that produces an approximate output, linked to the true output by a dotted '≈' line. Dashed arrows from each box point to the importance strip. Panel (b) is a line plot of RULER score against sequence length from 4k to 64k. The teal SpecKV line sits on top. Gray lines for LAQ++, H2O, SnapKV and PyramidKV fall below it. Solid lines mark lookahead and dotted lines mark no lookahead.",
+ "caption": "(a) Overview of our Draft-based Approximate Inference framework for input token importance estimation in comparison with current approaches and the oracle approach. Prior methods use input tokens to estimate input token importance. Our approach incorporates draft model predictions of future output tokens, yielding more accurate importance estimates. This better aligns with the hypothetical oracle setting, where the true output is known and influential tokens can be precisely identified. (b) On RULER with Llama-3-70B (Grattafiori et al., 2024), lookahead-based methods (LAQ++ (Wang et al., 2025), SpecKV) significantly outperform non-lookahead approaches (H2O (Zhang et al., 2023), SnapKV (Li et al., 2024), PyramidKV (Cai et al., 2024b)), with our proposed SpecKV achieving the best overall downstream score.",
+ "caption_source": "pdf",
+ "abstract": "Optimizing inference for long-context large language models (LLMs) is increasingly important due to the quadratic compute and linear memory cost of Transformers. Existing approximate inference methods, including key-value (KV) cache dropping, sparse attention, and prompt compression, typically rely on coarse predictions of token or KV pair importance. We unify and extend recent work by introducing a framework for approximate LLM inference that leverages small draft models to more accurately predict token and KV pair importance. We provide novel theoretical and empirical analyses justifying lookahead-based importance estimation techniques. Within this framework, we present: (i) SpecKV, the first method to use lookahead with a small draft model to enable precise KV cache dropping; (ii) SpecPC, which leverages draft model attention activations to identify and discard less important prompt tokens; and (iii) SpecKV-PC, a cascaded compression strategy combining both techniques. Extensive experiments on long-context benchmarks demonstrate that our methods consistently achieve higher accuracy than existing baselines while retaining the same efficiency gains in memory usage, latency, and throughput.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=0vbYakkECY",
+  "arxiv": "https://arxiv.org/abs/2506.08373",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/28b3dc0970fa4624a63278a4268de997-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/28b3dc0970fa4624a63278a4268de997-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10011888",
+  "code": "https://github.com/furiosa-ai/draft-based-approx-llm"
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.6
+}

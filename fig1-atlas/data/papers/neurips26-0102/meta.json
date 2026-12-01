@@ -1,0 +1,48 @@
+{
+ "id": "neurips26-0102",
+ "title": "Scalable Derivative Gaussian Processes via Exact Gradient Reduction",
+ "authors": [
+  "Hyunseok Seung",
+  "Matthias Katzfuss"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Probabilistic Methods->Gaussian Processes",
+ "role": "concept",
+ "role2": "teaser-result",
+ "claim": "Only the gradient component inside the target-centered subspace matters for conditioning, so a reduced gradient keeps accuracy while cost stays flat.",
+ "layout": "2 columns: geometric diagram left; density plot above cost plot right",
+ "tags": [
+  "gaussian-process",
+  "dimension-reduction",
+  "scalability",
+  "geometric-intuition",
+  "vecchia-approximation"
+ ],
+ "style": [
+  "math-heavy",
+  "colorful",
+  "plot"
+ ],
+ "description": "The left panel is a geometric sketch. A tilted light-blue plane represents the subspace spanned by differences between the target input x* and its chosen neighbors. The teal target node sits at the center and is joined by thin lines to five white-filled neighbor circles. Gray circles scattered outside the plane are other inputs. At one neighbor x_j, an orange arrow g_j in R^d points out of the plane. A dashed projection line and a right-angle mark connect it to a shorter red arrow q_j in R^m lying in the plane. A legend at the top left explains the colors, and a bold sentence above states the principle. The right column has two stacked panels. The top panel shows the Vecchia approximation equation above two overlaid bell-curve densities, one orange with red dots and one blue. The bottom panel, titled Computational Cost, plots a steeply rising blue curve for the naive derivative GP against a flat red line for TERA.",
+ "caption": "For predicting y∗at input x∗∈Rd from observations y ∈Rn and gradients g ∈Rnd, TERA uses a Vecchia approximation to reduce the conditioning to a subset of m nearest neighbors: p(y∗|y, g) ≈p(y∗|yc, gc). Further, within each Vecchia conditional factor, TERA replaces the full local gradient gc ∈Rmd by target-specific reduced gradients qc ∈Rm2 formed from its directional derivatives along the target-centered input differences. For stationary kernels, this preserves the full-gradient conditional density, leaving the Vecchia approximation as the only gap relative to exact derivative GP inference. TERA is highly scalable with respect to d and n.",
+ "caption_source": "pdf",
+ "abstract": "Gradient observations can substantially improve Gaussian process (GP) surrogates, particularly in high-dimensional settings where function evaluations are expensive. However, exact inference with $n$ function values and $n$ full gradients in $d$ dimensions scales cubically in the joint state size, imposing an intractable $\\mathcal{O}(n^3 d^3)$ computational bottleneck. We introduce TERA, a highly scalable derivative GP method based on target-specific exact gradient reduction. We prove that for stationary kernels, the gradient components orthogonal to the directions connecting the target and conditioning points are conditionally independent of the target function value; consequently, the exact conditional density is fully characterized by at most $m^2$ directional derivatives once a conditioning set of size $m$ is specified. By using these reduced, dimension-free conditionals as local factors in a Vecchia approximation, TERA effectively decouples $n$ and $d$ from the dense matrix inversion. This reduces the per-target evaluation cost to $\\mathcal{O}(dm^2 + m^6)$ time and $\\mathcal{O}(dm^2 + m^4)$ memory, leaving the underlying derivative GP model mathematically unchanged. Empirical evaluations demonstrate that TERA achieves state-of-the-art predictive accuracy while operating orders of magnitude faster than standard derivative GPs. Crucially, both computation time and peak GPU memory remain essentially flat with respect to $d$, enabling highly scalable inference in high-dimensional spaces.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=0mN2CCr29C",
+  "arxiv": "https://arxiv.org/abs/2606.02909",
+  "pdf": "https://arxiv.org/pdf/2606.02909",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/156058",
+  "code": "https://github.com/hseung88/tera"
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.5
+}

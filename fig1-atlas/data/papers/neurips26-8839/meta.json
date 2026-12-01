@@ -1,0 +1,51 @@
+{
+ "id": "neurips26-8839",
+ "title": "IRIS: Interpolative Rényi Iterative Self-play for Large Language Model Fine-Tuning",
+ "authors": [
+  "Wenjie Liao",
+  "Like Wu",
+  "Liangjie Zhao",
+  "Shihui Xu",
+  "Shigeru Fujimura"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Applications->Language, Speech and Dialog",
+ "role": "prior-vs-ours",
+ "role2": "pipeline",
+ "claim": "Existing methods each commit to one fixed divergence regime; ours unifies them under one adjustable parameter that adapts across training stages.",
+ "layout": "3 panels, left-to-right, flowcharts with colored backgrounds and icons",
+ "tags": [
+  "self-play",
+  "unification",
+  "adaptive-schedule",
+  "divergence",
+  "fine-tuning"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy",
+  "math-heavy"
+ ],
+ "description": "Three side-by-side rounded panels with peach, green and lavender backgrounds. Panel (a) shows the standard self-play loop: an LLM opponent produces a synthetic response, human data gives a real response, and both feed a contrastive objective. That objective trains the main-player LLM, and dashed arrows loop back for the next iteration. It is captioned 'Fixed KL divergence'. Panel (b) has three vertical columns for KL-based, JS-based and chi-squared-based improvements. Each column has an icon, a short chain of steps, and a document box naming methods such as T-SPIN, SPACE and SPIF. It is captioned 'Suboptimal divergence in various stages'. Panel (c) starts with a Rényi self-play box D_alpha. A double-headed arrow runs from alpha→1 (KL) through alpha≈JS to alpha=2 (chi-squared). It continues to an adaptive alpha_t schedule with a small decay plot, then to an importance-weights formula box. It is captioned 'Optimal divergence at every training stage'.",
+ "caption": "Overview of self-play fine-tuning paradigms: (a) the standard framework trains πθt+1 to distinguish human from synthetic responses via a contrastive objective under a fixed KL divergence; (b) existing improvements adopt KL-based, JS-based, or χ2-based objectives, each suboptimal outside its preferred training regime; (c) IRIS places these methods within a Rényi-based perspective, with an adaptive schedule αt that interpolates among corresponding divergence regimes during training.",
+ "caption_source": "pdf",
+ "abstract": "Self-play fine-tuning enables large language models to improve beyond supervised fine-tuning without additional human annotations by contrasting annotated responses with self-generated ones. Many existing methods rely on a fixed divergence regime. SPIN is closely related to a KL-based regime, SPACE to a Jensen-Shannon-style objective via noise contrastive estimation, and SPIF to $Ï^2$-regularized self-play. Since these divergences exhibit different strengths depending on the distributional gap between model and target, no single choice appears to provide favorable learning dynamics across training stages. We propose IRIS (Interpolative RÃ©nyi Iterative Self-play), a RÃ©nyi-based self-play fine-tuning framework with a continuously adjustable objective. IRIS decomposes into two independent tilted risk terms over annotated and synthetic data, with exponential importance weights controlled by the order parameter $Î±$. We show that several self-play objectives can be interpreted as limiting or representative regimes at particular values of $Î±$, providing a unified theoretical perspective on these methods. An adaptive order schedule further adjusts $Î±$ to the distributional gap, shifting from sharper importance weighting early in training to smoother refinement near convergence. Theoretically, we establish the fixed-point property of IRIS and analyze how $Î±$ controls gradient concentration. Experiments on Zephyr-7B and Qwen2.5-3B across ten benchmarks show that IRIS improves upon baselines, reaching 44.57\\% average score with gains across iterations. In our setting, IRIS with only 26$k$ annotated samples surpasses standard supervised fine-tuning trained on the full 200$k$ dataset.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=yx017YEEPx",
+  "arxiv": "https://arxiv.org/abs/2604.20933",
+  "pdf": "https://arxiv.org/pdf/2604.20933",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/148291",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-8839.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-8839.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.6
+}

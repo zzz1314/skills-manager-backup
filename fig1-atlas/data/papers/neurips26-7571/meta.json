@@ -1,0 +1,51 @@
+{
+ "id": "neurips26-7571",
+ "title": "BiLoCo: Binary Low-Rank Corrections for Post-Training Quantization",
+ "authors": [
+  "David Jin",
+  "Beshr IslamBouli",
+  "Tarushii Goel",
+  "Han Guo",
+  "Yoon Kim"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Everything Else",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "A single fused operation runs a low-precision main computation and a cheap binary correction on separate hardware units, then merges them.",
+ "layout": "1 panel, left-to-right, two parallel colored lanes merging at a plus node",
+ "tags": [
+  "fused-kernel",
+  "quantization",
+  "low-rank-correction",
+  "hardware-efficiency",
+  "parallel-execution"
+ ],
+ "style": [
+  "colorful",
+  "math-heavy",
+  "minimal"
+ ],
+ "description": "A block diagram reads left to right. Input x (BF16) on the left splits into two parallel lanes. The top lane sits in a light red box labeled TENSOR CORES. It takes FP4(x) as activation and FP4(R) as weight, feeds both into a bold red FP4 GEMM block, and outputs y_tensor in FP32. The bottom lane sits in a light blue box labeled CUDA CORES. Three dark blue blocks run in sequence: xV signed reduction, scale by alpha, and zU^T signed expansion. They are fed from below by gray input boxes (V as right sign bits, alpha as BF16 coefficients, U as left sign bits). The lane outputs y_cuda in FP32. Both lane outputs go to a dark circular plus node, labeled 'added in the GEMM epilogue', which produces y (BF16) on the right. Solid red and blue blocks draw the eye first.",
+ "caption": "BiLoCo inference for performing y = xR + xV U ⊤. A native-FP4 residual GEMM on tensor cores runs alongside a signed add/subtract correction on CUDA cores. correction on tensor cores, the same units that run the FP4 GEMM. The challenge then, is to find a correction format whose arithmetic naturally fits the CUDA-core slot.",
+ "caption_source": "pdf",
+ "abstract": "Post-training quantization (PTQ) to FP4 has emerged as a key technique for reducing large language model inference cost, especially on Blackwell GPUs, which offer native FP4 tensor core support. Direct PTQ to FP4, however, still leaves a noticeable accuracy gap. Recent work on SVDQuant mitigates the errors introduced through FP4 quantization for diffusion models by adding high-precision low-rank corrections obtained via SVD. However, this high-precision low-rank correction requires many bits per rank, and it runs on the same tensor cores as the main FP4 GEMM. We introduce BiLoCo, a low-rank correction method whose left and right factors are stored as binary ${\\{\\pm 1\\}}$ sign vectors rather than as BF16 numbers. The signed format uses $16{\\times}$ less storage per rank-one component, and since the correction now consists of additions/subtractions, this can be run on CUDA cores concurrently with the FP4 tensor-core GEMM. On 4B--72B LLMs, BiLoCo matches or improves memory-matched SVDQuant for PTQ. We implement BiLoCo on B300 as a fused single kernel, where the FP4 GEMM runs on tensor cores, the bit-packed correction on the CUDA cores of the same launch, and the two are combined in the GEMM epilogue. With batch size $1$, the fused kernel is at most $11\\%$ slower than the FP4-only GEMM for every rank up to $512$. At rank $128$, it is at most $20\\%$ slower up to batch size $8$.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=qC1Ogzw65q",
+  "arxiv": "https://arxiv.org/abs/2610.32243",
+  "pdf": "https://arxiv.org/pdf/2610.32243",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/149418",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-7571.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-7571.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.93
+}

@@ -1,0 +1,50 @@
+{
+ "id": "neurips26-7268",
+ "title": "Knowing What is Missing: Efficient Conversational Memory via Explicit Evidence-Gap Tracking",
+ "authors": [
+  "Xingbo Du",
+  "Loka Li",
+  "Duzhen Zhang",
+  "Leonard Song",
+  "Le Song"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Applications->Language, Speech and Dialog",
+ "role": "prior-vs-ours",
+ "role2": "problem-setup",
+ "claim": "Dumping all context or single-shot retrieval gives wrong answers; iteratively tracking evidence and gaps reaches the correct answer with compact context.",
+ "layout": "3 columns, left-to-right; stacked baselines at left, step-by-step trace right",
+ "tags": [
+  "conversational-memory",
+  "retrieval",
+  "iterative-reasoning",
+  "evidence-tracking",
+  "efficiency"
+ ],
+ "style": [
+  "text-heavy",
+  "colorful"
+ ],
+ "description": "A three-column worked example of one question: how many months passed between Andrew adopting Toby and Buddy. The top-left box shows the query. Beneath it are two stacked baseline boxes. Full-Context retrieves all memories and gives a wrong answer, 'Six months', highlighted in salmon with a red X and the note 'Heavy Context reduces LLM's performance'. Retrieve-then-Answer shows two memory snippets and a wrong answer, 'About 4 months', with a red X. The middle and right columns show the proposed method, MemR³, in two parts. They list Acts 0-3 as Retrieve, Retrieve, Reflect and Answer. Evidence and Gaps are highlighted in green, actions in blue, and omitted text appears in gray brackets. The trace ends with the correct answer, '3 months', and a green checkmark. Salmon marks failure and green marks success, so the eye goes first to the colored highlights.",
+ "caption": "Illustration of three memory-usage paradigms. In this example, Full-Context exposes the LLM to many distractors, while Retrieve-then-Answer retrieves relevant snippets but still miscalculates. In contrast, MemR3 iteratively retrieves and reflects using an explicit evidence-gap tracker (Acts 0-3). By absorbing information and discarding raw texts, it refines the query and produces the correct answer (3 months) without unbounded context expansion.",
+ "caption_source": "pdf",
+ "abstract": "Long-term conversational memory poses a fundamental system challenge for LLM agents: reasoning over all past interactions improves coverage but incurs prohibitive token costs and noise, while retrieval-based methods are efficient yet often fail on multi-hop and temporal questions. Existing multi-step retrievers partially address this gap, but typically operate over an ever-growing textual history, causing context expansion and noise accumulation across iterations. We propose MemR$^3$, a backend-agnostic closed-loop controller that reformulates conversational memory retrieval as explicit stateful decision-making. At each iteration, MemR$^3$ maintains an evidence-gap state consisting of grounded information (evidence) and unresolved information requirements (gaps), and uses this state to route among three actions: retrieve, reflect, and answer. Newly retrieved snippets are incorporated into the state and then masked from subsequent prompts, so the model conditions on a compact summary of progress rather than the full retrieval history. This design turns multi-step memory retrieval into a bounded, inspectable control process whose query-time context scales with the state instead of raw accumulated text. Experiments on LongMemEval$_s$ show that MemR$^3$ surpasses implicit multi-step retrieval baselines and often approaches or exceeds full-context prompting while retrieving only 1%-5% of the full conversation tokens on long conversations. On LoCoMo, MemR$^3$ consistently improves over its underlying RAG- and Zep-based memory backbones. These results suggest that explicit evidence-gap tracking is an effective abstraction for token-efficient conversational memory.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=o9MB6dPOa4",
+  "arxiv": "https://arxiv.org/abs/2512.20237",
+  "pdf": "https://arxiv.org/pdf/2512.20237",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/149691",
+  "code": "https://github.com/mbzuai-ai4bio/memr3"
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.6
+}

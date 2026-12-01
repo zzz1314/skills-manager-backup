@@ -1,0 +1,49 @@
+{
+ "id": "neurips26-0791",
+ "title": "UDT: Reconciling U-Nets and Diffusion Transformers with Data-Adaptive Token Reduction",
+ "authors": [
+  "Junno Yun",
+  "Yasar Utku Alcalar",
+  "Mehmet Akcakaya"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "spotlight",
+ "track": "main",
+ "topic": "Deep Learning->Generative Models and Autoencoders",
+ "role": "teaser-result",
+ "role2": "pipeline",
+ "claim": "Our architecture reduces and restores token count adaptively, and this design converges far faster than strong baselines.",
+ "layout": "2 panels: architecture diagram left, convergence plot right, block legends below",
+ "tags": [
+  "token-merging",
+  "u-net",
+  "diffusion-transformer",
+  "convergence-speed",
+  "efficiency"
+ ],
+ "style": [
+  "colorful",
+  "plot",
+  "icon-heavy"
+ ],
+ "description": "Two panels. Panel (a), on the left, shows the UDT architecture. Noised latent, timestep and label inputs pass through patchify and embed layers into a stack of colored token bars. Rows of colored bars shrink from size (T, D) to (T-r, D) to (N_merge, D). They then grow back to (T, D) through an unmerge path. Dashed skip connections go to concat plus linear projection nodes. Below, three block diagrams show a standard transformer block (black arrow), a block with token merge (blue arrow) and a block with token unmerge (red arrow). Panel (b), on the right, is a line plot of FID-50K against training epoch. The blue SiT-XL curve sits well above the green SiT-XL+REPA curve and the pink and purple UDT curves. An annotation reads '≈ 40× / 25× / 20× faster' next to a dotted arrow. The eye goes first to the colorful token stacks and then to the steep curve gap.",
+ "caption": "(a) Architecture of the proposed method UDT. It preserves the token hidden dimension (D) while gradually reducing and restoring the token sequence length via data-adaptive token merging and unmerging. (b) FID vs. Epoch on XL models for ImageNet 256×256 without classifier-free guidance. UDT (our baseline, marked in light pink) and UDT+ (baseline + advanced techniques, marked in pink), achieve 7.7 FID at 80 epochs and 7.0 FID at 60 epochs, without additional regularization or VAE modification, outperforming SiT-XL’s 7.9 FID at 1400 epochs. Our method with REPA achieves 7.6 FID at just 40 epochs, converging significantly faster than the SiT baseline and REPA.",
+ "caption_source": "pdf",
+ "abstract": "Diffusion Transformers (DiTs) have emerged as a core architecture in generative modeling due to their scalability and adaptability to multimodal tasks. DiTs comprise isotropic transformer blocks, and learn representations progressively across depth, where the denoising objective drives later layers to focus on fine-detail reconstruction. This results in degraded representation quality and an imbalanced encoder-decoder behavior. Prior approaches such as representation alignment (REPA) mitigate this by encouraging stronger early representations via training regularization. Alternatively, U-Net-style DiT architectures introduce explicit multi-scale encoder-decoder structures for improved convergence. But they build on standard U-Net wisdom via learnable operators for spatial downsampling, which are not well-suited to transformer architectures, introducing inefficiencies and compatibility issues with components such as cross-attention and representation regularization. In this work, we propose UDT, a U-Net diffusion transformer that combines the representation power of DiTs with the encoding-decoding benefits of U-Nets, through data-adaptive token merging for downsampling and upsampling, while preserving the DiT token dimension. Our baseline UDT architecture outperforms existing U-Net DiTs and achieves performance comparable to REPA across all model sizes. Furthermore, using architectural optimization and REPA, UDT outperforms SiT's 7.9 FID at 1400 epochs (w/o CFG) within 40 epochs (~ 40x faster convergence) for XL model size on 256x256 ImageNet. Finally, it achieves strong image generation performance with CFG, reaching FID of 1.38 (320 epochs) with SD-VAE and 1.35 (500 epochs) with VA-VAE, providing a new backbone for DiTs with strong empirical benefits. Code is available at https://github.com/JN-Yun/UDT",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=5aiycPi3Qu",
+  "arxiv": "https://arxiv.org/abs/2608.01298",
+  "pdf": "https://arxiv.org/pdf/2608.01298",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/155440",
+  "code": "https://udt-dit.github.io/"
+ },
+ "license": "http://creativecommons.org/licenses/by-nc-nd/4.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.55
+}

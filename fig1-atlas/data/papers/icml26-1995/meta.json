@@ -1,0 +1,50 @@
+{
+ "id": "icml26-1995",
+ "title": "Reasoning Cache: Continual Improvement Over Long Horizons via Short-Horizon RL",
+ "authors": [
+  "Ian Wu",
+  "Yuxiao Qu",
+  "Amrith Setlur",
+  "Aviral Kumar"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Large Language Models",
+ "role": "pipeline",
+ "role2": "teaser-result",
+ "claim": "Iteratively summarizing and discarding reasoning traces decouples effective horizon from trace length, enabling continual gains far beyond the training budget.",
+ "layout": "3 panels, left-to-right: decoding chain, training box, results plot at right",
+ "tags": [
+  "iterative-decoding",
+  "summarization",
+  "test-time-scaling",
+  "extrapolation",
+  "reinforcement-learning"
+ ],
+ "style": [
+  "colorful",
+  "plot",
+  "icon-heavy"
+ ],
+ "description": "The left two-thirds is a pipeline diagram in two dashed rounded boxes. The first box, 'RC Decoding', shows a chain of LLM blocks, drawn as gray dashed boxes, left to right. Colored bars mark the data at each step: green for input, blue for reasoning and orange for summary. Dark red curved arrows carry each output into the next step's input. Italic blue labels read generate, summarize, generate, and an ellipsis shows the chain continues. The second box, 'RC Training', samples a summary, feeds it to an LLM, produces several blue rollouts and sends them to RL. At the far right is a line plot of HMMT '25 accuracy against reasoning token budget. A blue RCT-4B + RC curve climbs to about 70%, above a green Base + RC curve. Red dashed lines mark the SOTA 4B reasoning model and the base model, with +5.0 and +30.2 annotations.",
+ "caption": "Left: Illustration of the RC algorithm. RC decoding replaces standard autoregressive decoding at both train and test time. During RC decoding, the LLM generates a reasoning trace, summarizes it, discards the original trace, and conditions subsequent reasoning on this summary. This design decouples the effective reasoning horizon from the length of any single reasoning trace, thus maintaining tractable rollout lengths for outcome-reward RL while also enabling extrapolation at test time. Right: Performance on HMMT 2025 (November) vs. reasoning token budget. Our RC-trained model RCT-4B (blue, trained from Qwen3-4B-Instruct-2507 at 16k train budget) extrapolates to outperform both the base model with RC decoding (green) and the specialized Qwen3-4B-Thinking-2507 reasoning model (evaluated at 256k test tokens).",
+ "caption_source": "pdf",
+ "abstract": "Large Language Models (LLMs) that can continually improve beyond their training budgets are able to solve increasingly difficult problems by adapting at test time, a property we refer to as extrapolation. However, standard reinforcement learning (RL) operates over fixed problem distributions and training budgets, which limits extrapolation amidst distribution shift at test time. To address this, we introduce RC, an iterative decoding algorithm that replaces standard autoregressive decoding during both training and inference. RC exploits an asymmetry between the response generation and summarization capabilities of LLMs to construct reasoning chains that consistently improve across iterations. Models trained to use RC can extrapolate and continually improve over reasoning horizons more than an order of magnitude longer than those seen during training. Empirically, training a 4B model with RC using a 16k-token training budget improves performance on HMMT 2025 from 40% to nearly 70% with 0.5m tokens at test time, outperforming both comparably sized models and many larger reasoning LLMs. Finally, we also show that models trained with RC can more effectively leverage existing scaffolds to further scale test-time performance, due to the improved summary-conditioned generation abilities learned through training.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=IpeH08AJ9P",
+  "arxiv": "https://arxiv.org/abs/2602.03773",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/wu26as/wu26as.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/wu26as.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/64887",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by-sa/4.0/",
+ "img": "cc-by-sa",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/icml26-1995.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/icml26-1995.webp",
+ "figure_page": 0,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.8
+}

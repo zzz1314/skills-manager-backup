@@ -1,0 +1,49 @@
+{
+ "id": "iclr26-4158",
+ "title": "Leveraging Discrete Function Decomposability for Scientific Design",
+ "authors": [
+  "James Bowden",
+  "Sergey Levine",
+  "Jennifer Listgarten"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Applications->Chemistry and Drug Discovery",
+ "role": "pipeline",
+ "role2": "teaser-result",
+ "claim": "Exploiting known decomposable structure lets each variable be weighted by its own local value function, outperforming whole-sample weighting.",
+ "layout": "3 panels: tree and formula top-left, EDA vs method grid right, plot bottom-left",
+ "tags": [
+  "decomposability",
+  "message-passing",
+  "distributional-optimization",
+  "discrete-design",
+  "efficiency"
+ ],
+ "style": [
+  "math-heavy",
+  "colorful",
+  "plot"
+ ],
+ "description": "Panel a, top left, shows a five-node tree with nodes 0 to 4. Each edge is labeled with a pairwise function such as f_{0,1}(x0,x1), and below it the objective f(x) is written as the sum of those terms. Panel b, on the right, contrasts Naive EDA with DADO. In Naive EDA, a single gray f(x) box sends arrows to five whole-sample circles shaded green from dark (more optimal) to light (less optimal). In DADO, a grid of rows Q0 to Q4 weights each variable column separately, with each row sampled from a conditional p_θ distribution. A small inset shows the factorized tree of the search distribution. Panel c, bottom left, is a line plot of f(x) against training iteration with shaded intervals. DADO in red rises well above EDA in blue, and the plot is annotated with a p-value. The eye goes first to the green grid.",
+ "caption": "Key components of DADO. a, DADO requires as input an objective function in its decomposed form, f(x) = C1(ˆx1) + C2(ˆx2), . . . , Cκ(ˆxκ), which corresponds to a junction tree. Here we show a junction tree with nodes of size 1, i.e., a regular tree, for simplicity. Variables with edges interact to directly influence f. Some variables participate in multiple component functions, requiring coordination. b, To update the search distribution at each iteration, naive EDAs weight entire samples, drawn from a joint distribution over all design variables, with f(x). In contrast, DADO leverages the decomposition of f(x) to separately weight sample dimensions for each node. DADO uses message-passing to compute value functions, Qi, accounting for each xi interacting with its descendants. These Qi serve as weights for each part of the search distribution, which is factorized like f. c, Example performance comparison on a synthetic problem with an exact tree decomposition over a discrete design space of size 2050 (D = 20, L = 50). Each method drew 100 samples per iteration. We evaluated these samples with f(x), computing the per-iteration mean and 95% interval. Results shown were averaged over 20 random seeds for the same f (details in Sec. 4). The p-value is from a two-sided paired t-test that the mean at the final iteration is different between methods, over the 20 seeds.",
+ "caption_source": "pdf",
+ "abstract": "In the era of AI-driven science and engineering, we often want to design discrete objects in silico according to user-specified properties. For example, we may wish to design a protein to bind its target, arrange components within a circuit to minimize latency, or find materials with certain properties. Given a property predictive model, in silico design typically involves training a generative model over the design space (e.g., protein sequence space) to concentrate on designs with the desired properties. Distributional optimization$\\unicode{x2013}$which can be formalized as an estimation of distribution algorithm or as reinforcement learning policy optimization$\\unicode{x2013}$finds the generative model that maximizes an objective function in expectation. Optimizing a distribution over discrete-valued designs is in general challenging because of the combinatorial nature of the design space. However, many property predictors in scientific applications are decomposable in the sense that they can be factorized over design variables in a way that could in principle enable more effective optimization. For example, amino acids at a catalytic site of a protein may only loosely interact with amino acids of the rest of the protein to achieve maximal catalytic activity. Current distributional optimization algorithms are unable to make use of such decomposability structure. Herein, we propose and demonstrate use of a new distributional optimization algorithm, Decomposition-Aware Distributional Optimization (DADO), that can leverage any decomposability defined by a junction tree on the design variables, to make optimization more efficient. At its core, DADO employs a soft-factorized \"search distribution\"$\\unicode{x2013}$a learned generative model$\\unicode{x2013}$for efficient navigation of the search space, invoking graph message-passing to coordinate optimization across linked factors.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=lndDn7i8W6",
+  "arxiv": "https://arxiv.org/abs/2511.03032",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/79ab4881aee9d4f2ab458236364c937d-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/79ab4881aee9d4f2ab458236364c937d-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10007646",
+  "code": "https://james-bowden.github.io/dado/"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/iclr26-4158.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/iclr26-4158.webp",
+ "figure_page": 2,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.6
+}

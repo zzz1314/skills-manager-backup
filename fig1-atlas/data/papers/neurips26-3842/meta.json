@@ -1,0 +1,55 @@
+{
+ "id": "neurips26-3842",
+ "title": "ARGUS: Stacked Multi-View Identity Mosaic Injection for Subject-Preserving Video Generation",
+ "authors": [
+  "Zijie Meng",
+  "Jiwen Liu",
+  "Yufei Liu",
+  "Chengzhuo Tong",
+  "Xiaoqiang Liu",
+  "Yuanxing Zhang",
+  "Yulong Xu",
+  "Pengfei Wan"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": null,
+ "role": "pipeline",
+ "role2": null,
+ "claim": "Identity is injected as a stacked multi-view mosaic held as read-only memory, selected by an MLLM and fed to a diffusion transformer.",
+ "layout": "2 panels, left-to-right; MLLM director input stage feeds the SMII injection pipeline",
+ "tags": [
+  "identity-preservation",
+  "video-generation",
+  "reference-conditioning",
+  "diffusion-transformer",
+  "multimodal-llm"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy",
+  "photo/real data",
+  "text-heavy"
+ ],
+ "description": "A two-panel architecture diagram. Panel (a), a lavender block labeled MLLM Director, shows ID inputs (a prompt, first frame, reference video frames and ID images). A Qwen node and CLIP/T5 encoders feed a token-concatenation circle that produces global tokens. Below, selected key frames of the same celebrity are stacked into a 3x3 face mosaic through SMPL+DWPOSE. A legend explains the concatenation symbols and the ASLG shape. Panel (b), on a cream background, shows a frozen Wan VAE producing noise, mask, first-frame, ID-noise and ID latents. These are concatenated, patchified, and given RoPE positions from T-1 down to -n, with the negative positions marking the identity memory. The tokens go into a flame-marked DiT, then an ASLG trapezoid, then an output video filmstrip. Purple dashed boxes mark tokens used for the step and comp loss, and a Drop label marks discarded tokens. Colored arrows connect the stages, and the eye goes first to the photo-rich left inputs and the output film strip.",
+ "caption": "Argus overview. A multimodal large language model (MLLM) Identity Director compiles dynamic identity evidence from reference images/videos. Stacked Multi-View Identity Mosaic Injection (SMII) arranges selected identity observations into a 3×3 stacked mosaic whose cells may become n latent frames after VAE compression, synchronizes the mosaic latent with the current diffusion time, and injects it as negative-time read-only memory tokens. During sampling, Adaptive Self-Likeness Guidance (ASLG) separates text guidance from identity guidance.",
+ "caption_source": "pdf",
+ "abstract": "Subject-preserving video generation is not solved by frontal-face similarity alone: a generated person must remain recognizable across motion, large viewpoint changes, expression shifts, occlusion, scale variation, and conflicts among text, first-frame, and identity references. We argue that the central bottleneck is the point-reference paradigm, which collapses identity into a single static observation entangled with pose, accessories, lighting, background, and camera statistics. We introduce Argus, a Wan-based framework centered on Stacked Multi-View Identity Mosaic Injection (SMII). SMII converts MLLM-selected image/video identity evidence into a 3*3 stacked mosaic, synchronizes the mosaic with the current diffusion time, and injects it as negative-time read-only memory in Wan's native token space. This turns identity from an external clean adapter or a single reference image into a compact dynamic distribution. Around SMII, an MLLM Identity Director selects informative identity moments and resolves condition conflicts, while no-cross-pair counterfactual training, Temporal Identity Annealing, and Adaptive Self-Likeness Guidance improve robustness without paired subject-video supervision. We further release HardID-Celeb, a public-figure identity-stress benchmark, and introduce YawScore and OccScore to probe large-yaw and first-frame-occlusion robustness. Argus achieves state-of-the-art results on OpenS2V-Eval Human-Domain, reaching 64.38 Total Score, 71.86 FaceSim, 51.62 NexusScore, and 79.14 NaturalScore. On HardID-Celeb, Argus obtains 76.80 FaceSim and improves YawScore and OccScore by 12.60 and 15.10 points over the strongest baselines, demonstrating that dynamic identity memory and large-scale counterfactual self-supervision are highly effective for subject-preserving video generation.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=Qlic1VUQ6h",
+  "arxiv": "https://arxiv.org/abs/2606.11670",
+  "pdf": "https://arxiv.org/pdf/2606.11670",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/152732",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-3842.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-3842.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.93
+}

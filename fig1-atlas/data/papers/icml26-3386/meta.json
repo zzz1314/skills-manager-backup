@@ -1,0 +1,49 @@
+{
+ "id": "icml26-3386",
+ "title": "MVR-cache: Optimizing Semantic Caching via Multi-Vector Retrieval and Learned Prompt Segmentation",
+ "authors": [
+  "Ali Noshad",
+  "Zishan Zheng",
+  "Yinjun Wu"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Applications->Everything Else",
+ "role": "problem-setup",
+ "role2": "prior-vs-ours",
+ "claim": "Single-vector similarity retrieves a lookalike whose answer differs; segment-level matching finds the truly reusable entry despite surface mismatch.",
+ "layout": "2 panels, new prompt left and cache right, purple dashed arrows linking segments",
+ "tags": [
+  "semantic-caching",
+  "multi-vector",
+  "segmentation",
+  "failure-case",
+  "retrieval"
+ ],
+ "style": [
+  "text-heavy",
+  "colorful",
+  "screenshot"
+ ],
+ "description": "A motivating example built from real review text. On the left, a blue rounded box holds the new prompt x, an adult crime drama review. Two sentences with positive comments are outlined in purple. On the right, a dashed container represents the cache and holds two orange boxes. The top box is cached prompt x1, an adult crime drama review. The bottom box is cached prompt x2, a children's show review, with purple-outlined segments. Purple dashed curved arrows link the highlighted segments of x to those of x2. A black arrow links x to x1. Red and black score labels compare cosine similarity (0.7) and MaxSim (0.6) for x1 with MaxSim (0.8) and cosine (0.6) for x2. ChatGPT icons give the LLM answers: x gets Yes, x1 gets No, x2 gets Yes. A database icon sits at the bottom. The eye goes first to the red scores and the purple boxes.",
+ "caption": "A motivating example from the SemCacheClassification dataset (Schroeder et al., 2025). Using a single embedding per prompt, a new query x about whether an adult crime drama review is friendly finds its nearest neighbor (x1) via cosine similarity. However, their LLM responses differ, thus causing a cache miss. In contrast, MVR-cache learns to segment prompts, particularly extracting the sentences with positive comments as individual segments (highlighted with purple boxes) for x and its real nearest neighbor, x2. By embedding these segments, the segmentationaware MaxSim score of x2 to x exceeds that of other cached prompts, thus allowing the reuse of the cached response of x2 for a cache hit.",
+ "caption_source": "pdf",
+ "abstract": "To reduce LLM costs and latency, semantic caching systems must accurately identify when a new prompt matches a cached one. Current methods often rely on simplistic similarity measures, which limit their effectiveness. We introduce MVR-cache, a novel semantic caching approach that significantly improves retrieval accuracy by integrating Multi-Vector Retrieval (MVR). MVR-cache is built upon a learnable segmentation model that intelligently splits prompts, enabling fine-grained similarity comparisons via MaxSim. We derive the model's training objective from a rigorous theoretical analysis. This can ensure that optimizing this objective directly maximizes cache hits under strict correctness constraints. To solve the resulting non-differentiable combinatorial optimization problem, we leverage a reinforcement learning-based training strategy with the theoretically grounded objectives as the reward. Experimental results on established benchmarks across diverse tasks confirm that in comparison to the state-of-the-art, MVR-cache consistently increases the cache hit rates by up to 37% while maintaining the same correctness guarantees. MVR-cache is available at https://github.com/PKU-SDS-lab/MVR-Cache",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=WALBUqiamf",
+  "arxiv": "https://arxiv.org/abs/2605.24914",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/noshad26a/noshad26a.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/noshad26a.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/63545",
+  "code": "https://github.com/PKU-SDS-lab/MVR-Cache"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/icml26-3386.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/icml26-3386.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.6
+}

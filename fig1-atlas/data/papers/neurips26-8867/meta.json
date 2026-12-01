@@ -1,0 +1,55 @@
+{
+ "id": "neurips26-8867",
+ "title": "Rethinking Bayesian Optimization for Co-Optimizing LLM Training Configurations",
+ "authors": [
+  "Zhiliang Chen",
+  "Alfred Leong",
+  "Shao Yong Ong",
+  "Apivich Hemachandra",
+  "Gregory Kang Ruey Lau",
+  "Chuan Sheng Foo",
+  "Zhengyuan Liu",
+  "Nancy F Chen",
+  "Bryan Kian Hsiang Low"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Optimization->Optimization and Learning under Uncertainty",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "A loop learns a cheap extrapolating predictor from short trials, then uses it to run surrogate-model search over joint configurations.",
+ "layout": "Cyclic flow with 5 rounded boxes, shaded section regions, colored arrows with labels",
+ "tags": [
+  "bayesian-optimization",
+  "performance-predictor",
+  "multi-fidelity",
+  "scaling-law",
+  "hyperparameter-search"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy",
+  "plot"
+ ],
+ "description": "A cyclic pipeline diagram with five rounded boxes tied together by colored labeled arrows. At top left, a dashed box shows the Joint Configuration as a stacked vector, with a blue data-mixture part (X) and an orange LLM PEFT part (M). A blue 'training' arrow leads to a box of short fine-tuning trials, with accuracy-vs-time curves marked at B_small. Green arrows run through a neural-net 'predictor' icon to a yellow dashed region (Sec. 5.2). There, extrapolated curves end in blue and pink triangles at budget B. Purple 'GP fitting' arrows lead down to a light-blue region (Sec. 5.1). That region shows a Gaussian-process surface approximating the true performance landscape. A 'search' arrow leads to the acquisition surface with a red star. A red 'select' arrow loops back to the joint configuration.",
+ "caption": "JoBS optimally balances budget between learning a performance predictor and running Bayesian optimization iterations.",
+ "caption_source": "pdf",
+ "abstract": "Fine-tuning an LLM to maximize performance on a downstream task requires finding the optimal data and model configuration. This is a black-box optimization problem that Bayesian optimization (BO) addresses by sequentially evaluating training configurations and using observed performance feedback to adaptively guide the search towards better configurations. However, directly applying BO to the joint data-model space suffers from two fundamental challenges: the prohibitive cost of full LLM training at each iteration, and the large number of BO iterations required for effective exploration due to the high problem dimensionality. This paper introduces JoBS, a BO-based approach that co-optimizes data and model configurations without requiring a full training run at every iteration. JoBS allocates an initial portion of the optimization budget to learn a scaling-law-inspired performance predictor that estimates fully trained LLM performance from only a small number of training steps. The remaining budget is then used to run BO with this predictor, eliminating the need for full training runs and enabling JoBS to explore significantly more data and model configurations within the same budget. We analyze JoBS's average regret and derive the optimal budget allocation between predictor learning and BO iterations. Empirically, JoBS outperforms independent data and model optimization methods and existing multi-fidelity BO baselines across a diverse set of downstream tasks. Our code is available at https://github.com/chenzhiliang94/BO-for-LLMs.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=z9znD1Pnfb",
+  "arxiv": "https://arxiv.org/abs/2602.08351",
+  "pdf": "https://arxiv.org/pdf/2602.08351",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/148264",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-8867.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-8867.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.9
+}

@@ -1,0 +1,50 @@
+{
+ "id": "icml26-5134",
+ "title": "AdamO: A Collapse-Suppressed Optimizer for Offline RL",
+ "authors": [
+  "Nan Qiao",
+  "Sheng Yue",
+  "Shuning Wang",
+  "Ju Ren"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Reinforcement Learning->Batch/Offline",
+ "role": "analysis-finding",
+ "role2": "prior-vs-ours",
+ "claim": "Whether the update operator's spectral radius falls below or above one predicts if training converges or diverges into collapse.",
+ "layout": "2 stacked rows of 4 plots, dashed divider, green collapse-boundary line",
+ "tags": [
+  "stability-analysis",
+  "spectral-radius",
+  "collapse",
+  "offline-rl",
+  "training-dynamics"
+ ],
+ "style": [
+  "plot",
+  "colorful",
+  "math-heavy"
+ ],
+ "description": "The figure has two stacked rows separated by a dashed gray line. The top row, in blue, is labeled Good Performance and Convergent, with the condition Re(λ)<0, Im(λ)=0 implying ρ(A(η))<1. It holds four line plots: a normalized score for walker2d that rises and plateaus near 100, a noisy critic loss that stays bounded around 10^1, a noisy real eigenvalue part, and a flat imaginary part at zero. The bottom row, in red, is labeled Poor Performance and Collapse, with the condition Re≥0, Im≥0 implying ρ≥1. Its four plots are for the pen task. The score is erratic and low, the critic loss climbs to about 10^20 and saturates, and the real and imaginary parts decay to zero. A green dashed vertical line at step 120 marks the boundary in each bottom plot. Gray arrows and green annotations point to the line. The eye goes first to the colored header banners.",
+ "caption": "Convergence vs. collapse of critic loss using TD3+BC. Top: On the walker2d-medium-expert task, the update operator satisfies the contraction condition ρ(A(η)) < 1. This suppresses bootstrapping errors, which maintains a convergent critic loss. Bottom: On the pen-human task, the expansive regime ρ(A(η)) > 1 triggers a value explosion (critic loss collapse). The green vertical line highlights the critical boundary state where ρ(A(η)) = 1, leading to collapse stagnation and resulting in poor performance.",
+ "caption_source": "pdf",
+ "abstract": "Offline reinforcement learning (RL) can fail spectacularly when bootstrapped temporal-difference (TD) updates amplify their own errors, driving the critic toward extreme and unusable Q-values. A key counterintuitive insight of this work is that collapse is not only a property of the backup rule or network architecture: optimizer dynamics themselves can directly trigger or suppress instability. From a control-theoretic viewpoint, we model offline TD learning as a feedback system and analyze Adam-based critic updates. This yields a necessary and sufficient condition for stability of the induced local update dynamics: within the regime we analyze, these dynamics are stable if and only if the spectral radius of the corresponding update operator is strictly below one. Further analysis suggests that standard Adam updates can inadvertently distort the parameter geometry, motivating explicit orthogonality constraints to prevent TD error amplification. To this end, we propose AdamO, an Adam-based optimizer with a decoupled orthogonality correction regulated by a strict task-alignment budget. We prove that this design theoretically guarantees worst-case task safety and preserves Adam's continuous-time dissipative dynamics. Empirically, AdamO is broadly compatible with diverse offline RL baselines, improving stability and returns across a broad suite of benchmarks.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=mMlt3tQ7Ot",
+  "arxiv": "https://arxiv.org/abs/2605.01968",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/qiao26j/qiao26j.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/qiao26j.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/61849",
+  "code": "https://jo-nan.github.io/AdamO/"
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 3,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.6
+}

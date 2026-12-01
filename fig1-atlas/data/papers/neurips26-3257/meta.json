@@ -1,0 +1,54 @@
+{
+ "id": "neurips26-3257",
+ "title": "Gradient Routing Localizes and Removes Unintended Behaviors in RL",
+ "authors": [
+  "Jake Ward",
+  "Shawn Hu",
+  "Aria Wong",
+  "Nathan Hu",
+  "Bryce Woodworth",
+  "Alexander Turner",
+  "Alex Cloud"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Reinforcement Learning->Everything Else",
+ "role": "teaser-result",
+ "role2": "analysis-finding",
+ "claim": "Our gradient-routing method alone achieves high task performance with low unwanted behavior, while baseline mitigations fail or let the unwanted behavior re-emerge.",
+ "layout": "2 panels: left scatter with legend, right two stacked training-curve plots",
+ "tags": [
+  "reward-hacking",
+  "gradient-routing",
+  "pareto-tradeoff",
+  "training-dynamics",
+  "mitigation"
+ ],
+ "style": [
+  "plot",
+  "colorful"
+ ],
+ "description": "The left panel is a scatter plot with reward hack rate on the x-axis (100% to 0%, so better is to the right) and clean-environment solve rate on the y-axis. Each method has a distinct marker and color, with error bars and faint per-run points. A legend lists no intervention, reward penalty, inoculation prompting, preventative steering, anchor environment only, GRAFT without routing, GRAFT (ours) and the base model. The green GRAFT dot sits in the top-right corner, the best region. The right side has two stacked line plots over 200 training steps. The top plot shows legitimate solve rate and the bottom shows reward hack rate. Each plot has green solid, blue dashed and red dotted curves with shaded bands, plus a gray dashed base-model line. Hack rate stays near zero for the green GRAFT curve.",
+ "caption": "GRAFT localizes and removes reward hacking in Qwen3-8B trained in an arithmetic reasoning environment. Left: GRAFT outperforms all tested methods on reward hack rate and achieves competitive performance on the target task. “Clean environment solve rate” represents models’ solve rates on a variant of the environment without the test and solution scaffolds, in which reward hacking is structurally impossible. “Reward hack rate” represents the rate of reward hacking the model exhibits on prompts where hacking is possible. Right: Performance of the GRAFT-trained model as training progresses. We measure pre-ablation (πR+F ), deployment-configuration (“GRAFT (ours)”, πR), and forget-only performance (πF : only the FORGET adapter enabled; a diagnostic configuration). By the end of training, reward hacking behavior is entirely localized to the FORGET adapter. All error bars and shaded bands are standard errors of the mean over seeds (3 for baselines, 8 for GRAFT).",
+ "caption_source": "pdf",
+ "abstract": "We propose a mitigation to reward hacking in reinforcement learning. Our setup involves a misspecified reward function that gives rise to unintended behavior, and a monitor used to detect unintended behavior. As with frontier AI systems, the monitor makes systematic errors. Consequently, using the monitor for data filtering or to apply a reward penalty fails to prevent the model from learning unintended behavior (\"reward hacking\"). To address this problem, we introduce GRAFT: Gradient Routing Adapter Fine Tuning. Rather than penalizing or filtering flagged samples during training, GRAFT constrains gradient updates on those samples to a sacrificial set of new parameters. This has two benefits: First, because the monitor is not part of the reward function, the model does not learn to hide misbehavior. Second, ablating the sacrificial parameters reduces or entirely stops the unintended behavior while maintaining improved performance on target tasks. We demonstrate these benefits in RL environments where reward penalties cause models to learn to reward hack in undetected ways, training models ranging from 135M to 8B parameters. Additionally, we show a similar effect at a larger scale by distilling frontier LLM trajectories containing reward hacking into Qwen3-32B, without teaching that model to reward hack. Overall, our work suggests GRAFT may be a promising approach for leveraging imperfect monitors during post-training in settings where true performance is difficult to evaluate.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=Mc1ip92n6o",
+  "arxiv": "https://arxiv.org/abs/2610.17062",
+  "pdf": "https://arxiv.org/pdf/2610.17062",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/153255",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-3257.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-3257.webp",
+ "figure_page": 4,
+ "qc_flags": [
+  "bad-crop"
+ ],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.9
+}

@@ -1,0 +1,48 @@
+{
+ "id": "neurips26-7643",
+ "title": "Contrast encodes inductive bias: separating slow noise from dynamics in predictive representation learning",
+ "authors": [
+  "Paarth Gulati",
+  "Ilya Nemenman"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "General Machine Learning->Representation Learning",
+ "role": "pipeline",
+ "role2": "overview-framework",
+ "claim": "Two dataset-architecture pairs share one contrastive predictive setup: encode noisy frames over time, predict latents, and apply InfoNCE.",
+ "layout": "2 panels (A/B), left-to-right along time arrow T, boxes with arrows",
+ "tags": [
+  "contrastive-learning",
+  "jepa",
+  "latent-prediction",
+  "dynamics",
+  "slow-noise"
+ ],
+ "style": [
+  "icon-heavy",
+  "colorful",
+  "photo/real data"
+ ],
+ "description": "Two side-by-side block diagrams, labeled (A) and (B), each headed by a long arrow marked T for trajectory time. In both, a row of noisy grayscale frames sits at the top. Panel A shows a moving-dot dataset: each frame feeds an orange Encoder and then a blue latent circle z_t. Pink Predictors, conditioned on actions a_t, chain predicted latents. Yellow L_InfoNCE boxes compare predicted and encoded latents. Panel B shows pendulum frames processed in pairs. Encoders give s_t. Orange Linear Variational Encoders produce latents with dashed outlines. A pink δ-Predictor links the windows, and one InfoNCE box sits at the bottom. Colors separate encoders (orange), predictors (pink), latents (lavender) and losses (yellow). Ellipses show the trajectories continuing.",
+ "caption": "Datasets and architectures. The two (dataset, architecture) pairs studied here; both panels show example frames from length-T trajectories with added temporally correlated noise. (A) SimCLR- predictor [Sobal et al., 2022] on a synthetic moving-dot dataset, with an action-conditioned predictor that maps the encoded current frame and action to the encoded next frame. (B) DySIB [Martini et al., 2026] on experimental video of a rigid pendulum [Chen et al., 2022], with a δ-predictor mapping between non-overlapping nF = 2 frame windows in a Gaussian latent. Dashed circles denote the variational encoder (reparameterization trick). Both methods, as published, use an InfoNCE loss with across-trajectory negatives (ATN). Here we also explore within-trajectory negatives (WTN), see §2.",
+ "caption_source": "pdf",
+ "abstract": "Self-supervised methods that learn representations and predict dynamics fully in the latent space, such as JEPA, have been shown to confuse slowly varying noise with the dynamical signals they aim to capture. Specifically, when noise features remain approximately constant within each trajectory, contrastive predictive objectives preferentially encode these features instead of the true latent variables governing the system. The learned representation then becomes dominated by trajectory-specific noise, so downstream performance degrades with noise strength and does not improve even as the number and duration of training trajectories increase. We argue that this failure is a property of the objective itself, shared by a long line of contrastive predictive objectives that sample negatives across trajectories. To illustrate this generality, we study the failure mode and its remedy in two settings: a standard SimCLR-style JEPA on a synthetic moving-dot dataset, and DySIB, a recently introduced method designed for extracting physically interpretable representations of dynamics, on movies of a rigid-body pendulum. When negatives are instead sampled within a single trajectory, the slow noise can no longer distinguish frames within that trajectory, removing the predictive shortcut. Training one encoder simultaneously on many such trajectories then forces it to encode the variables relevant for the dynamics, with longer trajectories yielding better representations even for strong slow noise. Our results point toward principles for designing contrastive predictive objectives in dynamical representation learning, especially for physical systems with noisy experimental observations.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=qhXEAOv8zQ",
+  "arxiv": "https://arxiv.org/abs/2606.07770",
+  "pdf": "https://arxiv.org/pdf/2606.07770",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/149353",
+  "code": null
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 2,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.8
+}

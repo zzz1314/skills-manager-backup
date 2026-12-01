@@ -1,0 +1,52 @@
+{
+ "id": "iclr26-0393",
+ "title": "Flow Matching with Semidiscrete Couplings",
+ "authors": [
+  "Alireza Mousavi-Hosseini",
+  "Stephen Zhang",
+  "Michal Klein",
+  "marco cuturi"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Generative Models and Autoencoders",
+ "role": "prior-vs-ours",
+ "role2": "pipeline",
+ "claim": "Random and batch-matched noise-to-data couplings are arbitrary or unstable; precomputing a semidiscrete dual potential gives stable, cheap assignments for each fresh noise sample.",
+ "layout": "4 panels in one row, left-to-right: I-FM, OT-FM, precompute, train. Shared noise/data scatter motif, with a formula caption under each panel and a grey box around the precompute panel.",
+ "tags": [
+  "optimal-transport",
+  "flow-matching",
+  "semidiscrete",
+  "coupling",
+  "batch-ot",
+  "scalability",
+  "generative-models"
+ ],
+ "style": [
+  "math-heavy",
+  "colorful",
+  "minimal"
+ ],
+ "description": "A wide strip of four panels that reuse the same 2-D picture. A red Gaussian noise blob sits on the left and blue data points form an X shape on the right. Panel 1 (independent matching) shows gray arrows linking noise points to random data points, crossing each other. Panel 2 (batch OT) shows n red noise points joined to n highlighted data points by parallel red arrows, with formulas for x_1..x_n and y_1..y_n. Panel 3, in a grey box, is the precompute step. It shows data points colored by a learned potential g_j on a viridis colorbar, with the min-expectation objective underneath. Panel 4 (train) shows a new noise point inside a Laguerre-cell partition of the noise space, with one arrow to its argmax data point. Red marks noise and blue marks data. The eye goes first to the arrows in panel 1 and the cell tessellation in panel 4.",
+ "caption": "I-FM (left) assigns noise to data purely at random. OT-FM (middle-left) samples batches of n noise and n data points and re-aligns them with an optimal matching permutation σ⋆. These matches are, however, inherently unstable, as n points do not reflect the whole noise distribution nor the dataset. Increasing drastically n can mitigate this issue (Zhang et al., 2025), but at a significant cost. Our method, SD-FM (right), solves these issues in two steps: in a precompute phase, the semidiscrete OT problem (parameterized as a vector of size N, the dataset size) is solved using SGD. At FM train time , each newly sampled noise is assigned to a data point using a maximum inner product search, Laguerre cells (Mérigot, 2011) being illustrated in the plot. Our figure uses no entropic regularization (ε = 0) and a neg-dot-product cost for simplicity, see (2.4) for more generality.",
+ "caption_source": "pdf",
+ "abstract": "Flow models parameterized as time-dependent velocity fields can generate data from noise by integrating an ODE. These models are often trained using flow matching, i.e. by sampling random pairs of noise and target points $(\\mathbf{x}_0,\\mathbf{x}_1)$ and ensuring that the velocity field is aligned, on average, with $\\mathbf{x}_1-\\mathbf{x}_0$ when evaluated along a segment linking $\\mathbf{x}_0$ to $\\mathbf{x}_1$. While these pairs are sampled independently by default, they can also be selected more carefully by matching batches of $n$ noise to $n$ target points using an optimal transport (OT) solver. Although promising in theory, the OT flow matching (OT-FM) approach is not widely used in practice. Zhang et al. (2025) pointed out recently that OT-FM truly starts paying off when the batch size $n$ grows significantly, which only a multi-GPU implementation of the Sinkhorn algorithm can handle. Unfortunately, the costs of running Sinkhorn can quickly balloon, requiring $O(n^2/\\varepsilon^2)$ operations for every $n$ pairs used to fit the velocity field, where $\\varepsilon$ is a regularization parameter that should be typically small to yield better results. To fulfill the theoretical promises of OT-FM, we propose to move away from batch-OT and rely instead on a semidiscrete formulation that leverages the fact that the target dataset distribution is usually of finite size $N$. The SD-OT problem is solved by estimating a dual potential vector using SGD; using that vector, freshly sampled noise vectors at train time can then be matched with data points at the cost of a maximum inner product search (MIPS). Semidiscrete FM (SD-FM) removes the quadratic dependency on $n/\\varepsilon$ that bottlenecks OT-FM. SD-FM beats both FM and OT-FM on all training metrics and inference budget constraints, across multiple datasets, on unconditional/conditional generation, or when using mean-flow models.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=4EGjzT6w80",
+  "arxiv": "https://arxiv.org/abs/2509.25519",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/9a263e235f6d1521d13a8531c7974951-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/9a263e235f6d1521d13a8531c7974951-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10011571",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/iclr26-0393.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/iclr26-0393.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.8
+}

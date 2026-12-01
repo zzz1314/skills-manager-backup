@@ -1,0 +1,56 @@
+{
+ "id": "iclr26-0091",
+ "title": "DPad: Efficient Diffusion Language Models with Suffix Dropout",
+ "authors": [
+  "Xinhua Chen",
+  "Sitao Huang",
+  "Cong Guo",
+  "Chiyue Wei",
+  "Yintao He",
+  "Jianyi Zhang",
+  "Hai Li",
+  "Yiran Chen"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Attention Mechanisms",
+ "role": "prior-vs-ours",
+ "role2": "pipeline",
+ "claim": "Prior decoders attend to all future positions at every step; ours restricts attention to a nearby window and drops distant tokens, cutting redundant computation.",
+ "layout": "3 stacked panels (a) autoregressive, (b) block-wise diffusion, (c) ours, each a step-by-block token grid read top to bottom, shared color legend, callout box at right",
+ "tags": [
+  "diffusion-language-models",
+  "efficiency",
+  "attention-sparsity",
+  "sliding-window",
+  "dropout",
+  "training-free",
+  "inference-acceleration"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy",
+  "minimal"
+ ],
+ "description": "Three stacked panels compare decoding schemes using grids of small rounded squares, one row per decoding step. Panel (a) is an autoregressive LLM: a prompt of orange decoded tokens, and one green token added each step in a staircase. Panel (b) is a block-wise diffusion LLM: prompt, then Blocks 0 to n of gray masked tokens. The current block has green decoding tokens, and a red box marks the suffix that attends to all future tokens. Panel (c) is DPad. It uses the same grid, but blue rounded boxes mark a sliding window. Dashed, empty cells mark dropped distant suffix tokens. A legend sits between the panels: orange is decoded, green is decoding, gray is masked, and dashed is dropout. A callout box at lower right labels the DPad regions Current (detailed), Near (focused) and Far (outlined). Out of Scratchpad: Omitted.",
+ "caption": "Comparison of (a) autoregressive LLMs, (b) block-wise diffusion LLMs, and (c) our DPad. DPad restricts suffix attention via: (i)Sliding Window: fixed-length suffix window; (ii) Distance-decay Dropout: removes distant suffix tokens without computing attention scores.",
+ "caption_source": "pdf",
+ "abstract": "Diffusion-based Large Language Models (dLLMs) parallelize text generation by framing decoding as a denoising process, but suffer from high computational overhead since they predict all future suffix tokens at each step while retaining only a small fraction. We propose Diffusion Scratchpad (DPad), a training-free method that restricts attention to a small set of nearby suffix tokens, preserving fidelity while eliminating redundancy. DPad integrates two strategies: (i) a sliding window, which maintains a fixed-length suffix window, and (ii) distance-decay dropout, which deterministically removes distant suffix tokens before attention computation. This simple design is compatible with existing optimizations such as prefix caching and can be implemented with only a few lines of code. Comprehensive evaluations across multiple benchmarks on LLaDA-1.5 and Dream models demonstrate that DPad delivers up to $\\mathbf{61.4\\times}$ speedup over vanilla dLLMs while maintaining comparable accuracy, highlighting its potential for efficient and scalable long-sequence inference. Our code is available at https://github.com/Crys-Chen/DPad.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=0yOsSMU1eY",
+  "arxiv": "https://arxiv.org/abs/2508.14148",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/5dfd5e960d33adcf3671cf2d06c718ba-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/5dfd5e960d33adcf3671cf2d06c718ba-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10011883",
+  "code": "https://github.com/Crys-Chen/DPad"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/iclr26-0091.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/iclr26-0091.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.8
+}

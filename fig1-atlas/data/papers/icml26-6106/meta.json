@@ -1,0 +1,49 @@
+{
+ "id": "icml26-6106",
+ "title": "SplAttN: Bridging 2D and 3D with Gaussian Soft Splatting and Attention for Point Cloud Completion",
+ "authors": [
+  "Zhaoyang Li",
+  "Zhichao You",
+  "Tianrui Li"
+ ],
+ "venue": "ICML 2026",
+ "tier": "spotlight",
+ "track": "main",
+ "topic": "Applications->Computer Vision",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "A dual-branch encoder fuses soft-splatted visual features with local geometry, then a hierarchical attention decoder refines the output coarse-to-fine.",
+ "layout": "3 colored regions, left-to-right flow, skip connections feeding decoder attention blocks",
+ "tags": [
+  "point-cloud-completion",
+  "multi-modal",
+  "gaussian-splatting",
+  "cross-attention",
+  "coarse-to-fine"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy",
+  "math-heavy"
+ ],
+ "description": "A wide architecture diagram split into three tinted regions. The top-left grey region, GS-Bridge, takes a gray airplane point cloud input. One path goes through a Graph Transformer to produce geometric tokens F_geo, drawn as orange dotted yellow bars. Another path goes through Gaussian Soft Splatting, shown as overlapping red and teal blobs, then a TinyViT Encoder to produce visual features F_vis. A query-key attention matrix with blue heatmap cells follows, then a multiply node, MaxPool and a green global feature F_g. The bottom-left pink Local Encoder uses EdgeConv/FPS, Multi-Head Self-Attention, concatenation and Linear layers to produce F_l. The right green region, the Global-Local Decoder, has two blue blocks. Each block contains Structure Self-Attention and Cross-Attention. Airplane clouds P0, P1 and P2 become denser and turn blue. Black arrows and circled-C concat nodes show the data flow.",
+ "caption": "The overall architecture of our proposed SplAttN. The pipeline consists of two integral stages. (a) Dual-Branch Feature Extraction. The GS-Bridge branch extracts comprehensive global representations by using geometric tokens Fgeo to actively query visual features Fvis derived from Gaussian Soft Splatting. In parallel, the Local Encoder captures topology-aware local details Fl through an EdgeConv module followed by Multi-Head Self-Attention and projection. (b) Global-Local Decoder. This module unifies the generation process. It first predicts a sparse skeleton P0 from the global feature Fg via an MLP, incorporating input priors through the Pin-Merge module. Subsequently, it hierarchically upsamples the point cloud (P0 →P2). As detailed in the decoding block, each upsampling stage integrates Structure Self-Attention to model geometric consistency and Cross-Attention to inject the extracted local features Fl (as K, V) for fine-grained refinement.",
+ "caption_source": "pdf",
+ "abstract": "Although multi-modal learning has advanced point cloud completion, the theoretical mechanisms remain unclear. Recent works attribute success to the connection between modalities, yet we identify that standard hard projection severs this connection: projecting a sparse point cloud onto the image plane yields an extremely sparse support, which hinders visual prior propagation, a failure mode we term Cross-Modal Entropy Collapse. To address this practical limitation, we propose SplAttN, which replaces hard projection with Differentiable Gaussian Splatting to produce a dense, continuous image-plane representation. By reformulating projection as continuous density estimation, SplAttN avoids collapsed sparse support, facilitates gradient flow, and improves cross-modal connection learnability. Extensive experiments show that SplAttN achieves state-of-the-art performance on PCN and ShapeNet-55/34. Crucially, we utilize the real-world KITTI benchmark as a stress test for multi-modal reliance. Counter-factual evaluation reveals that while baselines degenerate into unimodal template retrievers insensitive to visual removal, SplAttN maintains a robust dependency on visual cues, validating that our method establishes an effective cross-modal connection. Code is available at https://github.com/zay002/SplAttN.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=vTp9JToZl9",
+  "arxiv": "https://arxiv.org/abs/2605.01466",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/li26io/li26io.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/li26io.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/60900",
+  "code": "https://github.com/zay002/SplAttN"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/icml26-6106.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/icml26-6106.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.97
+}

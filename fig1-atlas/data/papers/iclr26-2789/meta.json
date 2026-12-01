@@ -1,0 +1,55 @@
+{
+ "id": "iclr26-2789",
+ "title": "DisTaC: Conditioning Task Vectors via Distillation for Robust Model Merging",
+ "authors": [
+  "Kotaro Yoshida",
+  "Yuji Naraki",
+  "Takafumi Horie",
+  "Ryotaro Shimizu",
+  "Ioannis Mitliagkas",
+  "Hiroki Naganuma"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "General Machine Learning->Transfer, Multitask and Meta-learning",
+ "role": "analysis-finding",
+ "role2": null,
+ "claim": "Merged accuracy is robust to shrinking a task vector but collapses when its norm is scaled up, so norm disparities are harmful to merging.",
+ "layout": "1 panel line plot, x-axis scaling coefficient, two dashed vertical reference lines with bold labels, 8-series legend below",
+ "tags": [
+  "model-merging",
+  "task-vectors",
+  "norm-scaling",
+  "robustness",
+  "failure-case",
+  "sensitivity-analysis",
+  "multi-task"
+ ],
+ "style": [
+  "plot",
+  "colorful"
+ ],
+ "description": "A single line chart with eight colored, dot-marked curves, one per vision dataset (Cars, DTD, EuroSAT, GTSRB, MNIST, RESISC45, SVHN, SUN397), listed in a two-row legend below the axes. The x-axis is a task-vector scaling coefficient κ_t from 0 to 3. The y-axis is relative accuracy (%) against the κ=1.0 baseline, from 0 to 120. Two black dashed vertical lines mark κ=0, labeled θ_pre, and κ=1, labeled θ_t. All curves meet at 100% at κ=1. To the left they rise to a plateau near 100–115% at κ≈0.4–0.6 and drop toward 30–90% at κ=0. To the right they fall steeply, to about 0–20% at κ=3. Cars and SUN397 degrade fastest and MNIST and GTSRB slowest. The eye goes first to the crossing curves converging at κ=1 and then to the steep right-hand decline. The figure shows only one plot, not the caption's three-panel bar charts.",
+ "caption": "Failure Cases of Multi-Task Model Merging. All results were obtained using CLIP with a ViT-B-32 backbone on the eight vision tasks. (a) Comparison of normalized accuracy after merging models from different fine-tuning configurations averaged over eight vision tasks. The gray bar represents the conventional setting (a uniform learning rate of $10^{-5}$ with hard labels). The blue bar indicates the result of merging after training just one task with a learning rate (LR) of $10^{-4}$. The yellow bar shows the result when all tasks were trained with label smoothing (LS). Both the blue and yellow configurations show a significant performance degradation compared to the conventional setting. (b) Change in the task vector norm after fine-tuning with different learning rates for the same number of steps across eight vision tasks. The gray bar uses a learning rate of $10^{-5}$, matching the conventional benchmark, while the blue bar uses $10^{-4}$. We observe a 5 to 7-fold difference in the resulting task vector norms. (c) Change in the entropy of the model's predictive probabilities after fine-tuning with or without label smoothing across eight vision tasks. The vertical axis is on a logarithmic scale. Training with label smoothing increases the entropy by three orders of magnitude.",
+ "caption_source": "latex",
+ "abstract": "Model merging has emerged as an efficient and flexible paradigm for multi-task learning, with numerous methods being proposed in recent years. However, these state-of-the-art techniques are typically evaluated on benchmark suites that are highly favorable to model merging, and their robustness in more realistic settings remains largely unexplored. In this work, we first investigate the vulnerabilities of model-merging methods and pinpoint the source-model characteristics that critically underlie them. Specifically, we identify two factors that are particularly harmful to the merging process: (1) disparities in task vector norms, and (2) the low confidence of the source models. To address this issue, we propose DisTaC (Distillation for Task vector Conditioning), a novel method that pre-conditions these problematic task vectors before the merge. DisTaC leverages knowledge distillation to adjust a task vector's norm and increase source-model confidence while preserving its essential task-specific knowledge. Our extensive experiments demonstrate that by pre-conditioning task vectors with DisTaC, state-of-the-art merging techniques can successfully integrate models exhibiting the harmful traits -- where they would otherwise fail -- achieving significant performance gains.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=W70w5JCzdq",
+  "arxiv": "https://arxiv.org/abs/2508.01148",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/c056d6cf7b7108418f2b8c307dfaab02-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/c056d6cf7b7108418f2b8c307dfaab02-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10009077",
+  "code": "https://github.com/katoro8989/DisTaC"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/iclr26-2789.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/iclr26-2789.webp",
+ "figure_page": 7,
+ "qc_flags": [
+  "bad-crop"
+ ],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.55
+}

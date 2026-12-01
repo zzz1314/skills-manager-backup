@@ -1,0 +1,51 @@
+{
+ "id": "neurips26-3555",
+ "title": "When Policies Cannot Be Retrained: A Unified Closed-Form View of Post-Training Steering in Offline Reinforcement Learning",
+ "authors": [
+  "Elias Hossain",
+  "Mohammad J Basher",
+  "Ivan Garibay",
+  "Ozlem Garibay",
+  "Niloofar Yousefi"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Reinforcement Learning->Everything Else",
+ "role": "analysis-finding",
+ "role2": null,
+ "claim": "Two nominally different adaptation rules are algebraically identical, with any rollout differences coming from numerical noise rather than from the policies.",
+ "layout": "2 side-by-side violin plots, left-to-right, dashed reference lines (precision floor, zero)",
+ "tags": [
+  "equivalence",
+  "empirical-verification",
+  "closed-form",
+  "numerical-precision",
+  "violin-plot"
+ ],
+ "style": [
+  "plot",
+  "minimal",
+  "colorful"
+ ],
+ "description": "A title states that PoE(α) is equivalent to KL-Reg(β=α/(1-α)) as deterministic Gaussian policies. The left panel, \"Algebraic equivalence on dataset states\", shows green violins on a log-scale y-axis for the maximum per-state action-mean difference at α = 0.1, 0.3, 0.5, 0.7 and 0.9. Most violins sit near 1e-7 to 1e-6, just above a dashed \"float32 precision floor\" line. The α=0.5 violin collapses to about 1e-10. The right panel, \"Rollout returns agree at matched knobs\", shows blue violins of seed-matched goal-return differences (PoE minus KL-Reg) on a linear axis from about -300 to 100. They center on a dashed zero line. The spread is wide at α=0.1, 0.7 and 0.9, and is essentially zero at α=0.5. The x-axis labels give matched (α, β) pairs. The eye goes first to the green violins and the dashed line.",
+ "caption": "Empirical verification that PoE(α) and KL-Reg(β = α/(1−α)) are the same deterministic Gaussian policy. Left: per-state |µPoE −µKL-Reg| over 5,000 dataset states per α, across four D4RL environments and three deployment goals. Violin scale is logarithmic; the dashed line marks float-32 machine precision. Right: seed-matched rollout goal-weighted-return difference (PoE minus matched KL-Reg) at each matched α, pooled across all 12 environment-by-goal cells. The residual spread away from α = 0.5 is MuJoCo chaotic amplification of float-precision action jitter, not a policy-level difference.",
+ "caption_source": "pdf",
+ "abstract": "Offline reinforcement learning (RL) can learn effective policies from fixed datasets, but deployment objectives may change after training, and in many applications the trained actor cannot be retrained because of data, cost, or governance constraints. We study deployment-time adaptation for frozen offline actors using Product-of-Experts (PoE) composition with a goal-conditioned prior. Our main practical finding is graceful degradation rather than universal performance gain: under degraded or random priors, precision-weighted composition remains anchored to the frozen actor, while additive and prior-only adaptation collapse, and a KL-budget selector often recovers a near-oracle operating point. We also make explicit a closed-form identity in the frozen-actor setting: for diagonal-Gaussian actors and priors, PoE with coefficient alpha yields the same deterministic policy as KL-regularized adaptation with beta = alpha / (1 - alpha), with posterior covariances differing only by a global scalar factor. Empirically, across four D4RL environments (3,900 MuJoCo episodes), we observe a 4/5/3 HELP/FROZEN/HURT split. Extending the analysis to six harder cells and two AntMaze diagnostics reveals an actor-competence ceiling: medium-expert remains HURT in all 9 cells at every tested alpha, while AntMaze with a behavior-cloned frozen actor yields zero success for all composition rules. Overall, PoE and KL-regularized adaptation are best viewed as a single actor-anchored safety mechanism for deployment-time steering.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=OnU82otbDI",
+  "arxiv": "https://arxiv.org/abs/2604.22873",
+  "pdf": "https://arxiv.org/pdf/2604.22873",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/152992",
+  "code": "https://eliashossain001.github.io/poe-steering/"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-3555.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-3555.webp",
+ "figure_page": 5,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.55
+}

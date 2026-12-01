@@ -1,0 +1,51 @@
+{
+ "id": "neurips26-5196",
+ "title": "Towards Scalable Context-Aware Single-Cell Spatial Transcriptomics Prediction from Histology Images",
+ "authors": [
+  "Zijun Gao",
+  "Chunbin Gu",
+  "Jinxi Xiang",
+  "Xiangde Luo",
+  "Pheng-Ann Heng"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Applications->Genetics, Cell Biology, etc",
+ "role": "pipeline",
+ "role2": "prior-vs-ours",
+ "claim": "Prior per-cell cropping and mask-based methods are slow or weakly represented; ours extracts all cell features in one pass with context.",
+ "layout": "4 panels: task and two baselines on top row, workflow below, left-to-right",
+ "tags": [
+  "single-cell",
+  "foundation-model",
+  "grid-sampling",
+  "efficiency",
+  "cross-attention"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy",
+  "photo/real data"
+ ],
+ "description": "The figure has two rows separated by a dashed line. The top row has three small panels. Panel A defines the task: an H&E image with colored cell dots goes through a Predict arrow to a grid of dots shaded from low to high expression. Panel B shows DeepSpot2Cell: N cropped cells (pink, orange, green) each pass through their own PFM trapezoid, are concatenated, then enter a Gene Head. A red label reads 'N cells → N forward'. Panel C shows UNet3+ on a cell-mask image, with a red 'Weak visual representation' label. The bottom row, panel D, is the CELLO workflow in blue rounded boxes: Inputs, then Global Feature Extraction with one PFM pass and a 2D token grid, then Location-Specific Grid Sampling, then Context-Aware Refinement with a radial distance-decay cross-attention diagram, a near/far gradient and a Gaussian curve, then the Gene Head. The eye goes first to the large blue workflow.",
+ "caption": "(A) Task definition: predicting single-cell spatial gene expression from H&E images with cell locations. (B) PFM-based naive cropping methods such as DeepSpot2Cell require N per-cell forward passes and distort local morphology. (C) Cell mask based UNet3+ lacks strong pretrained visual representations. (D) CELLO performs a single PFM forward pass and uses grid sampling to extract initial feature for all cells simultaneously. A context-aware cross-attention module with 2D RoPE and Gaussian distance-decay bias captures local cellular context and cell–cell interactions.",
+ "caption_source": "pdf",
+ "abstract": "Predicting gene expression from H&E-stained histology images offers a scalable alternative to costly spatial transcriptomics, yet most existing methods operate at the spot level, where signals from multiple cells are aggregated and critical cellular heterogeneity is obscured. Extending this paradigm to single-cell resolution is non-trivial. Naively applying pathology foundation models faces a scale mismatch: their patch-level representations mix multiple cells, whereas per-cell cropping or resizing distorts morphology and removes local context. Conversely, segmentation-based models without strong pretrained visual encoders often lack the morphological representation capacity needed for accurate molecular prediction and inherit errors from imperfect cell boundary masks. Here, we present CELLO, an efficient end-to-end framework that performs a single pathology foundation model forward pass per image and uses grid sampling to extract location-specific features for all cells simultaneously. We further introduce a distance-decay cross-attention module that refines each cell representation using spatially biased local morphological context. Using 52 public Xenium-H&E pairs from HEST-1k that span 12 organs and approximately 10 million cells, CELLO improves the average predictive accuracy over the evaluated baselines while reducing the mean whole-slide inference time compared to DeepSpot2Cell, a 14.0x speed-up on average that excludes upstream cell segmentation. Our work establishes a scalable foundation for single-cell gene expression prediction from H&E images.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=ZvH7ZrvJgK",
+  "arxiv": "https://arxiv.org/abs/2609.36429",
+  "pdf": "https://arxiv.org/pdf/2609.36429",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/151537",
+  "code": "https://github.com/zjgao02/CELLO"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-5196.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-5196.webp",
+ "figure_page": 2,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.6
+}

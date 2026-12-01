@@ -1,0 +1,49 @@
+{
+ "id": "iclr26-0663",
+ "title": "Constrained Decoding of Diffusion LLMs with Context-Free Grammars",
+ "authors": [
+  "Niels Mündler",
+  "Jasper Dekoninck",
+  "Martin Vechev"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Optimization->Sampling and Optimization",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "Each proposed token is checked by intersecting the grammar with a regular language of its possible completions, so invalid proposals are rejected and decoding continues only with valid ones.",
+ "layout": "3 columns, left-to-right; inputs feed a boxed propose-check loop, dotted feedback arrow",
+ "tags": [
+  "constrained-decoding",
+  "diffusion-llm",
+  "grammar-constraints",
+  "rejection-sampling",
+  "formal-verification"
+ ],
+ "style": [
+  "colorful",
+  "text-heavy",
+  "minimal"
+ ],
+ "description": "The figure shows a left-to-right decoding step. On the left, three stacked boxes hold the input x (a C++ snippet 'int _ () { return 2 _' with blank infilling slots), the constraint language (blue box with CFG production rules), and the output x'. Blue arrows lead into a large rounded panel that starts with a 'Proposal ~ M(x)' bar. Under it are two parallel columns. The left column shows the proposal 'foo()', a regex version of the text ending in '.*', and an intersection with CFG, which ends in a red X. A red arrow labeled 'Rejected' routes to the right column, which shows the proposal 'foo', its regex, and an intersection with CFG, which ends in a green check. A green arrow then goes to the output box, and a dotted blue arrow loops the output back to the input. The eye goes first to the red X and green check.",
+ "caption": "An overview of our approach. In each step, the input consists of a partial text x with arbitrarily many infilling regions and a context-free grammar (CFG) specifying formal constraints. During decoding, we sample a proposal to insert a token in one of the regions from a model M. Our method then intersects the CFG with the regular language containing all possible completions of the updated input x. If the proposal intersection is empty, the proposal is rejected and a new proposal is sampled. Otherwise, it is accepted and the decoding continues with the updated partial output x′. In the example, the invalid proposal \"foo()\" is rejected and \"foo\" accepted instead.",
+ "caption_source": "pdf",
+ "abstract": "Large language models (LLMs) have shown promising performance across diverse domains. Many practical applications of LLMs, such as code completion and structured data extraction, require adherence to syntactic constraints specified by a formal language. Yet, due to their probabilistic nature, LLM output is not guaranteed to adhere to such formal languages. Prior work has proposed constrained decoding as a means to restrict LLM generation to particular formal languages. However, existing works are not applicable to the emerging paradigm of diffusion LLMs, when used in practical scenarios such as the generation of formally correct C++ or JSON output. In this paper we address this challenge and present the first constrained decoding method for diffusion models, one that can handle formal languages captured by context-free grammars. We begin by reducing constrained decoding to the more general additive infilling problem, which asks whether a partial output can be completed to a valid word in the target language. This problem also naturally subsumes the previously unaddressed multi-region infilling constrained decoding. We then reduce this problem to the task of deciding whether the intersection of the target language and a regular language is empty and present an efficient algorithm to solve it for context-free languages. Empirical results on various applications, such as C++ code infilling and structured data extraction in JSON, demonstrate that our method achieves near-perfect syntactic correctness while consistently preserving or improving functional correctness. Importantly, our efficiency optimizations ensure that the computational overhead remains practical.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=7Sph4KyeYO",
+  "arxiv": "https://arxiv.org/abs/2508.10111",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/a1622fc2f8e37ea5fc696d1c13861c36-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/a1622fc2f8e37ea5fc696d1c13861c36-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10011297",
+  "code": "https://constrained-diffusion.ai/"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/iclr26-0663.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/iclr26-0663.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.93
+}

@@ -1,0 +1,56 @@
+{
+ "id": "icml26-3147",
+ "title": "Learning Self-Interpretation from Interpretability Artifacts: Training Lightweight Adapters on Vector-Label Pairs",
+ "authors": [
+  "Keenan Pepper",
+  "Alex McKenzie",
+  "Florin Pop",
+  "Stijn Servaes",
+  "Martin Leitgab",
+  "Michael Vaiana",
+  "Judd Rosenblatt",
+  "Michael Graziano",
+  "Diogo de Lucena"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Large Language Models",
+ "role": "pipeline",
+ "role2": "prior-vs-ours",
+ "claim": "A tiny trained adapter maps frozen-model activations into an explanation prompt, with only the adapter learning from label loss.",
+ "layout": "1 panel, top-to-bottom flow, dashed purple backprop loop, dashed gray baseline branch",
+ "tags": [
+  "adapter",
+  "frozen-model",
+  "activation-injection",
+  "self-interpretation",
+  "parameter-efficiency"
+ ],
+ "style": [
+  "colorful",
+  "text-heavy",
+  "math-heavy",
+  "icon-heavy"
+ ],
+ "description": "A single wide rounded panel labeled 'Frozen Language Model' at the top left. The top row shows a source prompt as token chips ('Tell me about baseball.' and Llama chat template tokens). The final '\\n\\n' token is highlighted in orange. An orange arrow labeled 'extract h from layer ℓ, subtract mean over all topics' drops into a central orange pill, 'Trained Adapter: f(h)=αh+b' with a 'bias b' tag and 'd+1 params'. A second orange arrow, 'inject f(h) at layer 0', goes down to a diamond placeholder in the target prompt, 'The meaning of \"♦\" is \"baseball, a sport\"'. The label tokens are purple. A dashed purple loop labeled 'backprop gradients through frozen language model' and 'Cross-entropy loss on label tokens' returns to the adapter. On the left, a gray dashed 'Untrained SelfiE: f(h)=αh' branch shows the baseline path to the same placeholder.",
+ "caption": "Training self-interpretation from interpretability artifacts. In this case, the “interpretability artifact” consists of (h, y) pairs where the vector h is a contrastive activation vector from the source prompt about a specific topic, and the label y is one of several synthetic descriptions of that topic. The activation h is extracted from layer ℓat the final token position of the source prompt (the \\n\\n following the chat template’s assistant header). A lightweight adapter transforms h and injects it at layer 0 at the placeholder position of an explanation-seeking target prompt. Cross-entropy loss on the label tokens trains only the dmodel+1 adapter parameters; the language model remains frozen. The case of training on an SAE dataset is similar except that h is an SAE decoder vector and y is a natural language feature label, e.g. from automated interpretability.",
+ "caption_source": "pdf",
+ "abstract": "Self-interpretation methods prompt language models to describe their own internal states, but remain unreliable due to hyperparameter sensitivity. We show that training lightweight adapters on interpretability artifacts, while keeping the LM entirely frozen, yields reliable self-interpretation across tasks and model families. A scalar affine adapter with just $d_\\text{model}+1$ parameters suffices: trained adapters generate sparse autoencoder feature labels that outperform the training labels themselves (70% vs 50% generation scoring at 70B scale), identify topics with 94% recall@1 versus 1% for untrained baselines, and decode bridge entities in multi-hop reasoning that appear in neither prompt nor response, surfacing implicit reasoning without chain-of-thought. The learned bias vector alone accounts for 85% of improvement, and simpler adapters generalize better than more expressive alternatives. Controlling for model knowledge via prompted descriptions, we find self-interpretation gains outpace capability gains from 7B to 72B parameters. Our results demonstrate that self-interpretation improves with scale, without modifying the model being interpreted.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=TrugNgxtey",
+  "arxiv": "https://arxiv.org/abs/2602.10352",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/pepper26a/pepper26a.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/pepper26a.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/63775",
+  "code": "https://ae.studio/research/selfie"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/icml26-3147.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/icml26-3147.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.85
+}

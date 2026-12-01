@@ -1,0 +1,52 @@
+{
+ "id": "iclr26-3014",
+ "title": "Adaptive Rollout Allocation for Online Reinforcement Learning with Verifiable Rewards",
+ "authors": [
+  "Trung Hieu Nguyen",
+  "Bao Nguyen",
+  "Wenao Ma",
+  "Yuzhi Zhao",
+  "Ruifeng She",
+  "Viet Anh Nguyen"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Reinforcement Learning->Deep RL",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "An iterative loop predicts per-item success, allocates a compute budget, samples, then updates beliefs and the model.",
+ "layout": "1 panel, left-to-right inputs into boxed loop, with repeat arrow at right",
+ "tags": [
+  "budget-allocation",
+  "iterative-loop",
+  "bayesian-update",
+  "reinforcement-learning",
+  "sampling-efficiency"
+ ],
+ "style": [
+  "minimal",
+  "colorful",
+  "math-heavy"
+ ],
+ "description": "A single wide flow diagram. On the left, three inputs are stacked: initial success-probability belief m_1, a mini-batch schedule B_1..B_T, and the base model pi_theta1. Arrows lead into a large rounded box holding the per-iteration versions: m_t(B_t), B_t, and the current model pi_theta_t. Inside a smaller grey box, a blue budget-allocation block {n_q} (Section 5.2) points down to a yellow rollouts-generation block G_1..G_|B_t|. From there, arrows go to a posterior update m_{t+1} (Section 5.1) and a gradient update pi_theta_{t+1}. Lightbulb icons mark the two novel modules. A big curved grey arrow on the right is labeled 'Repeat for T iteration'. A final model pi_theta_{T+1} sits at the far right. The boxes use dotted outlines and pastel fills: green for beliefs, orange for batches, blue for allocation, and yellow for rollouts.",
+ "caption": "The process starts with an initial belief over prompt success probabilities. At each step t, a mini-batch Bt is selected, and the belief function mt(·) predicts the success probabilities of the prompts in Bt. A budget allocation module assigns rollout budgets {nq}, rollouts are generated, and the resulting data updates the model and beliefs. Repeated for T steps, this yields a fine-tuned model πθT +1 with improved performance and efficient rollout usage.",
+ "caption_source": "pdf",
+ "abstract": "Sampling efficiency is a key bottleneck in reinforcement learning with verifiable rewards. Existing group-based policy optimization methods, such as GRPO, allocate a fixed number of rollouts for all training prompts. This uniform allocation implicitly treats all prompts as equally informative, and could lead to inefficient computational budget usage and impede training progress. We introduce VIP, a Variance-Informed Predictive allocation strategy that allocates a given rollout budget to the prompts in the incumbent batch to minimize the expected gradient variance of the policy update. At each iteration, VIP uses a lightweight Gaussian process model to predict per-prompt success probabilities based on recent rollouts. These probability predictions are translated into variance estimates, which are then fed into a convex optimization problem to determine the optimal rollout allocations under a hard compute budget constraint. Empirical results show that VIP consistently improves sampling efficiency and achieves higher performance than uniform or heuristic allocation strategies in multiple benchmarks.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=Z5sWYACAop",
+  "arxiv": "https://arxiv.org/abs/2602.01601",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/dc62cd4ec77f3bbec8e6245d0bd91d08-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/dc62cd4ec77f3bbec8e6245d0bd91d08-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10008842",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/iclr26-3014.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/iclr26-3014.webp",
+ "figure_page": 5,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.93
+}

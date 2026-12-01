@@ -1,0 +1,55 @@
+{
+ "id": "neurips26-2320",
+ "title": "GLINT: Sparsely Gated Vision-Language Alignment for Fine-Grained Radiology Representations",
+ "authors": [
+  "Jonggwon Park",
+  "Seongeun Lee",
+  "Junhyun Park",
+  "Hannah Yun",
+  "Hyunwoong Kim",
+  "Sohyun Jeong",
+  "Hyewon Kang",
+  "Byungmu Yoon",
+  "Kyoyun Choi"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Applications->Health",
+ "role": "overview-framework",
+ "role2": "problem-setup",
+ "claim": "Sparse query-specific alignment plus dense feature anchoring yields fine-grained representations, and one recipe transfers across 2D and 3D modalities.",
+ "layout": "3 panels, left-to-right; dashed zoom connecting method panel to capabilities panel",
+ "tags": [
+  "sparse-gating",
+  "vision-language",
+  "medical-imaging",
+  "self-supervised-regularization",
+  "localization"
+ ],
+ "style": [
+  "colorful",
+  "photo/real data",
+  "icon-heavy"
+ ],
+ "description": "Three-panel figure. Panel (a) shows a CT slice and a chest X-ray, each beside a black mask with a small white lesion. Red arrows and report sentences (\"Diffuse patchy ground-glass opacities in both lungs\", \"There is nodule\") show that each sentence describes a small region. Panel (b) sits in a dashed box titled GLINT. Step 1, Sparsely Gated Alignment, runs sentence → sigmoid gate → a focused similarity heatmap on CT, compared with a diffuse, noisy baseline heatmap (\"vs\"). Step 2, Dense Feature Regularization, runs a frozen Teacher encoder → Vision Encoder → PCA-colored patch feature maps. Panel (c) shows 2D X-ray and 3D CT feeding GLINT, which branches to GLINT-CXR and GLINT-CT, with a box listing zero-shot and downstream tasks. Red italic headings pull the eye first.",
+ "caption": "Overview of GLINT. (a) Each report sentence corresponds to a small region. (b) GLINT combines Sparsely Gated Alignment (sigmoid-gated patch weighting) with Dense Feature Regularization (anchoring patches to a frozen SSL teacher). (c) The same recipe applies to 2D CXR and 3D CT.",
+ "caption_source": "pdf",
+ "abstract": "Vision-language models (VLMs) for radiology have emerged as a scalable paradigm by leveraging image-report pairs naturally produced in clinical workflows. However, this pairing reveals a mismatch in scale: each finding occupies only a small region of the image, yet supervision is provided only at the global image-report level. This poses a central challenge: prior approaches spread weight densely across all patches rather than concentrating on the sparse subset relevant to a given query. To address this, we present GLINT (Gated Language-Image alignmeNT), a framework that models this sparse correspondence. On the alignment side, we introduce Sparsely Gated Alignment, a novel architecture in which a sigmoid gate over a separate gate embedding space activates only the patches relevant to each textual query, yielding sparsity. On the representation side, we add Dense Feature Regularization, which anchors the trainable encoder's intermediate features to a frozen self-supervised learning (SSL) teacher, preserving the fine-grained patch features that the gate relies on. The same recipe applies to both 2D chest X-ray (CXR) and 3D chest computed tomography (CT), built with DINOv3 and V-JEPA 2.1, respectively. GLINT enables zero-shot classification, grounding, and segmentation from free-text queries, and to our knowledge is the first to demonstrate zero-shot segmentation on 3D CT volumes without mask supervision. Notably, the most pronounced gains arise on zero-shot grounding and segmentation, where sparse, query-specific localization is required, consistent with our design intent. In downstream evaluation, GLINT outperforms both SSL encoders and medical VLMs on classification, report generation, and segmentation. Code is available at https://github.com/deepnoid-ai/GLINT.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=GLHgQkefOp",
+  "arxiv": "https://arxiv.org/abs/2606.03180",
+  "pdf": "https://arxiv.org/pdf/2606.03180",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/154081",
+  "code": "https://deepnoid-ai.github.io/GLINT/"
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.5
+}

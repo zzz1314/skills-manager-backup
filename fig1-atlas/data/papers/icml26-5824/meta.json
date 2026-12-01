@@ -1,0 +1,50 @@
+{
+ "id": "icml26-5824",
+ "title": "Fast KV Compaction via Attention Matching",
+ "authors": [
+  "Adam Zweiger",
+  "Xinghong Fu",
+  "Han Guo",
+  "Yoon Kim"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Attention Mechanisms",
+ "role": "teaser-result",
+ "role2": null,
+ "claim": "Our fast methods form the Pareto frontier of quality versus cost, beating prior baselines and matching slow optimization at far lower cost.",
+ "layout": "1 panel scatter plot, log-x time vs accuracy, shaded target region",
+ "tags": [
+  "pareto-frontier",
+  "efficiency",
+  "speed-quality-tradeoff",
+  "kv-cache-compression",
+  "baseline-comparison"
+ ],
+ "style": [
+  "plot",
+  "colorful",
+  "minimal"
+ ],
+ "description": "A single scatter plot titled \"Qwen3 (50× Compaction)\". The x-axis is average compaction time per article in seconds on a log scale from 10^0 to 10^4. The y-axis is accuracy from about 0.37 to 0.72. A dashed dark horizontal line near 0.71 marks \"Original Cache\" and a dashed grey line near 0.37 marks \"No-Context\". Colored, labeled points show each method. The attention-matching variants (AM-HighestAttnKeys-fast, AM-HighestAttnKeys, AM-OMP-fast, AM-OMP) are joined by a solid dark line that rises steeply, then flattens near 0.66. Summarization sits at the left end of that line. Cartridges is a teal dashed curve far to the right at 10^3 to 10^4 seconds, with accuracy of 0.50 to 0.60. The token-selection baselines H2O+, KVzip, PyramidKV and SnapKV cluster at low accuracy of 0.40 to 0.48. A green shaded box in the upper left is labeled \"high quality compaction in < 1 minute\" and draws the eye first.",
+ "caption": "Accuracy vs. Compaction Time Trade-off (Qwen3-4B; QuALITY). We compare downstream QA accuracy (n = 894) after compaction, plotted against the average wall-clock time required to compact a context (seconds, log-scale) using a single H100 GPU at a fixed 50× compaction ratio. Our attentionmatching (AM) methods trace a speed–quality tradeoff and form the Pareto frontier, outperforming prior token-selection baselines and exceeding the performance of Cartridges (Eyuboglu et al., 2025) while being 2 orders of magnitude faster; additional Cartridges training may further improve its results.",
+ "caption_source": "pdf",
+ "abstract": "Scaling language models to long contexts is often bottlenecked by the size of the key-value (KV) cache. In deployed settings, long contexts are typically managed through compaction in token space via summarization. However, summarization can be highly lossy, substantially harming downstream performance. Recent work on Cartridges has shown that it is possible to train highly compact KV caches in latent space that closely match full-context performance, but at the cost of slow and expensive end-to-end optimization. This work describes an approach for fast context compaction in latent space through Attention Matching, which constructs compact keys and values to reproduce attention outputs and preserve attention mass at a per-KV-head level. We show that this formulation naturally decomposes into simple subproblems, some of which admit efficient closed-form solutions. Within this framework, we develop a family of methods that significantly push the Pareto frontier of compaction time versus quality, achieving up to 50x compaction in seconds on some datasets with little quality loss.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=t01SKTj8pP",
+  "arxiv": "https://arxiv.org/abs/2602.16284",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/zweiger26a/zweiger26a.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/zweiger26a.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/61178",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/icml26-5824.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/icml26-5824.webp",
+ "figure_page": 0,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.93
+}

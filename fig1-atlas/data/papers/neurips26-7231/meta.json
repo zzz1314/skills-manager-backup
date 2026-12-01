@@ -1,0 +1,49 @@
+{
+ "id": "neurips26-7231",
+ "title": "ShadowTransfer: A Geographic Transfer Benchmark for Overhead Shadow Detection",
+ "authors": [
+  "Shagun Mittal",
+  "Raymond A. Yeh",
+  "Satish Ukkusuri"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "Evaluations_and_Datasets_Track",
+ "topic": "Computer Vision->Segmentation",
+ "role": "problem-setup",
+ "role2": "teaser-result",
+ "claim": "Models trained in one region lose substantial accuracy when tested on a new region, even with matched imagery and labels.",
+ "layout": "2 panels: 2x3 image grid left, dumbbell plot right, shared legend",
+ "tags": [
+  "benchmark",
+  "geographic-transfer",
+  "distribution-shift",
+  "generalization-gap",
+  "remote-sensing"
+ ],
+ "style": [
+  "photo/real data",
+  "plot",
+  "colorful"
+ ],
+ "description": "The left panel is a 2x3 grid of aerial image tiles. Columns are Chicago, Miami and Phoenix, with colored titles and borders. The top row is 0.3 m/px and the bottom row is 0.6 m/px. White boxes on the bottom tiles mark the matching 0.3 m/px footprint. Semi-transparent colored overlays mark shadow masks by category: blue for building, orange for under-structure, green for tree canopy. A bottom legend lists six shadow categories. The right panel is a dumbbell plot of mIoU for DINOv3, MAMNet, OGLANet and CrossEarth. Each method has an open marker for the within-city upper bound and a filled marker for the held-out city. A vertical bar joins the two markers, with a labeled gap Δ and its 95% CI. A small inset shows the rotation scheme. The eye goes first to the colorful aerial tiles, then to the gap bars.",
+ "caption": "SHADOWTRANSFER and the geographic transfer gap. Left: paired test patches from three U.S. cities at two native NAIP resolutions (0.3 m/px, 0.6 m/px); each column shares ground coordinates between rows, and the white box on each 0.6 m/px tile marks the paired 0.3 m/px footprint. Shadow masks are human-verified across six categories (bottom legend). Right: two-class boundarytolerant mIoU under vanilla training on the high-resolution cells, with each city held out in turn and results averaged over the three rotations (inset). Open marker = within-city upper bound; filled marker = LOCO held-out city; ∆= mean gap; error bars are 95% CIs. Methods: Table 2.",
+ "caption_source": "pdf",
+ "abstract": "Overhead aerial imagery feeds dense-prediction pipelines that are routinely trained in one geographic region and deployed in another, yet no benchmark measures how shadow detection models transfer across regions. Existing overhead shadow datasets either lack a geographic transfer protocol or rely on automatically generated labels. We introduce ShadowTransfer, a benchmark of 4,500 human-verified shadow masks across three U.S. cities at two native resolutions, paired with a leave-one-city-out evaluation protocol. Under vanilla training, holding out the test city costs 3.5 to 7.8 mIoU across four architectures, the gap remains significant when the training set grows from 225 to 900 images, and six of eight adaptation methods degrade more than vanilla training on average. We propose a three-probe framework that diagnoses where and how the transfer breaks: the failure operates in feature space, beyond the reach of pixel-histogram matching, shows up as a confidence collapse on shadow pixels while background confidence stays intact, and is recoverable by retraining different architectural components depending on the model: encoder for some, decoder for others. These findings replicate on INRIA building footprints, suggesting they describe geographic transfer beyond shadows. Guided by the diagnosis, we build Spectral Information Bottleneck (SIB), a plug-in module with one component per finding. Across the 9 (architecture, held-out city) cells, SIB has the smallest mean gap to the within-city upper bound of the ten methods we evaluate (6.42 mIoU), level with FDA. The benchmark, LOCO protocol, code, and trained models are released to support reproducible evaluation of geographic transfer in overhead dense prediction.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=nsoesUF2ic",
+  "arxiv": "https://arxiv.org/abs/2611.24904",
+  "pdf": "https://arxiv.org/pdf/2611.24904",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/139054",
+  "code": "https://github.com/shagun8/shadowtransfer"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-7231.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-7231.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.5
+}

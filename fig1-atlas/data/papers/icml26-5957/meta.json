@@ -1,0 +1,51 @@
+{
+ "id": "icml26-5957",
+ "title": "Scout Before You Attend: Sketch-and-Walk Sparse Attention for Efficient LLM Inference",
+ "authors": [
+  "Hoang Anh Duy Le",
+  "Sahil Joshi",
+  "Zeyu Yang",
+  "Zhaozhuo Xu",
+  "Anshumali Shrivastava"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Large Language Models",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "A three-stage procedure cheaply sketches attention scores, propagates them across layers, then selects top blocks for sparse computation.",
+ "layout": "3 numbered panels: top wide, bottom two; left-to-right flow, matrix glyphs",
+ "tags": [
+  "sparse-attention",
+  "sketching",
+  "pipeline",
+  "efficiency",
+  "training-free"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy",
+  "math-heavy"
+ ],
+ "description": "A three-part pipeline diagram. The top panel, '1. Small-World Sketching (SWS)', shows large blue Q and orange K grids (n×d) passing through thick black arrows labelled 'Token-space Sketching' to smaller b×d grids. These go through a black, white and gray Walsh-Hadamard matrix H_d to give b×k grids. Their product (⊗) gives a small red and blue b×b estimated attention matrix. The bottom-left panel, '2. Sketch-Determined Walk', shows the layer k-1 score matrix R^{k-1} combined (⊗) with a block attention matrix and a small graph inset, producing R^k for layer k. The bottom-right panel, '3. Sparse Block Selection & Attention', shows R^k going through 'Top-τ Block Selection' to a large grid with green, orange-outlined selected blocks. Section titles are bold, and panels are separated by gray lines.",
+ "caption": "Overview of Sketch&Walk. (1) Queries and keys are sketched with Small-World Sketching to obtain lightweight block-level attention estimates. (2) These estimates are accumulated across layers with Sketch-Determined Walk to approximate cross-layer attention influence. (3) The resulting walk scores are used to select top-τ blocks for sparse attention. cannot be resolved by performing multi-step aggregation within a single layer, since attention at",
+ "caption_source": "pdf",
+ "abstract": "Self-attention dominates the computational and memory cost of long-context LLM inference across both prefill and decode phases. To address this challenge, we introduce Sketch&Walk Attention, a training-free sparse attention method that determines sparsity with lightweight sketches and deterministic walk. Sketch&Walk applies Hadamard sketching to get inexpensive approximations of attention scores, then aggregates these estimates across layers via a walk mechanism that captures attention influence beyond direct interactions between tokens. The accumulated walk scores are used to select top-k attention blocks, enabling dynamic sparsity with a single training-free algorithm that applies uniformly to both the prefill and decode phases, together with custom sparse attention kernels. Across a wide range of models and tasks, Sketch&Walk maintains near-lossless accuracy at 20% attention density and can slightly outperform dense attention in some settings, while achieving up to 6x inference speedup.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=uCLVPafHqd",
+  "arxiv": "https://arxiv.org/abs/2602.07397",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/le26c/le26c.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/le26c.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/61048",
+  "code": null
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.95
+}

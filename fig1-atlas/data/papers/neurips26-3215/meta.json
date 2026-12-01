@@ -1,0 +1,54 @@
+{
+ "id": "neurips26-3215",
+ "title": "Tree Training: Efficient LLM Training on Tree-Structured Trajectories",
+ "authors": [
+  "Jinghui wang",
+  "Wang Shaojie",
+  "Can Tang",
+  "Yinghan Cui",
+  "Xuxing Chen",
+  "Xiaojiang Zhang",
+  "Chao Wang",
+  "Haotian Zhang"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Optimization->Large Scale, Parallel and Distributed",
+ "role": "concept",
+ "role2": "pipeline",
+ "claim": "Branching trajectories share prefixes, so serializing the tree depth-first lets every token be computed exactly once without redundancy.",
+ "layout": "2 panels, left tree to right sequence, color-coded paths with legend",
+ "tags": [
+  "tree-structure",
+  "prefix-sharing",
+  "serialization",
+  "efficiency",
+  "redundancy-elimination"
+ ],
+ "style": [
+  "colorful",
+  "minimal",
+  "text-heavy"
+ ],
+ "description": "The left panel is a trajectory tree titled with K=3 paths. Six rounded boxes n0 to n5 are connected by arrows. The root n0 is blue and holds 'User: Hello! Fix my code?' with the red model output 'Sure, let me check.' Its g value is 3. Below it, n1 is blue with g=2 and holds search('bug report'), and n2 is pink. The leaves are n3 (green, 'Patch applied.'), n4 (yellow, 'Need more context.') and n5 (pink, 'Docs updated.'). Colored bars at the bottom list the three paths p1, p2 and p3. A legend marks red text as model output and black text as user/environment input. A dashed line separates this from the right panel, 'DFS Sequence'. That panel stacks the same nodes vertically in depth-first order n0, n1, n3, n4, n2, n5, with small arrows between them. The caption reads 'each token once, no redundancy'. The eye goes first to the root box, then follows the arrows down to the leaves and across to the stacked sequence.",
+ "caption": "Trajectory tree and DFS sequence. Left: a trajectory tree with K = 3 root-to-leaf paths. Each node n holds a token segment Tn; gn is the number of paths through n (blue nodes are shared prefixes with gn > 1). Node text in red is model output (trained); black is user/environment input. Right: the DFS sequence places all nodes in depth-first order so that every token is computed exactly once, with no redundancy.",
+ "caption_source": "pdf",
+ "abstract": "Whenever LLM training involves multiple outputs from the same input---agentic multi-turn trajectories, self-consistency reasoning, beam search distillation, or multi-rollout SFT/RL---the tokens form a tree-structured trajectory with shared prefixes. Existing pipelines linearize such data and treat each branch independently, causing substantial redundant computation that scales with the number of samples. We derive that averaging the loss over all branches is algebraically identical to a per-token weighted loss, reducing the problem to computing each token's log-probability exactly once. We propose DFS serialization of the tree, which visits every token exactly once, and adapt full-attention and SSM layers to ensure the resulting log-probabilities match independent per-branch computation exactly. For memory-constrained settings where the full tree exceeds GPU capacity, we propose Redundancy-Free Tree Partitioning, which achieves zero redundant computation with peak memory bounded by a single root-to-leaf path. Together, these contributions form Tree Training, achieving up to 6.2× end-to-end training speedup on dense and MoE models for both supervised fine-tuning and reinforcement learning.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=MMS2MVw0et",
+  "arxiv": "https://arxiv.org/abs/2511.00413",
+  "pdf": "https://arxiv.org/pdf/2511.00413",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/153291",
+  "code": null
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.5
+}

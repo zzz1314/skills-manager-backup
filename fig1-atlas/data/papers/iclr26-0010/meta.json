@@ -1,0 +1,51 @@
+{
+ "id": "iclr26-0010",
+ "title": "Native Adaptive Solution Expansion for Diffusion-based Combinatorial Optimization",
+ "authors": [
+  "Yu Wang",
+  "Yang Li",
+  "Jiale Ma",
+  "Junchi Yan",
+  "Yi Chang"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Optimization->Learning for Optimization",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "Adaptive expansion can be made native to a masked diffusion model: train on mask-to-solution trajectories, then unmask confident variables under feasibility projection.",
+ "layout": "3 stacked bands: training formula on top, graph trajectory middle, zoomed solving pipeline bottom",
+ "tags": [
+  "masked-diffusion",
+  "combinatorial-optimization",
+  "iterative-unmasking",
+  "constraint-projection",
+  "graph-neural-network"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy",
+  "math-heavy"
+ ],
+ "description": "The figure has three horizontal bands. The top band, in an orange dashed box labeled Learning, shows the training loss L_TOC and the forward masking equation q(x_t|x_0) = (1-t)x_0 + t[0]. A dashed arrow runs from the truth solution x0 to the mask solution [0]. The middle band shows a left-to-right sequence of five-node graphs: x1, x_t, x_t', x0. Gray dashed edges are masked and black edges are selected. A blue dashed box labeled Native Adaptive Expansion surrounds the two middle states, and a legend sits on the right. Dashed lines connect that box to the bottom band, labeled Solving. The solving band is a zoomed pipeline: a graph and a small neural net produce a confidence heatmap, which is thresholded into a candidate set, then feasibility projection, then retaining a fraction. Blue arrows connect the stages, and orange marks confidence. The eye goes first to the graph sequence.",
+ "caption": "Overview of NExCO. Given a graph instance G, a ground-truth solution x0 ∈0, 1N is corrupted by masking only selected variables (1s) to 0s while keeping unselected ones (0s), producing a partial solution xt. A time-agnostic GNN denoiser fθ predicts confidence scores for all variables without timestep conditioning. During inference, NExCO performs Native Adaptive Expansion (NAE): starting from an fully masked solution x1 = [0], the model progressively unmasks high-confidence variables while a problem-specific projector Γ(·) enforces feasibility. This process yields valid intermediate partial solutions and converges to a complete feasible solution.",
+ "caption_source": "pdf",
+ "abstract": "One central challenge in Neural Combinatorial Optimization (NCO) is handling hard constraints efficiently. Beyond the two classic paradigms, i.e., Local Construction (LC), which sequentially builds feasible solutions but scales poorly, and Global Prediction (GP), which produces one-shot heatmaps yet struggles with constraint conflicts, the recently proposed Adaptive Expansion (AE) shares the advantages of both by progressively growing partial solutions with instance-wise global awareness. However, existing realizations bolt AE onto external GP predictors, so their solution quality is bounded by the backbone and their inference cost scales with repeated global calls. In this paper, we fundamentally rethink adaptive expansion and make it native to a generative model, acting as its intrinsic decoding principle rather than an external wrapper. We propose NEXCO, a CO-specific masked diffusion framework that turns adaptive expansion into the model’s own iterative unmasking process. Specifically, it involves a solution-expansion training procedure with a time-agnostic GNN denoiser, which learns diffusion trajectories between fully masked solutions and ground-truth solutions. With the trained time-agnostic denoiser, we introduce a novel solution expansion scheme at the solving stage, enabling adaptive control over the intermediate solution states. It is achieved by constructing candidate sets according to confidence scores and applying feasibility projection to expand the solution while respecting constraints. In this way, ``adaptive\" is not an afterthought but the decoding itself: intermediate diffusion states are meaningful partial solutions and progress is instance-adaptive rather than schedule-bound. Extensive experiments on representative CO problems show that NEXCO achieves approximately 50\\% improvement in solution quality and up to $4\\times$ faster inference compared to prior state-of-the-art solvers.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=084SvT55yk",
+  "arxiv": null,
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/3d681cc4487b97c08e5aa67224dd74f2-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/3d681cc4487b97c08e5aa67224dd74f2-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10011968",
+  "code": null
+ },
+ "license": null,
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 2,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.9
+}

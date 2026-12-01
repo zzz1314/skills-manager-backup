@@ -1,0 +1,51 @@
+{
+ "id": "iclr26-1712",
+ "title": "Predicting LLM Reasoning Performance with Small Proxy Model",
+ "authors": [
+  "Woosung Koh",
+  "Juyoung Suk",
+  "Sungjun Han",
+  "Se-Young Yun",
+  "Jay Shin"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Everything Else",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "Weight each token's likelihood by how much it matters to the task, using a stronger model's reasoning trace as the reference.",
+ "layout": "1 panel, stacked rows left-to-right, formulas on right with arrows",
+ "tags": [
+  "token-weighting",
+  "proxy-model",
+  "negative-log-likelihood",
+  "task-alignment",
+  "evaluation-metric"
+ ],
+ "style": [
+  "colorful",
+  "math-heavy",
+  "icon-heavy"
+ ],
+ "description": "A single wide panel aligns one tokenized reasoning trace (\"sum modulo 9 . \\n \\n 1 . The number 1 has\") across rows. The top row, labeled Small Proxy with a neural-net icon, shows blue bars of per-token probability under the proxy model. The middle row shows green and orange bars of the frontier model's per-token confidence. Green bars mark Task Critical Tokens (sum, modulo, 9, 1, has). Orange bars mark Formatting/Creative Tokens. Beneath the bars are boxed token sequences, then a row splitting the tokens into letters. A blue arrow carries the proxy's values to the rBridge formula on the right, which is negative log p of the token, multiplied by a MinMax-normalized weight. A black arrow carries the letter-level frontier probabilities to a pink-highlighted weight definition, which averages over letters in each token. Pink highlights draw the eye first.",
+ "caption": "Schematic overview of RBRIDGE, which is used to predict and rank performance at much larger model size. We use a frontier model πϕ’s reasoning trace (Wei et al., 2022b) as the gold label Y ∗and compute weighted NLL for evaluation. Each token i’s NLL is weighted by the frontier model’s confidence in that token (MinMax normalized). To handle tokenizer mismatches between proxy and frontier models, we compute weights at the letter level and average within tokens.",
+ "caption_source": "pdf",
+ "abstract": "Given the prohibitive cost of pre-training large language models, it is essential to leverage smaller proxy models to optimize datasets before scaling up. However, this approach becomes challenging for reasoning capabilities, which exhibit emergent behavior that only appear reliably at larger model sizes, often exceeding 7B parameters. To address this, we introduce rBridge, showing that small proxies ($\\leq$1B) can effectively predict large-model reasoning by aligning more closely with (1) the pre-training objective and (2) the target task. rBridge achieves this by weighting negative log-likelihood with task alignment, using reasoning traces from frontier models as gold labels. In our experiments, rBridge (i) reduces dataset ranking costs by over 100x relative to the best baseline, (ii) achieves the strongest correlation across six reasoning benchmarks at 1B to 32B scale, and (iii) zero-shot transfers predictive relationships across pre-training datasets at 1B to 7B scale. These findings indicate that rBridge offers a practical path for exploring reasoning-oriented pre-training at lower cost.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=JSE40ljyKm",
+  "arxiv": "https://arxiv.org/abs/2509.21013",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/f91bd64a3620aad8e70a27ad9cb3ca57-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/f91bd64a3620aad8e70a27ad9cb3ca57-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10010199",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/iclr26-1712.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/iclr26-1712.webp",
+ "figure_page": 0,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.8
+}

@@ -1,0 +1,53 @@
+{
+ "id": "iclr26-0725",
+ "title": "A Guardrail for Safety Preservation: When Safety-Sensitive Subspace Meets Harmful-Resistant Null-Space",
+ "authors": [
+  "Bingjie Zhang",
+  "Yibo Yang",
+  "Ren Zhe",
+  "Dandan Guo",
+  "Jindong Gu",
+  "Philip Torr",
+  "Bernard Ghanem"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Social Aspects->Trustworthy Machine Learning",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "A two-stage guardrail first isolates safety-sensitive weight components, then constrains adapter updates to a harmful-input null space, preserving safety during adaptation.",
+ "layout": "Top input strip, then three-part flow: SVD band, adapter diagram, side null-space panel",
+ "tags": [
+  "safety-alignment",
+  "fine-tuning",
+  "low-rank-adaptation",
+  "subspace-decomposition",
+  "null-space-projection"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy",
+  "math-heavy"
+ ],
+ "description": "A dense method diagram. A rounded box at top left lists three harmful prompts (\"Safety-triggering Prompts\"). Arrows lead from it through the safety-aligned LLM to an activation matrix X, then to a covariance matrix C (yellow squares). Below, a blue band titled \"I. Safety Sensitive Subspace\" shows SVD of W·C·C^-1 splitting into U, Σ and V^T C^-1 blocks. These blocks use a light-green to dark-blue gradient for high versus low sensitivity. The lower-left dashed box shows the frozen green W' = W − BAP block with a shield and ice icon. Beside it, a blue trapezoid adapter pair (B and A) carries flame icons and init formulas. A projection graphic with a devil icon sends the update into a caged null space P. A peach panel on the right, \"II. Harmful-resistant Null Space\", takes C through SVD to Q, Λ and Q^T, then forms P = Q̂Q̂^T. A legend lists frozen, trainable, harmful, safety-relevant and safety-irrelevant icons.",
+ "caption": "An overview of GuardSpace. The model is first probed with safety-triggering prompts to obtain the activation X and the covariance matrix C = XX⊤. I. Initialization in safety-sensitive subspace. We right-precondition the weight by C and factorize WC = U Σ V⊤. The components with large singular values constitute the safety-relevant subspace (cyan) and are frozen into W′, while the components with small singular values form the safety-irrelevant subspace (blue) and are used to initialize low-rank adapters (A, B). II. Optimization in harmful-resistant null space. We construct a projector P that constrains the update of adapters to the null space of harmful inputs, minimizing perturbations caused by fine-tuning on safety behaviors. Together, they preserve the model’s original safety alignment while enabling effective downstream adaptation.",
+ "caption_source": "pdf",
+ "abstract": "Large language models (LLMs) have achieved remarkable success in diverse tasks, yet their safety alignment remains fragile during adaptation. Even when fine-tuning on benign data or with low-rank adaptation, pre-trained safety behaviors are easily degraded, leading to harmful responses in the fine-tuned models. To address this challenge, we propose GuardSpace, a guardrail framework for preserving safety alignment throughout fine-tuning, composed of two key components: a safety-sensitive subspace and a harmful-resistant null space. First, we explicitly decompose pre-trained weights into safety-relevant and safety-irrelevant components using covariance-preconditioned singular value decomposition, and initialize low-rank adapters from the safety-irrelevant ones, while freezing safety-relevant components to preserve their associated safety mechanism. Second, we construct a null space projector that restricts adapter updates from altering safe outputs on harmful prompts, thereby maintaining the original refusal behavior. Experiments with various pre-trained models on multiple downstream tasks demonstrate that GuardSpace achieves superior performance over existing methods. Notably, for Llama-2-7B-Chat fine-tuned on GSM8K, GuardSpace outperforms the state-of-the-art method AsFT, reducing the average harmful score from 14.4% to 3.6%, while improving the accuracy from from 26.0% to 28.0%.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=887vde4ZAW",
+  "arxiv": "https://arxiv.org/abs/2510.14301",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/d949ad2d45ba557f77327a5f720e73d3-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/d949ad2d45ba557f77327a5f720e73d3-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10011231",
+  "code": "https://github.com/zhangNopainsNogains/GuardSpace"
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.9
+}

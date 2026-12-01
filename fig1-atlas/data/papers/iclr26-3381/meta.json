@@ -1,0 +1,51 @@
+{
+ "id": "iclr26-3381",
+ "title": "Rainbow Padding: Mitigating Early Termination in Instruction-Tuned Diffusion LLMs",
+ "authors": [
+  "BumJun Kim",
+  "Dongjae Jeon",
+  "Dueun Kim",
+  "Wonje Jeung",
+  "Albert No"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Generative Models and Autoencoders",
+ "role": "teaser-result",
+ "role2": "before-after",
+ "claim": "A baseline collapses into very short responses and near-zero accuracy at moderate budgets; our simple fix restores both substantially.",
+ "layout": "2 side-by-side bar charts, shared legend on top, value labels above bars",
+ "tags": [
+  "bar-chart",
+  "baseline-comparison",
+  "length-robustness",
+  "diffusion-llm",
+  "padding-tokens"
+ ],
+ "style": [
+  "plot",
+  "minimal",
+  "colorful"
+ ],
+ "description": "Two grouped bar charts share a legend at the top: gray for LLaDA Instruct and red for LLaDA Instruct + Rainbow Padding. The left panel plots accuracy (%) on MATH, GSM8K and HumanEval. The gray baseline bars are tiny (0.1, 3.0, 11.0), while the red bars are much taller (21.9, 72.7, 38.4). The right panel plots average response length on the same three benchmarks. The baseline responses are nearly zero (1.4, 1.2, 7.5), while the red bars reach 252.9, 123.4 and 338.1. Exact values are printed above every bar. The plots use a light gray background with white gridlines. The eye goes first to the tall red bars, which stand out against the nearly invisible gray ones.",
+ "caption": "Performance comparison of LLaDA-Instruct with and without Rainbow Padding. Standard LLaDA1produces overly short responses at moderate generation budgets (max length = 1024), resulting in significant accuracy degradation. Adapting with Rainbow Padding yields substantial performance gains.",
+ "caption_source": "pdf",
+ "abstract": "Diffusion large language models (dLLMs) have emerged as a promising alternative to autoregressive models, offering flexible generation orders and strong performance on complex reasoning tasks. However, instruction-tuned dLLMs exhibit a critical vulnerability we term \\texttt{<eos>} overflow: as allocated sequence length increases, responses paradoxically become shorter, collapsing into early termination or degenerating into streams of \\texttt{<eos>} tokens. Although noticed in practice, this issue has not been systematically analyzed. We trace its root cause to the dual role of \\texttt{<eos>} as both termination and padding, which concentrates probability mass on \\texttt{<eos>} at later positions and propagates backward to trigger early termination. To address this, we introduce Rainbow Padding, a simple remedy that replaces repeated \\texttt{<eos>} placeholders with a repeating cycle of distinct padding tokens, distributing probability mass and breaking \\texttt{<eos>} dominance. Experiments show that Rainbow Padding substantially improves length robustness and output quality, with as few as seven padding tokens sufficient to prevent early termination. Moreover, the method integrates efficiently into existing instruction-tuned models: LoRA fine-tuning for a single epoch on minimal data yields significant improvements, making this solution highly practical. The code is publicly available at https://github.com/quasar529/rainbow-padding.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=cznTlh7Msz",
+  "arxiv": "https://arxiv.org/abs/2510.03680",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/203221ce5041eddbe0800cef81bfb987-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/203221ce5041eddbe0800cef81bfb987-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10008451",
+  "code": "https://ai-isl.github.io/rainbow-padding"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/iclr26-3381.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/iclr26-3381.webp",
+ "figure_page": 0,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.85
+}

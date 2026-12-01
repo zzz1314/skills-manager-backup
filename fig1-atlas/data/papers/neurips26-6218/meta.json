@@ -1,0 +1,51 @@
+{
+ "id": "neurips26-6218",
+ "title": "MARS: Enabling Autoregressive Models Multi-Token Generation",
+ "authors": [
+  "Ziqi Jin",
+  "Lei Wang",
+  "Ziwei Luo",
+  "Aixin Sun"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Generative Models and Autoencoders",
+ "role": "problem-setup",
+ "role2": "teaser-result",
+ "claim": "Predictable, formulaic spans can be emitted several tokens at once while novel reasoning proceeds one token at a time, giving large per-pass gains.",
+ "layout": "Single panel: question on top, shaded token-chunked answer below, caption legend",
+ "tags": [
+  "multi-token-generation",
+  "autoregressive",
+  "confidence-thresholding",
+  "inference-efficiency",
+  "qualitative-example"
+ ],
+ "style": [
+  "text-heavy",
+  "colorful"
+ ],
+ "description": "A single text-based figure. At the top is a GSM8K word problem about sheep in Toulouse, Charleston and Seattle, separated from the rest by a horizontal rule. Below it a bold header reads 'MARS-7B (confidence threshold τ=0.95), 66 forwards, 2.55 tokens/forward'. The model's step-by-step answer is shown as a sequence of text chunks, each with a purple-blue highlighted background. A chunk is a group of tokens accepted in one forward pass, and darker shading means more tokens per step. Unshaded tokens, such as 'Let', 'The', '4' and '0', were generated singly. Formulaic phrases and arithmetic like '= 80 sheep.' are chunked together. A gray legend at the bottom explains the shading. The eye goes first to the colored chunks in the answer.",
+ "caption": "Example MARS generation on GSM8K. The model adaptively generates 1–4 tokens per forward pass based on confidence: predictable continuations are batched together, while novel content proceeds token-by-token. This achieves 2.55× token per forward over standard AR decoding.",
+ "caption_source": "pdf",
+ "abstract": "Autoregressive (AR) language models generate text one token at a time, even when consecutive tokens are highly predictable given earlier context. We introduce MARS (Mask AutoRegreSsion), a lightweight fine-tuning method that teaches an instruction-tuned AR model to predict multiple tokens per forward pass. MARS adds no architectural modifications, no extra parameters, and produces a single model that can still be called exactly like the original AR model with no performance degradation. Unlike speculative decoding, which maintains a separate draft model alongside the target, or multi-head approaches such as Medusa, which attach additional prediction heads, MARS requires only continued training on existing instruction data. When generating one token per forward pass, MARS matches or exceeds the AR baseline on six standard benchmarks. When allowed to accept multiple tokens per step, it maintains baseline-level accuracy while achieving 1.5-1.7x throughput. We further develop a block-level KV caching strategy for batch inference, achieving up to 1.71x wall-clock speedup over AR with KV cache on Qwen2.5-7B. Finally, MARS supports real-time speed adjustment via confidence thresholding: under high request load, the serving system can increase throughput on the fly without swapping models or restarting, providing a practical latency-quality knob for deployment.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=gmcLiK4jCQ",
+  "arxiv": "https://arxiv.org/abs/2604.07023",
+  "pdf": "https://arxiv.org/pdf/2604.07023",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/150620",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-6218.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-6218.webp",
+ "figure_page": 1,
+ "qc_flags": [
+  "low-role-confidence"
+ ],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.4
+}

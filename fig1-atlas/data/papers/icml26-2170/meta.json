@@ -1,0 +1,53 @@
+{
+ "id": "icml26-2170",
+ "title": "Towards Long-Horizon Interpretability: Efficient and Faithful Multi-Token Attribution for Reasoning LLMs",
+ "authors": [
+  "Wenbo Pan",
+  "Zhichao Liu",
+  "Xianlong Wang",
+  "Yu Haining",
+  "Xiaohua Jia"
+ ],
+ "venue": "ICML 2026",
+ "tier": "oral",
+ "track": "main",
+ "topic": null,
+ "role": "prior-vs-ours",
+ "role2": "analysis-finding",
+ "claim": "Naive per-token attribution is slow and loses importance to intermediate reasoning; span-wise recursive tracing is efficient and recovers source inputs.",
+ "layout": "Top two contrasting panels split by dashed line, bottom three plots",
+ "tags": [
+  "attribution",
+  "span-wise",
+  "recursion",
+  "efficiency",
+  "faithfulness"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy",
+  "plot"
+ ],
+ "description": "The figure has a top row and a bottom row. The top row is split by a vertical dashed line into two 3D cube diagrams. The left panel, titled 'Naive Token-by-Token Attribution', shows input, reasoning and output tokens as cubes. Many cyan arrows run from the output cube to individual earlier tokens. A clock icon and the label 'Slow & Inefficient' sit beside the complexity formula Θ(|O|×|I+T|). A small bar chart shows reasoning tokens absorbing importance. The right panel, titled 'FlashTrace: Recursive & Span-wise', shows the same cubes grouped into spans. Thick blue arrows hop from the output span to the reasoning span and then to the input, with lightning bolts and the complexity Θ(K|I+T|). A gradient arrow is labeled 'Importance Trace Through Reasoning'. The bottom row has three plots. The first is a stacked bar chart of attribution weight, Direct 19% versus COT 7%. The second is a bar chart of recovery rate, Direct 26% versus COT 9%. The third is a line plot of time, with a baseline curve rising steeply and a flat FlashTrace line.",
+ "caption": "Motivation for FLASHTRACE. Top: Naive token-bytoken attribution requires expensive per-token computation, while FLASHTRACE performs efficient span-wise recursive attribution. Bottom: (a) With extended reasoning, attribution weight on reasoning tokens increases significantly (from approximately 80% to over 90%); (b) This causes recovery rate of ground-truth input tokens to drop substantially (from 26% to below 10%); (c) Naive multi-hop attribution scales poorly with reasoning length, while FLASHTRACE remains efficient even for 10K tokens.",
+ "caption_source": "pdf",
+ "abstract": "Token attribution methods provide intuitive explanations for language model outputs by identifying causally important input tokens. However, as modern LLMs increasingly rely on extended reasoning chains, existing schemes face two critical challenges: (1) efficiency bottleneck, where attributing a target span of M tokens within a context of length N requires O(M*N) operations, making long-context attribution prohibitively slow; and (2) faithfulness drop, where intermediate reasoning tokens absorb attribution mass, preventing importance from propagating back to the original input. To address these, we introduce FlashTrace, an efficient multi-token attribution method that employs span-wise aggregation to compute attribution over multi-token targets in a single pass, while maintaining faithfulness. Moreover, we design a recursive attribution mechanism that traces importance through intermediate reasoning chains back to source inputs. Extensive experiments on long-context retrieval (RULER) and multi-step reasoning (MATH, MorehopQA) tasks demonstrate that FlashTrace achieves over 130x speedup over existing baselines while maintaining superior faithfulness. We further analyze the dynamics of recursive attribution, showing that even a single recursive hop improves faithfulness by tracing importance through the reasoning chain.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=KY5Q9V9F5C",
+  "arxiv": "https://arxiv.org/abs/2602.01914",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/pan26g/pan26g.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/pan26g.html",
+  "virtual": "https://icml.cc/virtual/2026/oral/71178",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by-nc-nd/4.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 0,
+ "qc_flags": [
+  "bad-crop"
+ ],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.6
+}

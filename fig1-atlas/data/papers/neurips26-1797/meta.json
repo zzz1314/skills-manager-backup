@@ -1,0 +1,54 @@
+{
+ "id": "neurips26-1797",
+ "title": "interwhen: A Generalizable Framework for Steering Reasoning Models with Test-time Verification",
+ "authors": [
+  "Vishak K Bhat",
+  "Vijval Ekbote",
+  "Prateek Chanda",
+  "Ashmit Khandelwal",
+  "Maitreyi Swaroop",
+  "Subbarao Kambhampati",
+  "Vineeth N Balasubramanian",
+  "Nagarajan Natarajan",
+  "Amit Sharma"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Generative Models and Autoencoders",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "A verifier generated offline from a policy monitors a single reasoning trajectory online, checking intermediate states and feeding back errors to steer it.",
+ "layout": "Offline box top-right, online timeline top-to-bottom, rows flow left-to-right to check/cross",
+ "tags": [
+  "test-time-verification",
+  "reasoning-models",
+  "verifier-synthesis",
+  "single-trajectory",
+  "feedback-steering"
+ ],
+ "style": [
+  "icon-heavy",
+  "colorful"
+ ],
+ "description": "A two-phase system diagram. At top right, a dashed orange box labeled OFFLINE PHASE shows a Policy document and a Task Description feeding an LLM icon. It outputs Verifier Code and a State-verifier mapping, shown as dashed red and blue labels. At top left, a pink POLICY card lists two rules, and a yellow USER INSTRUCTION card asks about t-shirt options. The ONLINE PHASE runs down a vertical time arrow. Rows T≤1, T≤2 and T≤3 each hold stacked think and tool-call blocks. Each row runs left to right through an LLM fork icon, the state-verifier mapping and a verifier code icon, then ends in a green check or red X. The red X at T≤2 blocks the tool call and sends a Feedback box back into the trace. T≤3 passes and leads to Final Output.",
+ "caption": "LLM-Process Modulo has two phases: an offline phase consisting of verifier code generation based on a task policy, and an online phase that steers a single reasoning trajectory and ensures policy compliance. The interwhen system monitors the reasoning trace and decouples verification from generation: at regular intervals, verifiable states are extracted by a forked execution of the same model, which are then inputted to verifiers. Verifier feedback is used to steer the model’s reasoning.",
+ "caption_source": "pdf",
+ "abstract": "Reasoning models produce long traces of intermediate decisions and tool calls, making test-time verification important for ensuring correctness. Existing approaches either verify only the final answer, which misses early errors, or rely on branch-and-verify strategies that explore multiple trajectories. We introduce interwhen, a single-trajectory verification framework that steers model behavior by providing feedback on intermediate reasoning traces. It addresses two key challenges. First, given a set of verifiers, obtaining verifiable states from the reasoning trace typically requires prompt engineering or external task decomposition into fixed steps. Instead, we propose a monitoring system that periodically polls the reasoning trace and forks inference of the reasoning model to recover intermediate states. Verifiers are run asynchronously alongside generation, adding negligible overhead on correct executions and intervening only when violations occur. Second, beyond math and code, a central challenge for process verification is the scarcity of verifiers. interwhen addresses this through automatic verifier synthesis from natural-language policy documents. Given a policy, it can generate code-based verifiers, including provably correct verifiers in Lean and z3. Together, these contributions yield a plug-and-play test-time verification system that can improve task completion and policy compliance of any reasoning agent. On reasoning benchmarks where policies encode mathematical or logical constraints, interwhen achieves near-perfect accuracy for reasoning models using a fraction of the tokens of baselines. On agentic benchmarks with policy-based verifier generation, it enables improvements in task quality for SLMs without any finetuning, e.g., task completion rate of Qwen3-30B jumps from 32% to 87% on the telecom domain in tau2-bench. Code at https://github.com/microsoft/interwhen.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=Cl5QbTUZrf",
+  "arxiv": "https://arxiv.org/abs/2602.11202",
+  "pdf": "https://arxiv.org/pdf/2602.11202",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/154546",
+  "code": null
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.9
+}

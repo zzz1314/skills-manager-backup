@@ -1,0 +1,55 @@
+{
+ "id": "iclr26-3300",
+ "title": "Block-wise Adaptive Caching for Accelerating Diffusion Policy",
+ "authors": [
+  "Kangye Ji",
+  "Yuan Meng",
+  "Hanyun Cui",
+  "Ye Li",
+  "Jianbo Zhou",
+  "Shengjia Hua",
+  "Lei Chen",
+  "Zhi Wang"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Applications->Robotics",
+ "role": "analysis-finding",
+ "role2": null,
+ "claim": "Feature similarity between timesteps changes non-uniformly over time and differs across network components and layers, so uniform reuse or caching schedules are suboptimal.",
+ "layout": "2 rows x 3 columns: top row heatmaps, bottom row line plots, one column each for self-attention, cross-attention and FFN, with sub-captions (a) and (b) below each row",
+ "tags": [
+  "feature-caching",
+  "diffusion-policy",
+  "temporal-redundancy",
+  "similarity-analysis",
+  "non-uniform-dynamics",
+  "block-wise",
+  "efficiency"
+ ],
+ "style": [
+  "plot",
+  "colorful"
+ ],
+ "description": "A six-panel empirical figure in two rows. The top row, labeled (a), shows three timestep-by-timestep similarity heatmaps for Self Attention, Cross Attention and FFN. Each uses a blue-to-pale-yellow colormap with a colorbar, and a bright diagonal marks high similarity between nearby timesteps. The off-diagonal patterns differ across the three block types: cross attention shows a wide bright band, and self attention and FFN show narrower ones. The bottom row, labeled (b), shows three line plots of similarity value against timestep. Each plot has eight colored curves for Layers 0 to 7 and a legend inside. The curves fluctuate, and some drop sharply near the final timesteps, especially in cross attention and FFN. The eye goes first to the colorful heatmaps. The sub-captions describe the similarity measure between timestep t and t-10.",
+ "caption": "Temporal and block-wise feature similarity patterns. (a) Similarity matrices of blocks in the third decoder layer. (b) Similarity change curves of different blocks. The feature similarity between consecutive timesteps varies non-uniformly over time and differs across blocks.",
+ "caption_source": "latex",
+ "abstract": "Diffusion Policy has demonstrated strong visuomotor modeling capabilities, but its high computational cost renders it impractical for real-time robotic control. Despite huge redundancy across repetitive denoising steps, existing diffusion acceleration techniques fail to generalize to Diffusion Policy due to fundamental architectural and data divergences. In this paper, we propose $\\textbf{B}$lock-wise $\\textbf{A}$daptive $\\textbf{C}$aching ($\\textbf{BAC}$), a method to accelerate Diffusion Policy by caching intermediate action features. BAC achieves lossless action generation acceleration by adaptively updating and reusing cached features at the block level, based on a key observation that feature similarities exhibit non-uniform temporal dynamics and distinct block-specific patterns. To operationalize this insight, we first design an Adaptive Caching Scheduler to identify optimal update timesteps by maximizing the global feature similarities between cached and skipped features. However, applying this scheduler for each block leads to significant error surges due to the inter-block propagation of caching errors, particularly within Feed-Forward Network (FFN) blocks. To mitigate this issue, we develop the Bubbling Union Algorithm, which truncates these errors by updating the upstream blocks with significant caching errors before downstream FFNs. As a training-free plugin, BAC is readily integrable with existing transformer-based Diffusion Policy and vision-language-action models. Extensive experiments on multiple robotic benchmarks demonstrate that BAC achieves up to 3$\\times$ inference speedup for free. Project page: https://block-wise-adaptive-caching.github.io.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=c6ZWfQLOWD",
+  "arxiv": "https://arxiv.org/abs/2506.13456",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/2712b17bb58ea5b2b65c45857b024744-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/2712b17bb58ea5b2b65c45857b024744-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10008539",
+  "code": "https://block-wise-adaptive-caching.github.io/"
+ },
+ "license": "http://creativecommons.org/licenses/by-nc-nd/4.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.9
+}

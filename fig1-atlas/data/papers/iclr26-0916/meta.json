@@ -1,0 +1,53 @@
+{
+ "id": "iclr26-0916",
+ "title": "The Coverage Principle: How Pre-Training Enables Post-Training",
+ "authors": [
+  "Fan Chen",
+  "Audrey Huang",
+  "Noah Golowich",
+  "Sadhika Malladi",
+  "Adam Block",
+  "Jordan Ash",
+  "Akshay Krishnamurthy",
+  "Dylan Foster"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "oral",
+ "track": "main",
+ "topic": "Deep Learning->Theory",
+ "role": "analysis-finding",
+ "role2": "teaser-result",
+ "claim": "Training loss improves steadily while the downstream-relevant metric can degrade, and the latter predicts and selects better models for large-sample success.",
+ "layout": "4 panels in a row: training curves, then three scatter plots with dual x-axes",
+ "tags": [
+  "coverage",
+  "cross-entropy",
+  "checkpoint-selection",
+  "best-of-n",
+  "metric-mismatch"
+ ],
+ "style": [
+  "plot",
+  "colorful"
+ ],
+ "description": "A single wide row of four plots. The leftmost panel shows training curves over iterations (0 to 50k). A dashed black KL curve decreases monotonically on the right axis, while several colored coverage curves (cyan to magenta, for increasing N) fall, dip and flatten, and some rise and fall non-monotonically. The three panels to the right are scatter plots of Pass@N (y-axis) against coverage (bottom x-axis) and KL (top x-axis), for N=4, 8 and 12. Colored points show coverage and black points show KL. At N=4 both trace similar curves. At N=8 and N=12 the colored and black clouds diverge, with KL forming a non-monotone peak. Diamonds mark checkpoints selected by the tournament procedure, and red circles mark the minimum-KL models, which sit at lower Pass@N. Legends are in the lower left of each scatter panel.",
+ "caption": "The coverage profile predicts Pass@N better than KL divergence. We train models in a graph reasoning task and record KL divergence, coverage profile (both measured w.r.t. πD), and Pass@N performance; see Appendix C for details. Left: Convergence of coverage and KL divergence over training, showing that KL improves monotonically but coverage can degrade with training. Right: Scatter plots of KL (top axis), CovN/2 (lower axis) and Pass@N of checkpoints. Although KL and CovN exhibit comparable predictive power for small N, CovN is a better predictor for large N. Also visualized are checkpoints selected via the tournament procedure of Eq. (29) (marked ♢) and by minimizing KL (marked red), demonstrating that the former selects better models for Pass@N.",
+ "caption_source": "pdf",
+ "abstract": "Language models demonstrate remarkable abilities when pre-trained on large text corpora and fine-tuned for specific tasks, but how and why pre-training shapes the success of the final model remains poorly understood. Notably, although pre-training success is often quantified by cross-entropy loss, cross-entropy can be a poor predictor of downstream performance. Instead, we provide a theoretical perspective on this relationship through the lens of \\emph{coverage}, which quantifies the probability mass the pre-trained model places on high-quality responses and which is necessary and sufficient for post-training and test-time scaling methods such as Best-of-N to succeed. Our main results develop an understanding of \\emph{the coverage principle}, a phenomenon whereby next-token prediction (more generally, maximum likelihood) implicitly optimizes toward a model with good coverage. In particular, we uncover a mechanism that explains the power of coverage in predicting downstream performance: \\emph{coverage generalizes faster than cross-entropy}, avoiding spurious dependence on problem-dependent parameters such as the sequence length. We also study practical algorithmic interventions with provable benefits for improving coverage, including (i) model/checkpoint selection procedures, (ii) gradient normalization schemes, and (iii) test-time decoding strategies.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=AUXvYQlQLZ",
+  "arxiv": "https://arxiv.org/abs/2510.15020",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/b6494b9e8d16b789526c7a69ad807870-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/b6494b9e8d16b789526c7a69ad807870-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10011029",
+  "code": null
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.6
+}

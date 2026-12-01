@@ -1,0 +1,52 @@
+{
+ "id": "icml26-1175",
+ "title": "RMNP: Row-Momentum Normalized Preconditioning for Scalable Matrix-Based Optimization",
+ "authors": [
+  "Shenyang Deng",
+  "Zhuoli Ouyang",
+  "Tianyu Pang",
+  "Zihang Liu",
+  "Ruochen Jin",
+  "Shuhua Yu",
+  "Yaoqing Yang"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Optimization->Everything Else",
+ "role": "teaser-result",
+ "role2": null,
+ "claim": "Our optimizer's preconditioning cost grows far more slowly with model size than the baseline's, giving large speedups at scale.",
+ "layout": "single log-log line plot, two curves, callout arrow at rightmost point",
+ "tags": [
+  "efficiency",
+  "wall-clock-time",
+  "optimizer",
+  "scaling",
+  "speedup"
+ ],
+ "style": [
+  "plot",
+  "minimal"
+ ],
+ "description": "A single log-log line chart with model size in parameters (about 10^8 to 1.5B) on the x-axis and preconditioning time in seconds on the y-axis. Two series are shown. Muon is a dashed blue line with circular markers. It rises from about 1.5 s to about 35 s. RMNP is a thicker solid orange line with markers. It rises from about 0.1 s to under 1 s. The orange curve sits roughly an order of magnitude or more below the blue one across the whole range. A rounded callout box with an arrow points to the last orange point and reads '~43× faster at 1.5B'. The legend is in the top-left corner. The eye goes first to the gap between the two curves and then to the callout.",
+ "caption": "Time overhead comparison. The figure illustrates the wall-clock time for 100 computation steps for preconditioning process of RMNP versus Muon.",
+ "caption_source": "pdf",
+ "abstract": "Preconditioned adaptive methods have gained significant attention for training deep neural networks, as they capture rich curvature information of the loss landscape. The central challenge in this field lies in balancing preconditioning effectiveness with computational efficiency of implementing the preconditioner. Among recent advances, Muon stands out by using Newton-Schulz iteration to obtain preconditioned updates without explicitly constructing the preconditioning matrix. Despite its advantages, the efficiency of Muon still leaves room for further improvement. In this paper, we introduce RMNP (Row Momentum Normalized Preconditioning), an optimizer that replaces Newton-Schulz iteration with a simple row-wise ($d_{\\text{in}}$) $\\ell_2$ normalization operation, motivated by the empirically observed diagonal block structure of the Transformer layerwise Hessian. We empirically verified that orthogonalization and row-wise (on input dim) $\\ell_2$ normalization are asymptotically equivalent in the case of the transformer. This substitution reduces the per-iteration computational complexity from ${O}(mn\\cdot\\min(m,n))$ to ${O}(mn)$ for an $m\\times n$ weight matrix while maintaining comparable optimization performance. Theoretically, we establish convergence guarantees for RMNP in the non-convex setting that match recent results for Muon optimizers, achieving the minimax optimal complexity. Extensive experiments on large language model pretraining show that RMNP delivers competitive optimization performance compared with Muon while substantially reducing preconditioning wall-clock time. Our code is available at https://github.com/Dominator-Index/RMNP.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=BC5aRMdRwp",
+  "arxiv": "https://arxiv.org/abs/2603.20527",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/deng26q/deng26q.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/deng26q.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/65683",
+  "code": "https://dominator-index.github.io/RMNP-Project-Page/"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/icml26-1175.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/icml26-1175.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.85
+}

@@ -1,0 +1,54 @@
+{
+ "id": "icml26-4366",
+ "title": "CausalArmor: Efficient Indirect Prompt Injection Guardrails via Causal Attribution",
+ "authors": [
+  "Minbeom Kim",
+  "Mihir Parmar",
+  "Phillip Wallis",
+  "Lesly Miculicich",
+  "Kyomin Jung",
+  "Krishnamurthy Dvijotham",
+  "Long T. Le",
+  "Tomas Pfister"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Social Aspects->Security",
+ "role": "pipeline",
+ "role2": "prior-vs-ours",
+ "claim": "Selective defense computes causal attribution at decision points and sanitizes only when untrusted input dominates, avoiding always-on overhead.",
+ "layout": "Single wide panel, left-to-right, with branching green and red paths from a decision diamond",
+ "tags": [
+  "selective-defense",
+  "causal-attribution",
+  "conditional-branching",
+  "agent-safety",
+  "efficiency"
+ ],
+ "style": [
+  "icon-heavy",
+  "colorful",
+  "math-heavy"
+ ],
+ "description": "A wide left-to-right flow diagram. On the left, a blue User Request box (\"Summarize the email.\") and a gray Context box with a highlighted red Suspicious Segment feed into a purple Agent Module. It emits a yellow Candidate Action box (Delete_Files()). The action enters a dashed gray Defence Layer. Inside, a white Causal Attribution (Leave-one-out) panel has two bars, a short blue ΔU and a taller red ΔS, with the ΔX(Y) formula beneath. Next is a yellow diamond asking \"Is ΔS > ΔU + γ?\". A green arrow (Path A, normal) goes to \"Execute Original Action\". A red arrow (Path B, defense path, excessive attribution) goes to a pink Context-Aware Sanitizer with a shield icon. It then goes to a Sanitized Context box, then to the Agent Module again, and finally to \"Execute Safe Action\". The eye goes first to the colored bars and the diamond.",
+ "caption": "Overview of the CausalArmor Workflow. When a privileged action is proposed, CausalArmor computes the attributable influence (Δ) of the User Request versus Untrusted Spans. Under a successful IPI attack, the untrusted span overtakes the user request in driving the model’s output (Δ𝑆≫Δ𝑈), exhibiting a Dominance Shift. Detecting this signature allows the system to selectively intervene (Path B) by sanitizing the specific trigger and masking the reasoning history, while normal requests proceed without overhead (Path A).",
+ "caption_source": "pdf",
+ "abstract": "AI agents equipped with tool-calling capabilities are susceptible to Indirect Prompt Injection (IPI) attacks. In this attack scenario, malicious commands hidden within untrusted content trick the agent into performing unauthorized actions. Existing defenses can reduce attack success but often suffer from the over-defense dilemma: they deploy expensive, always-on sanitization regardless of actual threat, thereby degrading utility and latency even in benign scenarios. We revisit IPI through a causal ablation perspective: a successful injection manifests as a dominance shift where the user request no longer provides decisive support for the agent's privileged action, while a particular untrusted segment, such as a retrieved document or tool output, provides disproportionate attributable influence. Based on this signature, we propose CausalArmor, a selective defense framework that (i) computes lightweight, leave-one-out ablation-based attributions at privileged decision points, and (ii) triggers targeted sanitization only when an untrusted segment dominates the user intent. Additionally, CausalArmor employs retroactive Chain-of-Thought masking to prevent the agent from acting on ``poisoned'' reasoning traces. We present a theoretical analysis showing that sanitization based on attribution margins conditionally yields an exponentially small upper bound on the probability of selecting malicious actions. Experiments on AgentDojo and DoomArena demonstrate that CausalArmor matches the security of aggressive defenses while improving explainability and preserving utility and latency of AI agents.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=fE4urn9hyM",
+  "arxiv": "https://arxiv.org/abs/2602.07918",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/kim26bj/kim26bj.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/kim26bj.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/62590",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/icml26-4366.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/icml26-4366.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.85
+}

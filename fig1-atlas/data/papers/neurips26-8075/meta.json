@@ -1,0 +1,59 @@
+{
+ "id": "neurips26-8075",
+ "title": "Stepwise Penalization for Length-Efficient Chain-of-Thought Reasoning",
+ "authors": [
+  "Xintong Li",
+  "Sha Li",
+  "Rongmei Lin",
+  "Hongye Jin",
+  "Linwei Li",
+  "Hejie Cui",
+  "Sarah Zhang",
+  "Chia-Yuan Chang",
+  "Kewei Cheng",
+  "Yuwei Zhang",
+  "Qingyu Yin",
+  "Jingbo Shang",
+  "Bing Yin"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Reinforcement Learning->Deep RL",
+ "role": "analysis-finding",
+ "role2": "pipeline",
+ "claim": "Most reasoning steps add little progress and longer outputs dilute useful steps, motivating step-level penalties proportional to progress.",
+ "layout": "3 panels: two plots on top, schematic below; penalty hatching on step bars",
+ "tags": [
+  "step-level-penalty",
+  "redundancy",
+  "efficiency",
+  "reinforcement-learning",
+  "reward-shaping"
+ ],
+ "style": [
+  "plot",
+  "colorful",
+  "minimal"
+ ],
+ "description": "The top row has two empirical plots. Panel (a) is a histogram of step-wise information gain. Red bars for negative gain dominate and are labeled 79.6%. Blue bars for positive gain are labeled 20.4% and form a thin right tail. A dashed vertical line marks zero. Panel (b) is an orange line plot with a shaded band. It shows the fraction of high-gain steps peaking near 5 total steps, then declining steadily as reasoning length grows to 20 steps. Panel (c) fills the bottom half with a schematic. A long blue 'Response' bar sits under a bracket for the reference length. Its overflow section is hatched grey, and a green r_o circle sits at its right. Below it, the response is split into Step 1, Step 2 and Step 3 bars, each with a hatched penalty portion. Each step has a differently shaded r_s circle, from yellow to orange. A boxed formula reads r_s ∝ ΔPr(Ans).",
+ "caption": "Step-level redundancy in reasoning. We segment the model’s responses into steps by token length and use the change in the probability of generating the ground truth answer to measure each step’s progress. (a) Distribution of step-wise information gain: most steps contribute little or no progress toward the correct answer, and high-gain steps are rare (4% with gain > 0.5). (b) Longer reasoning trajectories contain a lower fraction of high-gain steps. (c) In SWAP, in addition to the outcome reward ro, each step also gets assigned a progress reward rs. When the response is correct but exceeds the reference length, the penalty (dashed grey area) gets distributed to each step based on its progress (darker shades represent more progress).",
+ "caption_source": "pdf",
+ "abstract": "Large reasoning models improve with more test-time computation, but often overthink, producing unnecessarily long chains-of-thought that raise cost without improving accuracy. Prior reinforcement learning approaches typically rely on a single outcome reward with trajectory-level length penalties, which cannot distinguish essential from redundant reasoning steps and therefore yield blunt compression. Although recent work incorporates step-level signals, such as offline pruning, supervised data construction, or verifier-based intermediate rewards, reasoning length is rarely treated as an explicit step-level optimization objective during RL. We propose Step-wise Adaptive Penalization (SWAP), a fine-grained framework that allocates length reduction across steps based on intrinsic contribution. We estimate step importance from the model's on-policy log-probability improvement toward the correct answer, then treat excess length as a penalty mass redistributed to penalize low-importance steps more heavily while preserving high-importance reasoning. We optimize with a unified outcome-process advantage within group-relative policy optimization. Extensive experiments demonstrate that SWAP reduces reasoning length by 64.3% on average while improving accuracy by 5.7% relative to the base model.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=tmQ2NMwIWk",
+  "arxiv": "https://arxiv.org/abs/2603.00296",
+  "pdf": "https://arxiv.org/pdf/2603.00296",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/148969",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-8075.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-8075.webp",
+ "figure_page": 0,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.6
+}

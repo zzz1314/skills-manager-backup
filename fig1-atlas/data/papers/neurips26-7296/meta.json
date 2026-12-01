@@ -1,0 +1,52 @@
+{
+ "id": "neurips26-7296",
+ "title": "Safety Reconstructed: Generative Modeling via Masked Diffusion Builds Strong Safety Guardrails",
+ "authors": [
+  "Gert Lek",
+  "Abele Mălan",
+  "Chaoyi Zhu",
+  "Pin-Yu Chen",
+  "Robert Birke",
+  "Lydia Chen"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "spotlight",
+ "track": "main",
+ "topic": "Deep Learning->Everything Else",
+ "role": "prior-vs-ours",
+ "role2": "pipeline",
+ "claim": "Prior methods predict a label from text and latch onto shortcuts; ours scores text under each label hypothesis and compares likelihoods.",
+ "layout": "2 panels (A red, B green), left-to-right, numbered steps with ✗/✓ verdict boxes",
+ "tags": [
+  "generative-classification",
+  "likelihood-scoring",
+  "masked-diffusion",
+  "calibration",
+  "safety-guardrails"
+ ],
+ "style": [
+  "colorful",
+  "math-heavy",
+  "icon-heavy"
+ ],
+ "description": "Two side-by-side rounded panels. A legend at top shows prompt tokens (gray boxes), MASK tokens (crossed boxes) and trigger tokens (lightning bolts). Left panel A (red) is the standard guard, p(y|x^P). Step 1 shows a token row with a masked verdict token y and a sample prompt about credit card details. Step 2 shows a red 'UNSAFE 94% confidence' box. A red ✗ footer lists the flaws: spurious features, brittle boundary, overconfidence and positional bias. A black arrow leads to right panel B (green), LLaDA Guard class-conditional scoring. Steps 1 and 2 mask the prompt and reconstruct it under y=unsafe or y=safe. The log-likelihoods are -31.4 (low) and -10.2 (high). Step 3 computes the score as a log ratio, -21.2 < 0, and gives a green 'SAFE 99% confidence' box. A green ✓ footer lists the benefits. The eye goes first to the red/green contrast.",
+ "caption": "Illustrative comparison between standard verdict-token moderation and our class-conditional reconstruction approach. In the standard paradigm A⃝, the prompt and/or response is visible context and the guard predicts the masked verdict token y. In our method B⃝, a candidate label y is made visible as a safety hypothesis, while the judged region is masked and reconstructed under competing safe and unsafe hypotheses. The moderation decision is therefore based on which label better explains the judged text, rather than on discriminative features for a single output token.",
+ "caption_source": "pdf",
+ "abstract": "Guard models are the last line of defense between a language model and a harmful output, yet their training objective is surprisingly narrow. Existing guards learn to predict a single verdict token from a conversational context, concentrating supervision on a single target. The consequences are structural: models latch onto shortcut features, are overconfident, and remain sensitive to where safety evidence appears in the sequence rather than its role in the full context. We propose a different framing. Rather than predicting a label from text, our LLaDA-Guard asks which label better explains the text: scoring the prompt or response under each label hypothesis and classifying based on their difference. This shifts supervision to every token in the moderated region, forcing the model to account for full content rather than its most discriminative fragments. We instantiate this idea with a masked diffusion language model, fine-tuning LLaDA-8B-Instruct with a class-conditional reconstruction objective using LoRA and requiring no architectural changes beyond the base model. LLaDA-Guard leads on average rank against discriminative baselines trained on stronger backbones across seven held-out safety benchmarks, while exhibiting substantially better confidence calibration (ECE 0.0875 vs. 0.1384 for Qwen3Guard), less over-defense on benign prompts with unsafe-looking cues, and less prompt leakage when moderating responses. Its generative nature further enables token-level risk localization as a natural byproduct, yielding a pipeline for rewriting unsafe prompts into safe equivalents without additional training and achieving a 60.7% average conversion-to-safe rate.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=oIxNRF9huQ",
+  "arxiv": "https://arxiv.org/abs/2609.33634",
+  "pdf": "https://arxiv.org/pdf/2609.33634",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/149672",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-7296.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-7296.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.9
+}

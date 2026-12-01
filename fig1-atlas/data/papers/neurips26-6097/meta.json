@@ -1,0 +1,49 @@
+{
+ "id": "neurips26-6097",
+ "title": "Grokking or Glitching? How Low-Precision Drives Slingshot Loss Spikes",
+ "authors": [
+  "LIU Hanqing",
+  "Jianjun Cao",
+  "Yuanze Li",
+  "Zijian Zhou"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Theory",
+ "role": "analysis-finding",
+ "role2": "teaser-result",
+ "claim": "Periodic loss spikes vanish at higher numerical precision, and coincide with runaway feature-norm growth and anti-aligned classifier and feature means.",
+ "layout": "3 panels, left-to-right line plots, twin y-axes in panels (b) and (c)",
+ "tags": [
+  "numerical-precision",
+  "loss-spikes",
+  "training-dynamics",
+  "ablation",
+  "norm-growth"
+ ],
+ "style": [
+  "plot",
+  "colorful"
+ ],
+ "description": "Three side-by-side line plots labeled (a), (b), (c). Panel (a) plots log-scale training loss against epoch for Float32, Float64 and Mixed Precision. The Float32 curve (blue) shows three sharp periodic spikes, while the Float64 and Mixed Precision curves decay smoothly toward 1e-10. Panel (b) is a dual-axis plot over 2000 epochs. The orange norm of the global feature mean rises and surges at each spike. The green ratio of samples in softmax collapse drops and resets periodically. Panel (c) is a dual-axis plot over 10000 epochs. Orange cosine similarity between feature mean and classifier mean falls toward -0.9. Grey-blue average target logit shows repeated deep negative dips. The eye goes first to the blue spikes in (a), then to the oscillating curves in (b) and (c).",
+ "caption": "Precision-induced NFI dynamics. (a) Slingshot loss spikes disappear when training is performed in float64. Casting only the logits/loss computation to float64 is also sufficient to remove the spikes, showing that the instability originates from the loss computation. (b) Before most samples enter Softmax Collapse, the global feature mean grows slowly. Once most samples collapse, ∥µG∥ enters a rapid-growth phase. (c) The cosine similarity between WG and µG approaches −1. Under this anti-parallel alignment, even the correct-class logits become deeply negative.",
+ "caption_source": "pdf",
+ "abstract": "Deep neural networks exhibit periodic loss spikes during unregularized long-term training, a phenomenon known as the \"Slingshot Mechanism.\" Existing work usually attributes this to intrinsic optimization dynamics, but its triggering mechanism remains unclear. This paper proves that this phenomenon is a result of floating-point arithmetic precision limits. As training enters a high-confidence stage, the difference between the correct-class logit and the other logits may exceed the absorption-error threshold. Then during backpropagation, the gradient of the correct class is rounded exactly to zero, while the gradients of the incorrect classes remain nonzero. This breaks the zero-sum constraint of gradients across classes and introduces a systematic drift in the parameter update of the classifier layer. We prove that this drift forms a positive feedback loop with the feature, causing the global classifier mean and the global feature mean to grow exponentially. We call this mechanism Numerical Feature Inflation (NFI). This mechanism explains the rapid norm growth before a Slingshot spike, the subsequent reappearance of gradients, and the resulting loss spike. We further show that NFI is not equivalent to an observed loss spike: in more practical tasks, partial absorption may not produce visible spikes, but it can still break the zero-sum constraint and drive rapid growth of parameter norms. Our results reinterpret Slingshot as a numerical dynamic of finite-precision training, and provide a testable explanation for abnormal parameter growth and logit divergence in late-stage training.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=fs99JEN6m5",
+  "arxiv": "https://arxiv.org/abs/2605.06152",
+  "pdf": "https://arxiv.org/pdf/2605.06152",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/150726",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-6097.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-6097.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.8
+}

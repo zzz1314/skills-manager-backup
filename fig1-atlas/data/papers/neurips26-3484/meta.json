@@ -1,0 +1,51 @@
+{
+ "id": "neurips26-3484",
+ "title": "Sophon: A Procedural Diagnostic for Spatial Reasoning in Vision-Language Models",
+ "authors": [
+  "Zach Gazak",
+  "Ryan Swindle",
+  "Justin Fletcher"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Computer Vision->Vision Models & Multimodal",
+ "role": "teaser-result",
+ "role2": "analysis-finding",
+ "claim": "Models that ace existing benchmarks sit near chance on a stripped-down test, and tuning upstream components alone recovers the gain.",
+ "layout": "2 stacked panels; (a) grouped bar chart, (b) bar chart beside layer-wise line plot",
+ "tags": [
+  "diagnostic-benchmark",
+  "spatial-reasoning",
+  "fine-tuning",
+  "mechanistic-analysis",
+  "capability-gap"
+ ],
+ "style": [
+  "plot",
+  "colorful",
+  "text-heavy"
+ ],
+ "description": "The figure has two stacked panels, each with a long caption under it. Panel (a) is a grouped bar chart of Sophon accuracy, with three bars per cell: humans (solid green), frontier models (blue hatched) and open 7B models (orange outline). Cells are grouped under 1D Linear, 2D Cartesian and 2D Polar, with question types as the sub-labels. A dashed line marks chance at 50%. Open models sit near it, and asterisks flag cells with token degeneracy. Panel (b) has two plots. On the left, a bar chart shows balanced accuracy for five LoRA targets (Base, Reader, Workspace, Language, Full). The first two are near 53–54% and the other three reach 86%. On the right, a line plot shows logit-lens contrast against decoder layer, with a shaded 'reader band' where the tuned variants spike. The eye goes first to the tall green and blue bars in (a), then to the jump in (b).",
+ "caption": "The diagnostic gap and its mechanism. (a) Despite 85−94% on existing spatial benchmarks, open models show no spatial competence on Sophon while untrained humans solve with high accuracy. (b) Ablation localizes the fine tuning mechanism upstream: the reader-band discriminative contrast at the readout is a downstream effect of upstream workspace change (§5.3).",
+ "caption_source": "pdf",
+ "abstract": "Open-weight Vision-Language Models (VLMs) score 85-94% on spatial benchmarks (BLINK Spatial, What's Up CLEVR) yet collapse to chance on simple geometric questions when object, scene, and texture priors are stripped away. We introduce and open-source Sophon, a procedurally generated diagnostic of paired colored point-cloud stimuli across three coordinate systems (1D linear, 2D Cartesian, 2D polar) and four question types (binary, categorical, comparative, quantitative). Across four open architectures (LLaVA-NeXT, LLaVA-OneVision, Qwen2.5-VL, Idefics3), accuracy clusters at 47-52% while frontier models (Opus 4.6, Gemini 2.5 Pro, GPT-5.4) clear 77-83% and humans reach 84-94%. We use linear probes and low-rank adaptation (LoRA) to trace the open-weight failures. Probes of the vision encoder (ViT) and language decoder (LLM) recover Sophon spatial information at 83-85% and 80-86% accuracy, respectively, and the language tower's reasoning circuit answers text-only controls (point clouds as sets of coordinates) at +40 pp over visual stimuli. Language tower per-layer attention attribution localizes visual integration to mid-stack layers. At readout, models elevate the correct answer-set tokens but select among them randomly. We localize the mechanism by tuning individual and grouped components across every architecture's stack, including the vision tower (ViT workspace and reader), the projector, and the language tower (LLM workspace and reader). These experiments demonstrate that this mid-stack workspace holds circuitry capable of organizing the spatial signal so that the frozen reader can decode it. LoRA fine-tuning adjusts that circuitry such that 7B-class VLMs answer Sophon spatial reasoning questions at frontier aggregate accuracy. This work suggests that these models do not have a capability gap for spatial reasoning but suffer from a routing bottleneck that targeted fine-tuning repairs.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=OL7Mvsjyzg",
+  "arxiv": "https://arxiv.org/abs/2611.14838",
+  "pdf": "https://arxiv.org/pdf/2611.14838",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/153057",
+  "code": "https://github.com/zgazak/sophon"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-3484.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-3484.webp",
+ "figure_page": 1,
+ "qc_flags": [
+  "bad-crop"
+ ],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.55
+}

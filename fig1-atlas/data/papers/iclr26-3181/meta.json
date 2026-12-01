@@ -1,0 +1,51 @@
+{
+ "id": "iclr26-3181",
+ "title": "Decoupled Q-Chunking",
+ "authors": [
+  "Qiyang Li",
+  "Seohong Park",
+  "Sergey Levine"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Reinforcement Learning->Batch/Offline",
+ "role": "prior-vs-ours",
+ "role2": "teaser-result",
+ "claim": "Decoupling the critic's chunk size from the policy's keeps efficient multi-step value learning while making policy learning tractable and reactive, beating baselines.",
+ "layout": "2 panels: left concept diagram with backup chain, right bar chart",
+ "tags": [
+  "action-chunking",
+  "decoupling",
+  "value-learning",
+  "reinforcement-learning",
+  "benchmark-win"
+ ],
+ "style": [
+  "colorful",
+  "plot",
+  "icon-heavy"
+ ],
+ "description": "The figure has two halves. On the left, a vertical chain of notation shows the method's steps: an n-step value target V, then backup to a chunked critic Q(state, full action chunk), then distill to Q(state, partial chunk), then extract a policy pi(partial chunk | state). The labels are in magenta, teal and blue, with colored arrows between them. Beside this, a diagram shows a large critic chunk. Five action boxes sit over one state at the top. Below it, a small policy chunk is shown as several short two-box chunks across time, and these fade to the right. Dotted teal arcs enclose the diagram and the label 'Decoupled Chunking'. On the right, a bar chart titled 'Aggregated Score' compares DQC (82, highlighted in teal) with QC (25), NS (68), SHARSA (44) and HIQL (18), all in gray. The eye goes first to the teal bar and the teal label.",
+ "caption": "Decoupled Q-chunking (DQC). Left: The key idea of our method is to ‘decouple’ the action chunk size of the critic Q from that of the policy π. A large critic chunk size allows for efficient value learning while a small policy chunk size makes policy learning more tractable and allows for better policy reactivity. Right: Our method outperforms all baselines on six hardest environments on OGBench, an offline goal-conditioned RL benchmark with challenging long-horizon tasks.",
+ "caption_source": "pdf",
+ "abstract": "Temporal-difference (TD) methods learn state and action values efficiently by bootstrapping from their own future value predictions, but such a self-bootstrapping mechanism is prone to bootstrapping bias, where the errors in the value targets accumulate across steps and result in biased value estimates. Recent work has proposed to use chunked critics, which estimate the value of short action sequences (\"chunks\") rather than individual actions, speeding up value backup. However, extracting policies from chunked critics is challenging: policies must output the entire action chunk open-loop, which can be sub-optimal for environments that require policy reactivity and also challenging to model especially when the chunk length grows. Our key insight is to decouple the chunk length of the critic from that of the policy, allowing the policy to operate over shorter action chunks. We propose a novel algorithm that achieves this by optimizing the policy against a distilled critic for partial action chunks, constructed by optimistically backing up from the original chunked critic to approximate the maximum value achievable when a partial action chunk is extended to a complete one. This design retains the benefits of multi-step value propagation while sidestepping both the open-loop sub-optimality and the difficulty of learning action chunking policies for long action chunks. We evaluate our method on challenging, long-horizon offline goal-conditioned tasks and show that it reliably outperforms prior methods. Code: github.com/ColinQiyangLi/dqc.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=aqGNdZQL9l",
+  "arxiv": "https://arxiv.org/abs/2512.10926",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/eafa5259d9eabb1b501592475dbc82dd-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/eafa5259d9eabb1b501592475dbc82dd-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10008665",
+  "code": "https://colinqiyangli.github.io/dqc/"
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 0,
+ "qc_flags": [
+  "low-role-confidence"
+ ],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.4
+}

@@ -1,0 +1,57 @@
+{
+ "id": "icml26-6280",
+ "title": "Nested Spatio-Temporal Time Series Forecasting",
+ "authors": [
+  "YingHao Ai",
+  "Yukai Zhou",
+  "Ruoxi Jiang",
+  "Junyi An",
+  "Chao Qu",
+  "Zhijian Zhou",
+  "Shiyu Wang",
+  "Fenglei Cao",
+  "Zenglin Xu",
+  "Furao Shen",
+  "Yuan Qi"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Applications->Time Series",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "A coarse future-trend signal guides fine-grained prediction through bidirectional cross-attention between two scales, at cost linear in node count.",
+ "layout": "2 stacked panels: top preprocessing strip, bottom dual-stream encoder-attention-decoder, left-to-right",
+ "tags": [
+  "multi-scale",
+  "cross-attention",
+  "coarse-to-fine",
+  "spectral-clustering",
+  "teacher-forcing"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy",
+  "math-heavy"
+ ],
+ "description": "The figure has two parts. A dashed rounded box across the top shows spectral representation as a left-to-right chain: grey noisy raw time series, then temporal affinity, then a green-blue affinity matrix heatmap, then colored region assignments, then spectral projection, then clean colored centroid curves. Below, two parallel streams run left to right. The upper blue stream takes centroid features Z, with teacher forcing or rollout prediction, through an encoder. The lower green stream takes raw node data X through its own encoder. Both pass through a central dashed box labeled ×l Layers. Blue and green stacked attention grids exchange Q, K and V arrows in crossing curves. Decoders on the right output predicted centroid and node series, marked by red boxes. A legend explains black, red and dashed boxes. Tensor shapes appear under each element.",
+ "caption": "Diagram of NEST. (i) Spectral representation: Node-level time series are partitioned via spectral clustering to derive representative regional dynamics Z, which serve as macroscopic structural anchors for the system. (ii) Training phase: We process historical node signals Xt−L+1:t alongside future regional guidance Zt+1:t+P using decoupled encoders. To bridge the discrepancy between training and inference, we employ a scheduled sampling strategy: ground-truth regional features are provided via teacher-forcing with probability Ptf, while predicted rollouts ˆZt+1:t+P are utilized with probability 1 −Ptf. Bidirectional information flow between scales is facilitated via cross-attention (MLP is omitted for clarity), which effectively bounds the interaction complexity to the number of clusters M (where M < N), ensuring future-oriented guidance while maintaining linear scalability relative to the number of nodes.",
+ "caption_source": "pdf",
+ "abstract": "Spatiotemporal forecasting is critical for real-world applications like traffic management, yet capturing reliable interactions remains challenging under noisy and non-stationary conditions. Existing methods primarily rely on historical spatial priors, often failing to account for evolving temporal correlations and suffering from systematic errors. In this work, we propose a nested forecasting framework that couples future macro-level regional trends with micro-level historical observations, enabling top-down guidance from abstract future representations for fine-grained forecasting. Specifically, we employ a spectral clustering-based approach to construct semantically coherent regions, providing both theoretical and empirical evidence that this representation effectively filters systematic noise while preserving essential trends. Building on this, we develop a progressive coarse-to-fine predictor to integrate these representative features into the inference process. This enables the model to leverage trend predictions to anticipate dynamic anomalies, such as periodic offsets, in advance. Furthermore, extensive experiments on multiple high-dimensional datasets demonstrate that our method consistently outperforms state-of-the-art baselines, validating the effectiveness of future macro-guided nested forecasting.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=x5xKTcGemE",
+  "arxiv": "https://arxiv.org/abs/2605.16447",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/ai26f/ai26f.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/ai26f.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/60735",
+  "code": null
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 3,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.93
+}

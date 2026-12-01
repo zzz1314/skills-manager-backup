@@ -1,0 +1,50 @@
+{
+ "id": "neurips26-0965",
+ "title": "Your Hypergradient is Skewed: Antithetic Neumann Estimation for Bilevel Optimization",
+ "authors": [
+  "Jason Bohne",
+  "Pawel Polak",
+  "Gary Kazantsev",
+  "David Rosenberg"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Optimization",
+ "role": "analysis-finding",
+ "role2": "teaser-result",
+ "claim": "Matched bias and comparable variance hide a large third-moment gap, which the mirrored estimator reduces across all conditioning levels.",
+ "layout": "3 panels in a row, shared x-axis, log-scale y, shared legend below",
+ "tags": [
+  "variance-reduction",
+  "third-moment",
+  "skewness",
+  "synthetic-experiment",
+  "bilevel-optimization"
+ ],
+ "style": [
+  "plot",
+  "minimal",
+  "colorful"
+ ],
+ "description": "Three side-by-side line plots share the x-axis, truncation depth m, running from 0 to 200. Each plot uses a log-scale y-axis. Three colors mark condition numbers: blue for kappa=10, orange for 100 and green for 1000. Dashed lines show the Standard estimator and solid lines show ANE. Panel (a) plots bias norm. Solid and dashed curves overlap, and bias falls with depth for kappa=10 but stays high for larger kappa. Panel (b) plots estimator variance. Dashed and solid curves nearly coincide and rise then plateau. Panel (c) plots the absolute third moment E||xi||^3. Here the dashed Standard curves sit clearly above the solid ANE curves for every kappa, so the gap is the visible punchline. A legend box runs along the bottom.",
+ "caption": "Synthetic illustration of the ANE mechanism (see the synthetic experiment in Section [ref]). Controlled quadratic setting $g(\\blam,\\bbeta)=\\tfrac12\\bbeta^\\top H\\bbeta-\\blam^\\top C\\bbeta$, prescribed $\\kappa_g\\in\\{10,100,1000\\}$, with stochastic Hessian--vector products (HVPs) $\\hat H v=s_i\\cdot Hv$, $\\E[s_i]=1$, positive third central moment ($d=50$; dashed: Standard, solid: ANE). ANE and Standard share the same deterministic truncation target. (a) Bias: matched. (b) Variance: empirically comparable. (c) Absolute third-moment proxy $\\E[\\|\\xi\\|^3]$ {(centered, i.e.\\ $\\mathcal M_3(\\xi)=\\E\\|\\xi-\\E\\xi\\|^3$; a scale-sensitive vector diagnostic, not the signed skewness $\\gamma_1$ of Theorem [ref])}: lower for ANE ($41$--$74%$ reduction across the swept $\\kappa_g$, relative to a single standard estimate), consistent with odd perturbation-degree cancellation. The variance comparison is empirical for this setup, not a general consequence of the theory.",
+ "caption_source": "latex",
+ "abstract": "Bilevel optimization is a core tool in practical machine learning workflows, including hyperparameter tuning, data reweighting, robust learning, reinforcement learning, and imbalanced classification. Hypergradient computation requires the inverse of the inner Hessian, typically estimated via a truncated Neumann series. While existing analyses focus on bias and variance, we show that the product structure of the Neumann series introduces a third source of error: skewness. We identify that, unlike ordinary gradients, whose asymmetry is suppressed by mini-batch averaging, the Neumann estimator amplifies skewness across factors, with the third-moment error growing, under weak contraction, with truncation depth, inner condition number, and per-factor noise asymmetry. This arises in many practical settings such as corrupted labels, outliers, heterogeneous or class-imbalanced datasets. To address this, we introduce the Antithetic Neumann Estimator (ANE), which pairs each Hessian sample with a mirrored counterpart around a reference Hessian and averages the resulting inverse-Hessian estimates. With an exact reference, the antithetic product retains only even-order noise, eliminating all odd-order perturbation terms; with an approximate reference, the residual odd-order contribution is bounded linearly in the reference error. ANE requires only a modification of the Hessian vector step and combines with existing stochastic or variance-reduced bilevel methods. We instantiate ANE-SGD and ANE-VR, the latter adding recursive variance reduction. Across robust regression, data cleaning, offline reinforcement learning, and imbalanced classification, ANE-based methods improve on stochastic and variance-reduced baselines on every task (20 seeds each), lowering loss by 4 to 25% relative to the best baseline; the largest gains, on robust regression, are a 25% lower test loss and a 54% higher test r-squared.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=6hdVJxlWcS",
+  "arxiv": "https://arxiv.org/abs/2611.15895",
+  "pdf": "https://arxiv.org/pdf/2611.15895",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/155284",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-0965.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-0965.webp",
+ "figure_page": 2,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.6
+}

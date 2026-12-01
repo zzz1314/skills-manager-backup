@@ -1,0 +1,56 @@
+{
+ "id": "icml26-2821",
+ "title": "WeDLM: Reconciling Diffusion Language Models with Standard Causal Attention for Fast Inference",
+ "authors": [
+  "Aiwei Liu",
+  "Minghua He",
+  "Shaoxun Zeng",
+  "Sijun Zhang",
+  "Linhao Zhang",
+  "Chuhan Wu",
+  "Wei Jia",
+  "Yuan Liu",
+  "Zhou Xiao",
+  "Jie Zhou"
+ ],
+ "venue": "ICML 2026",
+ "tier": "oral",
+ "track": "main",
+ "topic": null,
+ "role": "teaser-result",
+ "role2": null,
+ "claim": "Our method is both much faster and as accurate as strong baselines, matching or beating them across diverse benchmarks.",
+ "layout": "2 panels side by side: scatter plot left, radar chart right; ours in red",
+ "tags": [
+  "speed-accuracy-tradeoff",
+  "parallel-decoding",
+  "diffusion-language-model",
+  "inference-efficiency",
+  "benchmark-comparison"
+ ],
+ "style": [
+  "plot",
+  "colorful",
+  "minimal"
+ ],
+ "description": "Two-panel results figure. Panel (a) is a scatter plot with inference speed (tokens/s) on the x-axis and GSM8K accuracy (%) on the y-axis. Blue triangles mark diffusion and other LLMs (SDAR, LLaDA, Dream), and gray circles mark vLLM autoregressive baselines (Qwen3-8B, Qwen2.5-7B). A large red star labeled WeDLM-8B sits alone in the upper right, far to the right of the other points. A dashed vertical line marks the baseline speed, and a legend sits at the bottom right. Panel (b) is a five-axis radar chart (HumanEval, ARC-C, MMLU, GSM8K, GPQA). A red filled polygon for WeDLM-8B-Instruct slightly encloses a dashed blue polygon for Qwen3-8B-Instruct. Numeric values are labeled at each vertex. Red is used consistently for the proposed method, so the eye goes first to the star.",
+ "caption": "Performance and capability overview of WeDLM-8B. (a) Speed vs. Accuracy: WeDLM-8B achieves a ∼3× speedup over the vLLM-optimized AR baseline (Qwen3-8B) on GSM8K, while also significantly outperforming prior diffusion models in both inference speed (tps) and accuracy. Dream and LLaDA use the dInfer inference engine [17]; SDAR uses JetEngine. (b) Holistic Evaluation: WeDLM-8B-Instruct matches or surpasses the strong capabilities of the Qwen3-8B-Instruct baseline, showing improvements across several mathematical, coding, and general knowledge benchmarks.",
+ "caption_source": "pdf",
+ "abstract": "Autoregressive (AR) generation is the standard decoding paradigm for Large Language Models (LLMs), but its token-by-token nature limits parallelism at inference time. Diffusion Language Models (DLLMs) offer parallel decoding by recovering multiple masked tokens per step; however, in practice they often fail to translate this parallelism into deployment speed gains over optimized AR engines (e.g., vLLM). A key reason is that many DLLMs rely on bidirectional attention, which breaks standard prefix KV caching and forces repeated contextualization, undermining efficiency. We propose WeDLM, a diffusion decoding framework built entirely on standard causal attention to make parallel generation prefix-cache friendly. The core idea is to let each masked position condition on all currently observed tokens while keeping a strict causal mask, achieved by Topological Reordering that moves observed tokens to the physical prefix while preserving their logical positions. Building on this property, we introduce a streaming decoding procedure that continuously commits confident tokens into a growing left-to-right prefix and maintains a fixed parallel workload, avoiding the stop-and-wait behavior common in block diffusion methods. Experiments show that WeDLM preserves the quality of strong AR backbones while delivering substantial speedups, approaching 3x on challenging reasoning benchmarks and up to 10x in low-entropy generation regimes; critically, our comparisons are against AR baselines served by vLLM under matched deployment settings, demonstrating that diffusion-style decoding can outperform an optimized AR engine in practice.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=QwtmbKAOZU",
+  "arxiv": "https://arxiv.org/abs/2512.22737",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/liu26av/liu26av.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/liu26av.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/64095",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/icml26-2821.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/icml26-2821.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.93
+}

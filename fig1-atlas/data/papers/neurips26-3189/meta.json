@@ -1,0 +1,49 @@
+{
+ "id": "neurips26-3189",
+ "title": "Geometry-Aware Post-Hoc Uncertainty Quantification in Operator Learning",
+ "authors": [
+  "Oriol Vendrell-Gallart",
+  "Nima Negarandeh",
+  "Ramin Bostanabad"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Applications->Physics",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "A frozen base model's residuals are modeled by a GP on its own internal embeddings, yielding calibrated, geometry-aware uncertainty.",
+ "layout": "Single wide panel, left-to-right flow, with a zoomed embedding inset below",
+ "tags": [
+  "post-hoc",
+  "uncertainty-quantification",
+  "gaussian-process",
+  "frozen-model",
+  "neural-operator"
+ ],
+ "style": [
+  "icon-heavy",
+  "colorful",
+  "math-heavy"
+ ],
+ "description": "A wide block diagram of data flowing left to right. On the left, a rounded box holds the input airfoil point cloud (u, a) and the true solution v as a viridis-colored field. An arrow leads into a top box containing the frozen neural operator G_theta: a point-cloud mesh, a stack of layers L1...LL, and a predicted field. Taps from the layers (h0, h_l, h_L) and the input pass through trapezoid reshape blocks labeled F, then a concatenation node C, into a REEF-GP box. The subtraction node (v minus G_theta) gives the residual, which also goes through F. A trapezoid R returns the GP output, delta, to an addition node (+) that sums it with the base prediction. The right box shows the output as a mean field and a dark uncertainty map with a bright spot at the shock. A zoomed inset at the bottom shows embeddings h1, h_l, h_L being transformed by rho into a torn-apart geometry. Black lines and arrows carry the flow.",
+ "caption": "REEF-GP architecture. Gθ is a frozen neural operator that maps the input functions u, a to the output function v. REEF-GP models Gθ’s residual discrepancy by operating on the concatenation (C) of u, x, h in the functional regression form (F). Internally, it transforms (ρ) the learned geometryaware embeddings of Gθ’s internal layers (h1, hl, hL) to a new space where the kernel operates. In this example, the embedding in the feature-coordinate kernel space tears off the geometry exactly at the shock wave locations. The discrepancy δ is added to the base prediction after recovering (R) the point cloud form to obtain the output distribution.",
+ "caption_source": "pdf",
+ "abstract": "Neural operators provide fast surrogates for PDEs but their deterministic predictions limit their use in tasks requiring uncertainty quantification (UQ), especially under geometric variability. Existing approaches primarily model uncertainty in network parameters, largely overlooking the geometry-aware representations learned by the operator itself. We propose REEF-GP (Residual on Embedded Features Gaussian Process), a post-hoc UQ framework that fits a GP to the residuals of a frozen neural operator whose internal embeddings define the kernel feature space. Rather than learning a separate feature map, REEF-GP adapts the operator's intrinsic coordinate-feature representations to construct geometry-aware uncertainties. To ensure stability and scalability on unstructured domains, REEF-GP incorporates spectral-normalized projections, heteroscedastic geometry-aware noise, and efficient subset-based training that avoids restrictive low-rank approximations. Across five PDE benchmarks with varying geometries, REEF-GP preserves predictive accuracy while achieving calibrated uncertainty estimates competitive with deep ensembles but at a fraction of their cost. Our approach remains robust under geometric distribution shift, with uncertainty concentrating in physically meaningful regions (e.g., shock fronts). Our results demonstrate that accurate and scalable post-hoc UQ for neural operators can be achieved directly in their learned feature space, offering a practical alternative to parameter-centric approaches.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=MCqeT1uJm2",
+  "arxiv": "https://arxiv.org/abs/2606.17513",
+  "pdf": "https://arxiv.org/pdf/2606.17513",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/153317",
+  "code": "https://github.com/Bostanabad-Research-Group/GP-GeometryAware-OL"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-3189.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-3189.webp",
+ "figure_page": 2,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.93
+}

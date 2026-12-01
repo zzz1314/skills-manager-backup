@@ -1,0 +1,51 @@
+{
+ "id": "neurips26-1567",
+ "title": "BitMTP: When Multi-Token Prediction Meets Low-Bit Large Language Models",
+ "authors": [
+  "Ning Zhang",
+  "Shihao Wang",
+  "Jinrui Zhang",
+  "Chaodong Xiao",
+  "Lei Zhang"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Algorithms",
+ "role": "teaser-result",
+ "role2": "analysis-finding",
+ "claim": "Naively combining two efficiency techniques loses speed and quality in the low-bit setting; our co-design gains large speedup at matched quality.",
+ "layout": "2 scatter panels, left-to-right, arrows marking naive drop versus co-design gain",
+ "tags": [
+  "speed-quality-tradeoff",
+  "low-bit-quantization",
+  "multi-token-prediction",
+  "efficient-inference",
+  "co-design"
+ ],
+ "style": [
+  "plot",
+  "minimal",
+  "colorful"
+ ],
+ "description": "Two side-by-side scatter plots with average task quality (%) on the y-axis and average decode speed (tokens/s) on the x-axis. The left panel shows BF16 reference execution (speeds 10-50). It has labeled points for BitNet b1.58-2B-SFT (blue), BitMTP-2B at D=4 and D=8 (red), a gray X for Naive BitNet+MTP, and orange points for other low-bit baselines such as BitCPM4-1B, Falcon3-7B-1.58 and Llama3-8B-1.58. The right panel shows low-bit W2A8 execution (speeds 100-700+). The blue SFT baseline sits near 360 tokens/s and about 45% quality. A dashed gray arrow curves down to the gray naive X at about 145 tokens/s and 36%. A solid red arrow labeled 'Algorithm–system co-design' curves up and right to a red star, BitMTP-2B (Ours), at about 730 tokens/s and 45% quality. The eye goes first to the red star and the arrows.",
+ "caption": "Five-task mean generation quality (%) and decode throughput (tokens/s) for BitNet b1.58- 2B-SFT AR, Naive BitNet+MTP, and the proposed BitMTP on NVIDIA H20. The left panel shows the results by using BF16 reference execution, while the right panel uses low-bit W2A8 execution (2-bit weights and 8-bit activations). We see that the naive combination on BF16 improves throughput, but it loses both throughput and quality in the low-bit W2A8 setting. In contrast, our BitMTP substantially increases throughput while retaining task quality comparable to SFT AR.",
+ "caption_source": "pdf",
+ "abstract": "For efficient deployment of large language models (LLMs), methods of ultra-low-bit backbones reduce weight storage, memory traffic, and linear-layer execution cost, while multi-token prediction (MTP) methods reduce sequential decoding steps by predicting multiple future tokens in parallel. Although complementary, the direct combination of these methods cannot accelerate decoding at comparable quality: masked drafting lacks intermediate token input supplied in next-token training, while wider computation and causal key-value (KV) updates can offset the savings from fewer steps. To address these challenges, we propose BitMTP, an algorithm-system co-design framework for efficient MTP on ultra-low-bit LLM backbones. A joint next-token prediction and MTP objective equips a single model with both autoregressive (AR) generation and block-causal drafting. Confidence-only decoding, speculative-only decoding, and hybrid decoding provide different quality-throughput operating points without using separate draft and verifier models. Accepted-prefix alignment keeps the committed prefix, materialized causal KV boundary, and CUDA Graph replay state consistent for continued generation. BitMTP uses this contract to select width-specialized low-bit execution and reuse captured graphs over shared KV storage. On NVIDIA H20, BitMTP with hybrid decoding achieves five-task mean speedups of 2.2x on BitNet b1.58-2B and 2.1-2.4x on 1.7B-4B Bonsai models at comparable task quality. On RTX 3090 and Jetson Orin, it further achieves up to 2.0x in five-task mean throughput and 3.3x on MBPP+, respectively. These results demonstrate that BitMTP accelerates ultra-low-bit LLM generation across backbones, model sizes, and GPU types. The source code is released at https://github.com/PolyU-VCLab/BitMTP",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=BBFcLluA5v",
+  "arxiv": "https://arxiv.org/abs/2610.28500",
+  "pdf": "https://arxiv.org/pdf/2610.28500",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/154757",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-1567.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-1567.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.8
+}

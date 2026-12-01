@@ -1,0 +1,54 @@
+{
+ "id": "neurips26-1518",
+ "title": "ORCA: Hunting Compositional Failures in Text-to-Image Diffusion",
+ "authors": [
+  "Arshia Hemmat",
+  "Amirhossein Vahidi",
+  "Amitis Shidani",
+  "Mohammad V Sanian",
+  "Hesam Asadollahzadeh",
+  "Aryan Y Parast",
+  "Mohammad Lotfollahi"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": null,
+ "role": "pipeline",
+ "role2": "teaser-result",
+ "claim": "An auxiliary loss aligning model latents with a prompt-conditioned low-rank visual target speeds up training and improves quality at no inference cost.",
+ "layout": "3 left-to-right method blocks plus 2 stacked result plots on right, arrows",
+ "tags": [
+  "representation-alignment",
+  "auxiliary-loss",
+  "training-efficiency",
+  "low-rank-projection",
+  "diffusion-transformer"
+ ],
+ "style": [
+  "icon-heavy",
+  "math-heavy",
+  "plot",
+  "colorful"
+ ],
+ "description": "The figure has two parts. On the left and center is a method diagram. A diffusion backbone is drawn as a stack of gray blocks (Block 1, Block 2, Block M with hidden state h_t, Block N-1, Final Block). The image x plus noise goes in at the top, and v_phi and L_diff come out at the bottom. An orange arrow carries h_T into a salmon panel showing the projection K(Δy)^T·h_T. Above that panel, an MLP, a QR step and a d×n matrix K(Δy) produce the projector. The prompt y feeds a locked T5 encoder (with a linear W) and a locked CLIP encoder, and their difference Δy drives the projector. A funnel labelled DINO + top-n PCA turns image x into the low-rank visual target Z(x). The loss L_ORCA is written in a box. On the right, two line plots compare DiT-L/2 with and without ORCA: GenEval and FID-30K against training iteration. Red ORCA curves are marked with double-headed arrows labelled 3.57x and 4.82x. The eye goes first to the colorful central diagram, then to the plots.",
+ "caption": "ORCA aligns the diffusion latent with a low-rank visual target via a text-conditioned projector K(∆y) built from the T5−CLIP residual. On DiT-L/2, ORCA reaches the vanilla 400K FID and GenEval in 4.8× and 3.6× fewer steps, with zero inference overhead.",
+ "caption_source": "pdf",
+ "abstract": "Text-to-image diffusion models fail predictably on compositional prompts: attributes bind to the wrong objects, spatial relations invert, and multi-object scenes lose count. Recent architectures already augment CLIP with a T5 encoder precisely because CLIP's contrastive embedding loses compositional structure, yet these failures persist. We argue the binding problem is therefore not one of missing information but of misaligned information: a text encoder preserves compositional structure, but in a representation space shaped by language modelling rather than vision, and the denoising objective does not directly reward aligning the two. We show this correspondence can be supplied as an explicit training signal, that the relevant cross-modal information is concentrated in a low-rank subspace of self-supervised visual features, and that supplying it can be folded into diffusion training as a single auxiliary loss. Our method, ORCA (Orthogonal Residual Compositional Alignment), aligns the latent of a diffusion transformer with a low-rank target derived from a frozen visual encoder, through a predictor whose orthogonal basis is parameterised by a learned residual between T5 and CLIP embeddings, which provides a prompt-dependent signal for selecting the visual readout subspace. We prove that the cross-modal information recoverable at a given rank is bounded by the spectral mass of the visual encoder's covariance in the top components. Across three diffusion-transformer backbones (DiT-B/2, DiT-L/2, U-ViT-L), ORCA improves FID and GenEval over both vanilla and REPA baselines at zero inference-time cost; on DiT-L/2 it reaches FID 16.65 and GenEval 0.291 at 200K steps, exceeding the strongest 400K baseline at half the training cost, with the largest gains concentrated on attribute binding, spatial relations, and multi-object prompts.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=Ar6frZW38L",
+  "arxiv": "https://arxiv.org/abs/2610.09841",
+  "pdf": "https://arxiv.org/pdf/2610.09841",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/154803",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-1518.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-1518.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.8
+}

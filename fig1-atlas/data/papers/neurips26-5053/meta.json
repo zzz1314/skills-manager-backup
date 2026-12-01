@@ -1,0 +1,53 @@
+{
+ "id": "neurips26-5053",
+ "title": "TokenCLIP: Token-wise Prompt Learning for Zero-shot Anomaly Detection",
+ "authors": [
+  "Qihang Zhou",
+  "Bin-Bin Gao",
+  "Guansong Pang",
+  "Xin Wang",
+  "Jiming Chen",
+  "Shibo He"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": null,
+ "role": "pipeline",
+ "role2": "prior-vs-ours",
+ "claim": "Aligning each patch token to a dynamically assigned orthogonal textual subspace via optimal transport yields finer semantics than one indiscriminate textual space.",
+ "layout": "Dense left-to-right flow, 3 rows, with a zoomed optimal-transport inset below",
+ "tags": [
+  "optimal-transport",
+  "token-wise-alignment",
+  "prompt-learning",
+  "zero-shot",
+  "anomaly-detection"
+ ],
+ "style": [
+  "icon-heavy",
+  "colorful",
+  "math-heavy",
+  "photo/real data"
+ ],
+ "description": "A dense framework diagram that reads left to right. At top left, learnable image-level and pixel-level text prompts (flame icons) feed a frozen text encoder. Its output goes through a multi-head projection into three color-coded textual subspaces: green, purple and red. A small circular diagram with arrows shows these subspaces constrained to be orthogonal, giving L_reg. Below, a frozen vision encoder processes a textured anomaly image split into a patch grid and outputs patch tokens. Two branches follow. Indiscriminate alignment maps each token to a single textual embedding. Semantic-aware alignment maps tokens to weighted subspace combinations such as 0.6 and 0.4. Each branch produces a heatmap, a mask and a loss: L_base and L_da. A blue inset shows the cost matrix, then optimal transport, then the transport plan, then top-k sparsification, then the assignment. A total-loss equation sits at right, and a cube legend runs along the bottom.",
+ "caption": "The Framework of TokenCLIP. TokenCLIP uses separate text prompts to learn global and local anomaly semantics. The global text embedding is aligned with the visual class token to detect image-level anomalies. In parallel, a corresponding local text prompt provides indiscriminate alignment with all visual patch tokens to capture base-level anomaly semantics. Building upon this, TokenCLIP employs a multi-head projection to map the base textual space into multiple orthogonal textual subspaces, regularized to encourage semantic diversity. The alignment between these subspaces and the visual patch tokens is then formulated as an OT problem. The resulting transport plan is sparsified as a token-wise assignment of textual subspaces. Finally, we jointly optimize TokenCLIP through end-to-end learning.",
+ "caption_source": "pdf",
+ "abstract": "Adapting CLIP for anomaly detection on unseen objects has shown strong potential in a zero-shot manner. However, existing methods typically rely on a single textual space to align with visual semantics across diverse objects and domains. The indiscriminate alignment hinders the model from accurately capturing varied anomaly semantics. We propose TokenCLIP, a token-wise adaptation framework that enables dynamic alignment between visual and learnable textual spaces for fine-grained anomaly learning. Rather than mapping all visual tokens to a single, token-agnostic textual space, TokenCLIP aligns each token with a customized textual subspace that represents its visual characteristics. Explicitly assigning a unique learnable textual space to each token is computationally intractable and prone to insufficient optimization. We instead expand the token-agnostic textual space into a set of orthogonal subspaces, and then dynamically assign each token to a subspace combination guided by semantic affinity, which jointly supports customized and efficient token-wise adaptation. To this end, we formulate dynamic alignment as an optimal transport problem, where all visual tokens in an image are transported to textual subspaces based on semantic similarity. The transport constraints of OT ensure sufficient optimization across subspaces and encourage them to focus on different semantics. Solving the problem yields a transport plan that adaptively assigns each token to semantically relevant subspaces. A top-k masking is then applied to sparsify the plan and specialize subspaces for distinct visual regions. Extensive experiments demonstrate the superiority of TokenCLIP.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=Z0PkjOVabt",
+  "arxiv": "https://arxiv.org/abs/2510.21171",
+  "pdf": "https://arxiv.org/pdf/2510.21171",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/151659",
+  "code": null
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 3,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.8
+}

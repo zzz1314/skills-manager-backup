@@ -1,0 +1,53 @@
+{
+ "id": "iclr26-3461",
+ "title": "SparseD: Sparse Attention for Diffusion Language Models",
+ "authors": [
+  "Zeqing Wang",
+  "Gongfan Fang",
+  "Xinyin Ma",
+  "Xingyi Yang",
+  "Xinchao Wang"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Generative Models and Autoencoders",
+ "role": "analysis-finding",
+ "role2": null,
+ "claim": "Within each attention head, patterns stay highly similar across iterative generation steps, while different heads show distinct structures, motivating reuse of head-specific sparse patterns.",
+ "layout": "3x4 grid of heatmaps; rows are heads, columns are steps 1, 15, 30 plus a cross-step similarity matrix; shared colorbars, red divider lines",
+ "tags": [
+  "attention-sparsity",
+  "diffusion-language-models",
+  "head-specific-patterns",
+  "cross-step-similarity",
+  "heatmap",
+  "efficiency",
+  "empirical-observation"
+ ],
+ "style": [
+  "plot",
+  "colorful",
+  "photo/real data"
+ ],
+ "description": "A 3-row by 4-column grid of heatmaps visualizing LLaDA-1.5 attention. Each row is a different head (Layer0-Head0, Layer3-Head30, Layer20-Head0). The first three columns show query-by-key attention maps at denoising steps 1, 15 and 30, using a viridis colormap with a colorbar. A vertical red line marks the boundary between prefill and generation tokens. Row 1 shows a sharp diagonal, row 2 shows vertical stripes concentrated on early keys, and row 3 shows a clean diagonal. The fourth column shows a generation-step by generation-step cross-step similarity matrix per head, mostly bright yellow (near 1.0), so the patterns are nearly identical across steps. Column labels (a) step1, (b) step15, (c) step30 and (d) similarity sit below. The eye goes to the bright diagonals and the yellow similarity panels.",
+ "caption": "Attention score across denoising steps using LLaDA-1.5 (l = 78, T = 32, block length = 32). Rows correspond to different attention heads. Red lines divide key tokens in prefill and generation tokens. The result shows pronounced similarity across denoising steps. More visualized attention patterns from different DLMs are provided in the Appendix A.1.",
+ "caption_source": "pdf",
+ "abstract": "While diffusion language models (DLMs) offer a promising alternative to autoregressive models (ARs), existing open-source DLMs suffer from high inference latency. This bottleneck is mainly due to the attention's quadratic complexity with respect to context length in computing all query-key pairs. Intuitively, to reduce this complexity, a natural strategy is to restrict attention to sparse patterns that retain only the most relevant connections. Such approaches are well-established in ARs, where attention follows fixed and clearly defined sparse patterns. However, in DLMs, we observe distinct sparsity behaviors: (1) attention patterns vary across heads, (2) attention patterns in each head remain highly similar across denoising steps, and (3) early denoising steps are critical for generation. These findings render sparse attention methods designed for ARs largely incompatible with DLMs, as they fail to capture head-specific structures and risk degrading generation when applied in early denoising steps. To address these challenges, we propose SparseD, a novel sparse attention method for DLMs. Leveraging the observations, SparseD only requires pre-computing head-specific sparse patterns one time, and reuses them across all steps. This prevents recomputing sparse patterns at each denoising step. Meanwhile, SparseD uses full attention in the early steps, then switches to sparse attention later to maintain generation quality. Together, these establish SparseD as a practical and efficient solution for deploying DLMs in long-context applications. Experimental results demonstrate that SparseD achieves lossless acceleration, delivering up to $1.50\\times$ speedup over FlashAttention at a 64k context length with 1,024 denoising steps.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=dwbrZtYP04",
+  "arxiv": "https://arxiv.org/abs/2509.24014",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/a1598ba0aa7bd7bdf18e0ad04d993edc-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/a1598ba0aa7bd7bdf18e0ad04d993edc-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10008368",
+  "code": "https://github.com/INV-WZQ/SparseD"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/iclr26-3461.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/iclr26-3461.webp",
+ "figure_page": 3,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.9
+}

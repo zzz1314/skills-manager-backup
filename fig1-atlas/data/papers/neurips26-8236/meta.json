@@ -1,0 +1,54 @@
+{
+ "id": "neurips26-8236",
+ "title": "MonarchRT: Efficient Attention for Real-Time Video Generation",
+ "authors": [
+  "Krish Agarwal",
+  "Zhuoming Chen",
+  "cheng Luo",
+  "Yongqi Chen",
+  "Haizhong Zheng",
+  "Xun Huang",
+  "Atri Rudra",
+  "Beidi Chen"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Computer Vision->Image and Video Generation",
+ "role": "analysis-finding",
+ "role2": "before-after",
+ "claim": "Oracle top-k sparse approximations fail at high sparsity, while structured Monarch factorization with aligned blocks keeps low error and quality.",
+ "layout": "2 panels: stacked error curves left, 4x3 sample grid right",
+ "tags": [
+  "sparse-attention",
+  "structured-matrices",
+  "approximation-error",
+  "video-diffusion",
+  "baseline-failure"
+ ],
+ "style": [
+  "plot",
+  "photo/real data",
+  "colorful"
+ ],
+ "description": "Panel (a), on the left, has two stacked line plots titled L0H0 and L8H7. Each plots MSE (scale 1e-8) against sparsity from 0 to 1. The orange Oracle top-k curve is flat, then shoots up near sparsity 0.9 to 0.95. The blue Monarch curve stays near zero, and in the lower plot it is slightly noisy and rises modestly. Panel (b), on the right, is a 4-row by 3-column grid of video frames of a white SUV on a dirt mountain road. Row labels on the left read Dense Attention, Top-k with 10% parameter count, MonarchAttention (misaligned block sizes) with 10.6% parameter count, and MonarchAttention (aligned block sizes) with 8.6% parameter count. The top-k row shows a distorted vehicle. The misaligned row shows heavy blocky pixel scrambling. The aligned row looks close to the dense reference. The eye goes first to the sharp orange spikes, then to the corrupted frames.",
+ "caption": "Left: MSE of oracle top-k and Monarch parameterizations of an attention map compared to the original dense attention map for varying levels of sparsity. Results shown for two different layers/heads on Self-Forcing. Monarch incurs much lower error for high levels of sparsity. Right: Example generations on the same prompt on Self-Forcing. First row shows exact top-k with 10% density still produces poor quality output. Third row shows that using inference-only MonarchAttention (with aligned block sizes) produces higher output quality with a lower parameter count of 8.6%. Second row shows that, although the parameter count is increased to 10.6%, inference-only MonarchAttention with misaligned block sizes incurs pixel-level permutation effects. Parameter count refers to the number of parameters used to estimate the full attention map.",
+ "caption_source": "pdf",
+ "abstract": "Real-time video generation with Diffusion Transformers is bottlenecked by the quadratic cost of 3D self-attention, especially in real-time regimes that are both few-step and autoregressive, where errors compound across time and each denoising step must carry substantially more information. In this setting, we find that prior sparse-attention approximations break down, despite showing strong results for bidirectional, many-step diffusion. Specifically, we observe that video attention is not reliably sparse, but instead combines pronounced periodic structure driven by spatiotemporal position with dynamic, sparse semantic correspondences and dense mixing, exceeding the representational capacity of even oracle top-k attention. Building on this insight, we propose Monarch-RT, a structured attention parameterization for video diffusion models that factorizes attention using Monarch matrices. Through appropriately aligned block structure and our extended tiled Monarch parameterization, we achieve high expressivity while preserving computational efficiency. We further overcome the overhead of parameterization through finetuning, with custom Triton kernels. We first validate the high efficacy of Monarch-RT over existing sparse baselines designed only for bidirectional models. We further observe that Monarch-RT attains up to 95% attention sparsity with no loss in quality when applied to the state-of-the-art model Self-Forcing, making Monarch-RT a pioneering work on highly-capable sparse attention parameterization for real-time video generation. Our optimized implementation outperforms FlashAttention-2, FlashAttention-3, and FlashAttention-4 kernels on Nvidia RTX 5090, H100, and B200 GPUs respectively, providing kernel speedups in the range of 1.4-11.8X. This enables us, for the first time, to achieve true real-time video generation with Self-Forcing at 16 FPS on a single RTX 5090.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=uq5wy9i8fB",
+  "arxiv": "https://arxiv.org/abs/2602.12271",
+  "pdf": "https://arxiv.org/pdf/2602.12271",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/148829",
+  "code": "https://infini-ai-lab.github.io/MonarchRT/"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-8236.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-8236.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.55
+}

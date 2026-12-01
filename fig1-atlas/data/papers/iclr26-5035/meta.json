@@ -1,0 +1,53 @@
+{
+ "id": "iclr26-5035",
+ "title": "ARMs: Adaptive Red-Teaming Agent against Multimodal Models with Plug-and-Play Attacks",
+ "authors": [
+  "Zhaorun Chen",
+  "Xun Liu",
+  "Mintong Kang",
+  "Jiawei Zhang",
+  "Minzhou Pan",
+  "Shuang Yang",
+  "Bo Li"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Social Aspects->Fairness, Equity, Justice and Safety",
+ "role": "overview-framework",
+ "role2": "pipeline",
+ "claim": "An agentic system composes memory, a plug-and-play strategy library, and a judge in a closed loop to adaptively probe a target model.",
+ "layout": "Single wide panel, left-to-right with feedback loops, dashed modules, dashed return arrows",
+ "tags": [
+  "agentic-framework",
+  "red-teaming",
+  "closed-loop",
+  "tool-library",
+  "memory-retrieval"
+ ],
+ "style": [
+  "icon-heavy",
+  "colorful",
+  "text-heavy"
+ ],
+ "description": "A wide single-panel system diagram. At the far left, a dashed box shows risk assessment scenarios, either a risk definition or a harmful behavior example, joined by 'or'. Arrows lead into a large dashed central region. The top-left of that region holds policy-based instance generation: stacked seed prompt cards feeding an LLM diversification filter. The top-center holds attack strategy MCP servers, a row of pink stacked cards with icons (Slack Style Elicitation, Flowchart Style, Multimodal Crescendo, Visual CoT Poisoning). Below them, a pie-style ARMs Agent with a tiger mascot sits between a memory module (a 3D grid with red arrows) and an action space (Query VLM, Refine Attack). On the right, victim VLM logos feed a policy-based judge, which branches into a red cross and a green check. Dashed feedback arrows loop back to the agent.",
+ "caption": "Overview of the ARMS agentic framework. Given a risk assessment scenario, ARMS first produces diverse harmful instances either directly from a user-specified behavior or via a controllable, policy-based generator conditioned on the risk definition. It then queries a layered memory to retrieve relevant past experiences via an epsilon-greedy algorithm that balances attack diversity and effectiveness. Then, ARMS reasons and orchestrates multi-step attack strategies from a diverse and plug-and-play MCP-supported library. The crafted adversarial multimodal instances are either refined or used to query target VLMs, whose responses are evaluated by a policy-based judge. If the attack is unsuccessful, ARMS iteratively enhances the attack until success or the query budget is reached. emerge (Jaech et al., 2024). Second, current efforts typically cover only a narrow range of adversarial patterns, missing broader vulnerability scenarios (Gong et al., 2025; Zhao et al., 2025). Third, they depend heavily on manual engineering, lacking the scalability required for comprehensive risk discovery (Liu et al., 2024a). While a few preliminary works have proposed automated red-teaming frameworks (Samvelyan et al., 2024; Chen et al., 2024c; Rahman et al., 2025; Zhou et al., 2025; Kang et al., 2025), these remain confined to the text-only modality. As a result, they fail to capture vulnerabilities unique to multimodal interfaces (e.g., typographic transformations). Moreover, a persistent limitation of existing automated efforts is mode collapse, where the attacker repeatedly reuses a small set of prompt templates or visual edits even under varying risk definitions, thereby limiting attack diversity. Therefore, automatic, scalable, and diversity-preserving multimodal-centric safety evaluation remains an open and pressing challenge. To address this challenge, we propose ARMS, an Adaptive Red-Teaming agent against Multimodal models that systematically provides comprehensive risk assessment for VLMs. Unlike prior methods that focus solely on text, ARMS is multimodal by design, sequencing and combining diverse multimodal-centric attack strategies via reasoning-enhanced, multi-step orchestration. As illustrated in Figure 1, given a target harmful behavior or risk definition as input, ARMS automatically reasons about, composes, and optimizes diverse attacks to strategically elicit harmful outputs from target VLMs. Notably, we identify 5 representative adversarial patterns for VLMs and, based on them, we propose 11 novel multimodal attack strategies, and integrates 17 red-teaming algorithms into ARMS via the Model Context Protocol (MCP) (Anthropic, 2024). Specifically, our unified framework encapsulates each strategy as an independent MCP server, enabling a modular execution, efficient communication, and seamless extension to external attack contributors in a plug-and-play manner. To address mode collapse and balance attack diversity with effectiveness, we design a layered memory architecture for ARMS controlled by an epsilon-greedy exploration algorithm. By storing past successful experiences in a two-dimensional memory grid indexed by risk category and attack strategy, with a capacity threshold per slot, ARMS preserves the most effective attack trajectories, prevents overfitting to a single attack type, and enforces diversity across the risk–strategy space. In addition, the epsilon-greedy algorithm encourages ARMS to explore with a decaying probability ϵ, gradually shifting from broad exploration to focused exploitation as the memory becomes more informative. Together, this memory design prevents overfitting to one or a few attack patterns and systematically promotes diverse instance generation across risks, while maintaining strong attack effectiveness.",
+ "caption_source": "pdf",
+ "abstract": "As vision-language models (VLMs) gain prominence, their multimodal interfaces also introduce new safety vulnerabilities, making the safety evaluation challenging and critical. Existing red-teaming efforts are either restricted to a narrow set of adversarial patterns or depend heavily on manual engineering, lacking scalable exploration of emerging real-world VLM vulnerabilities. To bridge this gap, we propose ARMs, an adaptive red-teaming agent that systematically conducts comprehensive risk assessments for VLMs. Given a target harmful behavior or risk definition, ARMs automatically optimizes diverse red-teaming strategies with reasoning-enhanced multi-step orchestration, to effectively elicit harmful outputs from target VLMs. We propose 11 novel multimodal attack strategies, covering diverse adversarial patterns of VLMs (e.g., reasoning hijacking, contextual cloaking), and integrate 17 red-teaming algorithms into ARMs via model context protocol (MCP). To balance the diversity and effectiveness of the attack, we design a layered memory with an epsilon-greedy attack exploration algorithm. Extensive experiments on instance- and policy-based benchmarks show that ARMs achieves SOTA attack success rates, exceeding baselines by an average of 52.1% and surpassing 90% on Claude-4-Sonnet. We show that the diversity of red-teaming instances generated by ARMs is significantly higher, revealing emerging vulnerabilities in VLMs. Leveraging ARMs, we construct ARMs-Bench, a large-scale multimodal safety dataset comprising over 30K red-teaming instances spanning 51 diverse risk categories, grounded in both real-world multimodal threats and regulatory risks. Safety fine-tuning with ARMs-Bench substantially improves the robustness of VLMs while preserving their general utility, providing actionable guidance to improve multimodal safety alignment against emerging threats.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=wQ4OykcxaV",
+  "arxiv": "https://arxiv.org/abs/2510.02677",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/c9d780d1e2d57d4b70e807608a72501b-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/c9d780d1e2d57d4b70e807608a72501b-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10006730",
+  "code": null
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.6
+}

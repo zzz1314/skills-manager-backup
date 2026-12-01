@@ -1,0 +1,51 @@
+{
+ "id": "icml26-1997",
+ "title": "Biased Generalization in Diffusion Models",
+ "authors": [
+  "Luca Saglietti",
+  "Luca Biggio",
+  "Jerome Garnier-Brun",
+  "Davide Beltrame",
+  "Marc Mezard"
+ ],
+ "venue": "ICML 2026",
+ "tier": "spotlight",
+ "track": "main",
+ "topic": "Deep Learning->Generative Models and Autoencoders",
+ "role": "analysis-finding",
+ "role2": "concept",
+ "claim": "Models begin favoring training-data-proximate samples before test loss bottoms out, a phase revealed by split-based bias measures across real and synthetic settings.",
+ "layout": "3 panels left-to-right, dual-axis curves, starred epochs linking to sample grid",
+ "tags": [
+  "diffusion-models",
+  "biased-generalization",
+  "memorization",
+  "early-stopping",
+  "training-dynamics"
+ ],
+ "style": [
+  "plot",
+  "photo/real data",
+  "colorful"
+ ],
+ "description": "Three-panel figure. Panel (a) shows CelebA training dynamics: a blue sample-split cosine distance curve with error bars and faint individual runs, plus a dashed red DSM test loss curve on a second axis, with vertical dotted lines marking each minimum and colored stars at selected epochs. Next to it is a 4-row grid of small grayscale faces. Each row has a nearest neighbor from split A, generated samples from model A and model B in blue frames, and a nearest neighbor from split B. Samples sharpen from noise to faces that resemble their neighbors. Panel (b) is a log-scale plot of model-oracle divergence for several feature-layer scores (purple, slate, teal, green, red), with a blue sample-split curve and dotted minima lines. Panel (c) plots NN divergence against sharpness epsilon with stars, and three small density histograms below.",
+ "caption": "Biased generalization emerges before overfitting across models and settings. (a) Sample-split analysis on CelebA: we compare two denoising diffusion models trained on non-overlapping data slices. Left: cosine distance between generated samples (left axis) and denoising score matching (DSM) test loss (right axis) during training, means over 15 models with standard errors. Generated samples become maximally similar before the test loss is minimal, indicating the onset of biased generalization while the test loss is still decreasing. Colored stars mark epochs selected for visualization. Right: samples generated at the starred epochs by a model trained on each of the database split A/B (central columns), with nearest neighbors (NN) from each training split (side columns). Early in training, both models evolve similarly and sample quality improves; near the test-loss minimum, generated samples can differ substantially across splits and may get close to training examples, showing a bias without exact memorization. (b) Neural network trained on a controlled hierarchical dataset. Model-oracle divergence (left axis), representing the distance of the learned score to the exact score (red) and four coarser versions of the latter that account for lower-level features (as indicated by arrows). Sample-split analysis (right axis, blue) measuring the distance between denoising scores of models trained on disjoint datasets. All scores are computed on test samples (w.r.t the model’s training data), noised up to a critical diffusion time t/T = 0.15. The biased generalization phase is seen between the minimum of the sample-split curve (blue) and the minimum of the model-exact oracle divergence (red). It takes place when the models start resolving finer-scale features (light green). (c) Training-free score model on the same hierarchical data, parametrized by a sharpness parameter ε controlling the concentration of probability mass around the training data. Top: divergence between generated data and ground truth distributions of distances to the nearest neighbor (NN) in the training set (left axis) and DSM test loss (right axis) as a function of the sharpness parameter ε, showing sizeable bias at the test-loss minimum. Stars indicate selected values of ε. Bottom: in-training NN overlap (1 - normalized distance) distributions at selected sharpness levels, comparing model samples (solid black) to the ground truth (dashed gray).",
+ "caption_source": "pdf",
+ "abstract": "Generalization in generative modeling is defined as the ability to learn an underlying distribution from a finite dataset and produce novel samples, with evaluation largely driven by held-out performance and perceived sample quality. In practice, training is often stopped at the minimum of the test loss, taken as an operational indicator of generalization. We challenge this viewpoint by identifying a phase of biased generalization during training, in which the model continues to decrease the test loss while favoring samples with anomalously high proximity to training data. By training the same network on two disjoint datasets and comparing the mutual distances of generated samples and their similarity to training data, we introduce a quantitative measure of bias and demonstrate its presence on real images. We then study the mechanism of bias, using a controlled hierarchical data model where access to exact scores and ground-truth statistics allows us to precisely characterize its onset. We attribute this phenomenon to the sequential nature of feature learning in deep networks, where coarse structure is learned early in a data-independent manner, while finer features are resolved later in a way that increasingly depends on individual training samples. Our results show that early stopping at the test loss minimum, while optimal under standard generalization criteria, may be insufficient for privacy-critical applications.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=IqTvyp40O6",
+  "arxiv": "https://arxiv.org/abs/2603.03469",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/garnier-brun26a/garnier-brun26a.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/garnier-brun26a.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/64885",
+  "code": "https://github.com/davide-beltrame/biased-generalization"
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.7
+}

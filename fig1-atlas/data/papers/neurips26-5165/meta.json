@@ -1,0 +1,51 @@
+{
+ "id": "neurips26-5165",
+ "title": "Tool-Calling LLM Agents Under Realistic MCP Faults: Scale Does Not Purchase Fault Tolerance",
+ "authors": [
+  "Antonio Ken Iannillo",
+  "Joshua S Owotogbe",
+  "Roberto Natella",
+  "Francesco Avallone",
+  "Kristina Kudryavtseva",
+  "Indika Kumara"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Social Aspects->Trustworthy Machine Learning",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "A transparent middleware intercepts tool calls through four sequential stages, so faults can be injected and logged without changing the agent or server.",
+ "layout": "1 panel, left-to-right, dashed middleware box with return loops below",
+ "tags": [
+  "middleware",
+  "fault-injection",
+  "tool-calling",
+  "interposition",
+  "architecture"
+ ],
+ "style": [
+  "minimal",
+  "colorful"
+ ],
+ "description": "A single horizontal block diagram reads left to right. Light-blue rounded boxes for Agent Runtime and MCP Client are joined by an arrow. A call_tool arrow leads from the client into a purple dashed container holding four small lavender boxes in sequence: Observe, Decide, Act and Record. A grey dashed arrow from a Fault Profile box above feeds into Decide. From Act, a long arrow loops over the top, labeled forward, to a green MCP Server box on the right. The server's Tool1..Tooln label sits below it, and a response arrow returns underneath to Act. From Record, a long arrow runs back along the bottom to the MCP Client, labeled (possibly mutated) result. The purple dashed middleware container draws the eye first.",
+ "caption": "MCP-Injector architecture. The middleware transparently interposes on the MCP tool-call path. Each invocation passes through four stages: Observe (read tool name, arguments, and context), Decide (select an operator based on the fault profile, persistence state, and seeded randomness), Act (forward the call to the real server and optionally mutate the response), and Record (emit a structured log entry for post-hoc analysis).",
+ "caption_source": "pdf",
+ "abstract": "LLM agents increasingly rely on external tools exposed via the Model Context Protocol (MCP), yet current benchmarks assume tools respond correctly and on time, leaving agent resilience to realistic tool failures untested. We introduce MCP-Injector, a drop-in, protocol-aware fault-injection middleware that interposes on the MCP tool-call path with controlled persistence (permanent, transient, intermittent) and seedable schedules. Its fault model is calibrated to the observed incident distribution (failure mode x persistence) of the public MCP ecosystem, mined from 57,240 issue and pull-request threads across 1,774 open-source MCP repositories. In a 1,350-cell experiment crossing two backbone sizes (20B, 120B), three agent stacks (custom multi-round plan-and-execute, OpenAI Agents SDK, LangChain), and three fault injection conditions, we find that faults drawn from this permanent-heavy stress profile cause severe quality degradation (task-completion score falls by 60%, from 8.08 to 3.23 out of 10), and that scale does not purchase fault tolerance for the two gpt-oss backbones we test: the 120B retains no larger share of its fault-free score under faults (resilience-ratio model, $p = 0.96$), and its completion rate under faults is, if anything, lower (91.1% vs. 95.6%; difference 4.4 points, 95% CI $[-0.2, 9.3]$). Agent stacks differ in how well they absorb faults, which suggests that framework-level error handling matters more than model scale. These results demonstrate that capability benchmarks alone can mask operational brittleness, motivating protocol-aware fault injection as a complementary evaluation dimension for tool-calling agents.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=ZfMdoPBhn0",
+  "arxiv": "https://arxiv.org/abs/2610.32555",
+  "pdf": "https://arxiv.org/pdf/2610.32555",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/151564",
+  "code": "https://gitlab.com/uniluxembourg/snt/sedan/papers/mcp-injector"
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 2,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.95
+}

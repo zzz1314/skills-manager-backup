@@ -1,0 +1,51 @@
+{
+ "id": "icml26-4963",
+ "title": "Stable Asynchrony: Variance-Controlled Off-Policy RL for LLMs",
+ "authors": [
+  "Luke Huang",
+  "Zhuoyang Zhang",
+  "Qinghao Hu",
+  "Shang Yang",
+  "Song Han"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Large Language Models",
+ "role": "teaser-result",
+ "role2": "analysis-finding",
+ "claim": "Our stabilized asynchronous training matches synchronous accuracy much faster, while the baseline off-policy method collapses from a gradient-norm instability.",
+ "layout": "2 side-by-side line plots, shared legend below, annotated time-to-target markers",
+ "tags": [
+  "asynchronous-rl",
+  "training-stability",
+  "speedup",
+  "off-policy",
+  "variance-control"
+ ],
+ "style": [
+  "plot",
+  "colorful",
+  "minimal"
+ ],
+ "description": "Two side-by-side line plots share a legend at the bottom. The left plot shows AIME2025 accuracy against cumulative wall-clock hours. A blue synchronous curve slowly climbs and crosses a dashed grey 'Synchronous Performance' line at about 105h, marked with a blue dot. The red VCPO curve reaches that line at about 42h, marked with a red dot, and a red star marks its peak. The black TIS curve stops at about 20h after its accuracy drops to zero. The right plot shows gradient norm on a log scale against training steps. All three runs start near 1 to 10. The black TIS run drops sharply at about 115 steps, while the blue and red runs stay stable near 0.3. The eye goes first to the red curve and the 42h versus 105h callouts.",
+ "caption": "Long-context, tool-integrated multi-turn RL comparing synchronous training (k=0) to a two-step policy lag (k=2) with VCPO versus sequence-level truncated importance sampling (TIS). Left: AIME-2025 validation accuracy vs. cumulative wall-clock time. VCPO matches the best synchronous accuracy 2.5× faster (≈42h vs. ≈105h) and continues to improve thereafter. Right: Gradient norm vs. training steps. The TIS run shows an instability characterized by a brief gradient-norm spike followed by rapid collapse.",
+ "caption_source": "pdf",
+ "abstract": "Asynchronous reinforcement learning has become increasingly central to scaling LLM post-training, delivering major throughput gains by decoupling rollout generation from policy updates. However, widely used policy-gradient objectives such as REINFORCE and GRPO suffer under high asynchrony: stale rollouts produce heavy-tailed importance weights, so a small number of trajectories dominate updates and the policy-gradient estimator becomes markedly higher variance. Through systematic analysis on math, reasoning, and tool-use benchmarks, we find that this increasing variance is reliably predicted by collapsing effective sample size (ESS), which prior stabilization methods largely fail to address. Motivated by this diagnosis, we introduce $\\textbf{V}$ariance $\\textbf{C}$ontrolled $\\textbf{P}$olicy $\\textbf{O}$ptimization ($\\textbf{VCPO}$), a method that (i) dynamically scales the learning rate with ESS to dampen unreliable updates and (ii) applies a closed-form minimum-variance baseline for off-policy settings, without a critic model and adding minimal overhead. Empirically, across math and general reasoning benchmarks, this enables robustly stable asynchronous training compared to previous stabilization and algorithmic methods, even in highly off-policy regimes (128 steps off-policy). In a long-horizon, tool-use task, VCPO matches synchronous performance while delivering a 2.5$\\times$ speedup in training time. Code is available at: https://github.com/mit-han-lab/vcpo",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=kiC03dyH9P",
+  "arxiv": "https://arxiv.org/abs/2602.17616",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/huang26ca/huang26ca.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/huang26ca.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/62012",
+  "code": "https://github.com/mit-han-lab/vcpo"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/icml26-4963.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/icml26-4963.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.8
+}

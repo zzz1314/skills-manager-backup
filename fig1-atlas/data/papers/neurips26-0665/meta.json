@@ -1,0 +1,50 @@
+{
+ "id": "neurips26-0665",
+ "title": "Beyond Parameter Aggregation: Semantic Consensus for Federated Fine-Tuning of LLMs",
+ "authors": [
+  "Amr Abourayya",
+  "Jens Kleesiek",
+  "Michael Kamp"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Everything Else",
+ "role": "pipeline",
+ "role2": "prior-vs-ours",
+ "claim": "Collaboration can run through exchanged model outputs aggregated by semantic consensus, replacing heavy, architecture-bound parameter aggregation with cheap, model-agnostic communication.",
+ "layout": "2 regions: clients left to server right, with a bottom-right contrast panel",
+ "tags": [
+  "federated-learning",
+  "semantic-consensus",
+  "communication-efficiency",
+  "heterogeneous-models",
+  "pseudo-labeling"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy",
+  "text-heavy",
+  "math-heavy"
+ ],
+ "description": "The left column stacks color-coded client boxes (orange Client 1, teal Client 2, blue Client N). Each lists steps: private data, local fine-tuning, generating on public prompts, and updating with pseudo-labels. Device and LLM icons mark heterogeneous clients, including an API/black-box cloud. A public-prompts icon feeds all clients. A thick arrow labeled 'send ŷ_i / no weights, no raw text' carries outputs to a gray server panel. The server panel has a scatter plot of colored embedding clusters with a highlighted majority cluster C*. Beside it are four steps (SBERT embed, DBSCAN, majority cluster, select pseudo-label) and a formula for the mean embedding and argmin selection. Return arrows broadcast ŷ*. Bottom right, Panel B contrasts LoRA parameter aggregation (high communication, hard to aggregate) with embedding aggregation (low communication, architecture agnostic).",
+ "caption": "Overview of FedCoFiT. Clients fine-tune locally, generate responses to shared public prompts, and send only these responses to the server. The server embeds and clusters the responses to select consensus pseudo-labels, which are broadcast back for further local training. Unlike parameter aggregation, FedCoFiT aggregates behavior and is compatible with heterogeneous clients.",
+ "caption_source": "pdf",
+ "abstract": "Federated fine-tuning of large language models is commonly formulated as a parameter aggregation problem. However, even parameter-efficient methods require transmitting large collections of trainable weights, assume aligned architectures, and rely on white-box access to model parameters. As model sizes continue to grow and deployments become increasingly heterogeneous, these assumptions become progressively misaligned with practical constraints. We consider an alternative formulation in which collaboration is mediated through model behavior rather than parameters. Clients fine-tune local models on private data and exchange generated outputs on a shared, public prompt set. The server maps these outputs into a semantic representation space, forms a per-prompt semantic consensus, and returns pseudo-labels for further local fine-tuning. This formulation fundamentally changes the communication scaling of federated LLM fine-tuning. The amount of information exchanged depends only on the public prompt budget and the size of the communicated behaviors, independent of model size. As a consequence, the protocol naturally accommodates heterogeneous architectures and applies directly to open-ended text generation. We present a theoretical analysis and empirical results demonstrating that this approach can match strong federated fine-tuning baselines while substantially reducing communication by orders of magnitude (e.g., analytically by a factor of $1006$ for Llama3.1-405B), as well as reductions in runtime and energy consumption. These results suggest that, for generative foundation models, behavior-level consensus provides a more appropriate abstraction for federated adaptation than parameter aggregation.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=4jInQZ53nD",
+  "arxiv": "https://arxiv.org/abs/2605.11857",
+  "pdf": "https://arxiv.org/pdf/2605.11857",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/155550",
+  "code": null
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 3,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.85
+}

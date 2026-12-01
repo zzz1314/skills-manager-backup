@@ -1,0 +1,56 @@
+{
+ "id": "icml26-4595",
+ "title": "DTop-p MoE: Sparsity-Controlled Dynamic Top-p MoE for Foundation Model Pre-training",
+ "authors": [
+  "Can Jin",
+  "Hongwu Peng",
+  "Mingcan Xiang",
+  "Qixin Zhang",
+  "Xiangchi Yuan",
+  "Amit Hasan",
+  "Ohi Dibua",
+  "Yifan Gong",
+  "Yan Kang",
+  "Dimitris Metaxas"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Foundation Models",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "A feedback loop adapts a global selection threshold via a controller so per-layer routing meets a target sparsity budget.",
+ "layout": "2 dashed panels, cyclic loop clockwise, math annotations on arrows",
+ "tags": [
+  "feedback-control",
+  "sparse-routing",
+  "mixture-of-experts",
+  "adaptive-computation",
+  "sparsity-constraint"
+ ],
+ "style": [
+  "math-heavy",
+  "colorful",
+  "minimal"
+ ],
+ "description": "A two-panel diagram with dashed borders: blue on the left (Dynamic Routing Normalization) and pink on the right (Proportional Integral Control). The left panel stacks two bar charts of expert probabilities P1 through P64 above a blue Router box. An upward arrow between them carries a softmax-with-normalization formula and the label Layerwise Routing Normalization. A right-pointing arrow labelled Current Threshold p_t and Top-p Nucleus Sampling leads to a copy of the bars in which P3 and P64 are highlighted green. From there, arrows lead to boxes for Activated a=2 and Target T=8, Total N=64. These feed an error formula e_t=(T-a)/N, then a pink PI Controller box with proportional and integral terms and a bubble of past errors. A final arrow labelled Updated Threshold p_{t+1} and Next Batch returns to the Router, which closes the loop.",
+ "caption": "Overview of DTOP-p MoE. We employ a Proportional-Integral (PI) controller to dynamically adjust the global probability threshold, aligning the number of activated experts with a target value. The Dynamic Routing Normalization modulates layer-wise logit distributions to support varying sparsity needs, enabling distinct patterns across network depths under the global threshold.",
+ "caption_source": "pdf",
+ "abstract": "Sparse Mixture-of-Experts architectures are essential for scaling model capacity efficiently, yet the standard Top-$k$ routing imposes a rigid sparsity pattern that ignores the intrinsic variance in token difficulty and layer-specific computational needs. Top-$p$ routing is more adaptive because it selects experts until their cumulative routing probability reaches a threshold, allowing confident tokens to use fewer experts and ambiguous tokens to recruit more. However, we demonstrate that existing naive Top-$p$ implementations with fixed global probability thresholds provide only marginal gains over Top-$k$, suffer from hyperparameter sensitivity, and result in uncontrolled computational costs. In this paper, we propose **DTop-$p$**, a sparsity-controllable dynamic routing mechanism that learns the Top-$p$ probability threshold with a Proportional-Integral controller and uses dynamic routing normalization to support layer-wise expert selection under a global sparsity constraint. Extensive experiments on Large Language Models and Diffusion Transformers demonstrate that **DTop-$p$** consistently outperforms both Top-$k$ and fixed Top-$p$ baselines while matching the average FLOPs of Top-$k$ MoE. Our analysis confirms that **DTop-$p$** exhibits strong scaling properties across expert granularity, total expert capacity, model size, and dataset size, offering a robust and efficient MoE framework for foundation model pre-training.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=hEvt3HWxD3",
+  "arxiv": "https://arxiv.org/abs/2512.13996",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/jin26f/jin26f.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/jin26f.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/62368",
+  "code": "https://jincan333.github.io/Dtopp.github.io/"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/icml26-4595.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/icml26-4595.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.9
+}

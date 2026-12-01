@@ -1,0 +1,49 @@
+{
+ "id": "neurips26-2657",
+ "title": "ManifoldCache: Training-Free Diffusion Acceleration via Constraint Manifold Caching",
+ "authors": [
+  "Prashant Pandey",
+  "Sri Venkatraya Chowdary Devineni",
+  "Brejesh Lall"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Applications->Chemistry and Drug Discovery",
+ "role": "teaser-result",
+ "role2": null,
+ "claim": "Among competing acceleration families, ours alone reaches near-full-quality at low latency, while others degrade, slow down, or fail.",
+ "layout": "1 scatter plot, quality vs time, shaded OOM region, dotted crosshair on ours",
+ "tags": [
+  "quality-speed-tradeoff",
+  "acceleration",
+  "training-free",
+  "baseline-comparison",
+  "pareto"
+ ],
+ "style": [
+  "plot",
+  "minimal",
+  "colorful"
+ ],
+ "description": "A single scatter plot with sampling time in seconds on the x-axis (80 to 170) and FID on the y-axis (lower is better, 0 to 25). Each baseline is a colored dot with a text label: DDIM (red, fast but high FID), DeepCache and Faster Diffusion (purple), Magnitude and Structural Pruning (green, slow), DPM-Solver++ (red), and Full inference (blue, lowest FID but slowest). Ours is a larger black dot with dotted horizontal and vertical guide lines crossing at it, placed near the lower left, with low FID and moderate time. A pink shaded band at the top holds a red X and red text saying all quantization methods run out of memory, listing the method names. The eye goes first to the black dot and the crosshair, then to the red OOM band.",
+ "caption": "Quality–speed trade-off on Med-DDPM [Dorjsembe et al., 2024] across quantization, pruning, solver, and caching baselines. MANIFOLDCACHE achieves 2 min 1 sec per sample (full inference: 2 min 45 sec); all baselines either degrade quality, slow down, or incur OOM.",
+ "caption_source": "pdf",
+ "abstract": "Diffusion models for structured scientific generation must produce samples satisfying hard geometric constraints imposed by physics, chemistry, or biology, yet inference in these settings is prohibitively slow, demanding hundreds to thousands of neural-function evaluations per sample. We unify eight state-of-the-art models spanning medical volumetrics, molecular conformations, protein backbone design, crystal structure prediction, and multi-view 3D scenes under a single abstraction, Constraint-Manifold Diffusion Models (CMDMs), in which the target distribution is supported on a manifold defined by an externally specified constraint map. All existing acceleration families fail on this class: quantization exhausts memory on high-dimensional volumetric operators; pruning breaks constraint fidelity; fast ODE solvers allow trajectories to drift off the constraint manifold; and feature-caching heuristics are blind to constraint geometry, inducing mode confusion in the high-noise regime. We introduce ManifoldCache, the first training-free, data-free accelerator designed from first principles for CMDMs. The key insight is that the conditional score decomposes orthogonally into a normal component, which enforces constraint satisfaction, and a tangential component, which navigates within the manifold. Exploiting this structure, we prove that the noise-schedule midpoint is a sharp safe-caching boundary: caching before it incurs provably bounded error, while caching after it guarantees a strictly positive fraction of trajectories suffer mode confusion, a gap that persists up to the boundary. We further prove that deeper network blocks admit provably larger certified cache strides within the safe phase, as a consequence of the score decomposition propagating through block Jacobians. The resulting schedule requires no calibration data, along with zero training overhead.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=IfSl3ULbla",
+  "arxiv": "https://arxiv.org/abs/2610.04510",
+  "pdf": "https://arxiv.org/pdf/2610.04510",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/153786",
+  "code": "https://github.com/prinshul/Manifoldcache"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-2657.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-2657.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.93
+}

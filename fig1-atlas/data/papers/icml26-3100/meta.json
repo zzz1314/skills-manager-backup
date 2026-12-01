@@ -1,0 +1,51 @@
+{
+ "id": "icml26-3100",
+ "title": "Flowers: A Warp Drive for Neural PDE Solvers",
+ "authors": [
+  "Till Muser",
+  "Alexandra Spitzer",
+  "Matti Lassas",
+  "Maarten de Hoop",
+  "Ivan Dokmanic"
+ ],
+ "venue": "ICML 2026",
+ "tier": "spotlight",
+ "track": "main",
+ "topic": "Deep Learning->Everything Else",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "A single layer computes pointwise values and displacements per head, then warps values and concatenates the outputs, giving nonlocal interaction without spatial aggregation.",
+ "layout": "Single panel, left-to-right flow, letters a–h label stages, large Warping Stage box",
+ "tags": [
+  "warping",
+  "neural-operator",
+  "pointwise-computation",
+  "multi-head",
+  "linear-cost"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy",
+  "math-heavy"
+ ],
+ "description": "A left-to-right diagram of one multi-head warp layer, with bold letters a–h marking each step. At far left (a) is a stack of colorful multichannel fields u, with a red point picked out at location x (b). Lines from that point lead to a small channel-vector cube. Next are two small fully connected network sketches under the heading 'Pointwise Operations'. The upper one is affine mixing (c), which produces per-head values v(h). The lower one is displacement prediction (d), which produces per-head displacements ϱ(h). Both feed a large blue 'Warping Stage' box drawn as a stack of heads, head 1 through head H. Inside the box, the value field (e) and a deformed grid with a zoomed displacement arrow (f) combine in 'apply warp' to give a warped field (g). The warped outputs of all heads are concatenated into the output field w (h) on the right. Vivid fluid-like heatmaps draw the eye first.",
+ "caption": "The multi-head SELFWARP layer. (a) Given an input field u with C channels, (b) at each location x the layer computes (c) a local per-head value v(h)(x) ∈RCh via a linear (affine) projection of the input u(x) and (d) a displacement field (one per head) ϱ(h)(x), also pointwise, using a small MLP. Each Ch-channel per-head value field v(h) (e) is warped along the same per-head displacement field ϱ(h) (f) to compute the warped head output (g). The outputs of all heads are concatenated at the output (h).",
+ "caption_source": "pdf",
+ "abstract": "We introduce Flowers, a neural architecture for learning PDE solution operators built entirely from multihead warps. Aside from pointwise channel mixing and a multiscale scaffold, Flowers use no Fourier multipliers, no dot-product attention, and no convolutional mixing. Each head predicts a displacement field and warps the mixed input features. Motivated by physics and computational efficiency, displacements are predicted pointwise, without any spatial aggregation, and nonlocality enters only through sparse sampling at source coordinates, one per head. Stacking warps in multiscale residual blocks yields Flowers, which implement adaptive, global interactions at linear cost. We theoretically motivate this design through three complementary lenses: flow maps for conservation laws, waves in inhomogeneous media, and a kinetic-theoretic continuum limit. Flowers achieve excellent performance on a broad suite of 2D and 3D time-dependent PDE benchmarks, particularly flows and waves. A compact 17M-parameter model consistently outperforms Fourier, convolution, and attention-based baselines of similar size, while a 150M-parameter variant improves over recent transformer-based foundation models with much more parameters, data, and training compute.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=TPpUKH8fuQ",
+  "arxiv": "https://arxiv.org/abs/2603.04430",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/muser26a/muser26a.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/muser26a.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/63822",
+  "code": "https://t-muser.github.io/flowers/"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/icml26-3100.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/icml26-3100.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.93
+}

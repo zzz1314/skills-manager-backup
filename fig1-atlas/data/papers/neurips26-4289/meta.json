@@ -1,0 +1,50 @@
+{
+ "id": "neurips26-4289",
+ "title": "AR-Edit: Training-Free Autoregressive Video Editing without Inversion",
+ "authors": [
+  "Hovhannes Margaryan",
+  "Quentin Bammey",
+  "Christian Sandor",
+  "Vicky Kalogeiton"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Computer Vision->Image and Video Generation",
+ "role": "prior-vs-ours",
+ "role2": "pipeline",
+ "claim": "Prior methods need many passes over a full offline sequence; ours caches source features once and edits causally online.",
+ "layout": "3 panels, left-to-right columns, ours highlighted in orange, shared legend below",
+ "tags": [
+  "training-free",
+  "inversion-free",
+  "streaming",
+  "feature-caching",
+  "attention-injection"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy",
+  "photo/real data"
+ ],
+ "description": "Three vertical panels separated by gray lines compare video editing paradigms. Left, Inversion-Based Editing: a source tiger video passes through a frozen self-attention/cross-attn block with Q, K, V_src to become inverted noise (invert xK_inv), then the noise is denoised under the prompt 'a lion' with per-step cached values, yielding a lion video. Middle, Inversion-Free Editing: source pass and target pass blocks with add and subtract symbols combine to produce the edited video. Right, Ours: AR-Edit, in orange, with a source stream going through a single forward pass, V_src^0 cached, then pure noise z~N(0,I) denoised under 'a lion' to produce an edited stream, with the original output discarded. Frames are stacked photo thumbnails, with orange borders for incoming frames. A legend runs along the bottom.",
+ "caption": "Training-free video editing paradigms. Inversion-based methods [ref] (left) invert the source to noise and denoise under the target prompt; inversion-free methods [ref] (middle) directly transport the source into the edit. Both need many passes of a bidirectional, offline backbone. AR-Edit (right) runs on an autoregressive backbone [ref], processing frames causally: it caches source value features in one pass and injects them at denoising pure noise conditioned on the target prompt.",
+ "caption_source": "latex",
+ "abstract": "Editing a video stream in real time, without access to future frames, is essential for interactive applications. Existing training-free video editing methods, however, assume full offline access to the entire sequence, while streaming approaches either rely on additional training or are limited to specific editing techniques. We show that this limitation can be removed by analyzing the self-attention dynamics of DMD-distilled autoregressive (AR) video diffusion models. We uncover a key asymmetry: queries and keys remain stable and aligned with their source counterparts across denoising timesteps, while values diverge and encode the evolving content. Inherited from the non-distilled bidirectional teacher, this asymmetry is strongest at high noise, where few-step streaming models operate. The resulting mechanism is simple: a single forward pass suffices to capture source identity in the value features, which can be reused throughout generation. Starting from pure Gaussian noise and injecting only these source values reconstructs the input with fidelity matching or surpassing inversion-based methods, effectively eliminating inversion. Based on this insight, we introduce AR-Edit, a training-free, inversion-free method that caches source values once and selectively injects them during denoising. Across multiple AR backbones, AR-Edit enables real-time streaming editing with superior source preservation and tonal fidelity at minimal overhead.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=Tq0zQSyHNl",
+  "arxiv": "https://arxiv.org/abs/2611.09795",
+  "pdf": "https://arxiv.org/pdf/2611.09795",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/152336",
+  "code": "https://marghovo.github.io/AR-Edit/"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-4289.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-4289.webp",
+ "figure_page": 0,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.85
+}

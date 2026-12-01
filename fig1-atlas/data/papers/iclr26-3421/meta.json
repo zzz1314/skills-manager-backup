@@ -1,0 +1,57 @@
+{
+ "id": "iclr26-3421",
+ "title": "Out of the Memory Barrier: A Highly Memory-Efficient Training System for LLMs with Million-Token Contexts",
+ "authors": [
+  "Wenhao Li",
+  "Daohai Yu",
+  "Gen Luo",
+  "Yuxin Zhang",
+  "Yifan Wu",
+  "Jiaxin Liu",
+  "Ziyang Gong",
+  "Zimu Liao",
+  "Fei Chao",
+  "Rongrong Ji"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": null,
+ "role": "overview-framework",
+ "role2": "teaser-result",
+ "claim": "A system combines recurrent chunk processing with managed, sparsely accessed cache components to keep memory nearly flat as input length grows.",
+ "layout": "3 columns, left-to-right; pseudo-code with callout funnels linking to detail panels and plots",
+ "tags": [
+  "memory-efficiency",
+  "long-context",
+  "chunked-training",
+  "sparse-attention",
+  "system-design"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy",
+  "plot",
+  "text-heavy"
+ ],
+ "description": "The figure has three columns. The left column starts with a 'Chunk-wise Training Mechanism' panel. It shows rows of input-token blocks grouped into pages, with a highlighted chunk being processed and an arrow pointing in the backward processing direction. Below it is a 'Primary Training Pipeline' code listing of 10 lines, with the chunk-loop lines highlighted. Curved grey funnels run from those lines to the center column. The center column has two panels, 'Qwen2.5 Sparse Attention' and 'GPT-OSS Sparse Attention'. They show K averages, a similarity search, top indices, KV pages in CPU pinned memory, DMA transfer to GPU HBM, and grid-style sparse attention patterns. The right column has two line plots, time per iteration and peak memory against context length. In both, the OOMB curves stay low while standard training rises steeply. The palette is navy, salmon and cream.",
+ "caption": "An overview of the OOMB training framework. (Left) OOMB processes sequences chunkby-chunk with activation recomputation, maintaining a constant activation memory footprint (O(1)) and shifting the bottleneck to the KV cache. (Center) The growing KV cache is managed through a combination of paged memory, asynchronous CPU offloading, and page-level sparse attention. (Right) Performance benchmarks show that the integrated system drastically reduces peak GPU",
+ "caption_source": "pdf",
+ "abstract": "Training Large Language Models (LLMs) on long contexts is severely constrained by prohibitive GPU memory overhead, not training time. The primary culprits are the activations, whose memory footprints scale linearly with sequence length. We introduce OOMB, a highly memory-efficient training system that directly confronts this barrier. Our approach employs a chunk-recurrent training framework with on-the-fly activation recomputation, which maintains a constant activation memory footprint (O(1)) and shifts the primary bottleneck to the growing KV cache. To manage the KV cache, OOMB integrates a suite of synergistic optimizations: a paged memory manager for both the KV cache and its gradients to eliminate fragmentation, asynchronous CPU offloading to hide data transfer latency, and page-level sparse attention to reduce both computational complexity and communication overhead. The synergy of these techniques yields exceptional efficiency. Our empirical results show that for every additional 10K tokens of context, the end-to-end training memory overhead increases by a mere 10MB for Qwen2.5-7B. This allows training Qwen2.5-7B with a 4M-token context on a single H200 GPU, a feat that would otherwise require a large cluster using context parallelism. This work represents a substantial advance in resource efficiency for long-context LLM training. The source code is available at https://github.com/wenhaoli-xmu/OOMB.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=dSa3ImCQr7",
+  "arxiv": "https://arxiv.org/abs/2602.02108",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/b528459c99e929718a7d7e1697253d7f-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/b528459c99e929718a7d7e1697253d7f-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10008409",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/iclr26-3421.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/iclr26-3421.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.5
+}

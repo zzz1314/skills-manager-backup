@@ -1,0 +1,49 @@
+{
+ "id": "neurips26-6404",
+ "title": "Higher-Order Cell Tracking Transformer",
+ "authors": [
+  "Jordão Bragantini",
+  "Ilan Theodoro",
+  "Loic A Royer"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Applications->Genetics, Cell Biology, etc",
+ "role": "pipeline",
+ "role2": "prior-vs-ours",
+ "claim": "Node-embedding methods merge distinct paths at junctions and rely on uninformative topology; treating links as tokens separates them.",
+ "layout": "5 panels: top row a–c motivation, bottom row d–e architecture detail",
+ "tags": [
+  "edge-centric",
+  "transformer",
+  "graph-association",
+  "non-homophily",
+  "cell-tracking"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy",
+  "minimal"
+ ],
+ "description": "The figure has two rows. The top row has three motivation panels. Panel (a) shows a candidate tracking graph over four time points T0–T3. White cell outlines are joined by dense dashed gray edges. Below it, the ground-truth graph shows the same cells colored by trajectory, with solid lines. Panel (b) shows the node embedding space. Separate blue and magenta clusters sit above a dashed blob labeled 'connected node manifold', where orange and green cells merge through a gradient-colored division cell. Panel (c) shows the edge embedding space. Many small two-dot links are scattered, and a dashed diagonal line separates true edges from false edges, labeled 'easily separable'. The bottom row has two panels. Panel (d) is a left-to-right block diagram of the HOCT architecture: node features, linear projection, node transformer (4x), concat, edge transformers (cross-attention, then self-attention, 3x), linear projection, and parental softmax, ending in edge probabilities. Panel (e) is a purple rounded box detailing the edge attention layer, with RoPE on Q and K, scaled dot-product, a d_line distance bias, and a per-head scaling term.",
+ "caption": "Motivation and architecture. (a) A candidate tracking graph and its ground-truth solution, where each color denotes a distinct cell trajectory (simple path in the lineage tree). The graph is non-homophilic: edges sharing a node have near-random label agreement, so graph topology carries no useful label information. (b) In node embedding approaches, divisions create connected manifolds that merge distinct lineage paths, confounding similarity-based association because distinct paths are connected in the embedding space by the division junction. (c) In our edge-centric approach, each candidate link is an independent token; attention is biased by inter-link geometry rather than the candidate-graph topology, removing both the connected-manifold and the non-homophilic topology issues. (d) HOCT architecture: node features are projected and refined through Ln=4 self-attention layers with 3D RoPE; edge tokens are constructed from node pairs (Eq. 1), then refined through Le=4 attention layers with RoPE and line-to-line distance biases; a classification head produces per-edge logits, normalized via the parental softmax. (e) Detail of the edge attention layer with geometric distance bias from edge line segments (Eq. 3).",
+ "caption_source": "pdf",
+ "abstract": "Reconstructing lineages from live-imaging microscopy requires linking cell detections across time, including through cell divisions. A common approach is to construct a candidate graph and associate cell segmentations (nodes) across frames. However, these and other existing methods overlook two structural obstacles in candidate tracking graphs: (i) cell divisions entangle distinct lineage paths in the node embedding space, and (ii) edges sharing a node have near-random label agreement, so the candidate-graph topology carries no useful information for graph neural networks to aggregate. We propose the \\textbf{Higher-Order Cell Tracking Transformer} (HOCT), an edge-centric architecture in which candidate cell links attend to one another under a 3D geometric prior, resolving both issues. Evaluated on the Cell Tracking Challenge and a bacteria division benchmark, HOCT achieves state-of-the-art results without deep pre-trained image encoders. Moreover, the proposed approach is easier to fine-tune, quickly reducing tracking errors by 59% with 400 annotations in a human-in-the-loop setting, outperforming LoRA fine-tuning of competing transformer baselines (6.75% improvement).",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=hvvdcmMum3",
+  "arxiv": "https://arxiv.org/abs/2607.11754",
+  "pdf": "https://arxiv.org/pdf/2607.11754",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/150453",
+  "code": "https://github.com/royerlab/hoct"
+ },
+ "license": "http://creativecommons.org/licenses/by-nc-nd/4.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.6
+}

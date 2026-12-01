@@ -1,0 +1,59 @@
+{
+ "id": "icml26-1063",
+ "title": "EchoRL: Reinforcement Learning via Rollout Echoing",
+ "authors": [
+  "Jinhe Bi",
+  "Aniri -",
+  "Minglai Yang",
+  "Xingcheng Zhou",
+  "Wenke Huang",
+  "Sikuan Yan",
+  "Yujun Wang",
+  "Zixuan Cao",
+  "Michael Färber",
+  "Xun Xiao",
+  "Volker Tresp",
+  "Yunpu Ma"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Large Language Models",
+ "role": "problem-setup",
+ "role2": "analysis-finding",
+ "claim": "As training progresses, all-correct rollout groups yield zero advantage and vanishing gradients, yet some rollouts still carry usable high-entropy signal.",
+ "layout": "Left training-curve with two stages, right worked example panels; flow arrows, color-coded boxes",
+ "tags": [
+  "advantage-degeneration",
+  "rl-with-verifiable-rewards",
+  "failure-mode",
+  "entropy",
+  "vanishing-gradient"
+ ],
+ "style": [
+  "colorful",
+  "text-heavy",
+  "math-heavy",
+  "plot"
+ ],
+ "description": "A single rounded dashed purple frame holds two regions. On the left, a bear mascot labeled as the policy appears in two stages: (A) Effective Learning Stage (Early), with two green check rollouts and two red crosses, and (B) Advantage Degeneration Stage (Improved), with four green-checked rollouts R1–R4. Beneath them a purple training-curve plot (steps 0–500) rises and then plateaus. Green text 'Effective Gradient ∇J ≠ 0' marks the early part of the curve, and red text 'Vanishing Gradient ∇J = 0' marks the late part. On the right, a question box about a quartic polynomial feeds two boxes. A gray box, 'Naïve Algebra R1–R3', shows a low-entropy routine. A purple box, 'Novel Algorithm R4', shows the log-derivative trick and a high-entropy usable signal. A bottom box shows equal rewards of 1 and GRPO advantages of 0.",
+ "caption": "Advantage degeneration and usable learning signals in RLVR. Left: As training proceeds, groups of verified-success rollouts increasingly suffer advantage degeneration: identical verifiable rewards make the group standard deviation vanish, driving group-relative advantages and policy-gradient updates toward zero. Right: For a representative quartic-polynomial prompt during Qwen2.5-Math-7B training, verified-success rollouts (R1–R4, all r = 1) show low-entropy [Naive Algebra] routines (R1–R3) versus a high-entropy [Novel Algorithm] path (R4) based on the log-derivative trick; standard GRPO nevertheless normalizes them to A(R1) = · · · = A(R4) = 0, discarding this high-entropy usable learning signal.",
+ "caption_source": "pdf",
+ "abstract": "Reinforcement Learning with Verifiable Rewards is an effective route for post-training to strengthen the reasoning capability of large language models. However, as training proceeds, the learning signal can collapse thus makes the training gain become marginal and ineffective. Specifically, a growing fraction of prompts' rollouts become advantage-degenerated: all the self-generated rollouts show verified-success, making the standard deviation over their rewards be zero; accordingly each rollout's advantage becomes degenerated (zero) as well. Given such rollouts' advantages, the policy-gradient for model optimization eventually vanishes, capping the training performance. We argue that some of these rollouts still contain valuable learning signals but unfortunately omitted with the existing RLVR methods. In this paper, inspired through analyzing the entropy pattern behind golden trajectories produced by external expert models, we propose EchoRL for better exploiting the advantage-degenerated rollouts to further improve the training performance. EchoRL is a lightweight module that first identifies an EchoClip from verified-success rollouts based on their step-level entropy values, and then feeds this clip back as an auxiliary supervision signal in the RL objective. Extensive experiments across 10 benchmarks, 5 LLM backbones, and 4 popular RLVR post-training methods demonstrate that EchoRL consistently improves RLVR post-training with minimal overhead.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=A6az59SGtF",
+  "arxiv": "https://arxiv.org/abs/2605.31228",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/bi26a/bi26a.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/bi26a.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/65790",
+  "code": null
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.6
+}

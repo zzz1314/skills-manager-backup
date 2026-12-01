@@ -1,0 +1,51 @@
+{
+ "id": "neurips26-0589",
+ "title": "PiCA: Pivot-Based Credit Assignment For Search Agentic Reinforcement Learning",
+ "authors": [
+  "Dongyi Liu",
+  "Yifan Niu",
+  "Qinwen Wang",
+  "Han Xiao",
+  "Jia Li"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Reinforcement Learning->Deep RL",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "A two-stage procedure first learns a progress estimator from annotated key steps, then uses it to give dense rewards for policy training.",
+ "layout": "3 stacked bands, left-to-right flow, success-probability curve in center",
+ "tags": [
+  "two-stage-training",
+  "reward-shaping",
+  "credit-assignment",
+  "reinforcement-learning",
+  "search-agent"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy",
+  "plot"
+ ],
+ "description": "The figure has three horizontal bands. The top blue band, Stage 1, runs left to right: a raw dataset icon leads to rows of green (pivot) and orange (non-pivot) step blocks, marked with a red cross or green check. A step-plus-goal loss arrow leads to a Base Model, then a frozen PiCA Model. The middle green band, Stage 2 (PPO), is dominated by a line plot of success probability f(t) over turns, with dashed peaks at f(1), f(2), f(T-1) and f(T). Curved arrows feed these peaks into a frozen PiCA Model, which outputs g(t). This goes through step reward, turn penalty and task reward boxes joined by plus signs, and on to a learnable Policy LLM linked to a Search Engine. The bottom yellow band shows the rollout trajectory as think/search/info blocks ending in an answer. A legend runs along the bottom.",
+ "caption": "Overview of PiCA. Stage 1 is training a PiCA model on annotated pivot steps (Section 4.1). Stage 2 is policy optimization with PiCA (Section 4.2). The model generates trajectories with a frozen PiCA model assigning dense rewards based on relative success gain g(t) derived from the success probability f(t). The total reward integrates these step-wise gains, efficiency penalties, and final task outcomes, while retrieved content is masked during training.",
+ "caption_source": "pdf",
+ "abstract": "Large Language Model (LLM)-based search agents trained with reinforcement learning (RL) have significantly improved the performance of knowledge-intensive tasks. However, existing methods encounter critical challenges in long-horizon credit assignment: (i) Reward Sparsity, where models receive only outcome feedback without step-level guidance to differentiate action quality; (ii) Isolated Credit, where credit is assigned to steps independently, failing to capture sequential dependencies; and (iii) Distributional Shift, where rewards are estimated on templates that deviate from the model's natural generative distribution. To address these issues, we propose Pivot-Based Credit Assignment (PiCA), a novel step reward mechanism that reformulates the search trajectory as a sequential process of cumulative search progress. Unlike prior isolated step rewards, PiCA defines process rewards as success probabilities dependent on the historical context based on Potential-Based Reward Shaping (PBRS). This approach identifies pivot steps, which comprise target golden sub-queries and sub-answers derived from historical trajectories, as information peaks that significantly boost the likelihood of a correct final answer. By anchoring these step rewards to the final task objective, PiCA provides dense, pivot-aware and trajectory-dependent guidance while maintaining distributional consistency. Extensive experiments show that PiCA outperforms existing strong baselines across seven knowledge-intensive QA benchmarks, achieving 15.2% and 4.4% improvements for 3B and 7B models. The consistent performance gains across various models show PiCA's robust generalization. The code is available at https://github.com/novdream/PiCA.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=4CNCefRkpK",
+  "arxiv": "https://arxiv.org/abs/2605.09287",
+  "pdf": "https://arxiv.org/pdf/2605.09287",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/155622",
+  "code": "https://github.com/novdream/PiCA"
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 3,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.93
+}

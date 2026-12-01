@@ -1,0 +1,53 @@
+{
+ "id": "icml26-0327",
+ "title": "Exploring and Exploiting Stability in Latent Flow Matching",
+ "authors": [
+  "Rania Briq",
+  "Michael Kamp",
+  "Ohad Fried",
+  "Sarel Cohen",
+  "Stefan Kesselheim"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Generative Models and Autoencoders",
+ "role": "pipeline",
+ "role2": "concept",
+ "claim": "Stable flow-matching transport lets us prune training data and stitch a light coarse model to a high-capacity fine model.",
+ "layout": "2 stacked panels: top data-pruning trajectories and samples, bottom training/inference boxes left-to-right",
+ "tags": [
+  "flow-matching",
+  "data-pruning",
+  "coarse-to-fine",
+  "efficiency",
+  "stability"
+ ],
+ "style": [
+  "photo/real data",
+  "colorful",
+  "math-heavy"
+ ],
+ "description": "The figure has two rows. Row A is titled transport stability under pruning. On the left, two blue PCA scatter clouds with orange cluster centroids sit on either side of an arrow labeled 'Pruning: Balanced clustering C_b'. In the middle, colored trajectory arrows show ten samples moving through PCA space. Solid lines are the full model and dashed lines are the pruned model. They overlap closely except for one sample. On the right, a 2x3 grid of face and noise images compares 'unpruned' with 'C_b pruned' outputs, which look nearly identical. Row B is titled Coarse-to-Fine training and inference. It has two rounded panels with left-to-right box flows. Training goes from an input photo to the Fine DiT-XL/2 backward ODE, then to an intermediate latent, then to the Coarse DiT-S/2, with a loss formula underneath. Inference goes from noise to Coarse, to an intermediate image, then to Fine, then to a final face. Pink boxes mark Fine and blue boxes mark Coarse.",
+ "caption": "Overview of data pruning for efficiency and a coarse-to-fine model for inference speedup. Top: (Left) CelebA-HQ samples using the first two PCA components (blue), cluster centroids (orange) where the circle size is proportional to the cluster size. Pruning by balanced clustering (Cb) equalizes the cluster sizes. (Middle) FM model transport for ten samples in PCA space. The full and pruned models lead to different trajectories only for the blue sample, whereas for all other source points, both models produce very similar trajectories. (Right) An FM model trained on data reduced by 50% using Cb (bottom row) generates strikingly similar images to a model trained on the full dataset. Bottom: Coarse-to-Fine approach. We use pruned subset S′ to train a light Coarse model, given a high-capacity pretrained Fine model. Coarse is trained to receive an intermediate latent xt0, obtained by integrating Fine’s velocity field uf(x, t) backward from x1 to the xt0 (ODE inversion). At inference, Coarse forms the trajectory along t ∈[0, t0) while Fine refines the details and texture along t ∈[t0, 1]. Stability indicates both models’ trajectories can be smoothly stitched at the seam point t0.",
+ "caption_source": "pdf",
+ "abstract": "In this work, we show that Latent Flow-Matching (LFM) models are robust to different types of perturbations, including data reduction and model capacity shrinkage. We characterize this stability by these models' tendency to generate similar outputs under identical noise seeds. We provide a perspective relating this phenomenon to flow matching theory, which indicates that this stability is inherent to the FM objective. We further exploit this stability to derive practical algorithms for more efficient training and inference. Concretely, first, we show that by training LFM models on significantly reduced datasets, performance is preserved, and in compute-constrained regimes, the model converges faster while maintaining quality. This yields multiple advantages, including savings in the training time due to faster convergence, and alleviating annotation effort when training conditional models. Second, LFM stability under architectural shrinkage gives rise to a two-model coarse-to-fine approach, one using a light-weight architecture for the first phase of the FM trajectory, and one with higher capacity for the second, thereby reducing the inference cost substantially. To determine which samples are informative, we introduce three sample-scoring criteria and evaluate them under standard metrics for generative models. Our results are thoroughly evaluated on multiple datasets, demonstrating the practical advantage of this stability, including data savings and a more than two-fold inference speedup while generating comparable outputs.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=33xuIDnp4u",
+  "arxiv": "https://arxiv.org/abs/2605.08398",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/briq26a/briq26a.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/briq26a.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/66512",
+  "code": "https://github.com/briqr/explo-r-it-ing_lfm_stability"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/icml26-0327.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/icml26-0327.webp",
+ "figure_page": 2,
+ "qc_flags": [
+  "bad-crop"
+ ],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.6
+}

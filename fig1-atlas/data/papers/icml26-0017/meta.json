@@ -1,0 +1,51 @@
+{
+ "id": "icml26-0017",
+ "title": "Protein Autoregressive Modeling via Multiscale Structure Generation",
+ "authors": [
+  "Yanru Qu",
+  "Cheng-Yen Hsieh",
+  "Zaixiang Zheng",
+  "Ge Liu",
+  "Quanquan Gu"
+ ],
+ "venue": "ICML 2026",
+ "tier": "oral",
+ "track": "main",
+ "topic": "Applications->Chemistry, Physics, and Earth Sciences",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "A coarse-to-fine autoregressive model conditions a shared decoder on per-scale embeddings, building the whole output progressively from coarse to fine.",
+ "layout": "2 regions, left-to-right; AR transformer left, three parallel decoder columns right",
+ "tags": [
+  "multi-scale",
+  "autoregressive",
+  "next-scale-prediction",
+  "flow-matching",
+  "coarse-to-fine"
+ ],
+ "style": [
+  "icon-heavy",
+  "colorful",
+  "minimal"
+ ],
+ "description": "The figure is a wide block diagram. On the left, a 3D protein backbone ribbon image feeds into a gray 'Multi-scale Downsample' box. This produces token groups x^1 (one circle) and x^2 (two circles), which pass through an 'Upsample' bar into a large blue 'AR Transformer T_θ' box. A 'bos' token also feeds the transformer. The transformer outputs yellow conditional embeddings z^1, z^2 and z^3, shown as dashed groups of 1, 2 and 4 circles. Lines route these embeddings around to the right. On the right are three columns, one per scale. In each, a pink 'v_θ' decoder box takes noisy gray-textured tokens x_t^i plus the z^i embedding, labeled 'Scale-wise conditioning'. It outputs clean pink tokens x^i, topped by a protein ribbon that gets more detailed from left to right. The eye goes first to the blue transformer and the pink decoder boxes.",
+ "caption": "Overview of PAR. PAR comprises the autoregressive (AR) transformer Tθ and the flow-based backbone decoder vθ. During training, we downsample a backbone x ∈RL×3 into multi-scale representations {x1, . . . , x}. AR transformer performs next-scale prediction, producing conditional embeddings (z1, . . . , zn) from (bos, . . . , xn−1). The shared flow-based decoder learns to denoise backbones xi at each scale conditioned on zi. At inference, PAR autoregressively generates xi until the final structure x is constructed.",
+ "caption_source": "pdf",
+ "abstract": "We present protein autoregressive modeling (PAR), the first multi-scale autoregressive framework for protein backbone generation via coarse-to-fine next-scale prediction. Using the hierarchical nature of proteins, PAR generates structures that mimic sculpting a statue, forming a coarse topology and refining structural details over scales. To achieve this, PAR consists of three key components: (i) multi-scale downsampling operations that represent protein structures across multiple scales during training; (ii) an autoregressive transformer that encodes multi-scale information and produces conditional embeddings to guide structure generation; (iii) a flow-based backbone decoder that generates backbone atoms conditioned on these embeddings. Moreover, autoregressive models suffer from exposure bias, caused by the training and the generation procedure mismatch, and substantially degrades structure generation quality. We effectively alleviate this issue by adopting noisy context learning and scheduled sampling, enabling robust backbone generation. Notably, PAR exhibits strong zero-shot generalization, supporting flexible human-prompted conditional generation and motif scaffolding without requiring fine-tuning. On the unconditional generation benchmark, PAR effectively learns protein distributions and produces backbones of high design quality, and exhibits favorable scaling behavior. Together, these properties establish PAR as a promising framework for protein structure generation.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=08tW615mgI",
+  "arxiv": "https://arxiv.org/abs/2602.04883",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/qu26b/qu26b.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/qu26b.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/66808",
+  "code": "https://par-protein.github.io/"
+ },
+ "license": "http://creativecommons.org/licenses/by-nc-nd/4.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.95
+}

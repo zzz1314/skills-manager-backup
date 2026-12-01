@@ -1,0 +1,55 @@
+{
+ "id": "neurips26-5001",
+ "title": "Explanations over Graphs: An Agent Architecture for IT Enterprise Diagnostic Tasks",
+ "authors": [
+  "Saurabh Jha",
+  "Rohan R. Arora",
+  "Bhavya Bhavya",
+  "Noah Zheutlin",
+  "Paulina Toro Isaza",
+  "Laura Shwartz",
+  "Yu Deng",
+  "Daby Sow",
+  "Ruchir Puri"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Applications",
+ "role": "analysis-finding",
+ "role2": "teaser-result",
+ "claim": "Systems with high best-of-k success often show low majority-vote success, revealing that success is stochastic rather than consistent.",
+ "layout": "1 scatter plot, diagonal dashed line, 'more/less consistent' region labels",
+ "tags": [
+  "reliability-gap",
+  "pass-at-k",
+  "majority-at-k",
+  "llm-agents",
+  "consistency"
+ ],
+ "style": [
+  "plot",
+  "minimal",
+  "colorful"
+ ],
+ "description": "A single square scatter plot. The x-axis is Pass@k (%) [Recall] and the y-axis is Majority@k (%) [Recall], both from 0 to 100. A gray dashed diagonal line runs from the origin to (100,100). Italic text in the upper left reads 'more consistent' and text in the lower right reads 'less consistent'. Each LLM is a distinct colored marker with a direct text label. Gemini 3 Flash (dark blue circle) is highest, near (94,74). Gemini 3 Pro (light blue circle) is near (71,57). Claude Opus 4.5 (pink diamond) is near (74,48). Kimi K2 (orange pentagon) is near (49,28). GPT-5.1 (green square), o4-mini (yellow square), Gemini 2.5 Pro (cyan circle) and GPT-OSS-120B (orange triangle) sit at the bottom, well below the diagonal. The eye goes first to the diagonal and the markers' distance below it.",
+ "caption": "The reliability gap between Pass@k (success in at least one run) and Majority@k (success in the majority of runs). Significant deviations from dotted line indicate stochastic success rather than consistent reasoning.",
+ "caption_source": "pdf",
+ "abstract": "LLM agents excel when environments are mostly static and their required information fits in a model’s context window, but they struggle with IT enterprise diagnostic tasks—such as incident management, IT vulnerability analysis, and FinOps anomaly explanation—where operators iteratively mine massive observability data over a curated resource graph to identify the origins that explain observed symptoms, enabling correct remediation. The data in these domains inherently has hidden dependency structure: entities interact, signals co-vary, and the importance of a fact may only become clear after other evidence is discovered. To cope with bounded context windows, agents must summarize intermediate findings before their significance is known, increasing the risk of discarding key evidence. ReAct-style agents are especially brittle in this regime. Their retrieve-summarize-reason loop makes conclusions sensitive to exploration order and introduces run-to-run non-determinism, producing a reliability gap where Pass-at-k may be high but Majority-at-k remains low. Simply sampling more roll-outs or generating longer reasoning traces does not reliably stabilize results, since verifying a diagnosis requires remediation actions that carry operational risk---demanding consistent correctness, not occasional success---and ReAct provides no mechanism for belief revision as evidence accumulates. In addition, ReAct entangles semantic reasoning with controller duties such as tool orchestration and state tracking; execution errors and plan drift degrade reasoning while consuming scarce context. We address these issues by formulating the investigation as abductive reasoning over a dependency graph and proposing EoG (Explanations over Graphs), a disaggregated framework where an LLM performs bounded local evidence mining and labeling (cause vs symptom) while a deterministic controller manages traversal, state, and belief propagation to compute a minimal explanatory frontier. On representative ITBench diagnostics tasks, EoG improves accuracy and run-to-run consistency over ReAct baselines, including a 7x average gain in Majority-at-k F1 score.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=YcWFCquBYo",
+  "arxiv": "https://arxiv.org/abs/2601.17915",
+  "pdf": "https://arxiv.org/pdf/2601.17915",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/151711",
+  "code": null
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 2,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.7
+}

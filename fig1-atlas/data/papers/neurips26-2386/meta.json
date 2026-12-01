@@ -1,0 +1,55 @@
+{
+ "id": "neurips26-2386",
+ "title": "Multi-Token Residual Prediction",
+ "authors": [
+  "Yufeng Xu",
+  "Zishuo Bao",
+  "Qian Wang",
+  "Zeshen Zhang",
+  "Haoqi Zhang",
+  "Bowen Peng",
+  "Ang Li",
+  "Rahul Chalamala",
+  "Yucheng Lu"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Generative Models and Autoencoders",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "A frozen backbone plus a chain of lightweight residual heads, with a matching attention-mask scheme for training and verification, yields several tokens per forward pass.",
+ "layout": "4 panels: large architecture left, three attention-mask grids stacked right; color-coded backgrounds",
+ "tags": [
+  "multi-token-prediction",
+  "diffusion-language-model",
+  "speculative-decoding",
+  "residual-prediction",
+  "attention-mask"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy",
+  "minimal"
+ ],
+ "description": "The left two-thirds is panel (a), the architecture diagram on a grey background. Rows of colored token boxes (orange M for masked, green D for denoised) sit at the bottom and top. Between them are stacked white bars for the frozen Embedding and LM Head, with a blue Target Layers block and two cream MRP head boxes in the middle. Bold black arrows carry hidden states up through the MRP heads. Circled plus signs mark the residual connections, and dotted gray loops feed outputs back into the next input. A legend strip across the top explains the colors and the snowflake frozen icon. The right third has three stacked, pastel-tinted panels: (b) Training in pink, (c) Inference and Drafting in blue, and (d) Verification in purple. Each shows small attention-mask grids of cream, green and grey cells.",
+ "caption": "The figure above illustrates the training and inference pipeline of our multi-token residual prediction (MRP) method. (a) Architecture. A frozen DLM backbone embeds the input sequence, target layers produce hidden states for the masked positions, and a chain of lightweight MRP heads sequentially predict the residual of the next logit state and decode the next probable token [D] at the adjacent masked [M] position through the shared LM head. (b) Training. The sequence is duplicated and one half is randomly masked; loss is computed only on the masked half, where each masked block 𝑀𝑖attends to itself and to all preceding clean blocks 𝐶1:𝑖−1. (c) Inference & drafting. A single new block is decoded in parallel given the committed clean prefix 𝑃1:𝑖−1, supporting both direct and",
+ "caption_source": "pdf",
+ "abstract": "Diffusion Language Models (DLMs) generate text by iteratively denoising masked token sequences, offering a tradeoff between parallelism and quality compared to autoregressive models. In current practice, the number of tokens decoded per step is controlled by a confidence threshold, and quality degrades monotonically as more tokens are denoised per step. We introduce Multi-token Residual Prediction (MRP), a lightweight module that enables dependency-aware multi-token denoising within a single backbone forward pass. MRP exploits a key property of the denoising process: the logit distributions at adjacent denoising steps are remarkably similar. Rather than running the backbone a second time to obtain the next-step logits, MRP predicts the residual between steps from the backbone's hidden states, effectively denoising more tokens per backbone forward at a fraction of the cost. We apply MRP across the two operating regimes of DLM decoding. In the high-quality-low-throughput static denoising regime, MRP serves as a drafter for speculative decoding: its proposals are verified against the backbone, yielding lossless acceleration of up to 1.4x in SGLang. In the low-quality-high-throughput dynamic denoising regime, MRP instead drives a remasking scheme that revokes over-eager reveals, recovering most of the accuracy lost to aggressive low-threshold decoding and improving accuracy by up to 22.6 points on code generation task HumanEval and 17.7 points on reasoning task GSM8K.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=GneHMvQsU0",
+  "arxiv": "https://arxiv.org/abs/2605.18817",
+  "pdf": "https://arxiv.org/pdf/2605.18817",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/154026",
+  "code": null
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.93
+}

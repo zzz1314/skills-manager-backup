@@ -1,0 +1,54 @@
+{
+ "id": "neurips26-3387",
+ "title": "Your Language Model is Its Own Critic: Reinforcement Learning with Value Estimation from Actor’s Internal States",
+ "authors": [
+  "Yunho Choi",
+  "Jongwon Lim",
+  "woojin Ahn",
+  "Minjae Oh",
+  "Jeonghoon Shim",
+  "Yohan Jo"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Reinforcement Learning->Deep RL",
+ "role": "teaser-result",
+ "role2": "prior-vs-ours",
+ "claim": "A lightweight probe on the model's own internal states predicts values more accurately than a separately trained, much larger critic.",
+ "layout": "2 side-by-side scatter plots, left-to-right, delta metrics headline centered above",
+ "tags": [
+  "value-estimation",
+  "probe-vs-critic",
+  "efficiency",
+  "reinforcement-learning",
+  "calibration"
+ ],
+ "style": [
+  "plot",
+  "minimal",
+  "colorful"
+ ],
+ "description": "Two scatter plots sit side by side under the shared title \"Value Estimation Performance\", with green delta annotations (Δr = +0.194, ΔMAE = -0.121) centered between them. The left panel, in green, is the Internal State Probe (linear regression). The right panel, in red, is a Critic Model finetuned from Qwen3-4B. Both plot the label (average pass rate, 0 to 1) on the x-axis against the prediction (0 to 1) on the y-axis. Each panel has translucent blue points and a dashed gray diagonal for perfect prediction. The probe's points cluster close to the diagonal and sit at the 0 and 1 corners. The critic's points spread widely and show many off-diagonal errors. A tinted box in each panel gives r and MAE. The eye goes first to the colored panel titles and the delta numbers. A sliver of an adjacent panel is visible at the left edge.",
+ "caption": "Value prediction between our probe and a separately trained critic. Predictions are compared against empirical Avg@8 scores. Our probe achieves higher Pearson correlation (r) and lower MAE, indicating that the policy’s own internal representations provide an effective low-cost signal for value estimation.",
+ "caption_source": "pdf",
+ "abstract": "Reinforcement learning with verifiable rewards (RLVR) for Large Reasoning Models rests on variance reduction, which requires both a reliable baseline and high prompt diversity within each training batch. This is especially difficult in multi-domain training for general reasoning models, where prompts from different tasks induce highly diverse gradient signals. Existing approaches fall short in different ways: GRPO estimates its baseline as the group mean over rollouts from the same prompt, so an accurate baseline leaves fewer distinct prompts in the batch, while PPO avoids this trade-off by training a policy scale critic, roughly doubling the cost of training. We introduce POISE (Policy Optimization with Internal State Value Estimation), a reinforcement learning algorithm that turns the model's internal states into a value model. A lightweight probe reads the signals already computed during the forward pass to predict the baseline, and is trained online alongside the policy. To preserve gradient unbiasedness, we introduce a cross-rollout construction that predicts each rollout's value from an independent rollout's internal states. On Qwen3-4B and OLMo3-7B-Instruct-DPO across a six-domain verifiable-reward corpus, POISE outperforms other RLVR baselines while achieving more stable training. Moreover, the probe matches a separate LLM-scale value model, generalizes to various tasks, and remains accurate as the policy scales. By leveraging the model's internal representations, POISE enables stable policy optimization.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=NbI2sR01d3",
+  "arxiv": "https://arxiv.org/abs/2605.07579",
+  "pdf": "https://arxiv.org/pdf/2605.07579",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/153139",
+  "code": "https://holi-lab.github.io/POISE/"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-3387.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-3387.webp",
+ "figure_page": 3,
+ "qc_flags": [
+  "bad-crop"
+ ],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.6
+}

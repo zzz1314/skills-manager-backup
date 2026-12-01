@@ -1,0 +1,56 @@
+{
+ "id": "iclr26-0815",
+ "title": "Tequila: Trapping-free Ternary Quantization for Large Language Models",
+ "authors": [
+  "Hong Huang",
+  "吴 德成",
+  "Rui Cen",
+  "Guanghua Yu",
+  "Zonghang Li",
+  "Kai Liu",
+  "Jianchen Zhu",
+  "Peng Chen",
+  "Xue Liu",
+  "Dapeng Wu"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Everything Else",
+ "role": "prior-vs-ours",
+ "role2": "problem-setup",
+ "claim": "Standard training leaves many weights trapped near a pruning boundary; our method reactivates them so they escape and optimization improves.",
+ "layout": "2x2 grid of histograms; top baseline, bottom ours; arrows show training progression left-to-right",
+ "tags": [
+  "quantization",
+  "weight-distribution",
+  "failure-mode",
+  "reactivation",
+  "efficiency"
+ ],
+ "style": [
+  "plot",
+  "colorful",
+  "text-heavy"
+ ],
+ "description": "A 2x2 grid of weight histograms separated by a dashed horizontal line. The top row, in gray, shows ternary quantization. On the left, a bell-shaped weight distribution has a gray deadzone in the middle, labeled 'Limited Capacity'. A right-pointing arrow labeled 'Training with Ternary Quantization' leads to the right panel. There the weights pile up in tall gray spikes at the deadzone edges, with gray curved arrows and the label 'Deadzone Trapping, Large Acc gap > 5%'. The bottom row, in magenta, shows Tequila. On the left, the same distribution has a green deadzone ('Enhanced Capacity'). An arrow labeled 'Training with Our Tequila' leads to a flat, spread-out distribution with magenta arrows pointing outward ('Trapping-Free, Slight Acc gap < 1%'). A legend at the bottom explains the colors: gray means quantized to 0, light blue means quantized to ±1, and green means converted to bias.",
+ "caption": "(Top) Deadzone Trapping in Ternary Quantization: Dead weights are trapped in a cycle of ineffective oscillation around the deadzone boundary due to noisy and uninformative gradients, significantly impeding model capacity and optimization, causing a significant accuracy drop (> 5%) versus the full-precision. (Bottom) Reactivation Strategy of Tequila: Our Tequila reactivates dead weights as dynamic biases, providing direct and meaningful gradients for stable escapes, enhancing model capability and optimization, achieving only a minor accuracy gap (< 1%).",
+ "caption_source": "pdf",
+ "abstract": "Quantization techniques are essential for the deployment of Large Language Models (LLMs) on edge devices. However, prevailing methods often rely on mixed-precision multiplication that lacks efficient hardware support, making it not feasible. Ternary weight quantization addresses this by constraining weights to {-1, 0, 1}, replacing expensive multiplications with hardware-efficient additions. However, such aggressive compression leads to significant accuracy degradation, even after costly quantization-aware training with massive data. We identify the core issue as deadzone trapping: a large number of weights are trapped at the deadzone boundary. This occurs because these weights receive only noisy, uninformative gradients, preventing stable escape from the deadzone and severely impeding model capacity and optimization. To address this issue, we propose Tequila, a trapping-free quantization optimization method that reactivates deadzone-trapped weights by repurposing them as dynamic biases. This allows the repurposed weights to provide a continuous signal in the forward pass and, critically, receive direct, meaningful gradient signals during backpropagation, thereby enhancing model capacity and optimization with nearly zero inference overhead. Extensive evaluations demonstrate that Tequila outperforms state-of-the-art (SOTA) ternary quantization methods across five benchmarks. Specifically, on the ARC benchmark, it achieves >4% accuracy gain over the SOTA baseline, nearly matching full-precision performance (within <1% gap) with a 3.0x inference speedup. Consequently, Tequila offers a highly practical and efficient implementation for the deployment of advanced LLMs in resource-constrained environments. The code is available at https://github.com/Tencent/AngelSlim.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=9CZzD5LWdy",
+  "arxiv": "https://arxiv.org/abs/2509.23809",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/5b555804d495321df2e3208cc27f4fbc-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/5b555804d495321df2e3208cc27f4fbc-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10011135",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/iclr26-0815.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/iclr26-0815.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.8
+}

@@ -1,0 +1,60 @@
+{
+ "id": "iclr26-1250",
+ "title": "DreamOn: Diffusion Language Models For Code Infilling Beyond Fixed-size Canvas",
+ "authors": [
+  "Zirui Wu",
+  "Lin Zheng",
+  "Zhihui Xie",
+  "Jiacheng Ye",
+  "Jiahui Gao",
+  "Shansan Gong",
+  "Yansong Feng",
+  "Zhenguo Li",
+  "Wei BI",
+  "Guorui Zhou",
+  "Lingpeng Kong"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Applications->Language, Speech and Dialog",
+ "role": "problem-setup",
+ "role2": null,
+ "claim": "Fixed-size mask canvases break infilling: when the mask count mismatches the true completion length, the model truncates or over-generates incorrect content.",
+ "layout": "2 columns, each stacked top-to-bottom: prefix, infill output, ground truth, suffix; green/red highlighting marks correct and wrong spans",
+ "tags": [
+  "infilling",
+  "diffusion-language-model",
+  "code-generation",
+  "variable-length",
+  "failure-case",
+  "length-mismatch",
+  "fixed-canvas"
+ ],
+ "style": [
+  "text-heavy",
+  "colorful"
+ ],
+ "description": "Two side-by-side code infilling examples, one per column, each stacked vertically. Each column has a dotted-border Prefix box on top, a Suffix box at the bottom, and between them two labeled boxes. The first is 'Infilling with N [MASK]', where N is 4 on the left and 16 on the right. The second is 'Ground Truth'. Code is set in monospace. The model output and ground truth are highlighted token by token, with green for correct spans and red for incorrect ones. On the left, 4 masks are too few. The output 'for elem:' is partly wrong, while the ground truth is 'for idx2, elem2 in enumerate(numbers):'. On the right, 16 masks are too many. The output 'elif b == \">\"' is correct, but the over-generated 'and depth > 0:# closing bracket' is red. The eye goes first to the colored highlights in the middle boxes.",
+ "caption": "Example of DreamCoder-7B failing at code infilling due to the length mismatch between masked input and ground truth. Incorrect and correct code is marked in red and green. With too few masked tokens, diffusion models lack sufficient room for meaningful code infilling. Too many masks cause over-generation of unnecessary code snippet (e.g., depth > 0 that is incorrect).",
+ "caption_source": "pdf",
+ "abstract": "Diffusion Language Models (DLMs) present a compelling alternative to autoregressive models, offering flexible, any-order infilling without specialized prompting design. However, their practical utility is blocked by a critical limitation: the requirement of a fixed-length masked sequence for generation. This constraint severely degrades code infilling performance when the predefined mask size mismatches the ideal completion length. To address this, we propose DreamOn, a novel diffusion framework that enables dynamic, variable-length generation. DreamOn augments the diffusion process with two length control states, allowing the model to autonomously expand or contract the output length based solely on its own predictions. We integrate this mechanism into existing DLMs with minimal modifications to the training objective and no architectural changes. Built upon Dream-Coder-7B and DiffuCoder-7B, DreamOn achieves infilling performance on par with state-of-the-art autoregressive models on HumanEval-Infilling and SantaCoder-FIM and matches oracle performance achieved with ground-truth length. Our work removes a fundamental barrier to the practical deployment of DLMs, significantly advancing their flexibility and applicability for variable-length generation. Our code is available at https://github.com/DreamLM/DreamOn.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=EQTPmqukiU",
+  "arxiv": "https://arxiv.org/abs/2602.01326",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/7c020dd308d7413b5078686723b2f857-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/7c020dd308d7413b5078686723b2f857-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10010681",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/iclr26-1250.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/iclr26-1250.webp",
+ "figure_page": 1,
+ "qc_flags": [
+  "low-role-confidence"
+ ],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": null
+}

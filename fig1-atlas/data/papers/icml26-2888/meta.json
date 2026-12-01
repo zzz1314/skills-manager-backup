@@ -1,0 +1,47 @@
+{
+ "id": "icml26-2888",
+ "title": "Align Forward, Adapt Backward: Closing the Discretization Gap in Logic Gate Networks",
+ "authors": [
+  "Youngsung Kim"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Applications->Everything Else",
+ "role": "concept",
+ "role2": "prior-vs-ours",
+ "claim": "Training-inference mismatch is determined by whether the forward pass mixes candidates softly or commits to one hard selection.",
+ "layout": "3 regions: stacked pipelines left, inference top-right, 2x2 table bottom-right; dotted ≠/= links",
+ "tags": [
+  "hard-selection",
+  "soft-mixture",
+  "training-inference-gap",
+  "gumbel-softmax",
+  "discretization"
+ ],
+ "style": [
+  "minimal",
+  "colorful",
+  "math-heavy"
+ ],
+ "description": "The left side stacks two small block diagrams in rounded boxes. The top one, Mixture Methods, takes input z through softmax(·/τ) to π, then fans out to gate nodes g0, g1, g2, which are summed (Σ) into output h. Optional Gumbel noise G enters from below. A pink banner reads 'τ in forward ⇒ Gap coupled to τ'. The bottom one, Hard Selection Methods, takes z through argmax to i*, then a single dark gate g_i* to h, with the other gates faded. A green banner reads 'No τ in forward ⇒ Gap independent of τ_b'. At top right, a dashed Inference box shows z → argmax → i* → g_i* → h. A red dotted ≠ line links it to the mixture pipeline, and a green dotted = line links it to the hard pipeline. Below it, a 2×2 'Peak Selection Gap' table is color-coded: Soft-Mix 24% (orange), Soft-Gumbel 40% (red), Hard-ST 0% and Gumbel-ST 1% (green).",
+ "caption": "Training-inference gap depends primarily on forwardpass structure. Left: Mixture methods (top) compute weighted sums, enabling hedging; hard selection methods (bottom) commit to a single gate, matching inference. Right-Top: Inference uses argmax selection. Right-Bottom: Peak selection gap (2 × 2 factorial, MNIST-Binary, L=6, τ=2.0). Hard methods achieve near-zero gap; soft methods show 24–40% gap, with Gumbel noise amplifying the gap.",
+ "caption_source": "pdf",
+ "abstract": "In neural network models, soft mixtures of fixed candidate components (e.g., logic gates and sub-networks) are often used during training for stable optimization, while hard selection is typically used at inference. This raises questions about training-inference mismatch. We analyze this gap by separating forward-pass computation (hard selection vs. soft mixture) from stochasticity (with vs. without Gumbel noise). Using logic gate networks as a testbed, we observe distinct behaviors across four methods: Hard-ST achieves zero selection gap by construction; Gumbel-ST achieves near-zero gap when training succeeds but suffers accuracy collapse at low temperatures; Soft-Mix achieves small gap only at low temperature via weight concentration; and Soft-Gumbel exhibits large gaps despite Gumbel noise, confirming that noise alone does not reduce the gap. We propose CAGE (Confidence-Adaptive Gradient Estimation) to maintain gradient flow while preserving forward alignment. On logic gate networks, Hard-ST with CAGE achieves over 98% accuracy on MNIST and over 58% on CIFAR-10, both with zero selection gap across all temperatures, while Gumbel-ST without CAGE suffers a 47-point accuracy collapse.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=RZ6TONXE3A",
+  "arxiv": "https://arxiv.org/abs/2603.14157",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/kim26a/kim26a.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/kim26a.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/64030",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by-nc-nd/4.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 0,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.5
+}

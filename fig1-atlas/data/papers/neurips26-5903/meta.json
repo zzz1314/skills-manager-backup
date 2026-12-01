@@ -1,0 +1,51 @@
+{
+ "id": "neurips26-5903",
+ "title": "SparDA: Sparse Decoupled Attention for Efficient Long-Context LLM Inference",
+ "authors": [
+  "Yaosheng Fu",
+  "Guangxuan Xiao",
+  "Xin Dong",
+  "Song Han",
+  "Oreste Villa"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Attention Mechanisms",
+ "role": "prior-vs-ours",
+ "role2": "teaser-result",
+ "claim": "Prior sparse attention ties selection to the current layer's query; ours decouples it to enable lookahead prefetch and much higher throughput.",
+ "layout": "3 panels, left-to-right: two architecture diagrams plus a throughput line plot",
+ "tags": [
+  "sparse-attention",
+  "decoupled-selection",
+  "lookahead-prefetch",
+  "efficiency",
+  "long-context"
+ ],
+ "style": [
+  "colorful",
+  "plot",
+  "icon-heavy"
+ ],
+ "description": "Three panels. (a) Sparse Attention shows two stacked transformer layers (l and l+1). Each has a yellow Top-k Selector, a blue Sparse Attention block and a salmon FFN. Orange Q arrows loop from the layer input into both the selector and the attention. (b) SparDA has the same stacked layers, but a dashed green F path runs from the layer l-1 input to the selector of layer l+1, labelled 'from l-1' and 'to l+2'. The green path is the Forecast. It separates selection from the attention query. (c) SparDA Speedup is a line plot of decoding throughput (tokens/s) against batch size from 4 to 64. It has three series: a dashed blue Sparse line, a gray Sparse+offload line and a green SparDA line. SparDA is highest. Red double-headed arrows mark 1.7x and 5.3x speedups.",
+ "caption": "Overview of SparDA. The Forecast Fl drives top-k selection for layer l+1, while Ql performs sparse attention, decoupling selection from attention and exposing lookahead KV prefetch from CPU. On MiniCPM4.1-8B at 128K on H100, SparDA achieves up to 1.7× decode speedup over sparse offload and 5.3× higher throughput than non-offload sparse via larger feasible batches. The dashed line marks the non-offload sparse throughput at its largest feasible batch (B4).",
+ "caption_source": "pdf",
+ "abstract": "Sparse attention reduces compute and memory bandwidth for long-context LLM inference. However, two key challenges remain: (1) KV cache capacity still grows with sequence length, and offloading to CPU memory introduces a PCIe transfer bottleneck; (2) sparse selection during prefill retains $O(T^2)$ complexity and can dominate attention cost at long contexts. We propose SparDA, a decoupled sparse attention architecture that introduces a fourth per-layer projection, the Forecast, alongside Query, Key, and Value. The Forecast predicts the KV blocks needed by the next layer, enabling lookahead selection that overlaps CPU-to-GPU prefetch with current-layer execution. Because Forecast is decoupled from the attention query, our GQA implementation uses one Forecast head per GQA group, reducing selection overhead versus the original multi-head selector. On the evaluated 8B models, SparDA adds <0.5% parameters and trains only the Forecast projections using attention-derived supervision from the frozen backbone. On two sparse-pretrained 8B models, SparDA maintains accuracy comparable to the full-query sparse-attention baseline while delivering up to 1.25$\\times$ prefill speedup and 1.7$\\times$ decode speedup over the sparse-attention offload baseline. By enabling larger feasible batch sizes on a single GPU, SparDA further reaches up to 5.3$\\times$ higher decode throughput than the non-offload sparse baseline on MiniCPM4.1-8B. Our adaptation to GLM-5.1 (754B MoE) also achieves accuracy comparable to native token-level DSA, extending the accuracy evaluation beyond block-sparse 8B models. Our source code is available at https://github.com/NVlabs/SparDA.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=ebgCEX65Tc",
+  "arxiv": "https://arxiv.org/abs/2606.04511",
+  "pdf": "https://arxiv.org/pdf/2606.04511",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/150897",
+  "code": "https://github.com/NVlabs/SparDA"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-5903.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-5903.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.6
+}

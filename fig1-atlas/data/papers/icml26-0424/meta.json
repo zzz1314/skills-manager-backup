@@ -1,0 +1,52 @@
+{
+ "id": "icml26-0424",
+ "title": "PRISM: Synergizing Vision Foundation Models via Self-organized Expert Specialization",
+ "authors": [
+  "Ying Tang",
+  "Dong Li",
+  "Youjia Zhang",
+  "Zikai Song",
+  "Junqing Yu",
+  "Wei Yang"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "General Machine Learning->Representation Learning",
+ "role": "pipeline",
+ "role2": "overview-framework",
+ "claim": "A two-stage training scheme built on a dual-stream conditioned expert block unifies diverse teachers without feature conflict.",
+ "layout": "2 rows: top two-stage training flow, bottom zoomed block architecture, left-to-right",
+ "tags": [
+  "mixture-of-experts",
+  "distillation",
+  "routing",
+  "modular-specialization",
+  "foundation-models"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy",
+  "text-heavy"
+ ],
+ "description": "The figure has two stacked parts in a warm beige and brown palette. The top row shows the two-stage training pipeline. On the left, an input photo goes through Block 1, Block 2 and Block N of a Dual-Stream Conditioned MoE, with an L_decorr loss on the shallow blocks. A dashed arrow leads to Stage 1, where a Condition ID (Teacher ID) switch and L_distill connect to frozen, locked VFM Teacher 1 to N boxes. Stage 2 shows three task outputs (saliency, segmentation, surface normals). A Task Loss bar sits above three Head boxes. A callout line zooms into the bottom row. The bottom row shows the PRISM block as a left-to-right flow of LayerNorm, multi-head self-attention, token stacks, and LayerNorm. It then splits into a Universal Anchor (standard FFN) and a Conditioned MoE. The MoE contains a FiLM layer, a Router, a Specialized Delta with Expert 1 to N, a shared expert and a bias compensator, and a summation. Teacher ID and Task ID feed the FiLM layer. A gate λ and a plus node fuse the two streams before the final LayerNorm.",
+ "caption": "Overview of the PRISM framework. (Top) Two-Stage Training Pipeline. In Stage 1, the student (Dual-Stream Conditioned MoE) mimics multiple frozen VFM teachers. The Context ID (Teacher ID) conditions the routing, driving emergent knowledge decomposition. The Ldecorr is applied to shallow layers to prevent rank collapse. In Stage 2, the model recombines experts for downstream tasks using the Task ID as context. (Bottom) Dual-Stream Architecture. The PRISM block replaces standard FFNs with two parallel paths: a Universal Anchor for shared consensus, and a Specialized Delta for conflict resolution. A FiLM-based Router modulates features based on context before dispatching tokens to sparse experts. A learnable gate λ dynamically fuses the two streams.",
+ "caption_source": "pdf",
+ "abstract": "Unifying the complementary strengths of diverse Vision Foundation Models (VFMs) into a single efficient model is highly desirable but challenged by the negative transfer inherent in monolithic distillation. To address these feature conflicts, we introduce \\textbf{PRISM}, a novel dual-stream Mixture-of-Experts (MoE) framework that synergizes VFMs via modular specialization. We propose a two-stage paradigm: (1) expertise deconstruction, where a teacher-conditional router guides experts to specialize in distinct representational subspaces to mitigate interference, followed by (2) dynamic recomposition, where the router learns to assemble these experts into tailored computational pathways for downstream tasks. Experiments on PASCAL-Context and NYUD-v2 show that \\textbf{PRISM} establishes a new state of the art, validating that sparse, emergent specialization is a scalable approach for integrating diverse visual knowledge.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=3v5l5TepEe",
+  "arxiv": "https://arxiv.org/abs/2606.03444",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/tang26j/tang26j.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/tang26j.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/66417",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/icml26-0424.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/icml26-0424.webp",
+ "figure_page": 2,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.9
+}

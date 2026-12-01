@@ -1,0 +1,49 @@
+{
+ "id": "neurips26-6581",
+ "title": "FlashBoB: I/O-Efficient Exact Backward-over-Backward for Softmax Attention",
+ "authors": [
+  "Anthony Givans",
+  "Michael Crawshaw",
+  "Mingrui Liu"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Attention Mechanisms",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "A two-pass tiled schedule passes only small per-row summary statistics between kernels, so no quadratic intermediate tensor is ever materialized.",
+ "layout": "2 side-by-side pass panels joined by a central HBM box, left-to-right",
+ "tags": [
+  "two-pass",
+  "tiling",
+  "memory-efficiency",
+  "io-aware",
+  "attention"
+ ],
+ "style": [
+  "math-heavy",
+  "colorful",
+  "minimal"
+ ],
+ "description": "A wide horizontal diagram with a legend on top: gray-blue boxes mean HBM, green boxes mean SRAM, blue text marks fixed variables and orange text marks streamed variables. On the left is a blue-bordered panel, 'Pass 1: hold one row block, stream columns'. It holds three green boxes joined by arrows, Load, Recompute and Accumulate, each listing math symbols such as Q_i, dO_i, P_ij and α_i. A gray 'write once' bar sits underneath. A dashed 'kernel boundary' line runs across the middle. A central gray box labeled 'saved row state (α, E), O(N) scalars' connects to both panels through 'write' and 'read' arrows. On the right is a red-bordered panel, 'Pass 2: hold one column block, stream rows', with Load, Recompute and Reduce boxes and its own write-once bar. Small grid icons in the top corners show the block traversal pattern.",
+ "caption": "FLASHBOB overview. The legend at top encodes memory tier (HBM, SRAM) and tile role; saturated text marks variables held fixed in registers, lighter text marks variables streamed through. Pass 1 holds a row block and streams column blocks to finalize the row-side outputs and write (α, E) to HBM. Across the kernel boundary, Pass 2 holds a column block, streams row blocks, reads (α, E), and writes the remaining outputs. Only two length-N vectors cross the boundary, and no N×N tensor is ever materialized in HBM.",
+ "caption_source": "pdf",
+ "abstract": "Transformer models built on the attention mechanism have become a central building block in modern deep learning, yet softmax attention remains a major bottleneck for long-context workloads. While FlashAttention makes the forward and first backward passes I/O-efficient, it does not support backward-over-backward (BoB), which enables exact differentiation through the backward pass for applications such as second-order optimization, test-time training, gradient-based memory, and meta-learning. Existing BoB implementations either materialize large intermediate tensors or exhaust GPU memory at long sequence lengths. We present FlashBoB, an exact, I/O-efficient algorithm for BoB in softmax attention that keeps computation within on-chip tiles and avoids all $N \\times N$ intermediate tensors, where $N$ is the sequence length. The key insight is a hierarchical affine structure in the softmax double backward: two row-wise scalars determine all outputs through affine transformations. This yields a two-pass schedule with bounded on-chip static random-access memory (SRAM) usage and minimal off-chip high-bandwidth memory (HBM) traffic. FlashBoB achieves $Î(N^2 d^2/M)$ HBM traffic ($d$ is the head dimension and $M$ is the memory size) and, within the standard FlashAttention-style score-recomputation model, matches the inherited large-cache lower bound for exact forward attention. Empirically, it scales exact attention BoB to $N=262\\text{K}$ on a single A100 80GB GPU, where prior PyTorch exact baselines fail by $N=16\\text{K}$, and is up to $6.3\\times$ faster than FlashBack. These results make exact second-order attention practical at long-context sequence lengths where prior implementations cannot run efficiently.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=jDTHY0c03X",
+  "arxiv": "https://arxiv.org/abs/2609.24089",
+  "pdf": "https://arxiv.org/pdf/2609.24089",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/150295",
+  "code": "https://github.com/MingruiLiu-ML-Lab/FlashBoB"
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 4,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.95
+}

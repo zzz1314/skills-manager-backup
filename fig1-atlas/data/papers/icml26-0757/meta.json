@@ -1,0 +1,52 @@
+{
+ "id": "icml26-0757",
+ "title": "One Step Forward and K Steps Back: Better Reasoning with Denoising Recursion Models",
+ "authors": [
+  "Chris Cameron",
+  "Wangzheng Wang",
+  "Nikita Ivanov",
+  "Ashmita Bhattacharyya",
+  "Didier Chételat",
+  "Yingxue Zhang"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Sequential Models, Time series",
+ "role": "prior-vs-ours",
+ "role2": "pipeline",
+ "claim": "Prior training schemes either backpropagate through full recursion or take one denoising step; ours corrupts data and trains over k recursive steps.",
+ "layout": "3 side-by-side columns plus bottom inference strip; ours highlighted in blue box",
+ "tags": [
+  "recursive-reasoning",
+  "diffusion",
+  "training-objective",
+  "curriculum",
+  "iterative-refinement"
+ ],
+ "style": [
+  "colorful",
+  "minimal",
+  "math-heavy"
+ ],
+ "description": "The figure has three columns comparing training schemes, with a shared inference row below. Column (a) shows backward-training, as in TRM. A loop view sits above an unrolled view. The unrolled view has H states chained through the operator Φ, grey 'Stop Grad' bars, and Decode and CE Loss boxes. Column (b) shows standard diffusion. Ground truth Y_gt is corrupted by an orange zigzag into a noisy state, which Φ maps forward one step before Decode and CE Loss. Column (c) is the proposed method, set on a light-blue background. It combines the corruption step with a k-step recursion window, taking H_τ to H_{τ+k}. Row (d) shows inference as a left-to-right chain from H_0 (maximally corrupted) to H_T (clean), with X_ctx fed into each Φ step. Pastel-coloured rounded boxes carry the states, and the blue panel draws the eye first.",
+ "caption": "Architectural comparison between (a) backward-training (e.g., TRM), (b) forward-training (Standard Diffusion), and (c) DRMs. Like forward-training, DRMs sample the forward process and like backward-training, they train over k recursions of transition operator Φ. All methods recursively map from maximal corruption to a clean target during inference (d).",
+ "caption_source": "pdf",
+ "abstract": "Looped transformers scale computational depth without increasing parameter count by repeatedly applying a shared transformer block and can be used for iterative refinement, where each loop rewrites a full fixed-size prediction in parallel. On difficult problems, such as those that require search-like computation, reaching a highly structured solution starting from noise can require long refinement trajectories. Learning such trajectories is challenging when training specifies only the target solution and provides no supervision over the intermediate refinement path. Diffusion models tackle this issue by corrupting data with varying magnitudes of noise and training the model to reverse it in a \\textit{single step}. However, this process misaligns training and testing behaviour. We introduce Denoising Recursion Models, a method that similarly corrupts data with noise but trains the model to reverse the corruption over \\textit{multiple} recursive steps. This strategy provides a tractable curriculum of intermediate states, while better aligning training with testing and incentivizing non-greedy, forward-looking generation. Through extensive experiments, we show this approach outperforms the Tiny Recursion Model (TRM) on ARC-AGI, where it recently achieved breakthrough performance.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=78MQeA1Jyq",
+  "arxiv": "https://arxiv.org/abs/2604.18839",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/cameron26a/cameron26a.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/cameron26a.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/66090",
+  "code": "https://github.com/wwwwwwwwz/DenoisingRecursionModels"
+ },
+ "license": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+ "img": "cc-by-nc-sa",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/icml26-0757.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/icml26-0757.webp",
+ "figure_page": 4,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.8
+}

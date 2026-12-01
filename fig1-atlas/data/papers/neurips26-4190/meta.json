@@ -1,0 +1,49 @@
+{
+ "id": "neurips26-4190",
+ "title": "Smooth Piecewise Cutting for Neural Operator to Handle Discontinuities and Sharp Transitions",
+ "authors": [
+  "Ha Dang",
+  "Sebastian Schmidt",
+  "Jürgen W Hesser"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Everything Else",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "Separating discontinuity location prediction from smooth operator learning in a lifted space lets a standard network represent discontinuous outputs.",
+ "layout": "4 panels in 2x2 grid, staged left-to-right, block diagrams with formulas",
+ "tags": [
+  "multi-stage-training",
+  "lifting",
+  "discontinuities",
+  "neural-operator",
+  "modular-architecture"
+ ],
+ "style": [
+  "minimal",
+  "math-heavy",
+  "colorful"
+ ],
+ "description": "The figure is a 2x2 grid of panels labeled Stage 1, A (Training data), Stage 2 and Stage 3. Stage 1 (top left) shows a yellow Cutting Net box that maps the input u(x) to Γ(u). The top-right panel, 'A: Training data', shows small plots. A discontinuous G(u) curve with a jump at Γ(u) is turned into a lifted dataset, where the curve is drawn in 3D axes with the extra coordinate H(y,Γ(u)). It is also turned into a discontinuous dataset of pairs (u, Γ(u)). Stage 2 (bottom left) shows a green Lifting block that takes y and Γ. It outputs ỹ = (y, H(Γ(u))), which feeds the Trunk Net. u(x) feeds the Branch Net, and both sit inside a dashed DeepONet box. The output is G̃(u)(ỹ) = t(u)·b(ỹ). Stage 3 (bottom right) combines the Cutting Net, Lifting and DeepONet into the full prediction pipeline. Color codes the modules: yellow for the Cutting Net, green for Lifting, gray for the DeepONet networks.",
+ "caption": "Overview of the Cut-DeepONet architecture and training procedure. (A) From the original dataset, the discontinuity locations are extracted from G(u)(y) and used to construct both a Lifted Dataset and a Discontinuous Dataset. Stage 1: The Cutting Net is trained on the Discontinuous Dataset to predict the locations of discontinuities. Stage 2: The Lifted Dataset is used to guide the operator learning model to generate smooth solution components. At prediction, the trained networks from both stages are combined to form Cut-DeepONet, which is able to generate discontinuous solutions for unseen inputs.",
+ "caption_source": "pdf",
+ "abstract": "Neural operators have achieved strong performance in learning solution operators of partial differential equations (PDEs), but their inherently continuous representations struggle to capture discontinuities and sharp transitions. Existing approaches typically approximate such features within continuous function spaces, often requiring increased model capacity and high-resolution data. In this work, we propose Cut-DeepONet, a two-stage training framework that explicitly models discontinuities while reducing learning complexity. Our approach reformulates the problem via a lifting strategy, partitioning the domain into smooth subregions while representing discontinuities as boundaries in a higher-dimensional space. This separation aligns the operator learning task with the inductive bias of neural networks and avoids directly approximating discontinuities. An additional network predicts input-dependent discontinuity locations for unseen inputs, which are then used to guide the neural operator in generating smooth components within each region. Experiments on benchmark PDEs show that Cut-DeepONet outperforms state-of-the-art methods, even when trained on low-resolution datasets. The method excels on problems with discontinuities and sharp transitions, while using fewer trainable parameters. Our results highlight the benefits of changing the representation of operator learning rather than increasing model complexity.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=TDrTy1h1EQ",
+  "arxiv": "https://arxiv.org/abs/2605.19823",
+  "pdf": "https://arxiv.org/pdf/2605.19823",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/152423",
+  "code": "https://github.com/DangHa/cut_deeponet"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-4190.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-4190.webp",
+ "figure_page": 4,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.93
+}

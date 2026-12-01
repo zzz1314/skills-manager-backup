@@ -1,0 +1,55 @@
+{
+ "id": "neurips26-4200",
+ "title": "Align-RAG: Alignment Is (Almost) All You Need for TSFM In-Context Learning",
+ "authors": [
+  "Mohammad Asadi",
+  "Soheil Hor",
+  "Bardiya Akhbari",
+  "Jack W O&amp;#x27;Sullivan",
+  "Tahoura Nedaee",
+  "Layne Price",
+  "Raviteja Anantha Ramesh",
+  "Euan Ashley",
+  "Ehsan Adeli"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Applications->Time Series",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "A training-free alignment step lets a frozen foundation model use retrieved examples in context, with no learned fusion module.",
+ "layout": "5 numbered colored panels, left-to-right, arrows between, legend strip below",
+ "tags": [
+  "retrieval-augmented",
+  "training-free",
+  "frozen-backbone",
+  "closed-form-alignment",
+  "in-context-learning"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy",
+  "plot"
+ ],
+ "description": "A wide five-panel pipeline, each panel in a different colored rounded box (blue, green, orange, purple, red) with arrows between them. Panel 1 shows a query time-series window and a reference corpus of past-future pairs. Panel 2 has a 'training-free' badge. It contrasts before-alignment (mismatched sine waves) with after-alignment (overlapping), and gives amplitude and phase alignment formulas. Panel 3 stacks retrieved windows as in-context demonstrations, with the query window and a '?' future at the bottom. Panel 4 shows a frozen foundation model (snowflake icon, embeddings grid, model box) and a 'no learned fusion module' note. Panel 5 shows the forecast with uncertainty bands in red. A bottom legend strip lists four icons: training-free, closed-form, frozen backbone, better zero-shot forecasting.",
+ "caption": "Align-RAG overview. (1) For each query past q, retrieve top-K past–future windows from a reference corpus. (2) Apply two closed-form, training-free transforms per pair so that each retrieved past matches the query while the past–future correspondence is preserved. (3) Pack the aligned pairs as in-context demonstrations using MMR diversification and a tiered token-budget layout. (4) A single forward pass through a frozen Time Series Foundation Model. No learned fusion module is introduced. (5) The final forecast combines the model’s in-context output with a distance-weighted prior built from the retrieved aligned futures.",
+ "caption_source": "pdf",
+ "abstract": "Retrieval-augmented forecasting promises to adapt frozen Time Series Foundation Models (TSFMs) to new domains without fine-tuning, but recent methods typically rely on learned fusion modules, i.e., trained adapters that merge retrieved examples into the backbone's forecast, based on the assumption that frozen backbones cannot dynamically incorporate retrieved context on their own. We show this assumption is unnecessary. We introduce Align-RAG, a training-free method that applies a closed-form per-pair amplitude rescaling and integer-lag phase shift to retrieved past-future windows before they enter a frozen backbone's context. With no learned parameters, Align-RAG outperforms the state-of-the-art trained retrieval adapter on a frozen Chronos-Bolt on all seven datasets of the standard benchmark (avg -3.75% MSE), showing that the gains previously attributed to learned fusion are recoverable without any training. Align-RAG further improves zero-shot MSE on four additional frozen TSFMs with various architectures by 2.5% to 13.7% per backbone with no per-backbone tuning. To probe why alignment helps, we compare the frozen backbone's prediction shift under aligned demonstrations to the closed-form ridge prediction shift on the same pairs. We find that aligned demonstrations induce prediction shifts that track a closed-form ridge predictor on the same pairs, with a future-shuffle control ruling out a futures-averaging account. Together, these results indicate that frozen TSFMs already support dynamic in-context use of retrievals, and that closed-form alignment should be the default baseline for retrieval-augmented forecasting before any fusion module is trained. Code available at: https://github.com/masadi-99/align-rag",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=THqFc0nGPv",
+  "arxiv": "https://arxiv.org/abs/2608.05571",
+  "pdf": "https://arxiv.org/pdf/2608.05571",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/152416",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-4200.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-4200.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.93
+}

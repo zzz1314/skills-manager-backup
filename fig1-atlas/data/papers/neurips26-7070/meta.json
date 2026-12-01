@@ -1,0 +1,49 @@
+{
+ "id": "neurips26-7070",
+ "title": "Distilling What Matters: Confidence-Aware Selective Distillation for Large Language Models",
+ "authors": [
+  "Ayan Sengupta",
+  "Vaibhav Seth",
+  "Tanmoy Chakraborty"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "General Machine Learning->Transfer, Multitask and Meta-learning",
+ "role": "analysis-finding",
+ "role2": "problem-setup",
+ "claim": "Distillation from an uncertain teacher fails to improve the student, because gains vanish and agreement is uncorrelated with improvement.",
+ "layout": "3 panels left-to-right: density plot, bar chart, scatter with regression line",
+ "tags": [
+  "knowledge-distillation",
+  "uncertainty",
+  "calibration",
+  "failure-mode",
+  "empirical-analysis"
+ ],
+ "style": [
+  "plot",
+  "colorful",
+  "text-heavy"
+ ],
+ "description": "A three-panel row of empirical plots. Panel (a) is a density plot of BALD uncertainty scores for the teacher (red), pre-KD student (blue) and post-KD student (green). The two student curves overlap in a sharp peak near zero, while the teacher has a broader hump. A box reports KS distances of 0.840 before KD and 0.836 after. Panel (b) is a bar chart of post-KD performance change across three confidence regimes: teacher dominant (blue), comparable (gray) and student dominant (red). Bars shrink from left to right and have large error bars. Panel (c) is a red scatter plot of post-KD performance change against teacher-student agreement. A flat dashed regression line sits inside a gray band. An annotation box reports r = -0.009 and p = 0.94. The eye goes first to the tall blue spike in (a).",
+ "caption": "OpenLLaMA-3B student distilled from a 7B teacher on Dolly-15k with Skewed-RKL [6]. (a) Distillation fails to reduce student epistemic uncertainty when the teacher is uncertain (KS distance changes by only 0.4%). (b) Teacher supervision helps when the teacher is confident (median +4%) but barely helps when the teacher is uncertain (+0.5%). (c) Static objectives enforce agreement even with unreliable teachers.",
+ "caption_source": "pdf",
+ "abstract": "Knowledge Distillation (KD) trains a smaller-capacity student model to imitate a larger-capacity teacher model by matching output distributions, implicitly assuming the teacher to be a reliable oracle. In large language models (LLMs), this assumption often fails: teacher predictions can exhibit high entropy and hallucinations, causing standard KD to degrade well-calibrated student priors. We propose CaRE-KD, a confidence-gated distillation framework that replaces static objectives with uncertainty-adaptive optimization. CaRE-KD has two components: a token-level loss (CaRE-Divergence) that adaptively switches between Forward and Reverse KL divergence based on teacher--student confidence, and a batch-level epistemic rejection mechanism (Revival) that suppresses updates when the teacher is more uncertain than the student. We provide a gradient-level analysis showing how this dual-granularity design induces a conditional calibration mechanism that prior static divergences cannot reproduce. Empirically, across eight teacher--student pairs and eleven benchmarks spanning instruction following, chat alignment, code generation, and mathematical reasoning, CaRE-KD delivers consistent gains over strong baselines (Skewed-KL, $Î±$--$Î²$ divergence). Highlights include up to $+3.2$ average ROUGE-L on instruction-following tasks, $+2.1$ pass@1 on MBPP, $+1.7$ accuracy on GSM8k, and $+1.8$ accuracy on CollegeMath over the strongest baseline, with consistent gains in LLM-as-a-judge factuality (up to $+2.5$ per task over Skewed-RKL). Revival further acts as a principled, loss-agnostic plug-in that systematically strengthens existing distillation objectives by filtering epistemically unreliable teacher supervision.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=mhRs8gO4jl",
+  "arxiv": "https://arxiv.org/abs/2609.36734",
+  "pdf": "https://arxiv.org/pdf/2609.36734",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/149862",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-7070.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-7070.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.85
+}

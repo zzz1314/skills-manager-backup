@@ -1,0 +1,49 @@
+{
+ "id": "neurips26-3046",
+ "title": "Rethinking Layer-wise Model Merging through Chain of Merges",
+ "authors": [
+  "Pietro Buzzega",
+  "Riccardo Salami",
+  "Angelo Porrello",
+  "SIMONE CALDERARA"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Everything Else",
+ "role": "prior-vs-ours",
+ "role2": "concept",
+ "claim": "Prior methods compute layer statistics independently, causing activation distribution shift downstream; ours recomputes them from updated activations to keep distributions aligned.",
+ "layout": "2 panels split by dashed divider, top-to-bottom flow, shared legend below",
+ "tags": [
+  "model-merging",
+  "covariate-shift",
+  "sequential-update",
+  "distribution-alignment",
+  "layer-wise"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy"
+ ],
+ "description": "Two side-by-side panels separated by a dashed vertical line. Both show a three-column grid: Layer l boxes for Model A (blue), Merged Model (teal) and Model B (orange) on top, and Layer l+1 boxes in the same colors at the bottom. Panel (a), Independent Merging (Current), has gray ellipses for the individual models' activations and a red ellipse for the merged model's activations. Red dashed arrows labeled MCS link the ellipses. A red arrow labeled Mismatch! Shifted input leads to Layer l+1. A small plot shows two offset Gaussians, Expected and Shifted. Panel (b), Chain of Merges, has a single green Updated Acts ellipse. Dashed gray curved arrows send updated stats to both source models. A single aligned Gaussian is labeled Aligned and Consistent input. A legend at the bottom distinguishes gray arrows (statistics from individual models) from red arrows (statistics from the partially-merged model). Red marks the problem and green marks the fix.",
+ "caption": "(a) Independent merging induces a distribution shift as Layer l + 1 receives mismatched activations. (b) CoM recomputes statistics using updated activations, realigning the distribution.",
+ "caption_source": "pdf",
+ "abstract": "Model merging has emerged as a simple yet effective method to fuse models without re-training. Existing techniques operate at the level of individual layers, thereby overlooking the inter-layer dependencies inherent in deep networks. We show that this simplification induces distributional mismatches in intermediate activations during merging, as changes applied to early layers fail to propagate to downstream ones. We identify these mismatches as a form of covariate shift that compounds across the network. To address this issue, we propose Chain of Merges (CoM), a novel procedure that sequentially merges weights across layers while accounting for inter-layer interactions. In particular, CoM mitigates covariate shift through a series of regression problems, where input activations are recomputed at each step to reflect the updated representations. Additionally, we introduce a dynamic weighting mechanism that prioritizes task-layer pairs most susceptible to performance degradation, improving robustness during merging. Experiments on standard benchmarks demonstrate that CoM achieves state-of-the-art performance across heterogeneous tasks.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=LGEP9eG2Ie",
+  "arxiv": "https://arxiv.org/abs/2508.21421",
+  "pdf": "https://arxiv.org/pdf/2508.21421",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/153444",
+  "code": "https://github.com/aimagelab/chain-of-merges"
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.9
+}

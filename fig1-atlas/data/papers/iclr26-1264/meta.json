@@ -1,0 +1,48 @@
+{
+ "id": "iclr26-1264",
+ "title": "From Curiosity to Caution: Mitigating Reward Hacking for Best-of-$N$ with Pessimism",
+ "authors": [
+  "Zhuohao Yu",
+  "Steven Wu",
+  "Adam Block"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Reinforcement Learning->Batch/Offline",
+ "role": "teaser-result",
+ "role2": "analysis-finding",
+ "claim": "Standard selection degrades as sampling budget grows due to reward over-optimization; the pessimistic variant keeps improving or stays high at large budgets.",
+ "layout": "1 panel line plot, x log-scale budget, shaded confidence bands, green highlighted",
+ "tags": [
+  "best-of-n",
+  "reward-hacking",
+  "pessimism",
+  "scaling-curve",
+  "inference-time-compute"
+ ],
+ "style": [
+  "plot",
+  "colorful"
+ ],
+ "description": "A single line chart of average accuracy percent (y-axis, 65 to 85) against the number of samples per problem on a log2 x-axis from 2^0 to 2^9. Four lines with circular markers and translucent shaded bands showing variability. Red (Qwen3 reward model), blue (LLaMA3.2 reward model) and gold (OASST reward model) all rise briefly or stay flat and then decline steadily as N grows, ending near 68 to 72 percent. A green line (OASST reward model plus Pessimism, labeled Ours) sits on top, rising to about 82 percent by 2^3 and staying around 81 to 83 percent through 2^9. The legend sits at the bottom center inside the plot. The eye goes first to the green line at the top, then to the downward-sloping baselines beneath it.",
+ "caption": "Average Accuracy with different sampling budgets for Best-of-N on the GSM8k dataset. We see that standard Best-of-N sampling (blue, red, and gold) suffers from reward hacking, exhibiting the characteristic rise-and-fall pattern as N increases. In contrast, caution (our approach, green) consistently improves with larger N, effectively mitigating reward hacking.",
+ "caption_source": "pdf",
+ "abstract": "Inference-time compute scaling has emerged as a powerful paradigm for improving language model performance on a wide range of tasks, but the question of how best to use the additional compute remains open. A popular approach is BoN sampling, where N candidate responses are generated, scored according to a reward model, and the highest-scoring response is selected. While this approach can improve performance, it is vulnerable to reward hacking, where performance degrades as N increases due to the selection of responses that exploit imperfections in the reward model instead of genuinely improving generation quality. Prior attempts to mitigate reward hacking, via stronger reward models or heavy-handed distributional regularization, either fail to fully address over-optimization or are too conservative to exploit additional compute. In this work, we explore the principle of pessimism in RL, which uses lower confidence bounds on value estimates to avoid OOD actions with uncertain reward estimates. Our approach, termed as caution, can be seen as the reverse of curiosity: where curiosity rewards prediction error as a signal of novelty, caution penalizes prediction error as a signal of distributional uncertainty. Practically, caution trains an error model on typical responses and uses its prediction error to lower reward estimates for atypical ones. Our extensive empirical evaluation demonstrates that caution is a simple, computationally efficient approach that substantially mitigates reward hacking in BoN sampling. We also provide a theoretical analysis in a simplified linear setting, which shows that caution provably improves over the standard BoN approach. Together, our results not only establish caution as a practical solution to reward hacking, but also provide evidence that curiosity-based approaches can be a general OOD detection technique in LLM settings.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=EZn2TmBBfF",
+  "arxiv": "https://arxiv.org/abs/2604.04648",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/0d11b4035d54e449320fc36b0f64ebb7-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/0d11b4035d54e449320fc36b0f64ebb7-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10010666",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/iclr26-1264.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/iclr26-1264.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.8
+}

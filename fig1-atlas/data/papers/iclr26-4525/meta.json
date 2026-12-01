@@ -1,0 +1,51 @@
+{
+ "id": "iclr26-4525",
+ "title": "Building Massively Multimodal Foundation Models with Interaction-aware Mixture-of-Experts",
+ "authors": [
+  "Xing Han",
+  "Hsing-Huan Chung",
+  "Joydeep Ghosh",
+  "Paul Liang",
+  "Suchi Saria"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "General Machine Learning->Representation Learning",
+ "role": "pipeline",
+ "role2": "overview-framework",
+ "claim": "Routing tokens by temporal interaction type, not just similarity, sends related modality pairs to specialized experts inside an otherwise standard encoder.",
+ "layout": "2 panels, left-to-right; left architecture stack zooms via dashed lines into right MoE detail",
+ "tags": [
+  "mixture-of-experts",
+  "routing",
+  "multimodal",
+  "interaction-aware",
+  "architecture-zoom"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy",
+  "text-heavy"
+ ],
+ "description": "The left panel is a vertical architecture stack. Time-series, text, image and table inputs feed modality encoders, then a Transformer block (MHSA, FFN), then an RUS-guided MoE block (MHSA, MoE layer), all labeled as an encoder stack repeated N times. A Task + RUS Auxiliary Loss box sits on top, and a dashed line brings in Temporal RUS Values. Dashed lines from the MoE layer open into a large rounded panel on the right. That panel shows a green RUS-Aware Router. Its inputs are colored temporal embeddings for m1–m4, tagged with time lags such as T=2 and T=3, and Temporal RUS stacks labeled R, U1, U2 and S. The router sends solid (1st choice) and dashed (2nd choice) colored arrows to Uniqueness, Redundancy and Synergy expert groups. The synergy expert is drawn as a small cross-attention diagram. The green router in the center draws the eye first.",
+ "caption": "Overview of MERGE. The left panel illustrates the overall architecture, where multimodal inputs are processed through N stacked encoder layers composed of alternating Transformer and MoE blocks. The core innovation of MERGE lies in the MoE layers, detailed on the right. The temporal RUS-aware router is the essential part, which leverages temporal multimodal interactions to guide the routing of token embeddings across different time lags. The router determines, based on interaction dynamics, which modality pairs should (or should not) be routed to the same expert, thereby enabling more principled and interpretable expert specialization. As an example, m2 (yellow) and m3 (green) exhibit high redundancy according to their temporal RUS values; therefore, the router is more likely to assign them to the same expert (yellow and green arrows).",
+ "caption_source": "pdf",
+ "abstract": "Modern applications increasingly involve many heterogeneous input streams, such as clinical sensors, wearable device data, imaging, and text, each with distinct measurement models, sampling rates, and noise characteristics. We define this as massively multimodal setting, where each sensor constitutes a separate modality. As modality counts grow, capturing their complex, time-varying interactions such as delayed physiological cascades between sensors, has becomes essential yet challenging. Mixture-of-Experts (MoE) architectures are naturally suited for this setting since their sparse routing mechanism enables efficient scaling across many modalities. However, existing MoE architectures route tokens based on similarity alone, overlooking the rich temporal dependencies across modalities: this prevents the model from capturing delayed cross-modal effects, leading to suboptimal expert specialization and reduced accuracy. We propose a framework that explicitly quantifies temporal dependencies between modality pairs across multiple discrete time intervals, defined as delays between an event in one input stream and its manifested effect in another, and uses these to guide MoE routing. A interaction-aware router dispatches tokens to specialized experts based on interaction type. This principled routing enables experts to learn generalizable interaction-processing skills. Experiments across healthcare, activity recognition, and affective computing benchmarks demonstrate substantial performance gains and interpretable routing patterns aligned with domain knowledge.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=qF9WJxvHX8",
+  "arxiv": "https://arxiv.org/abs/2509.25678",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/3f7f788b479a26348605a9f97c465d22-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/3f7f788b479a26348605a9f97c465d22-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10007261",
+  "code": null
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.85
+}

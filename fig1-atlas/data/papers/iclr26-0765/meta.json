@@ -1,0 +1,52 @@
+{
+ "id": "iclr26-0765",
+ "title": "A Scalable Distributed Framework for Multimodal GigaVoxel Image Registration",
+ "authors": [
+  "Rohit Jena",
+  "Vedant Zope",
+  "Pratik A Chaudhari",
+  "James Gee"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "oral",
+ "track": "main",
+ "topic": "Optimization->Large Scale, Parallel and Distributed",
+ "role": "problem-setup",
+ "role2": "pipeline",
+ "claim": "Registration warps a moving image onto a fixed one via a coordinate transform, and the sampler and loss stages of the optimization loop are the bottlenecks.",
+ "layout": "2 panels: (a) four-image row left-to-right with curved correspondence arrows; (b) vertical block flow with a backprop feedback loop on the right",
+ "tags": [
+  "image-registration",
+  "problem-definition",
+  "warp-field",
+  "optimization-loop",
+  "bottleneck",
+  "medical-imaging",
+  "differentiable-pipeline"
+ ],
+ "style": [
+  "photo/real data",
+  "colorful",
+  "icon-heavy"
+ ],
+ "description": "Panel (a) is a row of four brain MRI slices, each labeled above and by a symbol below: Moving image M, Fixed image F, a blue warp-field mesh φ, and the Moved image M∘φ. Magenta curved arrows link corresponding points between M and F and show the correspondence the transform must capture. Panel (b) is a compact flow diagram. Light-blue Moving and green Warp boxes feed a red Grid sampler. Its output goes to a light-blue Moved box next to a Fixed box, and both feed a red Loss (LNCC, MI) box. A blue Backprop arrow loops from the loss back to the Warp box. Green marks what is optimized and red marks the bottlenecks. The eye goes first to the magenta arrows and brain images, then to the red boxes.",
+ "caption": "Image Registration Problem. (a): The task is to find a coordinate transform that warps the moving image M to the fixed image F. Individual corresponding points are shown as violet arrows; the per-pixel coordinate transform is shown as a warp field φ, and the transformed image M ◦φ. (b): A typical registration pipeline - the grid sampler warps the moving image, that is then compared to the fixed image using a loss function. Green denotes the optimizable warp, red denotes the primary bottlenecks that we optimize in this paper.",
+ "caption_source": "pdf",
+ "abstract": "In this work, we propose FFDP, a set of IO-aware non-GEMM fused kernels supplemented with a distributed framework for image registration at unprecedented scales. Image registration is an inverse problem fundamental to biomedical and life sciences, but algorithms have not scaled in tandem with image acquisition capabilities. Our framework complements existing model parallelism techniques proposed for large-scale transformer training by optimizing non-GEMM bottlenecks and enabling convolution-aware tensor sharding. We demonstrate unprecedented capabilities by performing multimodal registration of a 100 micron ex-vivo human brain MRI volume at native resolution - an inverse problem more than 570x larger than a standard clinical datum in about a minute using only 8 A6000 GPUs. FFDP accelerates existing state-of-the-art optimization and deep learning registration pipelines by upto 6 - 7x while reducing peak memory consumption by 20 - 59%. Comparative analysis on a 250 micron dataset shows that FFDP can fit upto 64x larger problems than existing SOTA on a single GPU, and highlights both the performance and efficiency gains of FFDP compared to SOTA image registration methods.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=8dLexnao2h",
+  "arxiv": "https://arxiv.org/abs/2509.25044",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/c242f2b7f60d8c685b6481939330e241-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/c242f2b7f60d8c685b6481939330e241-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10011186",
+  "code": "https://github.com/rohitrango/FireANTs"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/iclr26-0765.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/iclr26-0765.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.85
+}

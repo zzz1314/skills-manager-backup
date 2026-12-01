@@ -1,0 +1,53 @@
+{
+ "id": "neurips26-0844",
+ "title": "Read It Back: Pretrained MLLMs Are Zero-shot Reward Models for Text-to-Image Generation",
+ "authors": [
+  "Runhui Huang",
+  "Qihui Zhang",
+  "Zhe Liu",
+  "Yu Gao",
+  "Jie Wu",
+  "Hengshuang Zhao"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "spotlight",
+ "track": "main",
+ "topic": "Computer Vision->Image and Video Generation",
+ "role": "overview-framework",
+ "role2": "teaser-result",
+ "claim": "A reward derived from how well a pretrained model can recover the prompt from an image improves generation training and beats prior rewards across benchmarks.",
+ "layout": "4 panels in a row; left method diagram, then training plot, scatter and radar",
+ "tags": [
+  "reward-model",
+  "zero-shot",
+  "reinforcement-learning",
+  "multimodal",
+  "self-improvement"
+ ],
+ "style": [
+  "colorful",
+  "plot",
+  "photo/real data",
+  "icon-heavy"
+ ],
+ "description": "A four-panel figure with dashed borders. Panel (a) on the left is a mini pipeline: a prompt feeds a T2I model, which outputs a kitten image. That image goes into a cartoon 'Pretrained MLLM' machine with a snowflake icon, which emits a rainbow spectrum. The spectrum becomes a bar chart of per-token probabilities for the words 'Two cats sit in a blue box'. Below it is the red SpectraReward formula, an average of log-likelihoods. Panel (b) shows three scarf-and-mouse images from early, mid and late training. A check/cross table sits above a noisy rising reward curve with numbered markers. Panel (c) is a scatter of GenEval score against reward-model size for several MLLM backbones, with the BAGEL star highlighted. Panel (d) is a radar chart over five benchmarks comparing four methods, with the proposed methods outermost.",
+ "caption": "Overview of SpectraReward. (a) Pretrained MLLMs naturally induce a semantic spectrum that measures how well a generated image aligns with the prompt. SpectraReward aggregates this into a reward for T2I RL. (b) During RL training, SpectraReward steadily increases together with visible improvements in complex scene generation. (c) We study nine reward MLLM backbones from four MLLM families, with external reward MLLMs spanning three families and 4B to 235B parameters. Scaling the reward MLLM backbones brings non-monotonic gains. Qwen3-VL-30B-A3B achieves the best performance among external MLLMs, while Self-SpectraReward, using BAGEL’s own understanding branch as the reward model, outperforms all external MLLMs. (d) Both SpectraReward and Self-SpectraReward bring significant and consistent improvements across all five downstream benchmarks compared to the baselines.",
+ "caption_source": "pdf",
+ "abstract": "In this paper, we propose SpectraReward, a training-free reward function that turns pretrained MLLMs into off-the-shelf reward models for image-generation reinforcement learning. Instead of asking the MLLM to judge a generated image or answer decomposed verification questions, SpectraReward measures how well the original prompt can be recovered from the generated image through a single image-conditioned, teacher-forced forward pass. We use the average image-conditioned prompt log-likelihood as the reward, directly reusing the MLLM's pretrained image-text alignment ability without preference labels, reward-model fine-tuning. We further introduce Self-SpectraReward, a special case for unified multimodal models where the policy's own understanding branch serves as the reward model for its generation branch, forming a closed-loop self-improving framework without external reward models or external knowledge. Extensive experiments validate SpectraReward through a broad image-generation RL study covering two diffusion models, three RL algorithms, nine reward MLLM backbones from four MLLM families spanning 4B to 235B parameters, and five out-of-distribution text-to-image benchmarks. Results show that both SpectraReward and Self-SpectraReward significantly and consistently improve generation performance and outperform prior MLLM-derived reward training methods. Further analysis reveals that larger reward MLLMs are not always better, while Self-SpectraReward can match or surpass much larger external reward models, suggesting that reward-policy alignment is a key factor for effective image-generation RL. Project Page: https://huangrh99.github.io/SpectraReward/",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=60UfWy2Mx4",
+  "arxiv": "https://arxiv.org/abs/2607.11886",
+  "pdf": "https://arxiv.org/pdf/2607.11886",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/155394",
+  "code": "https://huangrh99.github.io/projects/SpectraReward/"
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.55
+}

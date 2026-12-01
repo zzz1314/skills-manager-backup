@@ -1,0 +1,50 @@
+{
+ "id": "neurips26-0765",
+ "title": "Tensorion: A Tensor-Aware Generalization of the Muon Optimizer",
+ "authors": [
+  "Vladimir Bogachev",
+  "Vladimir Aletov",
+  "Alexander Molozhavenko",
+  "Sergei Kudriashov",
+  "Maxim Rakhuba"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": null,
+ "role": "analysis-finding",
+ "role2": "teaser-result",
+ "claim": "Choosing which dimensions to group when reducing a structured object matters: adaptive selection matches or beats fixed choices and baselines on convergence.",
+ "layout": "3 stacked line plots sharing a steps axis, zoom insets, shared legend top-right",
+ "tags": [
+  "ablation",
+  "tensor-optimizer",
+  "convergence",
+  "adaptive-selection",
+  "training-curves"
+ ],
+ "style": [
+  "plot",
+  "colorful"
+ ],
+ "description": "Three vertically stacked line plots share a Steps axis from 0 to 25. The top plot shows test accuracy, the middle shows test loss on a log scale, and the bottom shows train loss on a log scale. Each plot has about twelve colored, marker-coded curves. These are fixed unfolding sets (τ={1}, {2}, {3}, {4}, {1,2}, {1,3}, {1,4}), τ^opt, τ per iteration, SGD-M and AdamW. A legend at the top right lists them. The τ^opt and τ per-iteration curves are drawn in thick red and purple. They rise fastest and reach the lowest losses. Black-bordered zoom insets in the accuracy and test-loss plots magnify the last few steps, where the curves overlap closely. In the train-loss plot the curves split into two clear bundles, with SGD-M clearly the slowest.",
+ "caption": "Ablation on the unfolding set τ for ResNet-18 on CIFAR- 10 (25 epochs; constant LR, no scheduler) using exact SVD for orthogonalization. Curves labeled “τ = {·}” use a fixed unfolding index set τ ⊂{1, 2, 3, 4}.“τ opt” selects τ once per layer via the offline heuristic in Eq. (24). “τ per iteration” performs online selection by explicitly maximizing ∥X(τ)∥∗over τ at each iteration as in Eq. (21). SGD-M: SGD+Momentum.",
+ "caption_source": "pdf",
+ "abstract": "Common first-order optimizers, such as Adam, implicitly treat each parameter block as an unstructured vector, which disregards the multilinear weight structure present in many modern machine learning models. Recent work has shown that exploiting matrix structure can improve optimization dynamics. A notable example is Muon, which performs steepest descent under the spectral norm constraint. We take the next step and introduce Tensorion, a tensor-aware optimizer that extends Muon's constrained optimization perspective from matrices to higher-order tensors. Tensorion is built around a linear minimization oracle (LMO) over a tensor norm ball. The norm is carefully chosen to balance two objectives: tightly bounding the tensor spectral norm, while still keeping the LMO tractable. This LMO becomes computable because it reduces to operations on adaptively selected unfolding matrices. Notably, when restricted to order-2 tensors (i.e., matrices), Tensorion recovers Muon exactly. Experiments on tensor-based computer vision problems suggest that Tensorion can offer improved convergence behavior and more stable gradient updates compared with Adam-based and existing tensor-aware baselines in the evaluated settings.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=5PDUovNqbT",
+  "arxiv": "https://arxiv.org/abs/2606.25975",
+  "pdf": "https://arxiv.org/pdf/2606.25975",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/155464",
+  "code": null
+ },
+ "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "img": "none",
+ "image_url": null,
+ "thumb_url": null,
+ "figure_page": 6,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.5
+}

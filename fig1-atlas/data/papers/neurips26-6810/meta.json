@@ -1,0 +1,48 @@
+{
+ "id": "neurips26-6810",
+ "title": "DPPE: Rethinking Camera-Based Positional Encoding for Scaling Multi-View Transformers",
+ "authors": [
+  "Shun Kenney",
+  "Teppei Suzuki"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Computer Vision->Everything Else",
+ "role": "prior-vs-ours",
+ "role2": "teaser-result",
+ "claim": "Prior methods entangle two components in a single shared encoding and degrade late in training; decoupling them keeps training stable.",
+ "layout": "2 panels: left diagram comparison with arrow, right line plot",
+ "tags": [
+  "positional-encoding",
+  "decoupling",
+  "multi-view-transformers",
+  "scaling",
+  "training-stability"
+ ],
+ "style": [
+  "minimal",
+  "plot",
+  "colorful"
+ ],
+ "description": "Two panels. Panel (a), 'Methods comparison', has two stacked attention diagrams side by side, joined by a large teal arrow labeled 'Decoupling Rotation & Translation'. On the left, 'SE(3) Transformation-Based PE' shows Q, K and V boxes, each feeding a single pink [R|t] block into an Attention box. A single [R|t] block also appears at the output. On the right, 'DPPE' has the same layout, but each [R|t] block is split into separate R and t blocks joined by a bracket, at both the inputs and the output. Panel (b), 'NVS results on MVImgNet2', is a line plot of PSNR against iteration, from 80k to 320k. The red DPPE curve keeps rising and stays stable. The blue PRoPE curve peaks near 240k, then drops, with a wide shaded variance band.",
+ "caption": "DPPE prevents the late-stage performance degradation observed in PRoPE. (a) Conceptual comparison between existing projection matrix–based positional encoding (left) and our proposed DPPE (right). Existing methods apply a single coupled SE(3) transformation [R | t] uniformly to the queries (Q), keys (K), and values (V) before attention. In contrast, DPPE, our proposed method, decouples the rotation R and translation t, and injects them into Q, K, and V according to their distinct geometric roles. (b) Novel view synthesis on MVImgNet2: Results represent the mean over three seeds, and the shaded regions indicate the standard deviation. PRoPE’s PSNR stagnates and degrades after 240k iterations, whereas DPPE remains stable.",
+ "caption_source": "pdf",
+ "abstract": "The remarkable scalability of Transformers has expanded their application to 3D computer vision, where camera-aware positional encoding is crucial for providing spatial cues in multi-view geometry. Recent advancements have established the practice of using camera parameters---such as extrinsics or projection matrices---as relative positional encoding into the query, key, and value vectors of the attention mechanism. However, when scaling up the training recipe of novel view synthesis (NVS) models with the camera-based positional encoding, we observe a significant issue: model performance stagnates in the late stages of training. In this paper, we investigate the cause of the performance bottleneck when scaling up and demonstrate that storing rotation and translation given by the positional encoding in the same dimensions of the value vector causes indeterminacy in their independent identification, hindering training scalability. To address this, we propose Decoupled Pose Positional Encoding (DPPE), a novel camera-based positional encoding that explicitly decouples rotation and translation. Extensive evaluations on NVS tasks demonstrate that DPPE enables stable long-term training even in scaled-up training setup. Furthermore, it exhibits superior generalization performance in extrapolation settings, such as handling an increased number of viewpoints and zoom-in scenarios. Code is available at https://github.com/sbintuitions/dppe.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=kkycDUosSc",
+  "arxiv": "https://arxiv.org/abs/2606.31585",
+  "pdf": "https://arxiv.org/pdf/2606.31585",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/150092",
+  "code": "https://github.com/sbintuitions/dppe"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-6810.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-6810.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.8
+}

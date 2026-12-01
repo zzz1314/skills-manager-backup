@@ -1,0 +1,56 @@
+{
+ "id": "icml26-3498",
+ "title": "xKV: Cross-Layer KV-Cache Compression via Aligned Singular Vector Extraction",
+ "authors": [
+  "Chi-Chih Chang",
+  "Wei-Cheng Lin",
+  "Chien-Yu Lin",
+  "Hung-Yueh Chiang",
+  "Yash Akhauri",
+  "Xilai Dai",
+  "Huiqiang Jiang",
+  "Yucheng Li",
+  "Luis Ceze",
+  "Kai-Chiang Wu",
+  "Mohamed Abdelfattah"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Large Language Models",
+ "role": "prior-vs-ours",
+ "role2": null,
+ "claim": "Prior sharing methods need costly retraining or give little compression; ours shares a basis across many layers without training.",
+ "layout": "3 panels, left-to-right, prior (a, b) then ours (c), red/green highlights",
+ "tags": [
+  "cross-layer-sharing",
+  "kv-cache",
+  "training-free",
+  "compression",
+  "low-rank"
+ ],
+ "style": [
+  "minimal",
+  "colorful"
+ ],
+ "description": "Three side-by-side block diagrams, separated by dashed dividers, compare ways to share KV-cache across layers. Panel (a), 'Require New Model', shows a dashed box of stacked gray layers (Layer 1, 2, ... N, N+1). Arrows connect them to blue cache blocks L1 and LN, marked 'Reuse'. Its header says 'Requires expensive Training', with 'expensive' in red. Panel (b), 'Interpolation-based merging', feeds blue L1 and L2 into a SLERP box. That produces a red merged block L'. The header reads 'Training Free, Limited 1.2x Comp. Rate', with 'Limited 1.2x' in red. Panel (c), 'Eigenvector alignment (Ours)', feeds blue L1...LW into a CLF box. The CLF box outputs a red shared token basis A and red reconstruction matrices B1...BW. Its header says 'Training Free Up to 8x Comp Rate', with green highlights. Red marks drawbacks and green marks benefits. The eye lands on the colored headers and then on panel (c).",
+ "caption": "Comparison of different cross-layer KV-Cache compression strategies. Unlike prior intra-layer methods that overlook inter-layer redundancy or existing inter-layer approaches that require expensive training or offer limited compression rates, xKV introduces a new dimension of inter-layer exploitation. By discovering that dominant singular vectors are highly aligned across layers, xKV extracts a shared token basis through cross-layer factorization (CLF). This training-free, plug-and-play approach enable effective information sharing of W layers (W > 2), achieving up to 8x compression while maintaining high accuracy on long-context tasks.",
+ "caption_source": "pdf",
+ "abstract": "Long-context Large Language Models (LLMs) enable powerful applications but incur high memory costs due to the key-value states (KV-Cache). Recent studies attempt to share KV-Cache across layers, but these approaches either require expensive pretraining or rely on per-token cross-layer cosine similarity that is often limited in practice. We show, via Centered Kernel Alignment (CKA), that the dominant singular vectors of KV-Cache are well aligned across layers. Motivated by this observation, we propose xKV, a post-training compression method that jointly factorizes grouped-layer KV-Cache into a shared low-rank subspace, substantially reducing KV-Cache memory. Across widely used LLMs, xKV achieves up to 8x KV-Cache compression while preserving accuracy on long-context tasks and in multi-turn settings. To further improve efficiency, we introduce Selective Reconstruction (SR) at decode time. Combined with SR, xKV achieves up to 4.23x end-to-end speedup over the full attention baseline, and surpasses notable baselines with 30% higher throughput under a similar accuracy level. Overall, xKV provides a plug-and-play approach to reduce both memory and latency for long-context LLM inference. Our code is publicly available at: https://github.com/abdelfattah-lab/xKV.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=XDb69lykA8",
+  "arxiv": "https://arxiv.org/abs/2503.18893",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/chang26d/chang26d.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/chang26d.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/63436",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/icml26-3498.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/icml26-3498.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.93
+}

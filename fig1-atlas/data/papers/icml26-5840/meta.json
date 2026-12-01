@@ -1,0 +1,52 @@
+{
+ "id": "icml26-5840",
+ "title": "How do LLMs Compute Verbal Confidence?",
+ "authors": [
+  "Dharshan Kumaran",
+  "Arthur Conmy",
+  "Federico Barbero",
+  "Simon Osindero",
+  "Viorica Patraucean",
+  "Petar Veličković"
+ ],
+ "venue": "ICML 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Large Language Models",
+ "role": "concept",
+ "role2": "problem-setup",
+ "claim": "Confidence is computed automatically at answer-adjacent positions and cached for later retrieval, not computed just-in-time at verbalization.",
+ "layout": "2 panels: prompt box left, token-by-layer grid right, lettered annotations A–F",
+ "tags": [
+  "mechanistic-interpretability",
+  "cached-retrieval",
+  "information-flow",
+  "verbal-confidence",
+  "attention-blocking"
+ ],
+ "style": [
+  "text-heavy",
+  "colorful",
+  "icon-heavy"
+ ],
+ "description": "The left panel is a rounded box that shows the confidence-rating prompt. It contains an example question (Lester Pearson, answer Canada) and a list of confidence classes. Two numbered callouts mark the post-answer newline (PANL) token and the confidence-colon (CC) token. The right panel is titled 'The Cached Retrieval Hypothesis of Confidence Reporting'. It shows a grid of gray token-position columns (Q tokens, A tokens, last_A, \\n, intermediate, colon) against layers 0–61. Yellow highlighted boxes at the \\n and colon positions mark where confidence is held. Purple dashed arrows run from the answer tokens to \\n and on to the colon positions. A large pink dashed arrow with a red X marks the ruled-out just-in-time computation. Lettered labels A–F explain each step, and a speaker icon marks verbalization at the top.",
+ "caption": "Main Prompt and Illustration of our findings. We included the generated answer (example question shown) from a previous phase as part of the prompt for the confidence rating experiment (see §C.1.2). Since the Transformer’s forward pass is a function of previous tokens, providing the answer as context yields the exact same representation at the PANL as autoregressive generation. See §B for full prompt used. We provide convergent evidence that LLMs compute confidence via cached retrieval rather than just-in-time computation, and that verbal confidence doesn’t merely reflect logprobs. (A) Confidence information is gathered at the post-answer-newline token (\\n, PANL) via attention to answer tokens, particularly the last answer token, at earlier layers (21–25). (B) This information is routed to the confidence-colon token (:)—either directly or through intermediate tokens. (C) Confidence information persists in the residual stream at the confidence-colon through later layers (30–35). (D) Confidence is verbalized when CC’s representation is transformed by the unembedding matrix at the final layer (layer 61). (E) Attention blocking experiments rule out just-in-time (JIT) computation: CC does not compute confidence from scratch by attending to question or answer tokens (red arrow from CC to Q and A tokens). (F) Decoding experiments reveal that verbal confidence is not explained by token log-probabilities, suggesting they reflect a more sophisticated evaluation of question-answer fit.",
+ "caption_source": "pdf",
+ "abstract": "Verbal confidence -- prompting LLMs to state their confidence as a number or category -- is widely used to extract uncertainty estimates from black-box models. However, how LLMs internally generate such scores remains unknown. We address two questions: first, when confidence is computed -- just-in-time when requested, or automatically during answer generation and cached for later retrieval; and second, what verbal confidence represents -- token log-probabilities, or a richer evaluation of answer quality? Focusing on Gemma 3 27B (across TriviaQA, BigMath, and MMLU), Qwen 2.5 7B, and the reasoning model Magistral Small 24B, we provide convergent evidence for cached retrieval. Activation steering, patching, noising, and swap experiments reveal that confidence representations emerge at answer-adjacent positions before appearing at the verbalization site. Attention blocking pinpoints the information flow: confidence is gathered from answer tokens, cached at the first post-answer position, then retrieved for output. Critically, linear probing and variance partitioning reveal that these cached representations explain substantial variance in verbal confidence beyond token log-probabilities, suggesting a richer answer-quality evaluation rather than a simple fluency readout. These findings demonstrate that verbal confidence reflects automatic, sophisticated self-evaluation -- not post-hoc reconstruction -- with implications for understanding metacognition in LLMs and improving calibration.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=t7oQT3uX66",
+  "arxiv": "https://arxiv.org/abs/2603.17839",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/kumaran26a/kumaran26a.pdf",
+  "proceedings": "https://proceedings.mlr.press/v306/kumaran26a.html",
+  "virtual": "https://icml.cc/virtual/2026/poster/61163",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/icml26-5840.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/icml26-5840.webp",
+ "figure_page": 2,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.5
+}

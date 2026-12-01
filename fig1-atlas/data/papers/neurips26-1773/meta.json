@@ -1,0 +1,48 @@
+{
+ "id": "neurips26-1773",
+ "title": "Ballad: Bandit-Based LLM Routing for Automated Heuristic Discovery",
+ "authors": [
+  "Samidha Verma",
+  "Ankit Anand",
+  "Sayan Ranu"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Optimization->Optimization and Learning under Uncertainty",
+ "role": "analysis-finding",
+ "role2": null,
+ "claim": "The learned router's allocation across models shifts over a run and differs by problem, favoring cheaper models over uniform sharing.",
+ "layout": "5 panels in one row, shared legend on top, stacked areas",
+ "tags": [
+  "bandit-routing",
+  "model-selection",
+  "stacked-area",
+  "non-stationarity",
+  "cost-efficiency"
+ ],
+ "style": [
+  "plot",
+  "colorful"
+ ],
+ "description": "A single row of five stacked-area plots, one for each combinatorial optimization problem: TSP, CVRP, Online BP, Offline BP and GED. A shared legend across the top names four LLMs, each with its own color and hatch pattern: Gemma 3 12B (green dots), Gemma 3 27B (pink horizontal stripes), Gemini 2.5 Flash-Lite (dark blue grid) and Gemini 2.5 Flash (yellow diagonal hatch). The y-axis is rolling selection share from 0 to 1.0. The x-axis is search step from 0 to 1000. A red dashed line at 0.25 marks uniform allocation. The bands change over time. Flash-Lite dominates TSP and CVRP. Offline BP shifts heavily to Flash, which fills a large share of the plot. GED is more evenly mixed. The eye goes first to the large blue and yellow areas.",
+ "caption": "LLM selection share across search steps (rolling window of 100 calls). Each panel shows, for a combinatorial optimization problem, the fraction of LLM calls routed to each model by BALLAD over the course of the evolutionary search. The dotted horizontal line marks the uniform-allocation baseline (1/K=25% here), corresponding to a policy with no preference over arms. Deviations from this baseline reflect the learned routing policy by BALLAD favors models with selection share above 1/K due to higher estimated utility.",
+ "caption_source": "pdf",
+ "abstract": "Modern automated heuristic discovery (AHD) systems increasingly rival hand-crafted heuristics by leveraging Large Language Models (LLMs) to iteratively mutate and refine solutions. A natural assumption is that more powerful and more expensive models consistently yield better heuristics. We challenge this empirically: across multiple NP-hard combinatorial optimization problems, we find no consistent advantage for larger, costlier models. This raises a deeper question: given a pool of LLMs spanning frontier and freely hosted or open-weight models, how should one adaptively select which model to invoke at each step of the search? The challenge is non-trivial. The optimal LLM may shift over the course of a run, and because one LLM's output seeds the context for subsequent calls, each model's reward signal is non-stationary and entangled across the heuristic population, thus violating the independence assumptions of classical online decision-making settings. We address this through Ballad (Bandit-based LLM Routing for Automated Heuristic Discovery), an online bandit algorithm that learns to orchestrate a pool of LLMs into an ensemble that matches or exceeds what any soloist LLM achieves alone. This orchestration is powered by an LLM selection policy that favors rare, high-scoring heuristics over stable averages, a DAG-based credit propagation mechanism through the genealogy of the heuristic population, and discounting of stale observations to remain attuned to each model's current utility. Across five NP-hard combinatorial optimization problems and a pool of four models of varying capability and cost, Ballad not only matches the best individual LLM in hindsight but, in several cases, surpasses every individual model while reducing API cost by up to 65.6% relative to always using the strongest model.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=CdDR7cp69H",
+  "arxiv": "https://arxiv.org/abs/2611.17241",
+  "pdf": "https://arxiv.org/pdf/2611.17241",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/154569",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-1773.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-1773.webp",
+ "figure_page": 7,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.6
+}

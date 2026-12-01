@@ -1,0 +1,52 @@
+{
+ "id": "neurips26-8250",
+ "title": "Controllable User Simulation",
+ "authors": [
+  "Guy Tennenholtz",
+  "Ofer Meshi",
+  "Amir Globerson",
+  "Uri Shalit",
+  "Jihwan Jeong",
+  "Craig Boutilier"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Applications->Language, Speech and Dialog",
+ "role": "concept",
+ "role2": "prior-vs-ours",
+ "claim": "Conditioning a simulator on post-hoc trajectory labels opens a backward causal path from future outcomes, breaking causal consistency under a new policy.",
+ "layout": "2 panels split by dashed divider, left-to-right, faded ghost nodes on right",
+ "tags": [
+  "causal-graph",
+  "look-ahead-bias",
+  "off-policy-evaluation",
+  "user-simulation",
+  "policy-shift"
+ ],
+ "style": [
+  "minimal",
+  "math-heavy",
+  "colorful"
+ ],
+ "description": "Two causal DAGs separated by a vertical dashed line. The left panel shows the behavior policy setting. Green nodes U0 and U1 and a red action node A are linked by solid arrows, with an arc from U0 to U1 and the policy pi_b labeling the U0-to-A arrow. Dashed arrows from U0, A and U1 point into a blue node Z-hat at the lower right, so the label is extracted after the fact. The caption under it reads Z-hat ~ P_L(. | U0, A, U1). The right panel redraws the graph for the evaluation policy pi_e. The old pi_b path is greyed out, and the new path runs from U0 through A to U1. A dashed arrow now runs from Z-hat into U0 and into U1, showing the backward path from future outcomes. The caption reads Z-hat ~ P_sim^{pi_b}(.). The eye goes first to the colored nodes and then to the dashed arrows.",
+ "caption": "Causal graphs illustrating the look-ahead bias introduced by trajectory-conditioned SFT. Left: Under behavior policy πb, control label bZ is extracted post-hoc from the trajectory. Right: During evaluation with policy πe, conditioning the simulator on bZ opens a backward causal path from future outcomes to the current state, breaking the natural filtration.",
+ "caption_source": "pdf",
+ "abstract": "Using offline datasets to evaluate conversational agents often fails to cover rare scenarios or to support testing new policies. This has motivated the use of controllable user simulators for targeted, counterfactual evaluation, typically implemented by prompting or fine-tuning large language models. In this work, we formalize controllable simulation as a causal inference problem. By bridging natural language evaluation with off-policy evaluation methodology, we show that the standard practice of training simulators via supervised fine-tuning on post-hoc trajectory labels yields a structurally biased model. Specifically, these labels are inextricably coupled to the data-generating behavior policy, injecting a look-ahead bias that breaks causal consistency. Furthermore, we prove that under policy shift this failure causes the variance of evaluation metrics to explode geometrically, a phenomenon we term controllability collapse. To restore causal consistency, we establish theoretical conditions for accurate simulation and propose practical training mitigations: a priori controls, step-wise dynamic controls, and direct policy-conditioned learning. Empirical evaluation confirms that while standard global controls distort conversational distributions and collapse behavioral diversity, our causally grounded simulators eliminate look-ahead bias, preserve natural variance, and exhibit robust zero-shot generalization to unseen agent behaviors.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=uus8MMsekx",
+  "arxiv": "https://arxiv.org/abs/2605.11519",
+  "pdf": "https://arxiv.org/pdf/2605.11519",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/148816",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-8250.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-8250.webp",
+ "figure_page": 2,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.6
+}

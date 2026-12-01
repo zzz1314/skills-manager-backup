@@ -1,0 +1,48 @@
+{
+ "id": "iclr26-2764",
+ "title": "Improving Block-Wise LLM Quantization by 4-bit Block-Wise Optimal Float (BOF4): Analysis and Variations",
+ "authors": [
+  "Patrick Blumenberg",
+  "Thomas Graave",
+  "Tim Fingscheidt"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Algorithms",
+ "role": "concept",
+ "role2": "prior-vs-ours",
+ "claim": "Changing the normalization scheme shifts the weight distribution so fewer fixed levels are needed, freeing capacity and lowering quantization error.",
+ "layout": "2 side-by-side histogram panels sharing y-axis, dashed threshold lines, red markers",
+ "tags": [
+  "quantization",
+  "normalization",
+  "distribution",
+  "reconstruction-levels",
+  "error-reduction"
+ ],
+ "style": [
+  "plot",
+  "minimal"
+ ],
+ "description": "Two side-by-side panels show light-blue histograms of normalized weights, each a bell-shaped Gaussian-like curve on x from -1 to 1, with probability density on the y-axis. Panel (a), labeled BOF4 (MSE), has small spikes at -1 and +1. Panel (b), labeled BOF4-S (MSE), has a single spike at +1 and a left tail that reaches -1. Vertical dashed black lines mark decision thresholds. Triangles along the baseline mark reconstruction levels. Black triangles are optimized levels and red triangles are fixed levels. Panel (a) has three red triangles, at -1, 0 and 1. Panel (b) has two, at 0 and 1. The eye goes first to the bell curves and the red markers, then to the asymmetric spike differences between the panels.",
+ "caption": "The blue histograms show the distributions of normalized weights pX(x) for block-wise absolute absmax normalization (left) and block-wise signed absmax normalization (right) assuming Gaussian network weights. Also shown are the resulting reconstruction levels ˆx(ℓ) (▼fixed, ▼optimized) and decision thresholds ξ(ℓ) (dashed lines), after minimizing the MSE(W, Q(W)) for normally distributed network weights W = (wb,i) with wb,i ∼pW = N(0, 1) and block size I = 64. For absolute absmax normalization, we compute the 4-bit block-wise optimal float (BOF4, left), requiring three fixed reconstruction levels (-1, 0, 1). In contrast, when using signed normalization, we obtain BOF4-S (right), in which the largest absolute value in a block and zero are precisely represented by only two fixed reconstruction levels (0, 1), which reduces the quantization error.",
+ "caption_source": "pdf",
+ "abstract": "Large language models (LLMs) demand extensive memory capacity during both fine-tuning and inference. To enable memory-efficient fine-tuning, existing methods apply block-wise quantization techniques, such as NF4 and AF4, to the network weights. We show that these quantization techniques incur suboptimal quantization errors. Therefore, as a first novelty, we propose an optimization approach for block-wise quantization. Using this method, we design a family of quantizers named 4-bit block-wise optimal float (BOF4), which consistently reduces the quantization error compared to both baseline methods. We provide both a theoretical and a data-driven solution for the optimization process and prove their practical equivalence. Secondly, we propose a modification to the employed normalization method based on the signed absolute block maximum (BOF4-S), enabling further reduction of the quantization error and empirically achieving less degradation in language modeling performance. Thirdly, we explore additional variations of block-wise quantization methods applied to LLMs through an experimental study on the importance of accurately representing zero and large-amplitude weights on the one hand, and optimization towards various error metrics on the other hand. Lastly, we introduce a mixed-precision quantization strategy dubbed outlier-preserving quantization (OPQ) to address the distributional mismatch induced by outlier weights in block-wise quantization. By storing outlier weights in 16-bit precision (OPQ) while applying BOF4-S, we achieve top performance among 4-bit block-wise quantization techniques w.r.t. perplexity.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=VpZ8YYdBmT",
+  "arxiv": "https://arxiv.org/abs/2505.06653",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/0bb9b8b55b0fd61c7788a8a4ddbd3ddd-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/0bb9b8b55b0fd61c7788a8a4ddbd3ddd-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10009103",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/iclr26-2764.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/iclr26-2764.webp",
+ "figure_page": 3,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.55
+}

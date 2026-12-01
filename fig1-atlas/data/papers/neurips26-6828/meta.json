@@ -1,0 +1,52 @@
+{
+ "id": "neurips26-6828",
+ "title": "LeWorldModel: Stable End-to-End Joint-Embedding Predictive Architecture from Pixels",
+ "authors": [
+  "Lucas Maes",
+  "Quentin Le Lidec",
+  "Damien Scieur",
+  "Yann LeCun",
+  "Randall Balestriero"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Applications->Robotics",
+ "role": "pipeline",
+ "role2": "concept",
+ "claim": "A simple end-to-end encoder-predictor trained with prediction loss plus a Gaussian-enforcing regularizer avoids collapse without heuristics.",
+ "layout": "2 regions: left-to-right pipeline, zoomed-in callout box on right with two sub-panels",
+ "tags": [
+  "world-model",
+  "joint-embedding",
+  "collapse-prevention",
+  "regularization",
+  "end-to-end"
+ ],
+ "style": [
+  "colorful",
+  "icon-heavy",
+  "photo/real data",
+  "minimal"
+ ],
+ "description": "The left side shows the training pipeline. Two robot-arm rendered frames, o_t and o_{t+1}, each feed an Encoder box (blue) that produces latents z_t and z_{t+1}. The action a_t and z_t go into a light-blue Predictor box, which outputs a predicted z-hat_{t+1}. A red double arrow marked MSE links the predicted and actual z_{t+1}. Pink SIGReg tags sit next to each latent with red arrows. A dashed gray line connects the SIGReg tag to a large red-outlined callout titled SIGReg. The callout has two sub-panels. (a) is a 2D latent scatter inside a circle, with three colored projection direction arrows. (b) shows three colored 1D density curves, purple, red and green, each compared with a dark Gaussian curve and marked with small arrows showing how they are pushed toward the Gaussian. The eye goes first to the colored SIGReg callout.",
+ "caption": "LeWorldModel Training Pipeline. Given frame observations o1:T and actions a1:T , the encoder maps frames into low-dimensional latent representations z1:T . The predictor models the environment dynamics by autoregressively predicting the next latent state zt+1 from the current latent state zt and action at. The encoder and predictor are jointly optimized using a mean-squared error (MSE) prediction loss. LeWM does not rely on any training heuristics, such as stop-gradient, exponential moving averages, or pre-trained representations. To prevent trivial collapse, the SIGReg regularization term enforces Gaussian-distributed latent embeddings, promoting feature diversity. For tractability, latent embeddings are projected onto multiple random directions, and a normality test is applied to each one-dimensional projection. Aggregating these statistics encourages the full embedding distribution to match an isotropic Gaussian.",
+ "caption_source": "pdf",
+ "abstract": "Joint Embedding Predictive Architectures (JEPAs) offer a compelling framework for learning world models in compact latent spaces, yet existing methods remain fragile, relying on complex multi-term losses, exponential moving averages, pre-trained encoders, or auxiliary supervision to avoid representation collapse. In this work, we introduce LeWorldModel (LeWM), the first JEPA that trains stably end-to-end from raw pixels using only two loss terms: a next-embedding prediction loss and a regularizer enforcing Gaussian-distributed latent embeddings. This reduces tunable loss hyperparameters from six to one compared to the only existing end-to-end alternative. With ~15M parameters trainable on a single GPU in a few hours, LeWM plans up to 48x faster than foundation-model-based world models while remaining competitive across diverse 2D and 3D control tasks. Beyond control, we show that LeWM's latent space encodes meaningful physical structure through probing of physical quantities. Surprise evaluation confirms that the model reliably detects physically implausible events.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=kuiP90C6Mk",
+  "arxiv": "https://arxiv.org/abs/2603.19312",
+  "pdf": "https://arxiv.org/pdf/2603.19312",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/150076",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-6828.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-6828.webp",
+ "figure_page": 0,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.85
+}

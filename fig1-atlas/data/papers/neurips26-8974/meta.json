@@ -1,0 +1,59 @@
+{
+ "id": "neurips26-8974",
+ "title": "Learning Evidence Highlighting for Frozen LLMs",
+ "authors": [
+  "Shaoang Li",
+  "Yanhang Shi",
+  "Yufei Li",
+  "Mingfu Liang",
+  "Xiaohan Wei",
+  "Yunchen Pu",
+  "Fei Tian",
+  "Chonglin Sun",
+  "Frank Shyu",
+  "Sandeep Pandey",
+  "Luke Simon",
+  "Xi Liu",
+  "Jian Li"
+ ],
+ "venue": "NeurIPS 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Applications->Language, Speech and Dialog",
+ "role": "pipeline",
+ "role2": null,
+ "claim": "Decouple evidence selection from reasoning: a learned actor highlights pivotal spans for a frozen solver, trained only via task reward.",
+ "layout": "2 panels: large training loop left, narrow inference chain right; reward feedback arrow",
+ "tags": [
+  "pipeline",
+  "reinforcement-learning",
+  "frozen-llm",
+  "evidence-highlighting",
+  "weak-supervision"
+ ],
+ "style": [
+  "colorful",
+  "text-heavy",
+  "icon-heavy"
+ ],
+ "description": "The figure has two colored panels. The large left panel, with a peach background, shows the Training Loop. A query box and a raw-context text box (a product review) feed into a row of tokens x1–x6. These pass through a blue Emphasis Actor bar, then \"Sampling with Budget\", where a few tokens (x4) are marked red. A \"Mask & Span\" step leads to an Emphasis Operator bar. This produces an emphasized context box with red highlighted spans. The emphasized context goes to a lock-icon Solver LLM (Frozen) bar, then to an Output box. A blue feedback arrow runs from Output through a Reward box and back to the Actor, labeled \"Grouped Policy Gradient Update\". The narrow right panel, with a green background, shows Inference as a simple vertical chain: Input, Emphasis Actor, Emphasized Context, Solver LLM (Frozen), Output. Blue is used for modules and red for emphasis.",
+ "caption": "Overview of the HiLight framework. HiLight decouples evidence selection from reasoning for long, noisy contexts. Inference: Given a query Q and context X, a lightweight Emphasis Actor selects pivotal spans under a highlight budget γ and inserts minimal highlight tags to form an emphasized context ˆ X. A frozen Solver LLM then produces the final output. Training: Because explicit evidence annotations are unavailable, we optimize the Actor via weakly supervised RL using only the Solver’s task reward R(y, y∗), without accessing Solver gradients or intermediate activations.",
+ "caption_source": "pdf",
+ "abstract": "Large Language Models (LLMs) can reason well, yet often miss decisive evidence when it is buried in long, noisy contexts. We introduce HiLight, an Evidence Emphasis framework that decouples evidence selection from reasoning for frozen LLM solvers. HiLight avoids compressing or rewriting the input, which can discard or distort evidence, by training a lightweight Emphasis Actor to insert minimal highlight tags around pivotal spans in the unaltered context. A frozen Solver then performs downstream reasoning on the emphasized input. We cast highlighting as a weakly supervised decision-making problem and optimize the Actor with reinforcement learning using only the Solver's task reward, requiring no evidence labels and no access to or modification of the Solver. Across sequential recommendation and long-context question answering, HiLight consistently improves performance over strong prompt-based and automated prompt-optimization baselines. The learned emphasis policy transfers zero-shot to both smaller and larger unseen Solver families, including an API-based Solver, suggesting that the Actor captures genuine, reusable evidence structure rather than overfitting to a single backbone.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=zp3Z9viMjA",
+  "arxiv": "https://arxiv.org/abs/2604.22565",
+  "pdf": "https://arxiv.org/pdf/2604.22565",
+  "proceedings": null,
+  "virtual": "https://neurips.cc/virtual/2026/poster/148164",
+  "code": null
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/neurips26-8974.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/neurips26-8974.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.9
+}

@@ -1,0 +1,52 @@
+{
+ "id": "iclr26-3908",
+ "title": "Dynamic Weight Grafting: Localizing Finetuned Factual Knowledge in Transformers",
+ "authors": [
+  "Todd Nief",
+  "David Reber",
+  "Sean Richardson",
+  "Ari Holtzman"
+ ],
+ "venue": "ICLR 2026",
+ "tier": "poster",
+ "track": "main",
+ "topic": "Deep Learning->Generative Models and Autoencoders",
+ "role": "prior-vs-ours",
+ "role2": "pipeline",
+ "claim": "Activation patching overwrites information in the residual stream; our grafting swaps in finetuned mechanisms (weights) instead, at selectable token positions, layers and components.",
+ "layout": "2 panels, left-to-right; (a) paired residual-stream columns with flask icons contrasting activation patching vs weight grafting, red circles and dashed arrows; (b) grid of per-token, per-layer weight blocks comparing position vs component grafting",
+ "tags": [
+  "interpretability",
+  "activation-patching",
+  "weight-grafting",
+  "mechanistic-analysis",
+  "finetuning",
+  "knowledge-localization",
+  "transformers"
+ ],
+ "style": [
+  "icon-heavy",
+  "colorful",
+  "minimal"
+ ],
+ "description": "The figure has two panels. Panel (a), on the left, compares activation patching with weight grafting. Tall vertical bars stand for the residual stream, and flask icons mark FFN and attention blocks. The top row shows Prompt #1 and Prompt #2 for patching, and Pretrained and Finetuned models for grafting. Red circles and dashed red arrows mark what is copied into the bottom bar. The patching caption says it replaces information. The grafting caption says it replaces the mechanism. Panel (b), on the right, shows token columns for 'Zendaya co-stars with' and a layer grid. Blue blocks are finetuned weights and pink blocks are pretrained weights. The left grid is position grafting: all weights and layers, some timesteps. The right grid is component grafting: some weights, layers and timesteps. The eye goes first to the colorful flasks and red circles.",
+ "caption": "We introduce dynamic weight grafting to analyze model mechnisms for finetuned knowledge retrieval---swapping small subsets of a pretrained model's weights with the weights of a model that has undergone supervised finetuning (SFT). (a) Comparing Dynamic Weight Grafting to Activation Patching: In activation patching, we replace model activations at a specific point with activations from another run. In dynamic weight grafting, we replace individual mechanisms by swapping in specific parameter matrices of a finetuned model into a pretrained model. (b) A schematic showing the different dynamic weight grafting schemes used in our experiments. In position grafting, we use either the entire pretrained or finetuned model at every layer and component for a given token position. In component grafting, we blend pretrained and finetuned weights dynamically at each token position.",
+ "caption_source": "latex",
+ "abstract": "When an LLM learns a new fact during finetuning (e.g., new movie releases, newly elected pope, etc.), where does this information go? Are entities enriched with relation information immediately, or do models recall information just-in-time before a prediction? Or, are \"all of the above\" true, with LLMs implementing multiple redundant heuristics? Existing localization approaches (e.g., activation patching) are ill-suited for this analysis because they usually replace parts of the residual stream, thus overriding previous information. To fill this interpretability gap, we propose dynamic weight grafting, an analysis technique that selectively grafts subsets of weights from a finetuned model onto a pretrained model. Using this technique, we show two separate pathways for retrieving finetuned relation information: 1) \"enriching\" the residual stream with relation information while processing the tokens that correspond to an entity (e.g., \"Zendaya\" in \"Zendaya co-starred with TimothÃ©e Chalamet\" and 2) \"recalling\" this information at the final token position before generating a target fact. In some cases, models need information from both of these pathways to correctly generate finetuned facts while, in other cases, either the \"enrichment\" or \"recall\" pathway alone is sufficient. We localize the \"recall\" pathway to model components -- finding that \"recall\" occurs via both task-specific attention mechanisms and an entity-specific extraction step in the feedforward networks of the final layers before prediction. By targeting model components and parameters, as opposed to just activations, we are able to understand the mechanisms by which finetuned knowledge is retrieved during generation.",
+ "links": {
+  "openreview": "https://openreview.net/forum?id=j5vRSKOHmO",
+  "arxiv": "https://arxiv.org/abs/2506.20746",
+  "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/19ec4973d3a4a2cb1ce66342e00db918-Paper-Conference.pdf",
+  "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/19ec4973d3a4a2cb1ce66342e00db918-Abstract-Conference.html",
+  "virtual": "https://iclr.cc/virtual/2026/poster/10007911",
+  "code": "https://github.com/toddnief/dynamic-weight-grafting"
+ },
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "img": "cc-by",
+ "image_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/images/iclr26-3908.png",
+ "thumb_url": "https://huggingface.co/datasets/fredzzp/fig1-atlas/resolve/main/thumbs/iclr26-3908.webp",
+ "figure_page": 1,
+ "qc_flags": [],
+ "annotator": "claude-cli:sonnet",
+ "role_confidence": 0.6
+}
