@@ -81,15 +81,35 @@ Bring your proposal, paper, research report, and competition brief to SlideMuse 
 <strong>Implementation</strong><br><sub>Explain delivery and resource needs</sub>
 </td>
 </tr>
+<tr>
+<td width="50%" align="center" valign="top">
+<a href="https://github.com/helloo1568/slidemuse/blob/main/showcase/red-gold-competition-02.png"><img src="https://raw.githubusercontent.com/helloo1568/slidemuse/main/showcase/preview/red-gold-competition-02.webp" alt="Glaze Reborn: challenges in ceramic restoration" width="100%"></a><br>
+<strong>Problem</strong><br><sub>Glaze Reborn · Red and gold</sub>
+</td>
+<td width="50%" align="center" valign="top">
+<a href="https://github.com/helloo1568/slidemuse/blob/main/showcase/red-gold-competition-03.png"><img src="https://raw.githubusercontent.com/helloo1568/slidemuse/main/showcase/preview/red-gold-competition-03.webp" alt="Glaze Reborn: a digital workflow for ceramic restoration" width="100%"></a><br>
+<strong>Solution</strong><br><sub>Glaze Reborn · Red and gold</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top">
+<a href="https://github.com/helloo1568/slidemuse/blob/main/showcase/snowline-watch-02.png"><img src="https://raw.githubusercontent.com/helloo1568/slidemuse/main/showcase/preview/snowline-watch-02.webp" alt="Snowline Watch: gaps in manual patrols, monitoring coverage, and early warning" width="100%"></a><br>
+<strong>Problem</strong><br><sub>Snowline Watch · Glacier blue and silver</sub>
+</td>
+<td width="50%" align="center" valign="top">
+<a href="https://github.com/helloo1568/slidemuse/blob/main/showcase/snowline-watch-03.png"><img src="https://raw.githubusercontent.com/helloo1568/slidemuse/main/showcase/preview/snowline-watch-03.webp" alt="Snowline Watch: drones, edge sensing, and AI forecasting for glacier monitoring" width="100%"></a><br>
+<strong>Solution</strong><br><sub>Snowline Watch · Glacier blue and silver</sub>
+</td>
+</tr>
 </table>
 
-<sub>Selected slides from three original concept decks, 24 slides in total. These are image-based examples with fictional business and technical data. Click any slide to view it at full size. Slide content is in Chinese.</sub>
+<sub>The first four slides come from three original concept decks, 24 slides in total. All previews are image-based and use fictional business and technical data. Click any slide to view it at full size. Slide content is in Chinese.</sub>
 
 - **Content structure**: organize the problem, solution, innovation, and validation around the competition brief and supplied material.
 - **Visual explanation**: support the main conclusions with technical workflows, system architecture, comparisons, and data.
 - **Live presentation**: plan slide content for the allotted time, with speaking outlines, scripts, and speaker notes when requested.
 
-[Browse all 24 competition slides](https://github.com/helloo1568/slidemuse/blob/main/docs/competition-portfolio.md) · [Explore competition scenarios](https://github.com/helloo1568/slidemuse/blob/main/docs/competition-scenarios.en.md)
+[Browse all 24 competition slides](https://github.com/helloo1568/slidemuse/blob/main/docs/competition-portfolio.md) · [See more red-and-gold and blue samples](docs/style-showcase.md) · [Explore competition scenarios](https://github.com/helloo1568/slidemuse/blob/main/docs/competition-scenarios.en.md)
 
 ### Competition and defense scenarios
 
