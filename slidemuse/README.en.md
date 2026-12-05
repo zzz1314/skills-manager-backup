@@ -7,7 +7,7 @@
 Create visually consistent image decks from PDFs, papers, reports, and notes, with editable PPTX reconstruction when needed.<br>
 For work updates, teaching, research, competition pitches and defenses, product pitches, and creative presentations.
 
-[![Version](https://img.shields.io/badge/version-2.32.1-79e9d1?labelColor=14243c)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.33.0-79e9d1?labelColor=14243c)](CHANGELOG.md)
 [![CI](https://github.com/helloo1568/slidemuse/actions/workflows/ci.yml/badge.svg)](https://github.com/helloo1568/slidemuse/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-f2c98a?labelColor=14243c)](LICENSE)
 
@@ -109,7 +109,7 @@ Bring your proposal, paper, research report, and competition brief to SlideMuse 
 - **Visual explanation**: support the main conclusions with technical workflows, system architecture, comparisons, and data.
 - **Live presentation**: plan slide content for the allotted time, with speaking outlines, scripts, and speaker notes when requested.
 
-[Browse all 24 competition slides](https://github.com/helloo1568/slidemuse/blob/main/docs/competition-portfolio.md) · [See more red-and-gold and blue samples](docs/style-showcase.md) · [Explore competition scenarios](https://github.com/helloo1568/slidemuse/blob/main/docs/competition-scenarios.en.md)
+[Browse all 24 competition slides](https://github.com/helloo1568/slidemuse/blob/main/docs/competition-portfolio.md) · [See more red-and-gold and blue samples](https://github.com/helloo1568/slidemuse/blob/main/docs/style-showcase.md) · [Explore competition scenarios](https://github.com/helloo1568/slidemuse/blob/main/docs/competition-scenarios.en.md)
 
 ### Competition and defense scenarios
 

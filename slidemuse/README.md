@@ -7,7 +7,7 @@
 将 PDF、论文、报告与笔记制作成风格统一的图片 PPT，按需还原为可编辑 PPTX。<br>
 用于工作汇报、教学培训、学术分享、竞赛答辩、产品路演与创意展示。
 
-[![Version](https://img.shields.io/badge/version-2.32.1-79e9d1?labelColor=14243c)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.33.0-79e9d1?labelColor=14243c)](CHANGELOG.md)
 [![CI](https://github.com/helloo1568/slidemuse/actions/workflows/ci.yml/badge.svg)](https://github.com/helloo1568/slidemuse/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-f2c98a?labelColor=14243c)](LICENSE)
 
@@ -109,7 +109,7 @@ GPT 调用低至 **0.08 倍率** · 生图 **0.02 元/张**（1K/2K/4K 同价）
 - **图解表达**：用技术路线、系统架构、方案对比和数据结果，支撑项目的核心结论。
 - **现场讲述**：按汇报时长安排逐页内容，按需提供讲解提纲、讲稿与演讲备注。
 
-[浏览 24 页完整竞赛作品](https://github.com/helloo1568/slidemuse/blob/main/docs/competition-portfolio.md) · [查看更多红金与蓝色风格样张](docs/style-showcase.md) · [查看完整赛事与答辩场景](https://github.com/helloo1568/slidemuse/blob/main/docs/competition-scenarios.md)
+[浏览 24 页完整竞赛作品](https://github.com/helloo1568/slidemuse/blob/main/docs/competition-portfolio.md) · [查看更多红金与蓝色风格样张](https://github.com/helloo1568/slidemuse/blob/main/docs/style-showcase.md) · [查看完整赛事与答辩场景](https://github.com/helloo1568/slidemuse/blob/main/docs/competition-scenarios.md)
 
 ### 适用赛事与答辩场景
 
