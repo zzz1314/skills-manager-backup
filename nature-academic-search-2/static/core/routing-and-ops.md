@@ -26,6 +26,7 @@ Quick guide:
 | Elsevier / Scopus / ScienceDirect | pybliometrics config | [dev.elsevier.com](https://dev.elsevier.com/) | Depends on API entitlement |
 | Firecrawl (publisher pages, PDF text) | `FIRECRAWL_API_KEY` | [firecrawl.dev](https://www.firecrawl.dev/?utm_source=nature-skills&utm_medium=integration) | 1,000 credits/month on the free plan |
 | SpecStream Extract (publisher pages, PDF, Word and Excel text) | `SPECSTREAM_API_KEY` | [specstream.ai](https://specstream.ai/extract-api?utm_source=nature-skills&utm_medium=integration) | $10 of credit at sign-up, no card |
+| WebRouter (publisher pages, PDF text, web search) | none | [github.com/Nimbleway/webrouter](https://github.com/Nimbleway/webrouter) | No key or account; uses free keyless readers and search |
 
 Set Semantic Scholar / NCBI keys via `export` or `.env` file. Elsevier keys are read from the local pybliometrics config, normally `~/.config/pybliometrics.cfg`; do not copy API keys into this plugin.
 
@@ -94,6 +95,40 @@ curl -s https://api.specstream.ai/v1/extract \
 ```
 
 The URLs are sent to the SpecStream API. A page read costs $0.0008 ($0.80 per 1,000), a PDF counts as one page whatever its length, and a page that gives no text is not charged. Each item of `data.results` has a `status`; use the text only when it is `ok`. `read_from` is `live` for the page as it is now, or `archive` when the text comes from SpecStream's stored copy, dated by `captured_at`; report that date with anything taken from it. Run the same check on the output: it must hold the abstract or article body, otherwise continue with the other tools and report the gap.
+
+With no API key at all, WebRouter can read the same pages. `uvx webrouter extract` (needs [uv](https://docs.astral.sh/uv/); `pip install webrouter` also works) sends the URL to a free keyless reader and prints JSON with the page as Markdown:
+
+```bash
+uvx webrouter extract https://www.science.org/doi/10.1126/science.abj8754 \
+  | jq -r '.documents[0].content' > page.md
+```
+
+For an open-access PDF, or when the output lacks the abstract, choose the Jina reader:
+
+```bash
+uvx webrouter extract -p jina https://www.nature.com/articles/s41586-021-03819-2.pdf \
+  | jq -r '.documents[0].content' > page.md
+```
+
+The URL is sent to the reader named by `provider` in the JSON output. A provider key already in the environment, such as `FIRECRAWL_API_KEY`, lets WebRouter use that service too, and a read it serves is billed by that provider. Run the same check on the output: it must hold the abstract or article body, otherwise continue with the other tools and report the gap.
+
+### Web search for works the indexes miss (optional, T3)
+
+When PubMed, CrossRef, arXiv and Semantic Scholar return nothing for an exact title, or the work is a thesis, report or Chinese-language paper they do not index, WebRouter can stand in for the Google Scholar step without a key, an account or HTML scraping. `uvx webrouter search` sends the query to a free keyless search backend and prints JSON with ranked results (`title`, `url`, `content`):
+
+```bash
+uvx webrouter search -n 5 --no-data-apis '"Highly accurate protein structure prediction with AlphaFold"' \
+  | jq -r '.results[] | "\(.title)\t\(.url)"'
+```
+
+`--include-domain` keeps the results on one site, for example CNKI thesis and journal pages, arXiv, or a WHO report:
+
+```bash
+uvx webrouter search -n 5 --no-data-apis --include-domain cnki.net '深度学习 蛋白质结构预测' \
+  | jq -r '.results[] | "\(.title)\t\(.url)"'
+```
+
+The query is sent to the backend named by `provider` in the JSON output. A provider key already in the environment, such as `TAVILY_API_KEY`, lets WebRouter use that service too, and a search it serves is billed by that provider. These are T3 results: a search hit is a lead, not a record. Warn the user, take the DOI, PMID or arXiv ID from the page and verify it with `scripts/format-converter.py` or CrossRef before citing; read the page itself with `uvx webrouter extract` above. Report CNKI / 万方 hits as found but not verified when no DOI is given.
 
 ## Error handling
 
