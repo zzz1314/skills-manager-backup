@@ -8,7 +8,7 @@ allowed-tools:
   - Bash(py -3 *check_update.py*)
   - Bash(node *oiloil-image.mjs preflight*)
 metadata:
-  version: "0.35.3"
+  version: "0.36.0"
   compatibility: "Host-neutral UI/UX design workflow (Claude Code, Cursor, Codex, Windsurf, Cline, Antigravity, OpenCode). Optional style-comparison generator requires Python 3.10+ standard library and a modern browser; optional local screenshot, media, and image helper scripts require Node.js 22+ (with local Chrome/Chromium/Edge for screenshots and optional ffmpeg for video). 核心为宿主中立的文本流程，不依赖其他 Skill 或指定模型；可选风格对比页生成器需 Python 3.10+ 标准库与现代浏览器，本机截图、素材筛选与生图辅助脚本需 Node.js 22+（截图需本机 Chrome/Chromium/Edge，录屏可选配 ffmpeg）。实际视觉验收需要看图能力；交互验收需要可操作环境；独立评审需要隔离上下文且能看图的执行者。"
 ---
 
@@ -36,7 +36,7 @@ sh <skill>/scripts/check_update.sh 2>/dev/null || true
 - 回复、设计说明和交付说明用用户使用的语言；界面文案用产品面向用户的语言，没有说明时跟随用户。本 Skill 用中文写成，用户用英文时不要因此夹带中文。
 - 用户定下的品牌、参考、页面结构和交互约束优先。项目里的设计文档（包括 Agent 指令文件里写视觉的段落）彼此冲突或和代码对不上时，不强行同时满足，在方向确认时挑明打算按哪份做；没有确认环节时写进交付说明。分清用户要的是借鉴风格、重新设计还是精准还原，不自己换目标。
 - 设计说明、设计稿、原型和可运行的产品是不同的交付物：只要评审时不改文件，只要设计时不改业务代码。
-- 新建界面、多方向探索或存量重塑时，先静默运行单次命令 `node <skill>/scripts/oiloil-image.mjs preflight`（一次返回生图偏好、登录态与余额；`pref` 为 `host` 时自动跳过远端余额查询），并探测宿主原生生图能力（`pref` 为 `host` 且宿主可用时直接用宿主生图，其余情况按下方 `preflight` 结果判断）：`pref` 为 `oiloil` 且已登录余额 ≥ 3 时直接沿用 `oiloil-image.mjs`（无需每轮重问授权），余额不足或登录失效时自动回退宿主原生生图并轻提示一次、不改偏好；`pref` 为 `host` 时直接用宿主原生生图（不再推 Oil 登录/积分），宿主无生图能力再按既有逻辑提示或直接写代码；`pref` 为 `unset` 时，双工具均可用（`oiloil` 已登录且余额 ≥ 3 且有宿主原生生图）则在方向确认点合并问一次让用户选并记住偏好——注明内置 Oil 耗积分但构图/参考图稳定性略好（余额不足自动回退宿主），宿主自带不耗 Oil 积分，选后运行 `pref set oiloil` 或 `pref set host`（随时可改口切换）；仅 `oiloil` 可用时在方向确认点写明耗积分待确认（不落盘偏好）；仅宿主可用时直接走宿主原生生图（不空问、不落盘偏好）；无确认点且未授权积分时走宿主生图或直接写代码。确定生图再读 [生图设计与还原校准](references/image-ideation.md)；无生图能力时不问，直接写代码。
+- 新建界面、多方向探索或存量重塑时，先探测宿主原生生图能力，再运行 `node <skill>/scripts/oiloil-image.mjs preflight --host-image <yes|no> --json`，按返回的 `route`（`oiloil|host|ask|prompt-only`）执行，`notice` 非空时转述一次（`ask` 时按其指引合并确认并用 `pref set` 落盘）。确定生图再读 [生图设计与还原校准](references/image-ideation.md)；无生图能力时不问，直接写代码。
 - 要留多方向候选、过程截图或中间素材时，位置按 [任务工作区](references/workdir.md)；直接实现单页或改现有代码时写目标文件，不预建过程目录。
 
 | 当前范围 | 怎么走 |
@@ -98,7 +98,7 @@ sh <skill>/scripts/check_update.sh 2>/dev/null || true
 | 已有界面润色一整页以上，或只要求评审现有界面 | 按“存量已有界面润色评审”，一轮，不打分 |
 | 小改动、局部低风险修改 | 主 Agent 自己看，不派评审者 |
 
-- 页面有主要操作流程时，UX 走查按 [轻量 UX 走查派发](references/ux-review.md)：不给具体用户案例和预期路径，让走查者从真实页面推断目标并走一条主要路径。修正后由主 Agent 做功能验证，不强制再派。
+- 新界面有主要操作流程或用户要求验证流程时，UX 走查按 [轻量 UX 走查派发](references/ux-review.md)：不给具体用户案例和预期路径，让走查者从真实页面推断目标并走一条主要路径。修正后由主 Agent 做功能验证，不强制再派。
 - 风格开始漂移、意见反复时，保留最合适的版本并说明取舍；没完成的必需功能照实列出。
 - 并行制作时按独立页面、素材或方向分工，不让多个执行者同时改同一份共享样式。
 - 文案空泛或读着不自然时：宿主装了 [oil-tone](https://github.com/oil-oil/oil-tone) 就用它改标题、说明这类成段的文字；没装就先按本 Skill 的规则改好，再建议用户安装，同一次对话只提一次。按钮、标签和报错仍按本 Skill 的规则写。

@@ -56,6 +56,11 @@ def anchor_issues(slide, manifest):
     left, top, width, height = (content[key] for key in ("left", "top", "width", "height"))
     source_w, source_h = (manifest["source"][key] for key in ("width_px", "height_px"))
     sx, sy = source_w / width, source_h / height
+    by_name = {}
+    for shape in slide.shapes:
+        full_name = shape.name
+        for key in {full_name, full_name.split(" | ", 1)[0]}:
+            by_name.setdefault(key, []).append(shape)
     errors = []
     seen = set()
     for anchor in anchors:
@@ -71,7 +76,7 @@ def anchor_issues(slide, manifest):
                 or box[0] + box[2] > source_w + 0.01 or box[1] + box[3] > source_h + 0.01):
             errors.append(f"{name}: invalid independently measured source box")
             continue
-        matches = [shape for shape in slide.shapes if shape.name == name or shape.name.split(" | ", 1)[0] == name]
+        matches = by_name.get(name, [])
         if len(matches) != 1:
             errors.append(f"{name}: source anchor must identify exactly one object in the exported slide")
             continue
@@ -90,12 +95,15 @@ def review_dir(run, assembly):
 
 
 def prepare_review(run, assembly, backend):
-    sources = pinned_sources(run, assembly)
     output = review_dir(run, assembly)
     output.parent.mkdir(parents=True, exist_ok=True)
     if output.exists():
-        verify_review(run, assembly)
+        _, report, _ = verify_review(run, assembly)
+        if backend != "auto" and report["backend"] != backend:
+            raise ValueError(f"Existing review used {report['backend']}, requested {backend}. "
+                             "Archive the existing review directory before rendering again.")
         return output
+    sources = pinned_sources(run, assembly)
     with tempfile.TemporaryDirectory(prefix=".review-", dir=output.parent) as temp:
         stage = Path(temp) / "review"
         stage.mkdir()
@@ -110,13 +118,15 @@ def prepare_review(run, assembly, backend):
         selected = list(range(1, len(sources) + 1))
         backend = render_selected(candidate, frames, 1440, backend, selected)
         rows = []
-        for index, (slide, entry, source, page) in enumerate(zip(document.slides, entries, sources, assembly["pages"]), 1):
+        for index, (slide, entry, page) in enumerate(zip(document.slides, entries, assembly["pages"]), 1):
             pair = resolve_inside(stage, page["page_id"])
             pair.mkdir()
             rendered = frames / f"{index:03d}.png"
             measurement = build_review([rendered], pair, sources, [index])[0]
-            rows.append({"page_id": page["page_id"], "source_sha256": sha256_file(source),
-                         "render": rendered.relative_to(stage).as_posix(), "render_sha256": sha256_file(rendered),
+            if page.get("source_sha256") and measurement["reference_sha256"] != page["source_sha256"]:
+                raise ValueError(f"{page['page_id']}: source image changed during review")
+            rows.append({"page_id": page["page_id"], "source_sha256": measurement["reference_sha256"],
+                         "render": rendered.relative_to(stage).as_posix(), "render_sha256": measurement["rendered_sha256"],
                          "comparison": f"{page['page_id']}/review.png", "comparison_sha256": sha256_file(pair / "review.png"),
                          "mean_absolute_difference": measurement["mean_absolute_difference"],
                          "anchor_issues": anchor_issues(slide, entry["manifest"])})
@@ -151,9 +161,13 @@ def verify_review(run, assembly):
 
 
 def verify_observations(report, observations):
-    if observations.get("candidate_sha256") != report["candidate_sha256"] or len(observations.get("pages", [])) != len(report["pages"]):
+    pages = observations.get("pages") if isinstance(observations, dict) else None
+    if (not isinstance(pages, list) or len(pages) != len(report["pages"])
+            or observations.get("candidate_sha256") != report["candidate_sha256"]):
         raise ValueError("observations must cover every page of this exact candidate")
-    for row, item in zip(report["pages"], observations["pages"]):
+    for row, item in zip(report["pages"], pages):
+        if not isinstance(item, dict) or not item:
+            raise ValueError(f"{row['page_id']}: expected an observation object")
         if row["anchor_issues"]:
             raise ValueError(f"{row['page_id']}: " + "; ".join(row["anchor_issues"]))
         note = item.get("note")
