@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import io
+import itertools
 import json
 import os
 import tempfile
@@ -40,6 +41,92 @@ def east_asian_font(font, name):
     font._rPr.append(ea)
 
 
+def styled_line(paragraph, line, offset, e):
+    """Split at source character boundaries while retaining one native editable paragraph."""
+    cuts = {0, len(line)}
+    spans = [span for span in e.get("spans", ()) if span["start"] < offset + len(line) and span["end"] > offset]
+    for span in spans:
+        cuts.update((max(0, span["start"]-offset), min(len(line), span["end"]-offset)))
+    points = sorted(cuts)
+    for a, b in itertools.pairwise(points):
+        span = next((s for s in spans if s["start"] <= offset+a < s["end"]), {})
+        run = paragraph.add_run()
+        run.text = line[a:b]
+        font = run.font
+        if "font" in span:
+            east_asian_font(font, span["font"])
+        if "font_size" in span:
+            font.size = Pt(span["font_size"])
+        for key in ("bold", "italic"):
+            if key in span:
+                setattr(font, key, span[key])
+        if "color" in span:
+            font.color.rgb = rgb(span["color"])
+        elif gradient := e.get("text_gradient"):
+            font.fill.gradient()
+            font.fill.gradient_angle = gradient.get("angle", 0)
+            for stop, key in zip(font.fill.gradient_stops, ("start", "end")):
+                stop.color.rgb = rgb(gradient[key])
+        if "tracking_pt" in e:
+            font._rPr.set("spc", str(round(e["tracking_pt"] * 100)))
+        if outline := e.get("text_outline"):
+            stroke = OxmlElement("a:ln")
+            stroke.set("w", str(Pt(outline["width_pt"])))
+            fill = OxmlElement("a:solidFill")
+            color = OxmlElement("a:srgbClr")
+            color.set("val", outline["color"][1:])
+            fill.append(color)
+            stroke.append(fill)
+            font._rPr.insert(0, stroke)
+
+
+def word_art(frame, e):
+    body = frame._txBody.bodyPr
+    if "text_arc" in e or "text_warp" in e:
+        preset = e.get("text_warp") or ("arch" + e["text_arc"].title() + "Pour")
+        warp = OxmlElement("a:prstTxWarp")
+        warp.set("prst", "text" + preset[0].upper() + preset[1:])
+        guides = OxmlElement("a:avLst")
+        if "wave_adjust" in e:
+            guide = OxmlElement("a:gd")
+            guide.set("name", "adj1")
+            guide.set("fmla", f"val {e['wave_adjust']}")
+            guides.append(guide)
+            phase = OxmlElement("a:gd")
+            phase.set("name", "adj2")
+            phase.set("fmla", "val 0")
+            guides.append(phase)
+        warp.append(guides)
+        body.insert(0, warp)
+    if depth := e.get("text_depth"):
+        scene = OxmlElement("a:scene3d")
+        camera = OxmlElement("a:camera")
+        camera.set("prst", "oblique" + depth["direction"])
+        scene.append(camera)
+        light = OxmlElement("a:lightRig")
+        light.set("rig", "threePt")
+        light.set("dir", "t")
+        scene.append(light)
+        body.append(scene)
+        solid = OxmlElement("a:sp3d")
+        solid.set("extrusionH", str(Pt(depth["depth_pt"])))
+        solid.set("prstMaterial", "flat")
+        if style := depth.get("bevel"):
+            size = str(Pt(depth.get("bevel_pt", 3)))
+            for tag in ("a:bevelT", "a:bevelB"):
+                bevel = OxmlElement(tag)
+                bevel.set("prst", style)
+                bevel.set("w", size)
+                bevel.set("h", size)
+                solid.append(bevel)
+        side = OxmlElement("a:extrusionClr")
+        color = OxmlElement("a:srgbClr")
+        color.set("val", depth["color"][1:])
+        side.append(color)
+        solid.append(side)
+        body.append(solid)
+
+
 def text_frame(frame, text, e):
     frame.clear()
     frame.word_wrap = True
@@ -51,9 +138,17 @@ def text_frame(frame, text, e):
     }[e.get("valign", "top")]
     for attr in ("margin_left", "margin_right", "margin_top", "margin_bottom"):
         setattr(frame, attr, Pt(e.get("margin", 0)))
+    if "text_arc" in e or "text_depth" in e or "text_warp" in e:
+        word_art(frame, e)
+    rich = any(k in e for k in ("spans", "text_outline", "text_gradient", "tracking_pt"))
+    offset = 0
     for i, line in enumerate(text.split("\n")):
         p = frame.paragraphs[0] if i == 0 else frame.add_paragraph()
-        p.text = line
+        if rich:
+            styled_line(p, line, offset, e)
+            offset += len(line) + 1
+        else:
+            p.text = line
         p.alignment = {
             "left": PP_ALIGN.LEFT,
             "center": PP_ALIGN.CENTER,
@@ -123,6 +218,15 @@ def add_element(shapes, e, base, sx, sy):
     elif kind == "text":
         shape = shapes.add_textbox(*box)
         text_frame(shape.text_frame, e["text"], e)
+        if stroke := e.get("brush_stroke"):
+            x, y, w, h = box
+            points = [(round(u*w), round(v*h)) for u, v in stroke["points"]]
+            path = shapes.build_freeform(*points[0])
+            path.add_line_segments(points[1:], close=True)
+            ink = path.convert_to_shape(x, y)
+            ink.name = e["id"] + " | brush stroke"
+            fill_and_line(ink, {"fill": stroke["color"]})
+            ink._element.spPr.append(OxmlElement("a:effectLst"))
     elif kind == "shape":
         shape = shapes.add_shape(SHAPE_TYPES[e["shape"]], *box)
         fill_and_line(shape, e)

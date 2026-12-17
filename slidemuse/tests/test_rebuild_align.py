@@ -156,3 +156,213 @@ def test_typography_retries_only_bad_page_and_verifies_output(tmp_path, monkeypa
     calls.clear()
     align.align(tmp_path / "corrected/scene.json", tmp_path / "verified")
     assert calls == [[1, 2]]
+
+
+def test_native_inline_styles_preserve_text_and_line_breaks(tmp_path):
+    from build_editable_ppt import build_deck
+
+    e = {"id": "headline", "type": "text", "text": "记录 AI\n再出发", "font_size": 26,
+         "font": "Microsoft YaHei", "x": 30, "y": 20, "w": 600, "h": 200,
+         "spans": [{"start": 3, "end": 5, "font": "Arial", "bold": True,
+                    "italic": True, "color": "#CA3020", "font_size": 33}],
+         "tracking_pt": 2, "text_outline": {"color": "#224466", "width_pt": 1.5},
+         "text_gradient": {"start": "#EE8040", "end": "#004488", "angle": 90}}
+    scene = {"version": "1.0", "canvas": {"width": 800, "height": 450},
+             "slides": [{"id": "cover", "elements": [e]}]}
+    path = tmp_path / "scene.json"
+    write_json(path, scene)
+    build_deck(path, tmp_path / "out.pptx")
+    shapes = Presentation(tmp_path / "out.pptx").slides[0].shapes
+    assert len(shapes) == 1 and shapes[0].text == e["text"]
+    first, second = shapes[0].text_frame.paragraphs
+    span = first.runs[1]
+    assert span.text == "AI" and span.font.name == "Arial" and span.font.size.pt == 33
+    assert span.font.bold and span.font.italic and str(span.font.color.rgb) == "CA3020"
+    assert span.font._rPr.get("spc") == "200"
+    assert span._r.xpath("./a:rPr/a:ln")[0].get("w") == "19050"
+    assert second.runs[0]._r.xpath("./a:rPr/a:gradFill/a:gsLst/a:gs/a:srgbClr")[0].get("val") == "EE8040"
+    e["spans"].append({"start": 4, "end": 6, "bold": True})
+    write_json(path, scene)
+    with pytest.raises(ValueError, match="spans"):
+        build_deck(path, tmp_path / "invalid.pptx")
+
+
+def test_rich_color_and_effect_candidates():
+    from rebuild_rich import screen_rich
+
+    e = {"text": "甲乙丙丁", "color": "#202020"}
+    pixels = np.full((80, 240, 3), 255, dtype=np.uint8)
+    pixels[10:60, 20:220] = 32
+    current = Image.fromarray(pixels)
+    accent = pixels.copy()
+    accent[10:60, 70:120] = [206, 47, 33]
+    result = screen_rich(e, Image.fromarray(accent), current, 1.6, [])
+    assert {"spans": [{"start": 1, "end": 2, "color": "#CE2F21"}]} in result["variants"]
+    outline = pixels.copy()
+    outline[9:12, 20:220] = [206, 47, 33]
+    result = screen_rich(e, Image.fromarray(outline), current, 1.6, [])
+    assert {"text_outline": {"color": "#CE2F21", "width_pt": 1.5}} in result["variants"]
+    gradient = pixels.copy()
+    gradient[10:60, 20:220, 0] = np.arange(40, 240)
+    result = screen_rich(e, Image.fromarray(gradient), current, 1.6, [])
+    assert any(v.get("text_gradient", {}).get("angle") == 0 for v in result["variants"])
+    assert screen_rich(e, current, current, 1.6, []) is None
+
+
+def test_effects_allow_only_exact_restoration_outside_box(tmp_path):
+    frame = sample(tmp_path)
+    old = frame(74)
+    old.putpixel((250, 125), (30, 30, 30))
+    old.save(tmp_path / "old.png")
+    new = frame(60)
+    move = {"check_px": [50, 50, 200, 100], "style": {"text_gradient": {}}}
+    for color, expected in [(255, True), (254, False)]:
+        new.putpixel((250, 125), (color, color, color))
+        new.save(tmp_path / "new.png")
+        assert bool(align.improves(tmp_path / "source.png", tmp_path / "old.png",
+                                   tmp_path / "new.png", [move])) is expected
+
+
+def test_wider_latin_word_can_shift_the_trailing_chinese():
+    from rebuild_rich import screen_rich
+
+    pixels = np.full((70, 450, 3), 255, dtype=np.uint8)
+    pixels[15:50, 10:410] = 32
+    reference = pixels.copy()
+    reference[15:35, 150:255] = 255
+    reference[15:35, 300:409] = 255
+    e = {"text": "城市 SOUND 计划", "color": "#202020", "font": "Microsoft YaHei"}
+    job = screen_rich(e, Image.fromarray(reference), Image.fromarray(pixels), 1.6, [], ["Arial"])
+    assert {"spans": [{"start": 3, "end": 8, "font": "Arial", "bold": True}]} in job["variants"]
+
+
+def test_multiline_offsets_and_ambiguous_bands():
+    from rebuild_rich import screen_rich
+
+    e = {"text": "甲乙丙丁\n戊己庚辛", "color": "#202020"}
+    pixels = np.full((140, 240, 3), 255, dtype=np.uint8)
+    pixels[10:60, 20:220] = pixels[80:130, 20:220] = 32
+    current = Image.fromarray(pixels)
+    accent = pixels.copy()
+    accent[10:60, 70:120] = [206, 47, 33]
+    accent[80:130, 120:170] = [20, 120, 88]
+    job = screen_rich(e, Image.fromarray(accent), current, 1.6, [])
+    assert job["variants"][0]["spans"] == [
+        {"start": 1, "end": 2, "color": "#CE2F21"},
+        {"start": 7, "end": 8, "color": "#147858"}]
+    assert job["cuts"] == [0, 70, 140]
+    assert len(job["variants"]) == 2
+    assert screen_rich(e, current, current, 1.6, []) is None
+    accent[55:89, 30:50] = 32
+    assert screen_rich(e, Image.fromarray(accent), current, 1.6, []) is None
+
+
+def test_multiline_rejects_regression_in_one_line(tmp_path):
+    source, before, after = [tmp_path / f"{name}.png" for name in ("source", "before", "after")]
+    pixels = np.zeros((100, 100, 3), dtype=np.uint8)
+    Image.fromarray(pixels).save(source)
+    pixels[:40] = 255
+    Image.fromarray(pixels).save(before)
+    pixels[:40] = 0
+    pixels[60:62] = 255
+    Image.fromarray(pixels).save(after)
+    move = {"check_px": [0, 0, 100, 100], "line_cuts_px": [0, 50, 100]}
+    assert not align.improves(source, before, after, [move])
+
+
+@pytest.mark.parametrize("direction", ["up", "down"])
+def test_native_art_and_curvature(tmp_path, direction):
+    from build_editable_ppt import build_deck
+    from rebuild_rich import screen_rich
+
+    e = {"id": "art", "type": "text", "text": "SOUND", "color": "#202020",
+         "x": 30, "y": 20, "w": 600, "h": 200}
+    pixels = np.full((150, 240, 3), 255, dtype=np.uint8)
+    pixels[50:80, 20:220] = 32
+    current = Image.fromarray(pixels)
+    arch = np.full_like(pixels, 255)
+    for x in range(20, 220):
+        y = 30 + (x-120)**2 // 150
+        arch[y:y+30, x] = 32
+    if direction == "down":
+        arch = arch[::-1]
+    job = screen_rich(e, Image.fromarray(arch), current, 1.6, [])
+    assert {"text_arc": direction} in job["variants"]
+    solid = pixels.copy()
+    solid[80:84, 20:224] = solid[50:80, 220:224] = [206, 47, 33]
+    depth = screen_rich(e, Image.fromarray(solid), current, 1.6, [])["variants"][0]["text_depth"]
+    assert depth["direction"] == "BottomRight"
+    scene = {"version": "1.0", "canvas": {"width": 800, "height": 450},
+             "slides": [{"id": "cover", "elements": [dict(e, text_arc=direction),
+                         dict(e, id="depth", y=230, text_depth=depth)]}]}
+    path = tmp_path / "scene.json"
+    write_json(path, scene)
+    build_deck(path, tmp_path / "out.pptx")
+    arc, side = Presentation(tmp_path / "out.pptx").slides[0].shapes
+    assert arc.text == side.text == "SOUND"
+    assert arc._element.xpath(".//a:prstTxWarp")[0].get("prst") == "textArch" + direction.title() + "Pour"
+    assert side._element.xpath(".//a:camera")[0].get("prst") == "obliqueBottomRight"
+    assert int(side._element.xpath(".//a:sp3d")[0].get("extrusionH")) == depth["depth_pt"] * 12700
+
+
+def test_variable_width_brush_requires_isolated_curved_ink():
+    from rebuild_rich import screen_rich
+
+    e = {"text": "BRUSH", "color": "#202020"}
+    pixels = np.full((120, 240, 3), 255, dtype=np.uint8)
+    pixels[15:65, 20:220] = 32
+    current = Image.fromarray(pixels)
+    for curved in (False, True):
+        reference = pixels.copy()
+        for x in range(20, 220):
+            y = 88 + (round(7*np.sin(x/20)) if curved else 0)
+            reference[y:y+5+x//80, x] = (220, 50, 40)
+        job = screen_rich(e, Image.fromarray(reference), current, 1.6, [])
+        strokes = [p["brush_stroke"] for p in (job or {}).get("variants", []) if "brush_stroke" in p]
+        assert bool(strokes) == curved
+    assert strokes[0]["color"] == "#DC3228"
+    assert 3 <= len(strokes[0]["points"]) <= 256
+    reference[:, 0] = (0, 255, 0)
+    assert screen_rich(e, Image.fromarray(reference), current, 1.6, []) is None
+
+
+def test_wave_envelope_and_native_bevel(tmp_path):
+    from build_editable_ppt import build_deck
+    from rebuild_rich import depth_variants, screen_rich
+
+    pixels = np.full((120, 240, 3), 255, dtype=np.uint8)
+    pixels[35:85, 45:195] = 32
+    reference = np.full_like(pixels, 255)
+    for x in range(240):
+        y = 21 + round(20*np.sin(x/38))
+        reference[y:y+78, x] = 32
+    e = {"id": "wave", "type": "text", "text": "RIPPLE", "color": "#202020",
+         "x": 30, "y": 20, "w": 600, "h": 120}
+    job = screen_rich(e, Image.fromarray(reference), Image.fromarray(pixels), 1.6, [])
+    patch = {"text_warp": "wave1", "wave_adjust": 20000}
+    assert patch in job["variants"]
+    ext = np.array([1, 105])
+    old = np.array([0, 100])
+    args = (ext, ext, old, old, np.array([42, 20, 40]), 1.66667)
+    assert all("bevel" not in v["text_depth"] for v in depth_variants(*args, False))
+    relief = list(depth_variants(*args, True))
+    assert len(relief) <= 8 and relief[0]["text_depth"]["bevel"] == "circle"
+    stroke = {"color": "#CC3311", "points": [[.1, .9], [.6, .85], [.95, .96], [.5, .93]]}
+    elements = [dict(e, **patch), dict(e, id="relief", y=160, **relief[0]),
+                dict(e, id="brush", y=300, brush_stroke=stroke)]
+    scene = {"version": "1.0", "canvas": {"width": 800, "height": 450},
+             "slides": [{"id": "cover", "elements": elements}]}
+    path = tmp_path / "scene.json"
+    write_json(path, scene)
+    build_deck(path, tmp_path / "out.pptx")
+    wave, depth, brush, ink = Presentation(tmp_path / "out.pptx").slides[0].shapes
+    assert wave.text == depth.text == brush.text == e["text"]
+    assert wave._element.xpath(".//a:prstTxWarp")[0].get("prst") == "textWave1"
+    assert wave._element.xpath(".//a:gd")[0].get("fmla") == "val 20000"
+    for tag in ("bevelT", "bevelB"):
+        assert depth._element.xpath(f".//a:{tag}")[0].get("prst") == "circle"
+    assert ink._element.xpath(".//a:custGeom/a:pathLst")
+    elements[0].update(text_arc="down")
+    write_json(path, scene)
+    with pytest.raises(ValueError, match="text_arc"):
+        build_deck(path, tmp_path / "invalid.pptx")
