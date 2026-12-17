@@ -8,8 +8,8 @@ Provide the source to begin. The agent can read it before recommending a length.
 
 - One main path: new source material must become an image deck before editable reconstruction. Do not replace the workflow with editable-first authoring.
 - Content quality review: expand the outline into a slide-by-slide draft with claims, support, evidence, interpretation, and actual visible content. Fix content issues before style selection.
-- Two user decisions: present the content plan, then offer style choices. Honor existing approval or delegated authority without repeated questions. Internal checks do not create extra approval rounds.
-- Deterministic style exemptions: only an explicit locked reference, preview skip, or delegated choice can change the four-option flow.
+- Present the content plan and offer style choices only when needed. Honor existing approval or delegated authority without repeated questions. Internal checks do not create extra approval rounds.
+- Use the requested visual style or template directly unless the user wants comparisons. Keep prior answers and ask only about unresolved decisions that materially affect the deck.
 - Page Spec bridge: preserve approved text, data, sources, stable IDs, and semantic intent while generating images so reconstruction does not repeat OCR or guess known content.
 - Existing authority: honor requests to skip previews or choose within their scope. Use the defaults above for unspecified details and state them with the plan; defaults need no separate approval.
 - Image reconstruction: preserve visible content and layout while separating semantic elements.
@@ -34,7 +34,7 @@ The host may not expose an image model selector. These recommendations are not a
 | Photos and complex illustrations | Separate image objects | Move, crop, resize, replace |
 
 Raster artwork does not become editable vector paths. Missing or occluded details cannot be recovered with guaranteed accuracy.
-**The core Scene tools do not perform OCR, automatic segmentation or image understanding.** Those steps belong to the host agent and its available vision/image tools. The optional [complete reconstruction backend](../references/editable-backend.md) adds offline text-geometry hints, asset-sheet processing and a separately configured OCR option; geometry hints are not text recognition.
+**The core Scene tools do not perform OCR, automatic segmentation or image understanding.** The host agent handles visual interpretation and background repair. The [complete reconstruction backend](../references/editable-backend.md) adds text measurements, asset sheets and optional online recognition. For offline recognition, install with `--with-local-ocr` and use `rebuild prepare <input> --local-ocr` or `rebuild local-hints <run> --page 3` on a prepared page. Check text and table hints against the source and preserve its visual hierarchy.
 
 ## Quick start
 
@@ -105,7 +105,7 @@ Read the source and context, state defaults, clarify only material ambiguities
   ↓
 Step 1A Draft each slide → review/fix content → present draft → wait if approval or authority is missing
   ↓
-Step 1B Four slide-sorter overviews → wait for selection
+Step 1B Apply the specified style or template, or present four directions when needed
   ↓ explicit locked-reference/skip/delegation rules only
 Step 2  page-spec.json → generate and validate every slide image → image-only PPTX
   ↓ only when editable reconstruction was explicitly requested
